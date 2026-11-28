@@ -56,7 +56,7 @@ Red for active player's color and Blue for an opponent (arbitrary).
 | Test Case 2 | piece is a `BLUE` Road                                                    | `getValidRoadSpots()` is called with `BLUE`, result returned, observers notified                             | :white_check_mark: |
 | Test Case 3 | piece is a `WHITE` City                                                   | `getValidCitySpots()` is called with `WHITE`, result returned, observers notified                            | :white_check_mark: |
 | Test Case 4 | piece is a Robber                                                         | `getValidRobberSpots()` is called, result returned, observers notified                                       | :white_check_mark: |
-| Test Case 5 | piece is a Harbor                                                         | `IllegalArgumentException` "No defined behavior exists for this piece type"                                  | :white_check_mark: |
+| Test Case 5 | piece is a Harbor                                                         | `IllegalArgumentException` "No defined behavior exists for this piece type", observers not notified          | :white_check_mark: |
 | Test Case 6 | piece is a `RED` Settlement, this method was already called on this piece | no other method is called, saved result returned, observers notified each time                               | :white_check_mark: |
 | Test Case 7 | `RED` Settlement followed by `BLUE` Settlement                            | `getValidSettlementSpots()` is called once per piece with each result returned, observers notified each time | :white_check_mark: |
 

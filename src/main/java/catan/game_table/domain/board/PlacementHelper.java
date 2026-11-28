@@ -31,6 +31,7 @@ public class PlacementHelper extends Observed {
     public Set<? extends Location> getAndCacheValidSpots(Piece inputPiece) {
 
         if (cachedPiece == inputPiece) {
+            notifyObservers();
             return cachedValidSpots;
         }
 

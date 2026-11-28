@@ -5,6 +5,7 @@ import catan.game_table.domain.GamePhase;
 import catan.game_table.domain.GamePhaseHolder;
 import catan.game_table.domain.exception.InvalidPlacementException;
 import catan.game_table.domain.piece.*;
+import catan.mvc_util.Observer;
 import org.easymock.EasyMock;
 import org.easymock.IMockBuilder;
 import org.junit.jupiter.api.Test;
@@ -51,9 +52,12 @@ public class PlacementHelperTests {
         EasyMock.expect(placementHelper.getValidSettlementSpots(playerColor)).andReturn(expectedVertices).times(1);
         EasyMock.replay(placementHelper);
 
+        Observer observer = makeObserverMock(1);
+        placementHelper.addObserver(observer);
+
         Set<Location> actualLocations = (Set<Location>) placementHelper.getAndCacheValidSpots(inputPiece);
 
-        EasyMock.verify(placementHelper);
+        EasyMock.verify(placementHelper, observer);
         assertEquals(expectedVertices, actualLocations);
         Location testLocation = EasyMock.createMock(Vertex.class);
         assertThrows(UnsupportedOperationException.class, () -> actualLocations.add(testLocation));
@@ -100,9 +104,12 @@ public class PlacementHelperTests {
         EasyMock.expect(placementHelper.getValidRoadSpots(playerColor)).andReturn(expectedEdges).times(1);
         EasyMock.replay(placementHelper);
 
+        Observer observer = makeObserverMock(1);
+        placementHelper.addObserver(observer);
+
         Set<Location> actualLocations = (Set<Location>) placementHelper.getAndCacheValidSpots(inputPiece);
 
-        EasyMock.verify(placementHelper);
+        EasyMock.verify(placementHelper, observer);
         assertEquals(expectedEdges, actualLocations);
         Location testLocation = EasyMock.createMock(Vertex.class);
         assertThrows(UnsupportedOperationException.class, () -> actualLocations.add(testLocation));
@@ -145,9 +152,12 @@ public class PlacementHelperTests {
         EasyMock.expect(placementHelper.getValidCitySpots(playerColor)).andReturn(expectedVertices).times(1);
         EasyMock.replay(placementHelper);
 
+        Observer observer = makeObserverMock(1);
+        placementHelper.addObserver(observer);
+
         Set<Location> actualLocations = (Set<Location>) placementHelper.getAndCacheValidSpots(inputPiece);
 
-        EasyMock.verify(placementHelper);
+        EasyMock.verify(placementHelper, observer);
         assertEquals(expectedVertices, actualLocations);
         Location testLocation = EasyMock.createMock(Vertex.class);
         assertThrows(UnsupportedOperationException.class, () -> actualLocations.add(testLocation));
@@ -181,9 +191,12 @@ public class PlacementHelperTests {
         EasyMock.expect(placementHelper.getValidRobberSpots()).andReturn(expectedHexes).times(1);
         EasyMock.replay(placementHelper);
 
+        Observer observer = makeObserverMock(1);
+        placementHelper.addObserver(observer);
+
         Set<Location> actualLocations = (Set<Location>) placementHelper.getAndCacheValidSpots(inputPiece);
 
-        EasyMock.verify(placementHelper);
+        EasyMock.verify(placementHelper, observer);
         assertEquals(expectedHexes, actualLocations);
         Location testLocation = EasyMock.createMock(Vertex.class);
         assertThrows(UnsupportedOperationException.class, () -> actualLocations.add(testLocation));
@@ -206,10 +219,14 @@ public class PlacementHelperTests {
 
         PlacementHelper placementHelper = new PlacementHelper(gameBoard, gamePhaseHolder);
 
+        Observer observer = makeObserverMock(0);
+        placementHelper.addObserver(observer);
+
         String expectedMessage = "No defined behavior exists for this piece type";
 
         Exception actualException = assertThrows(IllegalArgumentException.class, () -> placementHelper.getAndCacheValidSpots(inputPiece));
         assertEquals(expectedMessage, actualException.getMessage());
+        EasyMock.verify(observer);
 
     }
 
@@ -249,10 +266,13 @@ public class PlacementHelperTests {
         EasyMock.expect(placementHelper.getValidSettlementSpots(playerColor)).andReturn(expectedVertices).times(1);
         EasyMock.replay(placementHelper);
 
+        Observer observer = makeObserverMock(2);
+        placementHelper.addObserver(observer);
+
         Set<? extends Location> actualLocations1 = placementHelper.getAndCacheValidSpots(inputPiece);
         Set<? extends Location> actualLocations2 = placementHelper.getAndCacheValidSpots(inputPiece);
 
-        EasyMock.verify(placementHelper);
+        EasyMock.verify(placementHelper, observer);
         assertEquals(expectedVertices, actualLocations1);
         assertEquals(expectedVertices, actualLocations2);
 
@@ -297,10 +317,13 @@ public class PlacementHelperTests {
         EasyMock.expect(placementHelper.getValidSettlementSpots(Color.BLUE)).andReturn(expectedVertices2).times(1);
         EasyMock.replay(placementHelper);
 
+        Observer observer = makeObserverMock(2);
+        placementHelper.addObserver(observer);
+
         Set<? extends Location> actualLocations1 = placementHelper.getAndCacheValidSpots(inputPiece1);
         Set<? extends Location> actualLocations2 = placementHelper.getAndCacheValidSpots(inputPiece2);
 
-        EasyMock.verify(placementHelper);
+        EasyMock.verify(placementHelper, observer);
         assertEquals(expectedVertices1, actualLocations1);
         assertEquals(expectedVertices2, actualLocations2);
 
@@ -2478,6 +2501,16 @@ public class PlacementHelperTests {
 
         return gameBoard;
 
+    }
+
+    private Observer makeObserverMock(int updateTimes) {
+        Observer observer = EasyMock.createMock(Observer.class);
+        if (updateTimes > 0) {
+            observer.update();
+            EasyMock.expectLastCall().times(updateTimes);
+        }
+        EasyMock.replay(observer);
+        return observer;
     }
 
     private Set<Vertex> filterVerticesWithNames(Set<String> vertexNames, Map<String, Vertex> vertexMap) {
