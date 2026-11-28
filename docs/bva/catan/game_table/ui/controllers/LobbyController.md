@@ -54,7 +54,7 @@ When the game language is changed, the updated language bundle is pulled from `L
 **Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | Player selects a color and enters their name | The entered data is propagated to `LobbyModel:capturePlayerDataFromInputs()` from `LobbyView:getRawPlayerDataInputs()` to update the player list internally and for players to see | :x: |
+| Test Case 1  | Player selects a color and enters their name | The entered data is propagated to `LobbyModel:capturePlayerDataFromInputs()` from `LobbyView:getRawPlayerDataInputs()` to update the player list internally and for players to see | :white_check_mark: |
 
 ### Method under test: `onLanguageToggled()`
 **Step 4: Each choice**
