@@ -455,71 +455,71 @@ package resource {
 
 }
 
-package development {
 
-    +abstract class Development {
-        +onPlayEffect() : void
-        +getCost() : List<ResourceStack>
-    }
 
-    +class Knight {
-        -robber: Robber
-        +Knight(robber: Robber)
-        +onPlayEffect() : void
-        +getCost() : List<ResourceStack>
-    }
-
-    Knight ..|> Development
-
-    +class Monopoly {
-        -resourceType: Class<? extends ResourceStack>
-        -receiver: ResourceInventory
-        +Monopoly()
-        +setReceiver(playerInventory: ResourceInventory): void
-        +setResourceType(type: Class<? extends ResourceStack>): void
-        +onPlayEffect() : void
-        +getCost() : List<ResourceStack>
-    }
-
-    Monopoly ..|> Development
-    Monopoly --> ResourceInventory
-    Monopoly --> ResourceStack
-
-    +class RoadBuilder {
-        -player: GamePlayer
-        +RoadBuilder()
-        +setColor(player: GamePlayer)
-        +onPlayEffect() : void
-        +getCost() : List<ResourceStack>
-    }
-
-    RoadBuilder ..|> Development
-    RoadBuilder --> ResourceStack
-    RoadBuilder --> GamePlayer: calls the build method on game player twice
-
-    +class YearOfPlenty {
-        -asks: List<ResourceStack>
-        -distributor: BankResourceDistributor
-        +YearOfPlenty(distributor: BankResourceDistributor)
-        +setAsks(resources: List<ResourceStack>)
-        +onPlayEffect() : void
-        +getCost() : List<ResourceStack>
-    }
-
-    YearOfPlenty ..|> Development
-    YearOfPlenty --> ResourceStack
-    YearOfPlenty --> BankResourceDistributor: calls the distributor to get the resources
-
-    +class VictoryPointCard {
-            -scoreTracker: ScoreTracker
-            +VictoryPointCard(tracker: ScoreTracker)
-            +onPlayEffect() : void
-            +getCost() : List<ResourceStack>
+    package development {
+        enum Development {
+            KNIGHT
+            MONOPOLY
+            ROAD_BUILDING
+            YEAR_OF_PLENTY
+            VICTORY_POINT
         }
 
-        VictoryPointCard ..|> Development
-        VictoryPointCard --> ResourceStack
-        VictoryPointCard --> ScoreTracker
+        class DevelopmentHelper {
+            -{final} turnState : TurnState
+            -{final} bank : Bank
+            -{final} placementHelper : PlacementHelper
+            -{final} playerInventories : Map<Color, PlayerInventory>
+            +{final} devCardCost: List<ResourceStack>
+            -purchaseTurnByCard : Map<Development, Integer>
+            -lastPlayedTurn : OptionalInt
+            -pendingEffect : Optional<Development>
+            -freeRoadsRemaining : int
+
+            +DevelopmentHelper(turnState : TurnState, bank : Bank, placementHelper : PlacementHelper, playerInventories : Map<Color, PlayerInventory>)
+            ' _GameSetup calls this._ Uses the same turn state, bank, placement helper, and inventories as the match.
+
+    '_* GameSession calls each of the following methods_
+
+            +recordPurchase(card : Development) : void
+
+            +getPlayableCards(actor : Color) : List<Development>
+            ' Lists cards the actor can play now
+
+            +play(actor : Color, card : Development) : void
+            ' Checks ownership and timing, then consumes the card and starts any pending choice.
+            ' After a successful Knight play, GameSession starts the robber workflow.
+
+            +getPendingEffect() : Optional<Development>
+            ' Returns the card effect awaiting input, or empty when there is no pending choice.
+
+            +chooseMonopoly(actor : Color, type : Class<? extends ResourceStack>) : void
+            ' Transfers every card of the selected resource type from opponents to the actor.
+
+            +chooseYearOfPlenty(actor : Color, cards : List<ResourceStack>) : void
+            ' Checks that the bank can supply both selected cards before transferring either.
+
+            +getRoadsRemaining() : int
+            ' Returns the number of free road placements remaining in the current effect.
+
+            +getLegalFreeRoads(actor : Color) : Set<Edge>
+            ' Returns legal edges for the next free road, taking road-piece availability into account.
+
+            +placeFreeRoad(actor : Color, edge : Edge) : void
+            ' Uses PlacementHelper to place one road without charging resources.
+            ' Completes the effect after two placements or when no further road can be placed.
+
+            +countVictoryPointCards(player : Color) : int
+            ' Counts the player's hidden Victory Point cards for GameSession's victory check.
+        }
+
+        DevelopmentHelper --> Development
+        DevelopmentHelper --> TurnState
+        DevelopmentHelper --> Bank
+        DevelopmentHelper --> PlacementHelper
+        DevelopmentHelper --> PlayerInventory
+
 }
 
 package award {
