@@ -14,7 +14,7 @@ import java.util.List;
 
 public class LobbyController {
   public LobbyView lobbyView;
-  private LobbyModel lobbyModel;
+  public LobbyModel lobbyModel;
   private ViewRouter viewRouter;
   private GameSetup gameSetup;
   private GameScreenFactory gameScreenFactory;
