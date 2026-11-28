@@ -26,7 +26,7 @@ public class PlayerInventoryTests {
     "Robber, player cannot own the robber" // robber test and error message
   })
   public void Add_Piece_With_Exception(String type, String msg) {
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>());
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
 
     Piece piece;
 
@@ -87,7 +87,7 @@ public class PlayerInventoryTests {
           "Road, r, rr", // one road before, 2 roads after
   })
   public void Add_Piece_Tests(String type, String listConstructBefore, String listConstructAfter) {
-    PlayerInventory inv = new PlayerInventory(this.listOfPiecesConstruct(listConstructBefore));
+    PlayerInventory inv = new PlayerInventory(this.listOfPiecesConstruct(listConstructBefore), new ArrayList<>(), new ArrayList<>());
 
     List<Piece> expected_pieces = this.listOfPiecesConstruct(listConstructAfter);
 
@@ -122,7 +122,7 @@ public class PlayerInventoryTests {
     "Robber, player cannot own the robber" // robber test and error message
   })
   public void Has_Piece_Illegal_Pieces(String type, String msg) {
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>());
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
 
     Piece piece;
 
@@ -159,7 +159,7 @@ public class PlayerInventoryTests {
     "City, rs, false" // list of two elements has no match, return false
   })
   public void Has_Piece_Tests(String type, String listConstructBefore, boolean expected_result) {
-    PlayerInventory inv = new PlayerInventory(this.listOfPiecesConstruct(listConstructBefore));
+    PlayerInventory inv = new PlayerInventory(this.listOfPiecesConstruct(listConstructBefore), new ArrayList<>(), new ArrayList<>());
 
     PieceData data = EasyMock.createMock(PieceData.class);
     BankResourceDistributor dist = EasyMock.createMock(BankResourceDistributor.class);
@@ -184,7 +184,7 @@ public class PlayerInventoryTests {
   @ParameterizedTest
   @CsvSource({"Harbor, player cannot own a harbor", "Robber, player cannot own the robber"})
   public void Remove_Piece_With_Exceptions(String type, String msg) {
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>());
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
 
     Piece piece;
 
@@ -217,7 +217,7 @@ public class PlayerInventoryTests {
     "Settlement, sscr, scr", // keeps the pieces
   })
   public void Remove_Piece_Tests(String type, String listConstructBefore, String listConstructAfter) {
-    PlayerInventory inv = new PlayerInventory(this.listOfPiecesConstruct(listConstructBefore));
+    PlayerInventory inv = new PlayerInventory(this.listOfPiecesConstruct(listConstructBefore), new ArrayList<>(), new ArrayList<>());
 
     List<Piece> expected_pieces = this.listOfPiecesConstruct(listConstructAfter);
 
@@ -302,7 +302,7 @@ public class PlayerInventoryTests {
   })
   public void Add_Resources_Tests(String to_add, String before, String after) {
 
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before));
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before), new ArrayList<>());
 
     // too much effort to write a separate switch case for all of this
     List<ResourceStack> to_add_as_list = this.listOfResourcesConstruct(to_add);
@@ -357,7 +357,7 @@ public class PlayerInventoryTests {
   })
   public void Has_Resources_Tests(String to_check, String before, boolean expected_res) {
 
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before));
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before), new ArrayList<>());
 
     // too much effort to write a separate switch case for all of this
     List<ResourceStack> to_check_as_list = this.listOfResourcesConstruct(to_check);
@@ -387,7 +387,7 @@ public class PlayerInventoryTests {
   })
   public void Remove_Resources_Tests_For_Valid_Cases(String to_remove, String before, String after) {
 
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before));
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before), new ArrayList<>());
 
     // too much effort to write a separate switch case for all of this
     List<ResourceStack> to_remove_as_list = this.listOfResourcesConstruct(to_remove);
@@ -435,7 +435,7 @@ public class PlayerInventoryTests {
   })
   public void Remove_Resources_Tests_For_Invalid_Cases(String to_remove, String before) {
 
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before));
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before), new ArrayList<>());
 
     // too much effort to write a separate switch case for all of this
     List<ResourceStack> to_remove_as_list = this.listOfResourcesConstruct(to_remove);

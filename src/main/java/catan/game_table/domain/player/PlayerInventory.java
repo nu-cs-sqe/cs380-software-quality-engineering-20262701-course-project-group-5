@@ -17,16 +17,6 @@ public class PlayerInventory implements PieceInventory, ResourceInventory {
   private List<ResourceStack> resources;
   private List<Development> developments;
 
-
-  public PlayerInventory(List<Piece> initialPieces) {
-    this.pieces = initialPieces;
-  }
-
-  public PlayerInventory(List<Piece> initialPieces, List<ResourceStack> initialResources) {
-    this.pieces = initialPieces;
-    this.resources = initialResources;
-  }
-
   public PlayerInventory(List<Piece> initialPieces, List<ResourceStack> initialResources, List<Development> initialDevCards) {
     this.pieces = initialPieces;
     this.resources = initialResources;
