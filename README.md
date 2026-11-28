@@ -31,11 +31,12 @@
 Note: the Resource package should be integration tested with the bank and player packages
 ## Spotbugs
 URF_UNREAD_FIELD — "Field is written but never read"
-EI_EXPOSE_REP2 — "May expose internal representation by incorporating reference to mutable object"
-EI_EXPOSE_REP — "May expose internal representation by incorporating reference to mutable object"
-
 Files:
 src/main/java/catan/game_table/domain/piece/City.java (class-level)
 Why: The City class has a ScoreTracker field of the player that owns it. The City class initializes the field so that when placed on the board, the PlacementHelper can trigger an update to the owning players points. Because the write and the read are in different methods, SpotBugs treats the field as written but never read.
 src/main/java/catan/game_table/domain/piece/Settlement.java (class-level)
 Why: The Settlement class has a ScoreTracker field of the player that owns it. The Settlement class initializes the field so that when placed on the board, the PlacementHelper can trigger an update to the owning players points. Because the write and the read are in different methods, SpotBugs treats the field as written but never read.
+
+EI_EXPOSE_REP2 — "May expose internal representation by incorporating reference to mutable object"
+EI_EXPOSE_REP — "May expose internal representation by incorporating reference to mutable object"
+Why: We want to do dependency injection to facilitate mocking, and that means storing mutable objects some times.
