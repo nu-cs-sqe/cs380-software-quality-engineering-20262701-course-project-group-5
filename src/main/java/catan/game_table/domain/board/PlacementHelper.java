@@ -221,7 +221,7 @@ public class PlacementHelper extends Observed {
 
         for (Edge connectingEdge : connectingEdges) {
             if (edgeHasRoadOfColor(connectingEdge, color)) {
-                Set<Edge> blockedEdges = getConnectingEdgesBehindBuilding(edge, color, endpointVertices);
+                Set<Edge> blockedEdges = getConnectingEdgesBehindBuilding(edge, endpointVertices);
                 return !blockedEdges.contains(connectingEdge);
             }
         }
@@ -230,7 +230,7 @@ public class PlacementHelper extends Observed {
 
     }
 
-    private Set<Edge> getConnectingEdgesBehindBuilding(Edge edge, Color color, Set<Vertex> endpointVertices) {
+    private Set<Edge> getConnectingEdgesBehindBuilding(Edge edge, Set<Vertex> endpointVertices) {
 
         Set<Edge> blockedEdges = new HashSet<>();
 
