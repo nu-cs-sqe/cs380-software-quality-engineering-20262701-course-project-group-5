@@ -10,14 +10,4 @@ public class LobbyModel {
   public LobbyModel() {}
 
   public void capturePlayerDataFromInputs(List<Pair<String, String>> rawInput) {}
-
-  public List<PlayerData> getPlayerData() {
-      return List.of();
-  }
-
-  public void setPlayerCount(int playerCount) {}
-
-  public int getPlayerCount() {
-    return 0;
-  }
 }
