@@ -1266,7 +1266,7 @@ public class PlacementHelperTests {
 
         assertEquals(expectedEdges, actualEdges);
         Edge testEdge = EasyMock.createMock(Edge.class);
-        assertThrows(UnsupportedOperationException.class, () -> actualEdges.addAll(Set.of(testEdge)));
+        assertThrows(UnsupportedOperationException.class, () -> actualEdges.add(testEdge));
 
     }
 
