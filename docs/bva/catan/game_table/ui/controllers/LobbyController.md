@@ -16,15 +16,11 @@ When a player hits the start button in the `LobbyView` after entering the number
 
 ### `private void onPlayerDataEntry()`
 
-When a player enters data such as a new or colors for a player, the information is puller from `LobbyModel` and `StartView` is updated for the players to see.
+When a player enters data such as a new or colors for a player, the information is puller from `LobbyModel` and `LobbyView` is updated for the players to see.
 
-### `private void onPlayerCountChosen()`
+### `private void onLanguageToggled()`
 
-When the player count is changed, the new count is pulled from `LobbyModel` and `StartView` is updated for the players to see.
-
-### `private void onLanguageChosen()`
-
-When the game language is changed, the updated language bundle is pulled from `LobbyModel` and `StartView` is updated for the players.
+When the game language is changed, the updated language bundle is pulled from `LobbyModel` and `LobbyView` is updated for the players.
 
 ## Boundary-Value Analysis
 
@@ -60,14 +56,8 @@ When the game language is changed, the updated language bundle is pulled from `L
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | Player selects a color and enters their name | The entered data is propagated to `LobbyModel:capturePlayerDataFromInputs()` from `LobbyView:getRawPlayerDataInputs()` to update the player list internally and for players to see | :x: |
 
-### Method under test: `onPlayerCountChosen()`
+### Method under test: `onLanguageToggled()`
 **Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | Player count is changed | The new player count is accessed with `LobbyModel:getPlayerCount()` and then passed to `StartView:updatePlayerCountButtons()` which takes the count and an IntConsumer callback to update the slots where player data can be input | :x: |
-
-### Method under test: `onLanguageChosen()`
-**Step 4: Each choice**
-|              | Input | Expected output | Implemented? |
-|--------------|-------|-----------------|--------------|
-| Test Case 1  | Language is changed from English | `StartView:updateDisplay()` is called with the models new ResourceBundle | :x: |
+| Test Case 1  | Language is changed from English | `LobbyView:updateDisplay()` is called with the models new ResourceBundle | :x: |
