@@ -1,4 +1,4 @@
-package catan.game_table.domain.board;
+package catan.game_table.domain.bank;
 
 import catan.mvc_util.Observed;
 
