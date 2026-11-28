@@ -8,6 +8,7 @@ import catan.game_table.ui.GameScreenFactory;
 import catan.game_table.ui.ViewRouter;
 import catan.game_table.ui.views.LobbyView;
 import javafx.scene.Scene;
+import javafx.util.Pair;
 
 import java.util.List;
 
@@ -35,4 +36,9 @@ public class LobbyController {
       lobbyView.showError(error.getMessage());
     }
   }
+
+    public void onPlayerDataEntry() {
+      List<Pair<String, String>> rawPlayerData = lobbyView.getRawPlayerDataInputs();
+      lobbyModel.capturePlayerDataFromInputs(rawPlayerData);
+    }
 }
