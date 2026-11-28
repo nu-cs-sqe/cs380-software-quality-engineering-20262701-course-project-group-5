@@ -10,6 +10,7 @@ import catan.game_table.ui.ViewRouter;
 import catan.game_table.ui.views.GameTableView;
 import catan.game_table.ui.views.LobbyView;
 import javafx.scene.Scene;
+import javafx.util.Pair;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 import java.util.Arrays;
@@ -72,5 +73,31 @@ public class LobbyControllerTests {
         lobbyController.onStart(playerList);
 
         EasyMock.verify(gameSetup, gameScreenFactory, viewRouter);
+    }
+
+    @Test
+    public void OnPlayerDataEntry_GetNamesInView_PassToModel() {
+        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
+        LobbyModel lobbyModel = EasyMock.createMock(LobbyModel.class);
+        ViewRouter viewRouter = EasyMock.createMock(ViewRouter.class);
+        GameSetup gameSetup = EasyMock.createMock(GameSetup.class);
+        GameScreenFactory gameScreenFactory = EasyMock.createMock(GameScreenFactory.class);
+
+        Pair<String, String> rawPlayerData = new Pair<>("Blue", "Hayley");
+
+        List<Pair<String, String>> rawPlayerDataList = List.of(rawPlayerData);
+
+        EasyMock.expect(lobbyView.getRawPlayerDataInputs()).andStubReturn(rawPlayerDataList);
+
+        lobbyModel.capturePlayerDataFromInputs(rawPlayerDataList);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(lobbyView, lobbyModel);
+
+        LobbyController lobbyController = new LobbyController(lobbyView, lobbyModel, viewRouter, gameSetup, gameScreenFactory);
+
+        lobbyController.onPlayerDataEntry();
+
+        EasyMock.verify(lobbyView, lobbyModel);
     }
 }
