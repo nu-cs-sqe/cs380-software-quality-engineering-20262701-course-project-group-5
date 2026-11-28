@@ -1,10 +1,9 @@
 package catan.game_table.domain.models;
 
-import javafx.util.Pair;
-
 import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import javafx.util.Pair;
 
 public class LobbyModel {
   private static final String BUNDLE_BASE_NAME = "message";

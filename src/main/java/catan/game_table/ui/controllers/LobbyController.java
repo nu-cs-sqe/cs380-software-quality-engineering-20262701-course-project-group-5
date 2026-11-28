@@ -7,10 +7,10 @@ import catan.game_table.domain.player.PlayerData;
 import catan.game_table.ui.GameScreenFactory;
 import catan.game_table.ui.ViewRouter;
 import catan.game_table.ui.views.LobbyView;
-import javafx.scene.Scene;
-import javafx.util.Pair;
 import java.util.List;
 import java.util.ResourceBundle;
+import javafx.scene.Scene;
+import javafx.util.Pair;
 
 public class LobbyController {
   public LobbyView lobbyView;

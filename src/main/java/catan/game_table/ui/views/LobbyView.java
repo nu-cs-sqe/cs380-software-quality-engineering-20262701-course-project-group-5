@@ -1,10 +1,9 @@
 package catan.game_table.ui.views;
 
-import javafx.scene.layout.StackPane;
-import javafx.util.Pair;
-
 import java.util.List;
 import java.util.ResourceBundle;
+import javafx.scene.layout.StackPane;
+import javafx.util.Pair;
 
 public class LobbyView extends StackPane {
   public void showError(String errorMessage) {}
