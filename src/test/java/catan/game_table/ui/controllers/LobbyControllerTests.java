@@ -100,4 +100,17 @@ public class LobbyControllerTests {
 
         EasyMock.verify(lobbyView, lobbyModel);
     }
+
+    @Test
+    public void OnLanguageChange() {
+        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
+        LobbyModel lobbyModel = EasyMock.createMock(LobbyModel.class);
+        ViewRouter viewRouter = EasyMock.createMock(ViewRouter.class);
+        GameSetup gameSetup = EasyMock.createMock(GameSetup.class);
+        GameScreenFactory gameScreenFactory = EasyMock.createMock(GameScreenFactory.class);
+
+        LobbyController lobbyController = new LobbyController(lobbyView, lobbyModel, viewRouter, gameSetup, gameScreenFactory);
+
+        lobbyController.onLanguageChosen();
+    }
 }
