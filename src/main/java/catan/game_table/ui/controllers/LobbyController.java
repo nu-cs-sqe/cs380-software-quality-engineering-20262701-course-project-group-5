@@ -9,8 +9,8 @@ import catan.game_table.ui.ViewRouter;
 import catan.game_table.ui.views.LobbyView;
 import javafx.scene.Scene;
 import javafx.util.Pair;
-
 import java.util.List;
+import java.util.ResourceBundle;
 
 public class LobbyController {
   public LobbyView lobbyView;
@@ -37,8 +37,13 @@ public class LobbyController {
     }
   }
 
-    public void onPlayerDataEntry() {
-      List<Pair<String, String>> rawPlayerData = lobbyView.getRawPlayerDataInputs();
-      lobbyModel.capturePlayerDataFromInputs(rawPlayerData);
-    }
+  void onPlayerDataEntry() {
+    List<Pair<String, String>> rawPlayerData = lobbyView.getRawPlayerDataInputs();
+    lobbyModel.capturePlayerDataFromInputs(rawPlayerData);
+  }
+
+  void onLanguageToggled() {
+    ResourceBundle resourceBundle = lobbyModel.getResourceBundle();
+    lobbyView.updateDisplay(resourceBundle);
+  }
 }
