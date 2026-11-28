@@ -69,6 +69,30 @@ package ui {
         …()
     }
 
+    ' all of these extend a View class right?
+    +class DevelopmentView {
+        +update() : void
+        -updateView() : void
+        ' devController gets them from the player and passes them into here
+        -showCards(cards: List<Development>): void
+        ' for when the player has one selected but has not played yet
+        -showCards(cards: List<Development>, highlight: int): void
+        ...()
+    }
+
+    ' all of these extend a controller class right?
+    +class DevelopmentController {
+        -{final} view: DevelopmentView
+        -{final} devCardHelper: DevelopmentHelper
+        -{final} players: List<GamePlayer>
+        +DevelopmentController(players : List<GamePlayer>, gameBoard : gameBoard, devCardHelper: DevelopmentHelper)
+        -turnPhase : TurnPhase
+        -selectCard(): void
+        -playCard(): void
+        ..()
+
+    }
+
 }
 
 package domain {
