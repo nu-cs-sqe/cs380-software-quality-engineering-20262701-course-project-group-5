@@ -1897,13 +1897,16 @@ public class PlacementHelperTests {
         EasyMock.expect(placementHelper.getValidSettlementSpots(playerColor)).andReturn(expectedVertices).times(1);
         EasyMock.replay(placementHelper);
 
+        Observer observer = makeObserverMock(1);
+        placementHelper.addObserver(observer);
+
         gameBoard.addPieceAtLocation(pieceToPlace, destinationLocation);
         EasyMock.expectLastCall();
 
         EasyMock.replay(gameBoard, gamePhaseHolder);
 
         assertDoesNotThrow(() -> placementHelper.place(pieceToPlace, destinationLocation));
-        EasyMock.verify(placementHelper, gameBoard);
+        EasyMock.verify(placementHelper, gameBoard, observer);
 
     }
 
@@ -1991,6 +1994,9 @@ public class PlacementHelperTests {
         EasyMock.expect(placementHelper.getValidCitySpots(playerColor)).andReturn(expectedVertices).times(1);
         EasyMock.replay(placementHelper);
 
+        Observer observer = makeObserverMock(1);
+        placementHelper.addObserver(observer);
+
         gameBoard.addPieceAtLocation(pieceToPlace, destinationLocation);
         EasyMock.expectLastCall();
 
@@ -2000,7 +2006,7 @@ public class PlacementHelperTests {
         EasyMock.replay(gameBoard, gamePhaseHolder);
 
         assertDoesNotThrow(() -> placementHelper.place(pieceToPlace, destinationLocation));
-        EasyMock.verify(placementHelper, gameBoard);
+        EasyMock.verify(placementHelper, gameBoard, observer);
 
     }
 
@@ -2091,13 +2097,16 @@ public class PlacementHelperTests {
         EasyMock.expect(placementHelper.getValidRoadSpots(playerColor)).andReturn(expectedEdges).times(1);
         EasyMock.replay(placementHelper);
 
+        Observer observer = makeObserverMock(1);
+        placementHelper.addObserver(observer);
+
         gameBoard.addPieceAtLocation(pieceToPlace, destinationLocation);
         EasyMock.expectLastCall();
 
         EasyMock.replay(gameBoard, gamePhaseHolder);
 
         assertDoesNotThrow(() -> placementHelper.place(pieceToPlace, destinationLocation));
-        EasyMock.verify(placementHelper, gameBoard);
+        EasyMock.verify(placementHelper, gameBoard, observer);
 
     }
 
@@ -2170,13 +2179,16 @@ public class PlacementHelperTests {
         PlacementHelper placementHelper = makePlacementHelperWithMockedGetters(gameBoard, gamePhaseHolder, false);
         EasyMock.replay(placementHelper);
 
+        Observer observer = makeObserverMock(1);
+        placementHelper.addObserver(observer);
+
         gameBoard.addPieceAtLocation(pieceToPlace, destinationLocation);
         EasyMock.expectLastCall();
 
         EasyMock.replay(gameBoard, gamePhaseHolder);
 
         assertDoesNotThrow(() -> placementHelper.place(pieceToPlace, destinationLocation));
-        EasyMock.verify(placementHelper, gameBoard);
+        EasyMock.verify(placementHelper, gameBoard, observer);
 
     }
 
@@ -2203,13 +2215,16 @@ public class PlacementHelperTests {
         EasyMock.expect(placementHelper.getValidRobberSpots()).andReturn(expectedHexes).times(1);
         EasyMock.replay(placementHelper);
 
+        Observer observer = makeObserverMock(1);
+        placementHelper.addObserver(observer);
+
         gameBoard.addPieceAtLocation(pieceToPlace, destinationLocation);
         EasyMock.expectLastCall();
 
         EasyMock.replay(gameBoard, gamePhaseHolder);
 
         assertDoesNotThrow(() -> placementHelper.place(pieceToPlace, destinationLocation));
-        EasyMock.verify(placementHelper, gameBoard);
+        EasyMock.verify(placementHelper, gameBoard, observer);
 
     }
 
