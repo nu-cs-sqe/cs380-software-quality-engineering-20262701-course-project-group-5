@@ -26,9 +26,13 @@ Play a development card or other playable if able. Can throw `IllegalPlayExcepti
 
 Buy a development card from the bank if able. Can Throw `NotEnoughResourcesException`.
 
+### `public place(piece: Piece, location: Location)` : void
+
+Place a piece (road/settlement/city) at location. Can Throw `NotEnoughResourcesException`, Can throw `InvalidPlacementException`.
+
 ### `public build(piece: Piece, location: Location)` : void
 
-Buy a development card from the bank if able. Can Throw `NotEnoughResourcesException`, Can throw `InvalidPlacementException`.
+Purchase and build a piece (road/settlement/city) at location, calls purchase helpers and `place`. Can Throw `NotEnoughResourcesException`, Can throw `InvalidPlacementException`.
 
 ### `public getValidPlacements(piece : Piece)` : List<Location>
 
