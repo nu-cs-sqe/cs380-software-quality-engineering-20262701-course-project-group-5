@@ -60,4 +60,4 @@ When the game language is changed, the updated language bundle is pulled from `L
 **Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | Language is changed from English | `LobbyView:updateDisplay()` is called with the models new ResourceBundle | :x: |
+| Test Case 1  | Language is changed from English | `LobbyView:updateDisplay()` is called with the models new ResourceBundle | :white_check_mark: |
