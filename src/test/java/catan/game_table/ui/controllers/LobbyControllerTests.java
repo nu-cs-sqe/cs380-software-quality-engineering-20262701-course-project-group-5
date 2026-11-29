@@ -59,10 +59,10 @@ public class LobbyControllerTests {
         List<PlayerData> playerList = Arrays.asList(playerOne, playerTwo, playerThree, playerFour);
 
         GameSession session = EasyMock.createMock(GameSession.class);
-        EasyMock.expect(gameSetup.createGame(playerList)).andStubReturn(session);
+        EasyMock.expect(gameSetup.createGame(playerList)).andReturn(session);
 
         Scene gameScene = EasyMock.createMock(Scene.class);
-        EasyMock.expect(gameScreenFactory.create(session)).andStubReturn(gameScene);
+        EasyMock.expect(gameScreenFactory.create(session)).andReturn(gameScene);
 
         viewRouter.show(gameScene);
         EasyMock.expectLastCall();
