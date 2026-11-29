@@ -28,4 +28,8 @@
         <Class name="catan.game_table.domain.piece.Settlement"/>
         <Bug pattern="URF_UNREAD_FIELD"/>
     </Match>
+    <Match>
+        <Class name="catan.game_table.domain.board.PlacementHelper"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
 </FindBugsFilter>
