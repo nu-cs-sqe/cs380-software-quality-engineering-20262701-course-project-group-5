@@ -27,7 +27,8 @@ package ui {
         -{final} bankResourceDistributor : BankResourceDistributor
         -{final} players : List<GamePlayer>
         -{final} placementHelper : PlacementHelper
-        -{final} tradeHelper : TradeHelper
+        -{final} playerTradeHelper : PlayerTradeHelper
+        -{final} bankTradeHelper : BankTradeHelper
         -{final} purchaseHelper : PurchaseHelper
         -activePlayer : GamePlayer
         -gamePhase : GamePhase
@@ -36,6 +37,8 @@ package ui {
         +update() : void
         -updateView() : void
         +getGamePhase() : GamePhase
+        +getActivePlayerColor() : Color
+        +isTradingOpen() : boolean
         -routeUserInput() : void
         -startNewPlayerTurn() : void
         -startCurrentPlayerDiceRoll() : void
@@ -56,7 +59,7 @@ package ui {
     +class TradeController {
         -{final} view : TradeView
         -{final} players : List<GamePlayer>
-        -{final} tradeHelper : TradeHelper
+        -{final} playerTradeHelper : PlayerTradeHelper
         +update() : void
         -updateView() : void
         -routeUserInput() : void
@@ -119,10 +122,20 @@ package domain {
     ORANGE
 }
 
++enum LocationType {
+    VERTEX,
+    EDGE,
+    HEX
+    -{final} label : String
+    -LocationType(label : String)
+    +toString() : String
+}
+
 package exception {
 
 +exception NotEnoughInventoryException
 +exception InvalidPlacementException
++exception InvalidTradeException
 
 }
 
@@ -173,7 +186,7 @@ package bank {
     +class BankResourceDistributor {
         -{final} playerInventories : Map<Color, ResourceInventory>
         -{final} bankInventory : ResourceInventory
-        -resourcesToDistribute : Map<Color, List<ResourceStack>
+        -resourcesToDistribute : Map<Color, List<ResourceStack>>
         +BankResourceDistributor(playerInventories : Map<Color, ResourceInventory>, bankInventory : ResourceInventory)
         +produceResources(color : Color, products : List<ResourceStack>) : void
         +finalizeProduction() : void
@@ -203,7 +216,8 @@ package player {
         -{final} armySizeTracker : ScoreTracker
         -{final} inventory : PlayerInventory
         -{final} placementHelper : PlacementHelper
-        -{final} tradeHelper : TradeHelper
+        -{final} playerTradeHelper : PlayerTradeHelper
+        -{final} bankTradeHelper : BankTradeHelper
         -{final} purchaseHelper : PurchaseHelper
         -{final} robberyHelper : RobberyHelper
         -awards : List<Award>
@@ -214,9 +228,12 @@ package player {
         +buy(item : Buyable) : void
         +getValidPlacements(piece : Piece) : List<Location>
         +place(piece : Piece, location : Location) : void
-        +proposePlayerTrade(proposer : Color, receiver : Color, requestedResources : List<ResourceStack>, offeredResources : List<ResourceStack>) : void
-        +acceptPlayerTrade(trade : TradeOffer) : void
-        +tradeWithBank(give : ResourceStack, receive : ResourceStack) : void
+        +proposePlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
+        +counterPlayerTrade(original : TradeOffer, counter : TradeOffer) : void throws InvalidTradeException
+        +acceptPlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
+        +refusePlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
+        +finalizePlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
+        +tradeWithBank(give : ResourceStack, receive : ResourceStack) : void throws InvalidTradeException
     }
 
     +class PlayerInventory {
@@ -243,18 +260,34 @@ package player {
 
 package trade {
 
-    +class TradeHelper {
-        -{final} board : GameBoard
-        -activeTradeOffers : Map<Color, List<TradeOffer>>
-        -playerInventories : Map<Color, ResourceInventory>
-        +TradeHelper(gameBoard : GameBoard, playerInventories : Map<Color, ResourceInventory>)
-        +getActiveTradeOffers() : Map<Color, List<TradeOffer>>
-        +proposeTrade(proposer : Color, receiver : Color, requestedResources : List<ResourceStack>, offeredResources : List<ResourceStack>) : void
-        +conductTrade(proposer : Color, receiver : Color) : void
-        +refuseTrade(proposer : Color, receiver : Color) : void
-        -isValidTrade(trade : TradeOffer) : boolean
+    +interface TradeTurnContext {
+        +getActivePlayerColor() : Color
+        +isTradingOpen() : boolean
+    }
+
+    +class PlayerTradeHelper {
+        -{final} playerInventories : Map<Color, ResourceInventory>
+        -{final} turnContext : TradeTurnContext
+        -{final} activeTradeOffers : Set<TradeOffer>
+        +PlayerTradeHelper(playerInventories : Map<Color, ResourceInventory>, turnContext : TradeTurnContext)
+        +getActiveTradeOffers() : Set<TradeOffer>
+        +proposeTrade(actor : Color, trade : TradeOffer) : void throws InvalidTradeException
+        +counterTrade(actor : Color, original : TradeOffer, counter : TradeOffer) : void throws InvalidTradeException
+        +acceptTrade(actor : Color, trade : TradeOffer) : void throws InvalidTradeException
+        +refuseTrade(actor : Color, trade : TradeOffer) : void throws InvalidTradeException
+        +conductTrade(actor : Color, trade : TradeOffer) : void throws InvalidTradeException
+        +expireTradeOffers() : void
         -isValidPlayerTrade(trade : TradeOffer) : boolean
-        -isValidBankTrade(trade : TradeOffer) : boolean
+    }
+
+    +class BankTradeHelper {
+        -{final} board : GameBoard
+        -{final} bank : Bank
+        -{final} playerInventories : Map<Color, ResourceInventory>
+        -{final} turnContext : TradeTurnContext
+        +BankTradeHelper(board : GameBoard, bank : Bank, playerInventories : Map<Color, ResourceInventory>, turnContext : TradeTurnContext)
+        +tradeWithBank(actor : Color, give : ResourceStack, receive : ResourceStack) : void throws InvalidTradeException
+        -isValidBankTrade(actor : Color, give : ResourceStack, receive : ResourceStack) : boolean
     }
 
     +class TradeOffer {
@@ -263,13 +296,13 @@ package trade {
         -{final} proposer : Color
         -{final} receiver : Color
         -accepted : boolean
-        ~TradeOffer(proposer : Color, receiver : Color, requestedResources : List<ResourceStack>, offeredResources : List<ResourceStack>)
+        +TradeOffer(proposer : Color, receiver : Color, requestedResources : List<ResourceStack>, offeredResources : List<ResourceStack>)
         +getProposer() : Color
         +getReceiver() : Color
-        +isAccepted() : boolean
-        +setAccepted() : boolean
         +getRequestedResources() : List<ResourceStack>
         +getOfferedResources() : List<ResourceStack>
+        +isAccepted() : boolean
+        ~markAccepted() : void
     }
 
 }
@@ -321,15 +354,18 @@ package board {
         -{final} vertices : Set<Vertex>
         -{final} edges : Set<Edge>
         -{final} hexes : Set<Hex>
+        -{final} harborsByEdge : Map<Edge, Harbor>
         -{final} neighbors : Map<Vertex, Set<Vertex>>
         -{static} {final} MIN_TOKEN_VALUE : int = 2
         -{static} {final} MAX_TOKEN_VALUE : int = 12
         +GameBoard(hexes : Set<Hex>, vertices : Set<Vertex>, edges : Set<Edge>)
+        +GameBoard(hexes : Set<Hex>, vertices : Set<Vertex>, edges : Set<Edge>, harborsByEdge : Map<Edge, Harbor>)
         -createNeighbors() : void
         -indexVerticesByPoint() : Map<Point, Vertex>
         -linkEndpointsOf(edge : Edge, vertexAt : Map<Point, Vertex>) : void
         -link(first : Vertex, second : Vertex) : void
         +getNeighbors(vertex : Vertex) : Set<Vertex>
+        +getHarborsFor(player : Color) : Set<Harbor>
         +produceResourcesForToken(tokenValue : int) : void
         -{static} requireValidTokenValue(tokenValue : int) : void
         +addPieceAtLocation(piece : Piece, location : Location) : void
@@ -360,6 +396,7 @@ package board {
         -{final} products : List<ResourceStack>
         +Hex(tokenValue : int, vertices : Set<Vertex>, edges : Set<Edge>, products : List<ResourceStack>)
         -Hex(tokenValue : int, vertices : Set<Vertex>, products : List<ResourceStack>)
+        +getLocationType() : LocationType
         +canProduce() : boolean
         +getTokenValue() : int
         +setCanProduce(canProduce : boolean) : void
@@ -394,7 +431,8 @@ package board {
 
     +abstract class Location {
         #pieces : List<Piece>
-        +getPieceData() : List<PieceData>
+        +{abstract} getLocationType() : LocationType
+        +getPieces() : List<Piece>
         +addPiece(piece : Piece) : void
         +removePieceWithData(data : PieceData) : void
         +holdsPieceWithData(data : PieceData) : boolean
@@ -403,6 +441,7 @@ package board {
     +class Vertex {
         -{final} point : Point
         +Vertex(point : Point)
+        +getLocationType() : LocationType
         +getPoint() : Point
         +produceResources(products : List<ResourceStack>) : void
     }
@@ -410,6 +449,7 @@ package board {
     +class Edge {
         -{final} endpoints : Set<Point>
         +Edge(endpoint1 : Point, endpoint2 : Point)
+        +getLocationType() : LocationType
         +getEndpoints() : Set<Point>
     }
 
@@ -437,7 +477,6 @@ package piece {
 
     +abstract class Building {
         -bankResourceDistributor : BankResourceDistributor
-        -multiplier : int
         +Building(data : PieceData, bankResourceDistributor : BankResourceDistributor)
         +produceResources(products : List<ResourceStack>) : void
     }
@@ -474,10 +513,12 @@ package piece {
     }
 
     +class Harbor {
-        -inputTrade : ResourceStack
+        -{final} tradeRate : int
+        -{final} inputTrade : Optional<ResourceStack>
         +Harbor()
         +Harbor(inputTrade : ResourceStack)
-        +getInputTrade() : ResourceStack
+        +getTradeRate() : int
+        +getInputTrade() : Optional<ResourceStack>
     }
 
     +interface PieceInventory {
@@ -553,11 +594,13 @@ package award {
 
 }
 
+
 Observed --> Observer
 
 GameTableController --> GameTableView
 GameTableController ..|> Observer
 GameTableController ..|> GamePhaseHolder
+GameTableController ..|> TradeTurnContext
 GameTableView ..|> Observer
 TradeController --> TradeView
 TradeController ..|> Observer
@@ -575,13 +618,16 @@ GameTableController --> Dice
 GameTableController --> GamePhase
 GameTableController --> TurnPhase
 GameTableController --> PlacementHelper
+GameTableController --> PlayerTradeHelper
+GameTableController --> BankTradeHelper
 GameTableController --> PurchaseHelper
 GameTableController ..> PlayerData
 GameTableView --> PlayerData
 
 TradeController ..> PlayerData
 TradeController --> GamePlayer
-TradeController --> TradeHelper
+TradeController --> PlayerTradeHelper
+TradeController ..> InvalidTradeException : handles
 TradeView --> PlayerData
 
 RobberyController ..> PlayerData
@@ -598,14 +644,21 @@ DiscardController --> Bank
 DiscardController --> DiscardHelper
 DiscardView --> PlayerData
 
-TradeHelper --|> Observed
-TradeHelper --> Color
-TradeHelper --> ResourceInventory
-TradeHelper --> ResourceStack
-TradeHelper --> GameBoard
-TradeHelper --> TradeOffer
 TradeOffer --> Color
 TradeOffer --> ResourceStack
+PlayerTradeHelper --> ResourceInventory
+PlayerTradeHelper --> TradeTurnContext
+PlayerTradeHelper --> TradeOffer
+PlayerTradeHelper --|> Observed
+BankTradeHelper --> GameBoard
+BankTradeHelper --> Bank
+BankTradeHelper --> ResourceInventory
+BankTradeHelper --> TradeTurnContext
+BankTradeHelper ..> ResourceStack
+BankTradeHelper ..> Harbor
+TradeTurnContext ..> Color
+TradeOffer --> ResourceStack
+TradeOffer --> Color
 
 GameBoard --|> Observed
 Dice --|> Observed
@@ -615,6 +668,7 @@ Bank ..|> ResourceInventory
 BankResourceDistributor --|> Observed
 BankResourceDistributor --> Color
 BankResourceDistributor --> ResourceInventory
+BankResourceDistributor --> ResourceStack
 
 PurchaseHelper -u-> PlayerInventory
 PurchaseHelper --> Bank
@@ -634,7 +688,9 @@ GamePlayer --> Color
 GamePlayer --> Award
 GamePlayer ..> ResourceStack
 GamePlayer --> PlacementHelper
-GamePlayer --> TradeHelper
+GamePlayer --> PlayerTradeHelper
+GamePlayer --> BankTradeHelper
+GamePlayer ..> TradeOffer
 GamePlayer --> PurchaseHelper
 GamePlayer --> RobberyHelper
 
@@ -651,6 +707,7 @@ ResourceInventory ..> ResourceStack
 GameBoard --> Hex
 GameBoard --> Vertex
 GameBoard --> Edge
+GameBoard --> Harbor
 GameBoard ..> Location
 GameBoard ..> Piece
 GameBoard ..> PieceData
@@ -674,6 +731,7 @@ DesertHex --|> Hex
 
 Location --> Piece
 Location ..> PieceData
+Location ..> LocationType
 Vertex --> Point
 Vertex --|> Location
 Edge --> Piece
@@ -743,5 +801,8 @@ DiscardHelper --> ResourceInventory
 ResourceInventory ..> NotEnoughInventoryException
 PieceInventory ..> NotEnoughInventoryException
 PlacementHelper ..> InvalidPlacementException
+PlayerTradeHelper ..> InvalidTradeException
+BankTradeHelper ..> InvalidTradeException
+InvalidTradeException --|> Exception
 
 @enduml
