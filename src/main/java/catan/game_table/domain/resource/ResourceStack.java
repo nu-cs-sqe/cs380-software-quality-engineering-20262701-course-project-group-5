@@ -38,7 +38,8 @@ public abstract class ResourceStack {
 
     private void requireSameTypeAs(ResourceStack otherStack) throws IllegalArgumentException{
         if (this.getClass() != otherStack.getClass()){
-            throw new IllegalArgumentException(String.format("Incompatible ResourceStack types: %s and %s", this.getClass().getSimpleName(), otherStack.getClass().getSimpleName()));
+            throw new IllegalArgumentException(String.format("Incompatible ResourceStack types: %s and %s",
+                    this.getClass().getSimpleName(), otherStack.getClass().getSimpleName()));
         }
     }
 
