@@ -57,6 +57,7 @@ EI_EXPOSE_REP2 — Stores a reference to an externally mutable object
 
 The filter applies to the `board` and `bank` assignments in the `BankTradeHelper` constructor. The helper shares the live `GameBoard` so harbor access reflects current placements, and it shares the live `Bank` so trades update the game's resource supply. 
 Files: [BankTradeHelper.java](src/main/java/catan/game_table/domain/trade/BankTradeHelper.java) · [SpotBugs filter](config/spotbugs/exclude.xml)
+Making the `board` and `bank` fields public in `BankTradeHelper` would fix this bug, but that would break encapsulation guidelines in Clean Code because callers could directly access the live board and bank.
 
 ### Testing
 
