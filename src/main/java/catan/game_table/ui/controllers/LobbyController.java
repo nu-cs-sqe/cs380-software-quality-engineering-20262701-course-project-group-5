@@ -28,13 +28,15 @@ public class LobbyController {
   }
 
   void onStart(List<PlayerData> players) {
+    GameSession session;
     try {
-      GameSession session = gameSetup.createGame(players);
-      Scene gameScene = gameScreenFactory.create(session);
-      viewRouter.show(gameScene);
+      session = gameSetup.createGame(players);
     } catch (IllegalArgumentException error) {
       lobbyView.showError(error.getMessage());
+      return;
     }
+    Scene gameScene = gameScreenFactory.create(session);
+    viewRouter.show(gameScene);
   }
 
   void onPlayerDataEntry() {
