@@ -103,4 +103,8 @@ public class GameBoard extends Observed {
         return null; // TODO
     }
 
+    public Set<Vertex> getNeighbors(Vertex vertex) {
+        return Set.copyOf(neighbors.get(vertex));
+    }
+
 }
