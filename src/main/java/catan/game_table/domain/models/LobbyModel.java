@@ -6,7 +6,7 @@ import java.util.ResourceBundle;
 import javafx.util.Pair;
 
 public class LobbyModel {
-  private static final String BUNDLE_BASE_NAME = "message";
+  private static final String BUNDLE_BASE_NAME = "messages";
 
   private static final Locale ENGLISH = Locale.ENGLISH;
   private static final Locale SPANISH = Locale.forLanguageTag("es");
