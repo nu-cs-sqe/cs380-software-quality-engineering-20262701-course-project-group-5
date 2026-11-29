@@ -8,9 +8,6 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class Main extends Application {
-  public static void showGame(GameSession a) {
-  }
-
   @Override
   public void start(Stage stage) {
     String javaVersion = System.getProperty("java.version");
