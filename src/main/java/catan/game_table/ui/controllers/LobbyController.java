@@ -19,7 +19,8 @@ public class LobbyController {
   private GameSetup gameSetup;
   private GameScreenFactory gameScreenFactory;
 
-  public LobbyController(LobbyView lobbyView, LobbyModel lobbyModel, ViewRouter viewRouter, GameSetup gameSetup, GameScreenFactory gameScreenFactory) {
+  public LobbyController(LobbyView lobbyView, LobbyModel lobbyModel, ViewRouter viewRouter,
+                         GameSetup gameSetup, GameScreenFactory gameScreenFactory) {
     this.lobbyView = lobbyView;
     this.lobbyModel = lobbyModel;
     this.viewRouter = viewRouter;

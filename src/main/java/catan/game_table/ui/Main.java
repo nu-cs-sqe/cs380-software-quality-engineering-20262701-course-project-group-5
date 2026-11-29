@@ -1,6 +1,5 @@
 package catan.game_table.ui;
 
-import catan.game_table.domain.match_model.GameSession;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
