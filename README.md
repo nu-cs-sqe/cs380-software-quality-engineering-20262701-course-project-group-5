@@ -18,6 +18,20 @@
 - JUnit 5.10
 - Gradle 8.10
 
+## Code Standards
+
+Checkstyle runs on production and test Java sources. A violation fails the Gradle build.
+
+| Rule | Limit | Notes |
+| --- | --- | --- |
+| Line length | 150 characters | Package and import declarations, links, and URLs are exempt. |
+| Parameters | 3 per method, 5 per constructor | Group related parameters when appropriate. |
+| Top-level types | 1 per file | Nested types are allowed. |
+| Empty catch blocks | Disallowed | A comment or an exception variable named `expected` or `ignore` is allowed. |
+| Unused and redundant imports | Disallowed | |
+| `equals()` and `hashCode()` | Override `hashCode()` when overriding `equals()` | |
+| Boolean expressions and returns | Simplify redundant logic | |
+
 ## Exceptions
 ### Code Coverage
 - `PieceData`: `equals()` requires null checks but our functions should not take null inputs so the branch is never covered.
