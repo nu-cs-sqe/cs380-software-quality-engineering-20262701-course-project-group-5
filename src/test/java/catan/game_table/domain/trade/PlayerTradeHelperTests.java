@@ -37,7 +37,7 @@ class PlayerTradeHelperTests {
         EasyMock.expect(redInventory.hasResources(brick)).andStubReturn(false);
 
         TradeTurnContext turnContext = stubTurnContext(Color.RED, true);
-        TradeOffer offer = stubUnansweredOffer(Color.RED, Color.BLUE, List.of(brick), List.of(ore));
+        TradeOffer offer = stubUnansweredOffer(new OfferTerms(Color.RED, Color.BLUE, List.of(brick), List.of(ore)));
         EasyMock.replay(redInventory, blueInventory);
 
         PlayerTradeHelper helper = new PlayerTradeHelper(
@@ -62,8 +62,8 @@ class PlayerTradeHelperTests {
     @Test
     void ProposeTrade_AfterTradingCloses_RejectsOfferWithoutSideEffects() {
         TradeTurnContext turnContext = stubTurnContext(Color.RED, false);
-        TradeOffer offer = stubUnansweredOffer(Color.RED, Color.BLUE,
-                List.of(new BrickResourceStack(1)), List.of(new OreResourceStack(1)));
+        TradeOffer offer = stubUnansweredOffer(new OfferTerms(Color.RED, Color.BLUE,
+                List.of(new BrickResourceStack(1)), List.of(new OreResourceStack(1))));
 
         assertProposalRejectedWithoutSideEffects(Color.RED, offer, turnContext);
     }
@@ -71,8 +71,8 @@ class PlayerTradeHelperTests {
     @Test
     void ProposeTrade_OnAnotherPlayersOpenTurn_RejectsOfferWithoutSideEffects() {
         TradeTurnContext turnContext = stubTurnContext(Color.RED, true);
-        TradeOffer offer = stubUnansweredOffer(Color.BLUE, Color.RED,
-                List.of(new OreResourceStack(1)), List.of(new BrickResourceStack(2)));
+        TradeOffer offer = stubUnansweredOffer(new OfferTerms(Color.BLUE, Color.RED,
+                List.of(new OreResourceStack(1)), List.of(new BrickResourceStack(2))));
 
         assertProposalRejectedWithoutSideEffects(Color.BLUE, offer, turnContext);
     }
@@ -80,8 +80,8 @@ class PlayerTradeHelperTests {
     @Test
     void ProposeTrade_WhenActorDiffersFromProposer_RejectsOfferWithoutSideEffects() {
         TradeTurnContext turnContext = stubTurnContext(Color.RED, true);
-        TradeOffer offer = stubUnansweredOffer(Color.BLUE, Color.RED,
-                List.of(new OreResourceStack(1)), List.of(new BrickResourceStack(2)));
+        TradeOffer offer = stubUnansweredOffer(new OfferTerms(Color.BLUE, Color.RED,
+                List.of(new OreResourceStack(1)), List.of(new BrickResourceStack(2))));
 
         assertProposalRejectedWithoutSideEffects(Color.RED, offer, turnContext);
     }
@@ -89,8 +89,8 @@ class PlayerTradeHelperTests {
     @Test
     void ProposeTrade_WhenProposerAndReceiverAreTheSame_RejectsOfferWithoutSideEffects() {
         TradeTurnContext turnContext = stubTurnContext(Color.RED, true);
-        TradeOffer offer = stubUnansweredOffer(Color.RED, Color.RED,
-                List.of(new BrickResourceStack(1)), List.of(new OreResourceStack(1)));
+        TradeOffer offer = stubUnansweredOffer(new OfferTerms(Color.RED, Color.RED,
+                List.of(new BrickResourceStack(1)), List.of(new OreResourceStack(1))));
 
         assertProposalRejectedWithoutSideEffects(Color.RED, offer, turnContext);
     }
@@ -98,8 +98,8 @@ class PlayerTradeHelperTests {
     @Test
     void ProposeTrade_WhenReceiverHasNoInventoryEntry_RejectsOfferWithoutSideEffects() {
         TradeTurnContext turnContext = stubTurnContext(Color.RED, true);
-        TradeOffer offer = stubUnansweredOffer(Color.RED, Color.ORANGE,
-                List.of(new BrickResourceStack(1)), List.of(new OreResourceStack(1)));
+        TradeOffer offer = stubUnansweredOffer(new OfferTerms(Color.RED, Color.ORANGE,
+                List.of(new BrickResourceStack(1)), List.of(new OreResourceStack(1))));
 
         assertProposalRejectedWithoutSideEffects(Color.RED, offer, turnContext);
     }
@@ -107,8 +107,8 @@ class PlayerTradeHelperTests {
     @Test
     void ProposeTrade_WhenRequestedResourcesAreEmpty_RejectsOfferWithoutSideEffects() {
         TradeTurnContext turnContext = stubTurnContext(Color.RED, true);
-        TradeOffer offer = stubUnansweredOffer(Color.RED, Color.BLUE,
-                List.of(new BrickResourceStack(1)), List.of());
+        TradeOffer offer = stubUnansweredOffer(new OfferTerms(Color.RED, Color.BLUE,
+                List.of(new BrickResourceStack(1)), List.of()));
 
         assertProposalRejectedWithoutSideEffects(Color.RED, offer, turnContext);
     }
@@ -116,8 +116,8 @@ class PlayerTradeHelperTests {
     @Test
     void ProposeTrade_WhenOfferedResourcesAreEmpty_RejectsOfferWithoutSideEffects() {
         TradeTurnContext turnContext = stubTurnContext(Color.RED, true);
-        TradeOffer offer = stubUnansweredOffer(Color.RED, Color.BLUE,
-                List.of(), List.of(new OreResourceStack(1)));
+        TradeOffer offer = stubUnansweredOffer(new OfferTerms(Color.RED, Color.BLUE,
+                List.of(), List.of(new OreResourceStack(1))));
 
         assertProposalRejectedWithoutSideEffects(Color.RED, offer, turnContext);
     }
@@ -125,8 +125,8 @@ class PlayerTradeHelperTests {
     @Test
     void ProposeTrade_WhenOfferedStackHasZeroQuantity_RejectsOfferWithoutSideEffects() {
         TradeTurnContext turnContext = stubTurnContext(Color.RED, true);
-        TradeOffer offer = stubUnansweredOffer(Color.RED, Color.BLUE,
-                List.of(new BrickResourceStack(0)), List.of(new OreResourceStack(1)));
+        TradeOffer offer = stubUnansweredOffer(new OfferTerms(Color.RED, Color.BLUE,
+                List.of(new BrickResourceStack(0)), List.of(new OreResourceStack(1))));
 
         assertProposalRejectedWithoutSideEffects(Color.RED, offer, turnContext);
     }
@@ -135,9 +135,9 @@ class PlayerTradeHelperTests {
     // this test prevents players from trading matching resources, which is banned in Catan
     void ProposeTrade_WhenResourceTypeAppearsOnBothSides_RejectsOfferWithoutSideEffects() {
         TradeTurnContext turnContext = stubTurnContext(Color.RED, true);
-        TradeOffer offer = stubUnansweredOffer(Color.RED, Color.BLUE,
+        TradeOffer offer = stubUnansweredOffer(new OfferTerms(Color.RED, Color.BLUE,
                 List.of(new LumberResourceStack(1), new BrickResourceStack(1)),
-                List.of(new OreResourceStack(1), new BrickResourceStack(2)));
+                List.of(new OreResourceStack(1), new BrickResourceStack(2))));
 
         assertProposalRejectedWithoutSideEffects(Color.RED, offer, turnContext);
     }
@@ -687,9 +687,10 @@ class PlayerTradeHelperTests {
         ResourceStack grain = new GrainResourceStack(1);
         List<ResourceStack> offered = List.of(brick, new BrickResourceStack(1));
         List<ResourceStack> requested = List.of(ore, grain);
-        TradeOffer offer = stubUnansweredOffer(Color.RED, Color.BLUE, offered, requested);
-        TradeOffer unrelatedOffer = stubUnansweredOffer(Color.RED, Color.BLUE,
-                List.of(brick), List.of(new LumberResourceStack(1)));
+        OfferTerms terms = new OfferTerms(Color.RED, Color.BLUE, offered, requested);
+        TradeOffer offer = stubUnansweredOffer(terms);
+        TradeOffer unrelatedOffer = stubUnansweredOffer(new OfferTerms(Color.RED, Color.BLUE,
+                List.of(brick), List.of(new LumberResourceStack(1))));
 
         ResourceInventory redInventory = EasyMock.createMock(ResourceInventory.class);
         ResourceInventory blueInventory = EasyMock.createMock(ResourceInventory.class);
@@ -711,7 +712,7 @@ class PlayerTradeHelperTests {
         helper.proposeTrade(Color.RED, offer);
         helper.proposeTrade(Color.RED, unrelatedOffer);
         EasyMock.reset(offer);
-        replayOffer(offer, Color.RED, Color.BLUE, offered, requested, true);
+        replayOffer(offer, terms, true);
 
         Observer observer = EasyMock.createMock(Observer.class);
         observer.update();
@@ -735,8 +736,8 @@ class PlayerTradeHelperTests {
         TradeTurnContext turnContext = stubTurnContext(Color.RED, true);
         ResourceStack ore = new OreResourceStack(1);
         ResourceStack twoBrick = new BrickResourceStack(2);
-        TradeOffer original = stubUnansweredOffer(Color.RED, Color.BLUE,
-                List.of(new BrickResourceStack(1)), List.of(ore));
+        TradeOffer original = stubUnansweredOffer(new OfferTerms(Color.RED, Color.BLUE,
+                List.of(new BrickResourceStack(1)), List.of(ore)));
         TradeOffer counteroffer = new TradeOffer(Color.BLUE, Color.RED,
                 List.of(twoBrick), List.of(ore, new OreResourceStack(1)));
         ResourceInventory redInventory = EasyMock.createMock(ResourceInventory.class);
@@ -822,8 +823,8 @@ class PlayerTradeHelperTests {
         TradeTurnContext turnContext = stubTurnContext(Color.RED, true);
         ResourceStack ore = new OreResourceStack(1);
         ResourceStack twoBrick = new BrickResourceStack(2);
-        TradeOffer original = stubUnansweredOffer(Color.RED, Color.BLUE,
-                List.of(new BrickResourceStack(1)), List.of(ore));
+        TradeOffer original = stubUnansweredOffer(new OfferTerms(Color.RED, Color.BLUE,
+                List.of(new BrickResourceStack(1)), List.of(ore)));
         TradeOffer counteroffer = new TradeOffer(Color.BLUE, Color.RED, List.of(twoBrick), List.of(ore));
         ResourceInventory redInventory = EasyMock.createMock(ResourceInventory.class);
         ResourceInventory blueInventory = EasyMock.createMock(ResourceInventory.class);
@@ -1062,19 +1063,23 @@ class PlayerTradeHelperTests {
         EasyMock.replay(turnContext);
     }
 
-    private static TradeOffer stubUnansweredOffer(Color proposer, Color receiver,
-                                                  List<ResourceStack> offered, List<ResourceStack> requested) {
+    private record OfferTerms(
+            Color proposer,
+            Color receiver,
+            List<ResourceStack> offered,
+            List<ResourceStack> requested) {}
+
+    private static TradeOffer stubUnansweredOffer(OfferTerms terms) {
         TradeOffer offer = EasyMock.createMock(TradeOffer.class);
-        replayOffer(offer, proposer, receiver, offered, requested, false);
+        replayOffer(offer, terms, false);
         return offer;
     }
 
-    private static void replayOffer(TradeOffer offer, Color proposer, Color receiver,
-                                    List<ResourceStack> offered, List<ResourceStack> requested, boolean accepted) {
-        EasyMock.expect(offer.getProposer()).andStubReturn(proposer);
-        EasyMock.expect(offer.getReceiver()).andStubReturn(receiver);
-        EasyMock.expect(offer.getOfferedResources()).andStubReturn(offered);
-        EasyMock.expect(offer.getRequestedResources()).andStubReturn(requested);
+    private static void replayOffer(TradeOffer offer, OfferTerms terms, boolean accepted) {
+        EasyMock.expect(offer.getProposer()).andStubReturn(terms.proposer());
+        EasyMock.expect(offer.getReceiver()).andStubReturn(terms.receiver());
+        EasyMock.expect(offer.getOfferedResources()).andStubReturn(terms.offered());
+        EasyMock.expect(offer.getRequestedResources()).andStubReturn(terms.requested());
         EasyMock.expect(offer.isAccepted()).andStubReturn(accepted);
         EasyMock.replay(offer);
     }
