@@ -35,13 +35,13 @@ public class LobbyControllerTests {
         lobbyView.showError(error.getMessage());
         EasyMock.expectLastCall();
 
-        EasyMock.replay(lobbyView, gameSetup);
+        EasyMock.replay(lobbyView, viewRouter, gameSetup, gameScreenFactory);
 
         LobbyController lobbyController = new LobbyController(lobbyView, lobbyModel, viewRouter, gameSetup, gameScreenFactory);
 
         lobbyController.onStart(playerList);
 
-        EasyMock.verify(lobbyView, gameSetup);
+        EasyMock.verify(lobbyView, viewRouter, gameSetup, gameScreenFactory);
     }
 
     @Test
