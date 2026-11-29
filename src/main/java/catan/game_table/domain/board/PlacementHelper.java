@@ -32,7 +32,7 @@ public class PlacementHelper extends Observed {
 
         if (cachedPiece == inputPiece) {
             notifyObservers();
-            return cachedValidSpots;
+            return Set.copyOf(cachedValidSpots);
         }
 
         cachedPiece = inputPiece;
