@@ -1,6 +1,7 @@
 package catan.game_table.domain.board;
 
 import catan.game_table.domain.Color;
+import catan.game_table.domain.piece.Piece;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,4 +19,6 @@ public class PlacementHelper {
   public List<Hex> getValidRobberSpots() {
     return new ArrayList<>();
   }
+
+  public void place(Color actor, Piece piece, Location location) {}
 }
