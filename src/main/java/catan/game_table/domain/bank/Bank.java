@@ -17,7 +17,7 @@ public class Bank extends Observed {
     }
 
     public void AddResources(ResourceStack stack){
-        ResourceStack stackToAddTo = FindBankSupplyOfType(stack.getClass());
+        ResourceStack stackToAddTo = FindBankSupplyOfType(stack.getClass()).add(stack);
         AssignResourceStackToField(stackToAddTo);
     }
 
