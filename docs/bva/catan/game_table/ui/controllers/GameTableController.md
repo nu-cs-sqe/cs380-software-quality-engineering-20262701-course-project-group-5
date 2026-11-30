@@ -2,38 +2,31 @@
 
 Classpath: catan.game_table.ui.controllers.GameTableController
 
-### `public void open()`
-
-### `public void close()`
+### `public GameTableController(playes: Set<PlayerData>, board : GameBoard, dice : Dice, bank : Bank)`
 
 ### `public void update()`
 
-### `private void refreshTable()`
+### `private void updateView()`
 
-### `private void onReady()`
+### `public GamePhase getGamePhase()`
+Accessor for the `gamePhase` field.
 
-### `private void onRoll()`
+### `public Color getActivePlayerColor()`
 
-### `private void onSelectedBuild(BuildType type)`
+### `public boolean isTradingOpen()`
 
-### `private void onVertexSelected(Point point)`
+### `private void routeUserInput()`
 
-### `private void onEdgeSelected(Set<Point> endpoints)`
+### `private void startNewPlayerTurn()`
 
-### `private void onHexSelected(Point center)`
+### `private void startCurrentPlayerDiceRoll()`
 
-### `private void onOpenTrade()`
+### `private void startCurrentPlayerAction()`
 
-### `private void onCloseTrade()`
+### `private void startCurrentPlayerPlacementTurn()`
 
-### `private void onBuyDevelopment()`
+### `private void startCurrentPlayerGameTurn()`
 
-### `private void onPlayDevelopment(Development card)`
+### `private void endCurrentPlayerTurn()`
 
-### `private void onChooseYearOfPlenty(List<ResourceStack> cards)`
 
-### `private void onChooseMonopoly(ResourceType type)`
-
-### `private void onEndTurn()`
-
-### `private void onPlayAgain()`
