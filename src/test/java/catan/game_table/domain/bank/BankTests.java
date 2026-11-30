@@ -20,7 +20,12 @@ public class BankTests {
     //addResources tests
     @Test
     public void AddResources_OneOre_WithFourWool_HasOneOre() {
-        Bank testBank = new Bank(MakeStartingRealResourceStacks(0, 0, 0, 0, 4), new ArrayList<Development>());
+        Bank testBank = new Bank(MakeStartingMockedResourceStacks(), new ArrayList<Development>());
+
+        OreResourceStack mockAddStack = EasyMock.createMock(OreResourceStack.class);
+
+
+
         testBank.AddResources(new OreResourceStack(1));
 
         int expectedWoolCount = 4;
@@ -36,6 +41,21 @@ public class BankTests {
         LUMBER,
         ORE,
         WOOL
+    }
+
+    public ResourceStack MockAdd(ResourceStack mockStack, ResourceStack otherMockStack){
+        ResourceStack resultStack = switch (mockStack) {
+            case BrickResourceStack brickResourceStack -> EasyMock.createMock(BrickResourceStack.class);
+            case GrainResourceStack grainResourceStack -> EasyMock.createMock(GrainResourceStack.class);
+            case LumberResourceStack lumberResourceStack -> EasyMock.createMock(LumberResourceStack.class);
+            case OreResourceStack oreResourceStack -> EasyMock.createMock(OreResourceStack.class);
+            case WoolResourceStack woolResourceStack -> EasyMock.createMock(WoolResourceStack.class);
+            case null, default -> EasyMock.createMock(WoolResourceStack.class);
+        };
+        //Very brute-force-y. Is this bad?
+        EasyMock.expect(mockStack.add(otherMockStack)).andReturn(resultStack);
+        EasyMock.replay(mockStack);
+        return resultStack;
     }
 
     public List<ResourceStack> MakeStartingRealResourceStacks(int brickCount, int grainCount, int lumberCount, int oreCount, int woolCount){
