@@ -9,7 +9,7 @@ public abstract class ResourceStack {
         this.size = size;
     }
 
-    public final int getSize() {
+    public int getSize() {
         return size;
     }
 
