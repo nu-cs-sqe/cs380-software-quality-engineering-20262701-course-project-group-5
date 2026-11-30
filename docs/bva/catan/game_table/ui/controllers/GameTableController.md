@@ -2,35 +2,40 @@
 
 Classpath: catan.game_table.ui.controllers.GameTableController
 
-### `public GameTableController(players: Set<PlayerData>, board : GameBoard, dice : Dice, bank : Bank)`
+### `public GameTableController(GameTableView gameTableView, GameSession gameSession, ViewRouter viewRouter)`
+
+### `public void open()`
+
+### `public void close()`
 
 ### `public void update()`
 
-### `private void updateView()`
-Calls `GameTableView:update()` to propagate changes for the player to be able to see.
+### `private void onReady()`
 
-### `public GamePhase getGamePhase()`
-Accessor for the `gamePhase` field.
+### `private void onRoll()`
 
-### `public Color getActivePlayerColor()`
-Calls `Color:getColor` on the `PlayerData` for the `activePlayer`.
+### `private void onSelectBuild(PieceType type)`
 
-### `public boolean isTradingOpen()`
-Checks if trade is open through calling `TradeTurnContext:isTradeOpen()` on the `turnContext` field of `GameTableController`'s `bankTradeHelper` field.
+### `private void onVertexSelected(Vertex vertex)`
 
-### `private void routeUserInput()`
+### `private void onEdgeSelected(Edge edge)`
 
-### `private void startNewPlayerTurn()`
+### `private void onHexSelected(Hex hex)`
 
-### `private void startCurrentPlayerDiceRoll()`
-Via the `activePlayer` field, call `GamePlayer:rollDice()`, passing the `dice` field as the parameter for the method.
+### `private void onOpenTrade()`
 
-### `private void startCurrentPlayerAction()`
+### `private void onCloseTrade()`
 
-### `private void startCurrentPlayerPlacementTurn()`
+### `private void onBuyDevelopment()`
 
-### `private void startCurrentPlayerGameTurn()`
+### `private void onPlayDevelopment(Development card)`
 
-### `private void endCurrentPlayerTurn()`
+### `private void onChooseYearOfPlenty(List<ResourceStack> cards)`
+
+### `private void onChooseMonopoly(Class<? extends ResourceStack> type)`
+
+### `private void onEndTurn()`
+
+### `private void onPlayAgain()`
 
 
