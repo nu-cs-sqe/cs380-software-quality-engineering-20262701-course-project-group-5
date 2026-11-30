@@ -1,58 +1,83 @@
 package catan.game_table.domain.bank;
 
 import catan.game_table.domain.development.Development;
-import catan.game_table.domain.resource.BrickResourceStack;
-import catan.game_table.domain.resource.ResourceInventory;
-import catan.game_table.domain.resource.ResourceStack;
+import catan.game_table.domain.resource.*;
 import catan.mvc_util.Observed;
 import java.util.List;
 
 public class Bank extends Observed {
-    private final List<ResourceStack> bankResources;
+    private BrickResourceStack brickSupply;
+    private GrainResourceStack grainSupply;
+    private LumberResourceStack lumberSupply;
+    private OreResourceStack oreSupply;
+    private WoolResourceStack woolSupply;
 
-    // I don't love the way this works. I wish we could just have one field in the bank
-    // for each ResourceStack, one of each type, but I understand that's less extensible.
-    // If there is ever more than one of the same type of ResourceStack in here though, we're done for...
     public Bank(List<ResourceStack> startingResources, List<Development> startingDevelopments){
-        bankResources = startingResources;
-        //Starting devs go here eventually
-
-        // Should we just unleash this class and allow it to call stuff in ResourceStack as much as it wants?
-        // Because ResourceStacks create new ResourceStacks whenever added to or subtracted from,
-        // dependency injection doesn't seem possible here
-        // because once you add to it, the original dependency you passed in will no longer be in use by the bank
-        // Answer: Just make sure the new "ResourceStack" it creates is also a mock you have a reference to
-        // Wheels within wheels...
+        AssignResourceStacksToFields(startingResources);
     }
 
     public void AddResources(ResourceStack stack){
-        try {
-            ResourceStack currentStack = FindStackOfType(stack.getClass());
-            ResourceStack newStack = currentStack.add(stack);
-            bankResources.remove(currentStack);
-            bankResources.add(newStack);
-        }
-        catch (Exception e) {
-            //Commit a cardinal sin...
-        }
+        ResourceStack stackToAddTo = FindBankSupplyOfType(stack.getClass());
+        AssignResourceStackToField(stackToAddTo);
     }
 
     public int GetResourceCount(Class<? extends ResourceStack> resourceType){
-        try {
-            return FindStackOfType(resourceType).getSize();
+        return FindBankSupplyOfType(resourceType).getSize();
+    }
+
+    private ResourceStack FindBankSupplyOfType(Class<? extends ResourceStack> stackType) {
+        // I wish this could be done with a switch statement,
+        // but Java only supports that with instances of classes, not the class object itself
+        if (stackType.equals(BrickResourceStack.class)){
+            return brickSupply;
         }
-        catch (Exception e) {
-            //Still a cardinal sin IMO
-            return 0;
+        else if (stackType.equals(GrainResourceStack.class)){
+            return grainSupply;
+        }
+        else if (stackType.equals(LumberResourceStack.class)){
+            return lumberSupply;
+        }
+        else if (stackType.equals(OreResourceStack.class)){
+            return oreSupply;
+        }
+        else if (stackType.equals(WoolResourceStack.class)){
+            return woolSupply;
+        }
+        else{ // Impossible resource type
+            return new BrickResourceStack(0);
         }
     }
 
-    private ResourceStack FindStackOfType(Class<? extends ResourceStack> stackType) throws Exception{
-        for(ResourceStack stack : bankResources){
-            if (stack.getClass().equals(stackType)){
-                return stack;
-            }
+    private void AssignResourceStacksToFields(List<ResourceStack> stackList){
+        for (ResourceStack stack : stackList){
+            AssignResourceStackToField(stack);
         }
-        throw new Exception("Yikes I don't even know how to handle this yet...");
+    }
+
+    private void AssignResourceStackToField(ResourceStack stack) {
+        switch (stack){
+            case BrickResourceStack startingBrickStack: {
+                brickSupply = startingBrickStack;
+                break;
+            }
+            case GrainResourceStack startingGrainStack: {
+                grainSupply = startingGrainStack;
+                break;
+            }
+            case LumberResourceStack startingLumberStack: {
+                lumberSupply = startingLumberStack;
+                break;
+            }
+            case OreResourceStack startingOreStack: {
+                oreSupply = startingOreStack;
+                break;
+            }
+            case WoolResourceStack startingWoolStack: {
+                woolSupply = startingWoolStack;
+                break;
+            }
+            default:
+                System.out.println("Impossible resource type in the bank");
+        }
     }
 }
