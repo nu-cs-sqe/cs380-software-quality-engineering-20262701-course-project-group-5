@@ -8,11 +8,13 @@ Classpath: catan.game_table.ui.controllers.GameTableController
 
 ### `public void close()`
 
-### `public void update()`
+### `public void update(Object object)`
+Based on what 
 
 ### `private void onReady()`
 
 ### `private void onRoll()`
+
 
 ### `private void onSelectBuild(PieceType type)`
 
@@ -23,8 +25,10 @@ Classpath: catan.game_table.ui.controllers.GameTableController
 ### `private void onHexSelected(Hex hex)`
 
 ### `private void onOpenTrade()`
+`GameTableController` shifts control over to `TradeController` by calling `TradeController:open()` and `GameTableController:update()` to populate the new view.
 
 ### `private void onCloseTrade()`
+When a player has concluded trade, `TradeController:onClose()` and then `GameTableController:update()` are called to close out the trade pop-up and update the view for the player.
 
 ### `private void onBuyDevelopment()`
 
