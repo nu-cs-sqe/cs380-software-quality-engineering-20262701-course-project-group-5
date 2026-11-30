@@ -5,6 +5,7 @@ import java.util.ResourceBundle;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
@@ -23,31 +24,26 @@ public class LobbyView extends StackPane {
   private static final int titleBoxSpacing = -5;
   private static final int buttonBoxSpacing = 30;
 
-  public void showError(String errorMessage) {}
+  public LobbyView() {
+    this.getStyleClass().add("root-pane");
 
-  public List<Pair<String, String>> getRawPlayerDataInputs() {
-    return List.of();
+    VBox container = new VBox(containerSpacing);
+    container.setAlignment(Pos.CENTER);
+    container.setMaxWidth(containerWidth);
+
+    VBox titleBox = createTitle();
+    VBox playerDataInputs = createTextBoxes();
+    VBox buttonBox = createButtons();
+
+    container.getChildren().addAll(
+            titleBox, playerDataInputs, buttonBox
+    );
+    this.getChildren().add(container);
+
+    this.getStylesheets().add(
+            getClass().getResource("/styles/setupstyle.css").toExternalForm()
+    );
   }
-
-    public LobbyView() {
-      this.getStyleClass().add("root-pane");
-
-      VBox container = new VBox(containerSpacing);
-      container.setAlignment(Pos.CENTER);
-      container.setMaxWidth(containerWidth);
-
-      VBox titleBox = createTitle();
-      VBox buttonBox = createButtons();
-
-      container.getChildren().addAll(
-              titleBox, buttonBox
-      );
-      this.getChildren().add(container);
-
-      this.getStylesheets().add(
-              getClass().getResource("/styles/startpage-style.css").toExternalForm()
-      );
-    }
 
     private VBox createTitle() {
       VBox titleBox = new VBox(titleBoxSpacing);
@@ -62,6 +58,17 @@ public class LobbyView extends StackPane {
       titleBox.getChildren().addAll(titleCredit, titleCatan);
 
       return titleBox;
+    }
+
+    private VBox createTextBoxes() {
+      VBox inputContainer = new VBox();
+      inputContainer.setAlignment(Pos.CENTER);
+      TextField playerOne = new TextField();
+      TextField playerTwo = new TextField();
+      TextField playerThree = new TextField();
+      TextField playerFour = new TextField();
+      inputContainer.getChildren().addAll(playerOne, playerTwo, playerThree, playerFour);
+      return inputContainer;
     }
 
     private VBox createButtons() {
@@ -89,6 +96,12 @@ public class LobbyView extends StackPane {
       this.startGameButton.setText(bundle.getString("startView.startGameButton"));
       this.languageButton.setText(bundle.getString("startView.languageButton"));
     }
+
+  public void showError(String errorMessage) {}
+
+  public List<Pair<String, String>> getRawPlayerDataInputs() {
+    return List.of();
+  }
 }
 
 
