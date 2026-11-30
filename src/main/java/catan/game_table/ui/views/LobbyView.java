@@ -13,11 +13,9 @@ import javafx.util.Pair;
 public class LobbyView extends StackPane {
   private Text titleCredit;
   private Text titleCatan;
-  private Text tagLine;
 
   private Button startGameButton;
-  private Button englishButton;
-  private Button spanishButton;
+  private Button languageButton;
 
   private static final int containerWidth = 500;
   private static final int buttonBoxWidth = 300;
@@ -61,10 +59,7 @@ public class LobbyView extends StackPane {
       titleCatan = new Text();
       titleCatan.getStyleClass().add("title-catan");
 
-      tagLine = new Text();
-      tagLine.getStyleClass().add("title-credit");
-
-      titleBox.getChildren().addAll(titleCredit, titleCatan, tagLine);
+      titleBox.getChildren().addAll(titleCredit, titleCatan);
 
       return titleBox;
     }
@@ -78,16 +73,12 @@ public class LobbyView extends StackPane {
       startGameButton.getStyleClass().add("btn");
       startGameButton.setMaxWidth(Double.MAX_VALUE);
 
-      englishButton = new Button();
-      englishButton.getStyleClass().add("btn");
-      englishButton.setMaxWidth(Double.MAX_VALUE);
-
-      spanishButton = new Button();
-      spanishButton.getStyleClass().add("btn");
-      spanishButton.setMaxWidth(Double.MAX_VALUE);
+      languageButton = new Button();
+      languageButton.getStyleClass().add("btn");
+      languageButton.setMaxWidth(Double.MAX_VALUE);
 
       buttonBox.getChildren().addAll(
-              startGameButton, englishButton, spanishButton
+              startGameButton, languageButton
       );
       return buttonBox;
     }
@@ -95,11 +86,8 @@ public class LobbyView extends StackPane {
     public void updateDisplay(ResourceBundle bundle) {
       this.titleCredit.setText(bundle.getString("startView.title.Credit"));
       this.titleCatan.setText(bundle.getString("startView.title.Catan"));
-      this.tagLine.setText(bundle.getString("startView.tagLine"));
       this.startGameButton.setText(bundle.getString("startView.startGameButton"));
-      this.englishButton.setText(bundle.getString("startView.englishButton"));
-      this.spanishButton.setText(bundle.getString("startView.englishButton"));
-
+      this.languageButton.setText(bundle.getString("startView.languageButton"));
     }
 }
 
