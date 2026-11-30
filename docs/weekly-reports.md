@@ -104,7 +104,7 @@ TODO:
 **Planning and Progress Tracking:**
 
 1. [merged] Breanna: TDD on Trade package
-2. [in progress] Breanna: TDD on Trade Controller, BVA done ([link to PR](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-5/pull/136))
+2. [in progress] Breanna: TDD on Trade Controller, BVA merged ([link to PR](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-5/pull/136))
 3. [in review] Breanna: MVC design ([link to PR](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-5/pull/137))
 4. [merged] Daniel: Revised TDD on Resource package
 5. [in progress] Anthony: Refactor GamePlayer to turn into a data class ([link to PR](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-5/pull/96))
