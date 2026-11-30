@@ -36,8 +36,10 @@ public class Bank extends Observed implements ResourceInventory {
     }
 
     public int getResourceCount(Class<? extends ResourceStack> resourceType) {
-        ResourceStack stored = resourcesByType.get(resourceType);
-        return stored == null ? 0 : stored.getSize();
+        if (!resourcesByType.containsKey(resourceType)) {
+            return 0;
+        }
+        return resourcesByType.get(resourceType).getSize();
     }
 
     private void storeResources(ResourceStack stack) {
