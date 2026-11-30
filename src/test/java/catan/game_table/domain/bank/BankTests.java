@@ -20,13 +20,19 @@ public class BankTests {
     //addResources tests
     @Test
     public void AddResources_OneOre_WithFourWool_HasOneOre() {
-        Bank testBank = new Bank(MakeStartingMockedResourceStacks(), new ArrayList<Development>());
+        List<ResourceStack> bankStartingStacks = MakeStartingMockedResourceStacks();
+        Bank testBank = new Bank(bankStartingStacks, new ArrayList<Development>());
 
         OreResourceStack mockAddStack = EasyMock.createMock(OreResourceStack.class);
 
-
+        ResourceStack mockAddedStack = EasyMock.createMock(OreResourceStack.class);
 
         testBank.AddResources(new OreResourceStack(1));
+
+        EasyMock.expect(bankStartingStacks.get(ResourcePositionsInTestInventories.ORE.index()).add(mockAddStack)).andReturn(mockAddedStack);
+        EasyMock.expect(mockAddedStack.getSize()).andReturn(1);
+        EasyMock.expect(bankStartingStacks.get(ResourcePositionsInTestInventories.WOOL.index()).getSize()).andReturn(4);
+        EasyMock.replay(bankStartingStacks.get(ResourcePositionsInTestInventories.ORE.index()), bankStartingStacks.get(ResourcePositionsInTestInventories.WOOL.index()), mockAddedStack);
 
         int expectedWoolCount = 4;
         int expectedOreCount = 1;
@@ -36,26 +42,21 @@ public class BankTests {
     }
 
     public enum ResourcePositionsInTestInventories{
-        BRICK,
-        GRAIN,
-        LUMBER,
-        ORE,
-        WOOL
-    }
+        BRICK (0),
+        GRAIN (1),
+        LUMBER (2),
+        ORE (3),
+        WOOL (4);
 
-    public ResourceStack MockAdd(ResourceStack mockStack, ResourceStack otherMockStack){
-        ResourceStack resultStack = switch (mockStack) {
-            case BrickResourceStack brickResourceStack -> EasyMock.createMock(BrickResourceStack.class);
-            case GrainResourceStack grainResourceStack -> EasyMock.createMock(GrainResourceStack.class);
-            case LumberResourceStack lumberResourceStack -> EasyMock.createMock(LumberResourceStack.class);
-            case OreResourceStack oreResourceStack -> EasyMock.createMock(OreResourceStack.class);
-            case WoolResourceStack woolResourceStack -> EasyMock.createMock(WoolResourceStack.class);
-            case null, default -> EasyMock.createMock(WoolResourceStack.class);
-        };
-        //Very brute-force-y. Is this bad?
-        EasyMock.expect(mockStack.add(otherMockStack)).andReturn(resultStack);
-        EasyMock.replay(mockStack);
-        return resultStack;
+        private final int index;
+
+        ResourcePositionsInTestInventories(int index) {
+            this.index = index;
+        }
+
+        public int index() {
+            return index;
+        }
     }
 
     public List<ResourceStack> MakeStartingRealResourceStacks(int brickCount, int grainCount, int lumberCount, int oreCount, int woolCount){
