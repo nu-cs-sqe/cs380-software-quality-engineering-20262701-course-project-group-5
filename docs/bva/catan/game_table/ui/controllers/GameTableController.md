@@ -12,6 +12,7 @@ Classpath: catan.game_table.ui.controllers.GameTableController
 Accessor for the `gamePhase` field.
 
 ### `public Color getActivePlayerColor()`
+Calls `Color:getColor` on the `PlayerData` for the `activePlayer`.
 
 ### `public boolean isTradingOpen()`
 
