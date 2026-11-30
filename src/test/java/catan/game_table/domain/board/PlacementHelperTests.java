@@ -2507,8 +2507,21 @@ public class PlacementHelperTests {
         Set<String> vertexNames = vertexMap.keySet();
         Set<Set<String>> edgeNamePairs = edgeMap.keySet();
 
-        createVertexConnectionExpectations(vertexMap, edgeMap, vertexNames, gameBoard);
-        createEdgeConnectionExpectations(vertexMap, edgeMap, edgeNamePairs, gameBoard);
+        CreateVertexConnectionExpectationsParameters vertexParameters = new CreateVertexConnectionExpectationsParameters(
+                vertexMap,
+                edgeMap,
+                vertexNames,
+                gameBoard
+        );
+        createVertexConnectionExpectations(vertexParameters);
+
+        CreateEdgeConnectionExpectationsParameters edgeParameters = new CreateEdgeConnectionExpectationsParameters(
+                vertexMap,
+                edgeMap,
+                edgeNamePairs,
+                gameBoard
+        );
+        createEdgeConnectionExpectations(edgeParameters);
 
         if (autoReplay) {
             EasyMock.replay(gameBoard);
@@ -2548,7 +2561,12 @@ public class PlacementHelperTests {
         return filteredEdges;
     }
 
-    private void createVertexConnectionExpectations(Map<String, Vertex> vertexMap, Map<Set<String>, Edge> edgeMap, Set<String> vertexNames, GameBoard gameBoard) {
+    private void createVertexConnectionExpectations(CreateVertexConnectionExpectationsParameters parameters) {
+        Map<String, Vertex> vertexMap = parameters.vertexMap;
+        Map<Set<String>, Edge> edgeMap = parameters.edgeMap;
+        Set<String> vertexNames = parameters.vertexNames;
+        GameBoard gameBoard = parameters.gameBoard;
+
         for (String vertexName : vertexNames) {
 
             Vertex vertex = vertexMap.get(vertexName);
@@ -2556,7 +2574,14 @@ public class PlacementHelperTests {
             Set<Vertex> neighboringVertices = new HashSet<>();
             Set<Edge> connectingEdges = new HashSet<>();
 
-            constructSingleVertexConnectorSets(vertexMap, edgeMap, vertexName, neighboringVertices, connectingEdges);
+            ConstructSingleVertexConnectorSetsParameters nextParameters = new ConstructSingleVertexConnectorSetsParameters(
+                    vertexMap,
+                    edgeMap,
+                    vertexName,
+                    neighboringVertices,
+                    connectingEdges
+            );
+            constructSingleVertexConnectorSets(nextParameters);
 
             EasyMock.expect(gameBoard.getAdjacentVertices(vertex)).andStubReturn(neighboringVertices);
             EasyMock.expect(gameBoard.getIncidentEdges(vertex)).andStubReturn(connectingEdges);
@@ -2564,7 +2589,12 @@ public class PlacementHelperTests {
         }
     }
 
-    private void createEdgeConnectionExpectations(Map<String, Vertex> vertexMap, Map<Set<String>, Edge> edgeMap, Set<Set<String>> edgeNamePairs, GameBoard gameBoard) {
+    private void createEdgeConnectionExpectations(CreateEdgeConnectionExpectationsParameters parameters) {
+        Map<String, Vertex> vertexMap = parameters.vertexMap;
+        Map<Set<String>, Edge> edgeMap = parameters.edgeMap;
+        Set<Set<String>> edgeNamePairs = parameters.edgeNamePairs;
+        GameBoard gameBoard = parameters.gameBoard;
+
         for (Set<String> edgeNamePair : edgeNamePairs) {
 
             Edge edge = edgeMap.get(edgeNamePair);
@@ -2572,7 +2602,14 @@ public class PlacementHelperTests {
             Set<Edge> connectingEdges = new HashSet<>();
             Set<Vertex> neighboringVertices = new HashSet<>();
 
-            constructSingleEdgeConnectorSets(vertexMap, edgeMap, edgeNamePair, neighboringVertices, connectingEdges);
+            ConstructSingleEdgeConnectorSetsParameters nextParameters = new ConstructSingleEdgeConnectorSetsParameters(
+                    vertexMap,
+                    edgeMap,
+                    edgeNamePair,
+                    neighboringVertices,
+                    connectingEdges
+            );
+            constructSingleEdgeConnectorSets(nextParameters);
 
             EasyMock.expect(gameBoard.getEndpointVertices(edge)).andStubReturn(neighboringVertices);
             EasyMock.expect(gameBoard.getAdjacentEdges(edge)).andStubReturn(connectingEdges);
@@ -2580,24 +2617,61 @@ public class PlacementHelperTests {
         }
     }
 
-    private void constructSingleVertexConnectorSets(Map<String, Vertex> vertexMap, Map<Set<String>, Edge> edgeMap, String vertexName, Set<Vertex> neighboringVertices, Set<Edge> connectingEdges) {
+    private void constructSingleVertexConnectorSets(ConstructSingleVertexConnectorSetsParameters parameters) {
+        Map<String, Vertex> vertexMap = parameters.vertexMap;
+        Map<Set<String>, Edge> edgeMap = parameters.edgeMap;
+        String vertexName = parameters.vertexName;
+        Set<Vertex> neighboringVertices = parameters.neighboringVertices;
+        Set<Edge> connectingEdges = parameters.connectingEdges;
+
         Vertex vertex = vertexMap.get(vertexName);
 
         for (Map.Entry<Set<String>, Edge> edgeEntry : edgeMap.entrySet()) {
             Set<String> endpointVertexNames = edgeEntry.getKey();
-            addVertexConnectorsToSets(vertexMap, vertexName, neighboringVertices, connectingEdges, edgeEntry, endpointVertexNames, vertex);
+            AddVertexConnectorsToSetsParameters nextParameters = new AddVertexConnectorsToSetsParameters(
+                    vertexMap,
+                    vertexName,
+                    neighboringVertices,
+                    connectingEdges,
+                    edgeEntry,
+                    endpointVertexNames,
+                    vertex
+            );
+            addVertexConnectorsToSets(nextParameters);
         }
     }
 
-    private void constructSingleEdgeConnectorSets(Map<String, Vertex> vertexMap, Map<Set<String>, Edge> edgeMap, Set<String> edgeNamePair, Set<Vertex> neighboringVertices, Set<Edge> connectingEdges) {
+    private void constructSingleEdgeConnectorSets(ConstructSingleEdgeConnectorSetsParameters parameters) {
+        Map<String, Vertex> vertexMap = parameters.vertexMap;
+        Map<Set<String>, Edge> edgeMap = parameters.edgeMap;
+        Set<String> edgeNamePair = parameters.edgeNamePair;
+        Set<Vertex> neighboringVertices = parameters.neighboringVertices;
+        Set<Edge> connectingEdges = parameters.connectingEdges;
+
         Edge edge = edgeMap.get(edgeNamePair);
 
         for (String endpointVertexName : edgeNamePair) {
-            addEdgeConnectorsToSets(vertexMap, edgeMap, neighboringVertices, connectingEdges, endpointVertexName, edge);
+            AddEdgeConnectorsToSetsParameters nextParameters = new AddEdgeConnectorsToSetsParameters(
+                    vertexMap,
+                    edgeMap,
+                    neighboringVertices,
+                    connectingEdges,
+                    endpointVertexName,
+                    edge
+            );
+            addEdgeConnectorsToSets(nextParameters);
         }
     }
 
-    private void addVertexConnectorsToSets(Map<String, Vertex> vertexMap, String vertexName, Set<Vertex> neighboringVertices, Set<Edge> connectingEdges, Map.Entry<Set<String>, Edge> edgeEntry, Set<String> endpointVertexNames, Vertex vertex) {
+    private void addVertexConnectorsToSets(AddVertexConnectorsToSetsParameters parameters) {
+        Map<String, Vertex> vertexMap = parameters.vertexMap;
+        String vertexName = parameters.vertexName;
+        Set<Vertex> neighboringVertices = parameters.neighboringVertices;
+        Set<Edge> connectingEdges = parameters.connectingEdges;
+        Map.Entry<Set<String>, Edge> edgeEntry = parameters.edgeEntry;
+        Set<String> endpointVertexNames = parameters.endpointVertexNames;
+        Vertex vertex = parameters.vertex;
+
         if (endpointVertexNames.contains(vertexName)) {
             for (String endpointVertexName : endpointVertexNames) {
                 neighboringVertices.add(vertexMap.get(endpointVertexName));
@@ -2608,7 +2682,14 @@ public class PlacementHelperTests {
         }
     }
 
-    private void addEdgeConnectorsToSets(Map<String, Vertex> vertexMap, Map<Set<String>, Edge> edgeMap, Set<Vertex> neighboringVertices, Set<Edge> connectingEdges, String endpointVertexName, Edge edge) {
+    private void addEdgeConnectorsToSets(AddEdgeConnectorsToSetsParameters parameters) {
+        Map<String, Vertex> vertexMap = parameters.vertexMap;
+        Map<Set<String>, Edge> edgeMap = parameters.edgeMap;
+        Set<Vertex> neighboringVertices = parameters.neighboringVertices;
+        Set<Edge> connectingEdges = parameters.connectingEdges;
+        String endpointVertexName = parameters.endpointVertexName;
+        Edge edge = parameters.edge;
+
         neighboringVertices.add(vertexMap.get(endpointVertexName));
 
         for (Map.Entry<Set<String>, Edge> edgeEntry : edgeMap.entrySet()) {
@@ -2618,6 +2699,61 @@ public class PlacementHelperTests {
             }
             connectingEdges.remove(edge);
         }
+    }
+
+    private record CreateVertexConnectionExpectationsParameters(
+            Map<String, Vertex> vertexMap,
+            Map<Set<String>, Edge> edgeMap,
+            Set<String> vertexNames,
+            GameBoard gameBoard
+    ) {
+    }
+
+    private record CreateEdgeConnectionExpectationsParameters(
+            Map<String, Vertex> vertexMap,
+            Map<Set<String>, Edge> edgeMap,
+            Set<Set<String>> edgeNamePairs,
+            GameBoard gameBoard
+    ) {
+    }
+
+    private record ConstructSingleVertexConnectorSetsParameters(
+            Map<String, Vertex> vertexMap,
+            Map<Set<String>, Edge> edgeMap,
+            String vertexName,
+            Set<Vertex> neighboringVertices,
+            Set<Edge> connectingEdges
+    ) {
+    }
+
+    private record ConstructSingleEdgeConnectorSetsParameters(
+            Map<String, Vertex> vertexMap,
+            Map<Set<String>, Edge> edgeMap,
+            Set<String> edgeNamePair,
+            Set<Vertex> neighboringVertices,
+            Set<Edge> connectingEdges
+    ) {
+    }
+
+    private record AddVertexConnectorsToSetsParameters(
+            Map<String, Vertex> vertexMap,
+            String vertexName,
+            Set<Vertex> neighboringVertices,
+            Set<Edge> connectingEdges,
+            Map.Entry<Set<String>, Edge> edgeEntry,
+            Set<String> endpointVertexNames,
+            Vertex vertex
+    ) {
+    }
+
+    private record AddEdgeConnectorsToSetsParameters(
+            Map<String, Vertex> vertexMap,
+            Map<Set<String>, Edge> edgeMap,
+            Set<Vertex> neighboringVertices,
+            Set<Edge> connectingEdges,
+            String endpointVertexName,
+            Edge edge
+    ) {
     }
 
 }
