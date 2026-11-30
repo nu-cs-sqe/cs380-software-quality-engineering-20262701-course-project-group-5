@@ -17,8 +17,8 @@ public class Bank extends Observed {
     }
 
     public void AddResources(ResourceStack stack){
-        ResourceStack stackToAddTo = FindBankSupplyOfType(stack.getClass()).add(stack);
-        AssignResourceStackToField(stackToAddTo);
+        ResourceStack stackToAddTo = FindBankSupplyOfType(stack.getClass());
+        AssignResourceStackToField(stackToAddTo.add(stack));
     }
 
     public int GetResourceCount(Class<? extends ResourceStack> resourceType){
@@ -44,6 +44,7 @@ public class Bank extends Observed {
             return woolSupply;
         }
         else{ // Impossible resource type
+            System.out.println("Impossible resource type: " + stackType.getSimpleName());
             return new BrickResourceStack(0);
         }
     }

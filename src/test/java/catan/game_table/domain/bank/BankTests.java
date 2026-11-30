@@ -24,15 +24,16 @@ public class BankTests {
         Bank testBank = new Bank(bankStartingStacks, new ArrayList<Development>());
 
         OreResourceStack mockAddStack = EasyMock.createMock(OreResourceStack.class);
-
-        ResourceStack mockAddedStack = EasyMock.createMock(OreResourceStack.class);
-
-        testBank.AddResources(new OreResourceStack(1));
+        OreResourceStack mockAddedStack = EasyMock.createMock(OreResourceStack.class);
 
         EasyMock.expect(bankStartingStacks.get(ResourcePositionsInTestInventories.ORE.index()).add(mockAddStack)).andReturn(mockAddedStack);
+        EasyMock.expect(mockAddStack.getSize()).andReturn(0);
+
         EasyMock.expect(mockAddedStack.getSize()).andReturn(1);
         EasyMock.expect(bankStartingStacks.get(ResourcePositionsInTestInventories.WOOL.index()).getSize()).andReturn(4);
-        EasyMock.replay(bankStartingStacks.get(ResourcePositionsInTestInventories.ORE.index()), bankStartingStacks.get(ResourcePositionsInTestInventories.WOOL.index()), mockAddedStack);
+        EasyMock.replay(bankStartingStacks.get(ResourcePositionsInTestInventories.ORE.index()), bankStartingStacks.get(ResourcePositionsInTestInventories.WOOL.index()), mockAddedStack, mockAddStack);
+
+        testBank.AddResources(mockAddStack);
 
         int expectedWoolCount = 4;
         int expectedOreCount = 1;
