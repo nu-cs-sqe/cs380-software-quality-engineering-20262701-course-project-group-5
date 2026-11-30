@@ -1,4 +1,4 @@
-package ui;
+package catan.game_table.ui;
 
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -16,10 +16,10 @@ public class Main extends Application {
 
   @Override
   public void start(Stage stage) {
-    LobbyView startView = new LobbyView();
+    LobbyView lobbyView = new LobbyView();
     ResourceBundle resourceBundle = ResourceBundle.getBundle(BUNDLE_NAME, ENGLISH);
-    startView.updateDisplay(resourceBundle);
-    Scene scene = new Scene(startView, containerWidth, containerHeight);
+    lobbyView.updateDisplay(resourceBundle);
+    Scene scene = new Scene(lobbyView, containerWidth, containerHeight);
     stage.setScene(scene);
     stage.setFullScreen(true);
     stage.show();
