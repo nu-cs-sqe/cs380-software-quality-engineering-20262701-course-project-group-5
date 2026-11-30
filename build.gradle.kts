@@ -55,7 +55,7 @@ tasks.test {
 }
 
 application {
-    mainClass.set("ui.Main") // 👈 Points Gradle to your main class
+    mainClass.set("src/main/java/catan/game_table/ui/Main.java") // 👈 Points Gradle to your main class
 }
 
 tasks.withType<Checkstyle>().configureEach {
