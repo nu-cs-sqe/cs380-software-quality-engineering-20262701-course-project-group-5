@@ -41,6 +41,10 @@ Checkstyle runs on production and test Java sources. A violation fails the Gradl
 ### Mutation Testing
 - `PieceData`: `hashCode()` adds hash of PieceData's fields and an equivalent mutant where the fields are subtracted will not be killed.
 - 11/21: PIT reports four uncovered mutants for the location-type API, one in each of the three `getLocationType()` implementations and one in `LocationType.toString()`.
+### TDD Violations
+- Some early commits made in developing the PlacementHelper class were corrupted and don't reflect development of
+  passing test cases due to incorrectly rebasing. Additionally, some mid-development refactors involved tests being
+  rewritten potentially not following strict TDD workflow.
 ### Others
 Note: the Resource package should be integration tested with the bank and player packages
 ## Spotbugs
