@@ -15,6 +15,7 @@ Accessor for the `gamePhase` field.
 Calls `Color:getColor` on the `PlayerData` for the `activePlayer`.
 
 ### `public boolean isTradingOpen()`
+Checks if trade is open through calling `TradeTurnContext:isTradeOpen()` on the `turnContext` field of `GameTableController`'s `bankTradeHelper` field.
 
 ### `private void routeUserInput()`
 
