@@ -2,7 +2,7 @@
 
 Classpath: catan.game_table.ui.controllers.GameTableController
 
-### `public GameTableController(GameTableView gameTableView, GameSession gameSession, ViewRouter viewRouter)`
+### `public GameTableController(GameTableView gameTableView, GameSession gameSession, TradeController tradeController, RobberyController robberyController, DiscardController discardController)`
 
 ### `public void open()`
 
