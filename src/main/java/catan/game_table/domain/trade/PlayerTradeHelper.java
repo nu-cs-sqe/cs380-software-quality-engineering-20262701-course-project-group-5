@@ -29,6 +29,49 @@ public class PlayerTradeHelper extends Observed {
     }
 
     public void proposeTrade(Color actor, TradeOffer offer) throws InvalidTradeException {
+        registerProposal(actor, offer);
+        notifyObservers();
+    }
+
+    public void counterTrade(Color actor, TradeOffer originalOffer, TradeOffer counterOffer)
+            throws InvalidTradeException {
+        validateCounterOffer(actor, originalOffer, counterOffer);
+        activeTradeOffers.remove(originalOffer);
+        activeTradeOffers.add(counterOffer);
+        notifyObservers();
+    }
+
+    public void acceptTrade(Color actor, TradeOffer offer) throws InvalidTradeException {
+        validateResponse(actor, offer);
+        offer.markAccepted();
+        notifyObservers();
+    }
+
+    public void refuseTrade(Color actor, TradeOffer offer) throws InvalidTradeException {
+        validateResponse(actor, offer);
+        activeTradeOffers.remove(offer);
+        notifyObservers();
+    }
+
+    public void conductTrade(Color actor, TradeOffer offer) throws InvalidTradeException {
+        validateTradeExecution(actor, offer);
+        exchangeResources(offer);
+        if (!offer.isAccepted()) {
+            offer.markAccepted();
+        }
+        activeTradeOffers.remove(offer);
+        notifyObservers();
+    }
+
+    public void expireTradeOffers() {
+        if (activeTradeOffers.isEmpty()) {
+            return;
+        }
+        activeTradeOffers.clear();
+        notifyObservers();
+    }
+
+    private void registerProposal(Color actor, TradeOffer offer) throws InvalidTradeException {
         if (!isActivePlayerOnOpenTurn(actor) || actor != offer.getProposer()) {
             throw new InvalidTradeException();
         }
@@ -38,48 +81,35 @@ public class PlayerTradeHelper extends Observed {
         if (!activeTradeOffers.add(offer)) {
             throw new InvalidTradeException();
         }
-        notifyObservers();
     }
 
-    public void counterTrade(Color actor, TradeOffer originalOffer, TradeOffer counterOffer)
+    private void validateCounterOffer(Color actor, TradeOffer originalOffer, TradeOffer counterOffer)
             throws InvalidTradeException {
-        if (!turnContext.isTradingOpen() || !isPendingOfferForReceiver(actor, originalOffer)) {
-            throw new InvalidTradeException();
-        }
+        validateResponse(actor, originalOffer);
         if (!hasReversedParties(originalOffer, counterOffer) || !hasValidTradeTerms(counterOffer)) {
             throw new InvalidTradeException();
         }
         if (activeTradeOffers.contains(counterOffer)) {
             throw new InvalidTradeException();
         }
-        activeTradeOffers.remove(originalOffer);
-        activeTradeOffers.add(counterOffer);
-        notifyObservers();
     }
 
-    public void acceptTrade(Color actor, TradeOffer offer) throws InvalidTradeException {
+    private void validateResponse(Color actor, TradeOffer offer) throws InvalidTradeException {
         if (!turnContext.isTradingOpen() || !isPendingOfferForReceiver(actor, offer)) {
             throw new InvalidTradeException();
         }
-        offer.markAccepted();
-        notifyObservers();
     }
 
-    public void refuseTrade(Color actor, TradeOffer offer) throws InvalidTradeException {
-        if (!turnContext.isTradingOpen() || !isPendingOfferForReceiver(actor, offer)) {
-            throw new InvalidTradeException();
-        }
-        activeTradeOffers.remove(offer);
-        notifyObservers();
-    }
-
-    public void conductTrade(Color actor, TradeOffer offer) throws InvalidTradeException {
+    private void validateTradeExecution(Color actor, TradeOffer offer) throws InvalidTradeException {
         if (!isActivePlayerOnOpenTurn(actor) || !activeTradeOffers.contains(offer)) {
             throw new InvalidTradeException();
         }
         if (actor == offer.getProposer() && !offer.isAccepted()) {
             throw new InvalidTradeException();
         }
+    }
+
+    private void exchangeResources(TradeOffer offer) throws InvalidTradeException {
         ResourceInventory proposerInventory = playerInventories.get(offer.getProposer());
         ResourceInventory receiverInventory = playerInventories.get(offer.getReceiver());
         List<ResourceStack> offered = combineStacksByType(offer.getOfferedResources());
@@ -96,19 +126,6 @@ public class PlayerTradeHelper extends Observed {
             failure.initCause(cause);
             throw failure;
         }
-        if (!offer.isAccepted()) {
-            offer.markAccepted();
-        }
-        activeTradeOffers.remove(offer);
-        notifyObservers();
-    }
-
-    public void expireTradeOffers() {
-        if (activeTradeOffers.isEmpty()) {
-            return;
-        }
-        activeTradeOffers.clear();
-        notifyObservers();
     }
 
     private List<ResourceStack> combineStacksByType(List<ResourceStack> stacks) {
