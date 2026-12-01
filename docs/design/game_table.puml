@@ -79,66 +79,120 @@ package domain {
 package match_model {
     +class GameSession {
              -{final} observers: List<Observer>
+             -{final} players: List<GamePlayer>
+             -{final} gameBoard: GameBoard
+
+             ' all the helpers babyyyyyyyyyyyyyyyyyyy
              -{final} placementHelper : PlacementHelper
              -{final} playerTradeHelper : PlayerTradeHelper
              -{final} bankTradeHelper : BankTradeHelper
              -{final} purchaseHelper : PurchaseHelper
              -{final} robberyHelper: RobberyHelper
              -{final} discardHelper: DiscardHelper
+             -{final} developmentHelper: DevelopmentHelper
 
              ' concrete rather than the abstract TradeTurnContext because
              ' 1. holds more than trade stuff
              ' 2. needs to be able to change the thing inside
-             -{final} turnState: TurnState
+             -{final} gameState: GameState
 
 
-             ' all of the helpers can just be singletons, this is just for "tEstAbiLItTy"
-             +GameSession()
-             +GameSession(placementHelper : PlacementHelper, playerTradeHelper : PlayerTradeHelper, bankTradeHelper : BankTradeHelper, robberyHelper: RobberyHelper, discardHelper: DiscardHelper, turnState: TurnState)
-
-             ' roll phase stuff
-             +rollDice(player: Color, dice : Dice) : void
+             ' cannot use singletons bc of testability and also "good long term design"
+             ' so we must use this big passthrough class instead
+             +GameSession(players: List<GamePlayer>)
+             +GameSession(players: List<GamePlayer>, gameState: GameState)
+             +GameSession(players: List<GamePlayer>, gameState: GameState, placementHelper : PlacementHelper, playerTradeHelper : PlayerTradeHelper, bankTradeHelper : BankTradeHelper, robberyHelper: RobberyHelper, developmentHelper: DevelopmentHelper, discardHelper: DiscardHelper)
 
              ' game state handling stuff
              +getGamePhase(): gamePhase
              +advanceGamePhase(): void
+             +rollDice(player: Color, dice : Dice) : void
+             +getActivePlayer() : Color
+             +getGamePhase() : GamePhase
+             +getTurnPhase() : TurnPhase
+             +getBoard() : GameBoard
+             +getPlayers() : List<GamePlayer>
+             +getResourceHand(player : Color) : List<ResourceStack>
+             +getDevelopmentHand(player : Color) : List<Development>
+             +getPublicScore(player : Color) : int
+             +getWinner() : Optional<Color>
+             +endTurn(player : Color) : void
 
 
-             ' player action stuff
-             +canPlay((player: Color, item : Playable) : boolean
-             +play(player: Color, item : Playable) : void
-             +canBuy(player: Color, item: Buyable) : boolean
-             +buy(player: Color, item : Buyable) : void
-             +getValidPlacements(player: Color, piece : Piece) : List<Location>
-             +place(player: Color, piece : Piece, location : Location) : void
+             ' game set up stuff
+             +getLegalSetupLocations() : Set<Location>
+             +placeStartingPiece(player : Color, location : Location) : void
+
+
+             ' dev cards
+             +canBuyDevelopment(player : Color) : boolean
+             +buyDevelopment(player : Color) : void
+             +getPlayableDevelopmentCards(player : Color) : List<Development>
+             +playDevelopment(player : Color, card : Development) : void
+             ' all of these are just passthrough to development helper
+             +getPendingDevelopmentChoice() : Optional<Development>
+             +canChooseYearOfPlenty(player : Color, cards : List<ResourceStack>) : boolean
+             +getLegalFreeRoads(player : Color) : Set<Edge>
+             +chooseYearOfPlenty(player : Color, cards : List<ResourceStack>) : void
+             +chooseMonopoly(player : Color, type : Class<? extends ResourceStack>) : void
+             +placeFreeRoad(player : Color, edge : Edge) : void
+
+             ' building
+             +getValidBuildingPlacements(player: Color, piece : PieceType) : List<Location>
+             +canAffordPiece(player: Color, type: PieceType
+             ' build checks for buying during regular phase, place only works during set up
+             +build(player : Color, type : PieceType, location : Location) : void
+             +canPlaceForFree(player : Color, type : PieceType, location : Location) : boolean
+             +place(player : Color, type : PieceType, location : Location) : void
 
              ' player trade stuff
-             +canFulfillOffer(trade : TradeOffer): boolean ' trade offer already has proposer and receiver
+             +canOfferBeFulfilled(trade : TradeOffer): boolean ' trade offer already has proposer and receiver
              +proposePlayerTrade(player: Color, trade : TradeOffer) : void throws InvalidTradeException
              +counterPlayerTrade(player: Color, original : TradeOffer, counter : TradeOffer) : void throws InvalidTradeException
              +acceptPlayerTrade(player: Color, trade : TradeOffer) : void throws InvalidTradeException
              +refusePlayerTrade(player: Color, trade : TradeOffer) : void throws InvalidTradeException
              +finalizePlayerTrade(player: Color, trade : TradeOffer) : void throws InvalidTradeException
+             +canTradeWithBank(player: Color, give : ResourceStack, receive ResourceStack): boolean
              +tradeWithBank(player: Color, give : ResourceStack, receive : ResourceStack) : void throws InvalidTradeException
+             +isTradingOpen() : boolean
+             +getOpenTradeOffers(viewer : Color) : Map<Integer, TradeOffer>
 
              ' robber
+             -pendingDiscarders : Deque<Color>
+             +getNextDiscarder() : Optional<Color>
+             +getRequiredDiscardCount(player : Color) : int
+             +getLegalRobberDestinations() : Set<Hex>
+             +getEligibleRobberVictimsAtHex(hex: Hex) : Set<Color>
+             +discardForRobber(player : Color, cards : List<ResourceStack>) : void
              +canMoveRobber(robber: Robber, hex: Hex): boolean
-             +moveRobber(robber: Robber, hex: Hex): void
+             +moveRobber(player : Color, destination : Hex) : void
+             +stealForRobber(player : Color, victim : Color) : void
 
              ' inherited from observed
              +{override}addObserver(observer: Observer) : void
              #{override}notifyObservers(): void
     }
 
-    +enum GamePhase {}
-    +enum TurnPhase {}
+        +enum GamePhase {
+            SETUP,
+            REGULAR,
+            GAME_OVER
+        }
 
-    +class TurnPhase {
+        +enum TurnPhase {
+            PRODUCTION,
+            ACTION,
+            DEV_CARD_EFFECT,
+            ROBBER,
+            ROLL,
+        }
+
+    +class GameState {
         -{final} turnPhase: TurnPhase
         -{final} gamePhase: GamePhase
         -currentPlayer: Color
-        +TurnState()
-        +TurnState(gamePhase : GamePhase, turnPhase : TurnPhase, currentPlayer :Color)
+        +GameState()
+        +GameState(gamePhase : GamePhase, turnPhase : TurnPhase, currentPlayer :Color)
         +getTurnPhase(): TurnPhase
         +getGamePhase(): GamePhase
         +{override}getActivePlayerColor(): Color
@@ -147,11 +201,11 @@ package match_model {
         #setGamePhase(phase: GamePhase): void
         #setCurrentPlayer(currentPlayer: CurrentPlayer): void
         #setTurnPhase(phase: TurnPhase): void
-
     }
 
     ' is this the right arrow?
     GameSession --|> Observed
+    GameState --|> TradeTurnContext
 }
 
 +enum Color {
@@ -178,20 +232,6 @@ package exception {
 +exception InvalidTradeException
 
 }
-
-    +enum GamePhase {
-        SETUP,
-        REGULAR
-    }
-
-    +enum TurnPhase {
-        PRODUCTION,
-        ACTION
-    }
-
-    +interface GamePhaseHolder {
-        +getGamePhase() : GamePhase
-    }
 
     +class Dice {
         -lastDiceRoll : int
@@ -250,29 +290,22 @@ package bank {
 package player {
 
     +class GamePlayer {
-        -{final} color : Color
+        -{final} playerData : PlayerData
         -{final} victoryPointsTracker : ScoreTracker
         -{final} roadLengthTracker : ScoreTracker
         -{final} armySizeTracker : ScoreTracker
         -{final} inventory : PlayerInventory
-        -{final} placementHelper : PlacementHelper
-        -{final} playerTradeHelper : PlayerTradeHelper
-        -{final} bankTradeHelper : BankTradeHelper
-        -{final} purchaseHelper : PurchaseHelper
         -awards : List<Award>
-        +GamePlayer(color : Color, placementHelper : PlacementHelper, playerTradeHelper : PlayerTradeHelper, bankTradeHelper : BankTradeHelper)
+        +GamePlayer(playerData: PlayerData, inventory: PlayerInventory)
         +getInventory() : PlayerInventory
-        +rollDice(dice : Dice) : void
-        +play(item : Playable) : void
-        +buy(item : Buyable) : void
-        +getValidPlacements(piece : Piece) : List<Location>
-        +place(piece : Piece, location : Location) : void
-        +proposePlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
-        +counterPlayerTrade(original : TradeOffer, counter : TradeOffer) : void throws InvalidTradeException
-        +acceptPlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
-        +refusePlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
-        +finalizePlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
-        +tradeWithBank(give : ResourceStack, receive : ResourceStack) : void throws InvalidTradeException
+        +getScore(): int
+        +getColor(): Color
+        +getName(): String
+        +getAwards(): List<Award>
+        +addAward(award: Award): void
+        +getVictoryPointTracker(): ScoreTracker
+        +getLongestRoadTracker(): ScoreTracker
+        +getArmySizeTracker(): ScoreTracker
     }
 
     +class PlayerInventory {
