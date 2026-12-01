@@ -100,3 +100,27 @@ TODO:
 - Anyone: BVA & TDD for Development, Robber, Award
 - Anyone: BVA & TDD for controllers
 
+# Week 9 (11/22/2026 - 11/29/2026)
+**Planning and Progress Tracking:**
+
+1. [merged] Breanna: TDD on Trade package
+2. [merged] Breanna: Agreed-upon Checkstyle violations documentation
+3. [in progress] Breanna: TDD on Trade Controller, BVA merged ([link to PR](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-5/pull/136))
+4. [in review] Breanna: MVC design ([link to PR](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-5/pull/137))
+5. [merged] Daniel: Revised TDD on Resource package
+6. [in progress] Anthony: Refactor GamePlayer to turn into a data class ([link to PR](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-5/pull/96))
+7. [in progress] Anthony: Development cards model ([link to PR](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-5/pull/139))
+8. [in progress] Breanna & Daniel: BVA and TDD on Bank, BVA done by Breanna, TDD will be done by Daniel ([link to PR](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-5/pull/123))
+9. [in review, last edits] Xavier: TDD on PlacementHelper class ([link to PR](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-5/pull/71))
+10. [merged] Hayley: TDD on City and Settlement 
+11. [merged] Hayley: LobbyController BVA and TDD
+12. [in progress] Hayley: GameTableController BVA and TDD ([link to PR](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-5/pull/138))
+
+TODO:
+- Breanna: Trade Controller/View, TurnState, refactor GameBoard
+- Daniel: TDD on Bank package, GameSetup, GameSession
+- Hayley: GameTableController / View, other UI work
+- Xavier: PlacementHelper wrap-up, Awards model, Robber model + Controller / View, Placement Controller / View
+- Anthony: GamePlayer refactor, GameSession, Development Cards model
+
+
