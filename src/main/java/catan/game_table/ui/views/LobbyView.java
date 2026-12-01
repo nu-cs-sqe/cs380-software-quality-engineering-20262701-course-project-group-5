@@ -5,6 +5,7 @@ import java.util.ResourceBundle;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -20,7 +21,7 @@ public class LobbyView extends StackPane {
 
   private static final int containerWidth = 500;
   private static final int buttonBoxWidth = 300;
-  private static final int containerSpacing = 350;
+  private static final int containerSpacing = 50;
   private static final int titleBoxSpacing = -5;
   private static final int buttonBoxSpacing = 30;
 
@@ -63,11 +64,20 @@ public class LobbyView extends StackPane {
     private VBox createTextBoxes() {
       VBox inputContainer = new VBox();
       inputContainer.setAlignment(Pos.CENTER);
+
+      Label labelOne = new Label("Player 1");
       TextField playerOne = new TextField();
+
+      Label labelTwo = new Label("Player 2");
       TextField playerTwo = new TextField();
+
+      Label labelThree = new Label("Player 3");
       TextField playerThree = new TextField();
+
+      Label labelFour = new Label("Player 4");
       TextField playerFour = new TextField();
-      inputContainer.getChildren().addAll(playerOne, playerTwo, playerThree, playerFour);
+
+      inputContainer.getChildren().addAll(labelOne, playerOne, labelTwo, playerTwo, labelThree, playerThree, labelFour, playerFour);
       return inputContainer;
     }
 
