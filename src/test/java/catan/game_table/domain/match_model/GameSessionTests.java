@@ -1,4 +1,4 @@
-package catan.game_table.domain.player;
+package catan.game_table.domain.match_model;
 
 import catan.game_table.domain.*;
 import catan.game_table.domain.bank.Bank;
@@ -328,7 +328,31 @@ public class GameSessionTests {
   }
 
   // it is either creating this or having to copy paste even more tests
-  static final List<Location> locations_invalid_for_buildings = List.of(new Edge(new Point(0, 0), new Point(1, 0)), new HillsHex(1, new HashSet<>(List.of(new Vertex(new Point(0, 1)), new Vertex(new Point(1, 1)), new Vertex(new Point(2, 1)), new Vertex(new Point(2, 2)), new Vertex(new Point(1, 2)), new Vertex(new Point(0, 2)))), new HashSet<>(List.of(new Edge(new Point(0, 1), new Point(1, 1)), new Edge(new Point(1, 1), new Point(2, 1)), new Edge(new Point(2, 1), new Point(2, 2)), new Edge(new Point(2, 2), new Point(1, 2)), new Edge(new Point(1, 2), new Point(0, 2)), new Edge(new Point(0, 2), new Point(0, 1)))), new ArrayList<>()));
+  static final List<Location> locations_invalid_for_buildings = List.of(
+          new Edge(
+                  new Point(0, 0),
+                  new Point(1, 0)
+          ),
+          new HillsHex(1,
+                  new HashSet<>(List.of(
+                          new Vertex(new Point(0, 1)),
+                          new Vertex(new Point(1, 1)),
+                          new Vertex(new Point(2, 1)),
+                          new Vertex(new Point(2, 2)),
+                          new Vertex(new Point(1, 2)),
+                          new Vertex(new Point(0, 2)))
+                  ),
+                  new HashSet<>(List.of(
+                          new Edge(new Point(0, 1), new Point(1, 1)),
+                          new Edge(new Point(1, 1), new Point(2, 1)),
+                          new Edge(new Point(2, 1), new Point(2, 2)),
+                          new Edge(new Point(2, 2), new Point(1, 2)),
+                          new Edge(new Point(1, 2), new Point(0, 2)),
+                          new Edge(new Point(0, 2), new Point(0, 1)))
+                  ),
+                  new ArrayList<>()
+          )
+  );
 
   @ParameterizedTest
   @FieldSource("locations_invalid_for_buildings")
@@ -732,7 +756,10 @@ public class GameSessionTests {
     );
 
     Exception expected = new IllegalArgumentException("Cannot move a harbor");
-    Exception actual = assertThrowsExactly(expected.getClass(), () -> session.getValidPlacements(Color.NONE, new Harbor()));
+    Exception actual = assertThrowsExactly(
+            expected.getClass(),
+            () -> session.getValidPlacements(Color.NONE, new Harbor())
+    );
 
     assertEquals(expected.getMessage(), actual.getMessage());
 
@@ -813,7 +840,16 @@ public class GameSessionTests {
 
   }
 
-  static List<Arguments> invalid_bank_trades = List.of(Arguments.arguments(new GrainResourceStack(1), new BrickResourceStack(4)), Arguments.arguments(new LumberResourceStack(3), new WoolResourceStack(1)));
+  static List<Arguments> invalid_bank_trades = List.of(
+          Arguments.arguments(
+                  new GrainResourceStack(1),
+                  new BrickResourceStack(4)
+          ),
+          Arguments.arguments(
+                  new LumberResourceStack(3),
+                  new WoolResourceStack(1)
+          )
+  );
 
   @ParameterizedTest
   @FieldSource("invalid_bank_trades")

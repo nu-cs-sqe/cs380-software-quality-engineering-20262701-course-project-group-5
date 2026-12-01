@@ -130,6 +130,28 @@ package exception {
         +removeScore(score : int) : void
     }
 
+package match_model {
+    +class GameSession {
+         -{final} placementHelper : PlacementHelper
+         -{final} playerTradeHelper : PlayerTradeHelper
+         -{final} bankTradeHelper : BankTradeHelper
+         -{final} purchaseHelper : PurchaseHelper
+         +GameSession(placementHelper : PlacementHelper, playerTradeHelper : PlayerTradeHelper, bankTradeHelper : BankTradeHelper)
+         +rollDice(player: Color, dice : Dice) : void
+         +play(player: Color, item : Playable) : void
+         +buy(player: Color, item : Buyable) : void
+         +getValidPlacements(player: Color, piece : Piece) : List<Location>
+         +place(player: Color, piece : Piece, location : Location) : void
+         +proposePlayerTrade(player: Color, trade : TradeOffer) : void throws InvalidTradeException
+         +counterPlayerTrade(player: Color, original : TradeOffer, counter : TradeOffer) : void throws InvalidTradeException
+         +acceptPlayerTrade(player: Color, trade : TradeOffer) : void throws InvalidTradeException
+         +refusePlayerTrade(player: Color, trade : TradeOffer) : void throws InvalidTradeException
+         +finalizePlayerTrade(player: Color, trade : TradeOffer) : void throws InvalidTradeException
+         +tradeWithBank(player: Color, give : ResourceStack, receive : ResourceStack) : void throws InvalidTradeException
+    }
+
+}
+
 package bank {
 
     +class Bank {
