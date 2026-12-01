@@ -1,0 +1,223 @@
+# Class GameSession
+
+Classpath: catan.game_table.domain.match_model.GameSession
+
+## `class GameSession`
+
+`GameSession` provides a facade for all the underlying systems of Catan, to make them accessible from one focal class.
+It passes through all game state, bank, trade, development logic to its underlying helper classes.
+
+Inherits `Observed` so it can notify controllers and views of game state info
+
+
+# `GameSession(players: List<GamePlayer>)`
+
+Basic constructor, only takes list of players
+
+# `GameSession(players: List<GamePlayer>, gameState: GameState)`
+
+Constructor that lets you start at a specific game state
+
+# `GameSession(players: List<GamePlayer>, gameState: GameState, placementHelper : PlacementHelper, playerTradeHelper : PlayerTradeHelper, bankTradeHelper : BankTradeHelper, robberyHelper: RobberyHelper, developmentHelper: DevelopmentHelper, discardHelper: DiscardHelper)`
+
+Constructor that lets you specify all underlying subsystems
+
+# `getGamePhase()`: gamePhase
+
+Getter
+
+# `advanceGamePhase()`: void
+
+Called after set up ends, or when a player wins
+
+# `rollDice(player: Color, dice : Dice)` : void
+
+Rolls the dice on behalf of a player, triggers resource production, updates turn state
+
+# `getActivePlayer()` : Color
+
+Getter
+
+# `getGamePhase()` : GamePhase
+
+Getter
+
+# `getTurnPhase()` : TurnPhase
+
+Getter
+
+# `getBoard()` : GameBoard
+
+Getter
+
+# `getPlayers()` : List<GamePlayer>
+
+Getter
+
+# `getResourceHand(player : Color)` : List<ResourceStack>
+
+Gets a player's hand in terms of resources
+
+# `getDevelopmentHand(player : Color)` : List<Development>
+
+Gets a player's public development cards
+
+# `getPublicScore(player : Color)` : int
+
+Gets a player's score, not counting victory point cards
+
+# `getWinner()` : Optional<Color>
+
+Getter, returns a player with more than 10 victory points, if any
+
+# `endTurn(player : Color)` : void
+
+Ends a player's turn, updates game state info
+
+# `getLegalSetupLocations(player: Color)` : Set<Location>
+
+Calculates locations valid for placing of first settlement for each player
+
+# `placeStartingPiece(player : Color, location : Location)` : void
+
+Self explanatory, throws an exception if the location is not in the list returned by `getLegalSetupLocations`
+
+# `canBuyDevelopment(player : Color)` : boolean
+
+Checks whether player can afford to buy a development card
+
+# `buyDevelopment(player : Color)` : void
+
+Player buys a random development card from the bank, throws an exception if can't afford
+
+# `getPlayableDevelopmentCards(player : Color)` : List<Development>
+
+Gets the cards owned by a player that can be played at the current game and turn phase
+
+# `playDevelopment(player : Color, card : Development)` : void
+
+Plays a development card, if it is not in the list provided by getPlayableDevelopmentCards, throws an exception
+
+# `getPendingDevelopmentChoice()` : Optional<Development>
+
+If a development card is played, but its effects have not yet resolved, that card is returned by this method
+
+# `canChooseYearOfPlenty(player : Color, cards : List<ResourceStack>)` : boolean
+
+Checks whether bank has enough of the resources requested to perform a year of plenty development card
+
+# `getLegalFreeRoads(player : Color)` : Set<Edge>
+
+gets valid locations for roads
+
+# `chooseYearOfPlenty(player : Color, cards : List<ResourceStack>)` : void
+
+Specifies resources requested for year of plenty dev card
+
+# `chooseMonopoly(player : Color, type : Class<? extends ResourceStack>)` : void
+
+Specifies which resource to monopolize after a monopoly card gets played
+
+# `placeFreeRoad(player : Color, edge : Edge)` : void
+
+Places a road for free after a road builder card is played
+
+# `getValidBuildingPlacements(player: Color, piece : PieceType)` : List<Location>
+
+Gets list of valid places to build a city/settlement (returns vertices) or roads (returns edges)
+
+# `canAffordPiece(player: Color, type: PieceType)`: boolean
+
+Checks whether a player can afford to buy a given piece
+
+# `build(player : Color, type : PieceType, location : Location)` : void
+
+Make the player buy and build the specified piece at the specified location, fails if can't afford, or illegal placement
+
+# `canPlaceForFree(player : Color, type : PieceType, location : Location)` : boolean
+
+Checks whether the game is in the set up phase and players can still place buildings and roads for free
+
+# `place(player : Color, type : PieceType, location : Location)` : void
+
+Places a road/building for free, fails if not in game set up phase
+
+# `canOfferBeFulfilled(trade : TradeOffer)`: boolean
+
+Checks whether both players specified in the trade offer can afford the trade
+
+# `proposePlayerTrade(player: Color, trade : TradeOffer)` : void 
+Player publicly proposes a trade, may throw `InvalidTradeException` on a malformed trade
+
+
+# `counterPlayerTrade(player: Color, original : TradeOffer, counter : TradeOffer)` : void 
+Player publicly proposes a counter offer on any offer which they might have received, 
+may throw `InvalidTradeException` on a malformed trade, or if the original offer does not exist in the offer log
+
+
+# `acceptPlayerTrade(player: Color, trade : TradeOffer)` : void
+
+Player accepts trade offer made towards them, if it exists in the offer log
+
+# `refusePlayerTrade(player: Color, trade : TradeOffer)` : void
+
+Player refuses a trade offer, if it exists in the offer log
+
+# `finalizePlayerTrade(player: Color, trade : TradeOffer)` : void
+
+Original trade proposer acknowledges that their offer has been accepted by another player, the trade happens,
+throws an exception if trade is malformed or does not exist it the offer log
+
+# `canTradeWithBank(player: Color, give : ResourceStack, receive ResourceStack)`: boolean
+
+Checks whether the trade ratio of a proposed bank trade is valid
+
+# `tradeWithBank(player: Color, give : ResourceStack, receive : ResourceStack)` : void 
+throws InvalidTradeException
+
+Player trades with the bank, raises an exception if the ratio is not valid
+
+# `isTradingOpen()` : boolean
+
+Checks whether the current turn phase allows for trading
+
+# `getOpenTradeOffers(viewer : Color)` : Map<Integer, TradeOffer>
+
+Gets the trade offer log
+
+# `getNextDiscarder()` : Optional<Color>
+
+Gets a player that needs to discard cards upon a robber / knight card play
+
+# `getRequiredDiscardCount(player : Color)` : int
+
+Gets the amount of cards a player needs to discard upon a robber / knight card play
+
+# `getLegalRobberDestinations()` : Set<Hex>
+
+Gets valid hexes for the robber to be placed next
+
+# `getEligibleRobberVictimsAtHex(hex: Hex)` : Set<Color>
+
+Gets players who can be robbed by the robber at a specified hex
+
+# `discardForRobber(player : Color, cards : List<ResourceStack>)` : void
+
+Player discards cards
+
+# `canMoveRobber(robber: Robber, hex: Hex)`: boolean
+
+Checks whether robber can move to a given location
+
+# `moveRobber(player : Color, destination : Hex)` : void
+
+Moves the robber
+
+# `stealForRobber(player : Color, victim : Color)` : void
+
+Player steals a card from their victim
+
+
+## Boundary-Value Analysis
+
+N/A for this class.
