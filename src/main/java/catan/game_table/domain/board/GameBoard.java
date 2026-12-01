@@ -85,4 +85,33 @@ public class GameBoard extends Observed {
         location.removePieceWithData(pieceData);
         notifyObservers();
     }
+
+    public Set<Vertex> getLandVertices() {
+        return null; // TODO
+    }
+
+    public Set<Edge> getLandEdges() {
+        return null; // TODO
+    }
+
+    public Set<Hex> getLandHexes() {
+        return null; // TODO
+    }
+
+    public Set<Vertex> getAdjacentVertices(Vertex vertex) {
+        return null; // TODO
+    }
+
+    public Set<Vertex> getEndpointVertices(Edge edge) {
+        return null; // TODO
+    }
+
+    public Set<Edge> getIncidentEdges(Vertex vertex) {
+        return null; // TODO
+    }
+
+    public Set<Edge> getAdjacentEdges(Edge edge) {
+        return null; // TODO
+    }
+
 }

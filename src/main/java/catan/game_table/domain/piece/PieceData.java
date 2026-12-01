@@ -1,7 +1,6 @@
 package catan.game_table.domain.piece;
 
 import catan.game_table.domain.Color;
-import catan.game_table.domain.PieceType;
 
 public class PieceData {
   public final Color color;
@@ -14,6 +13,10 @@ public class PieceData {
 
   public Color getColor() {
     return color;
+  }
+
+  public PieceType getPieceType() {
+    return type;
   }
 
   @Override
