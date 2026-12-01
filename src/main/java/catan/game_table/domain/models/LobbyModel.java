@@ -11,7 +11,17 @@ public class LobbyModel {
   private static final Locale ENGLISH = Locale.ENGLISH;
   private static final Locale SPANISH = Locale.forLanguageTag("es");
 
+  private Locale selectedLocale = ENGLISH;
+
   public LobbyModel() {}
+
+  public void toggleLanguage() {
+    if (selectedLocale.equals(ENGLISH)) {
+      selectedLocale = SPANISH;
+    } else {
+      selectedLocale = ENGLISH;
+    }
+  }
 
   public void capturePlayerDataFromInputs(List<Pair<String, String>> rawInput) {}
 

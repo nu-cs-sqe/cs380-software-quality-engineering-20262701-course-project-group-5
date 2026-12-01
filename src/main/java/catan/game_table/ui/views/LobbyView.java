@@ -100,12 +100,16 @@ public class LobbyView extends StackPane {
       return buttonBox;
     }
 
-    public void updateDisplay(ResourceBundle bundle) {
-      this.titleCredit.setText(bundle.getString("startView.title.Credit"));
-      this.titleCatan.setText(bundle.getString("startView.title.Catan"));
-      this.startGameButton.setText(bundle.getString("startView.startGameButton"));
-      this.languageButton.setText(bundle.getString("startView.languageButton"));
-    }
+  public void updateDisplay(ResourceBundle bundle) {
+    this.titleCredit.setText(bundle.getString("startView.title.Credit"));
+    this.titleCatan.setText(bundle.getString("startView.title.Catan"));
+    this.startGameButton.setText(bundle.getString("startView.startGameButton"));
+    this.languageButton.setText(bundle.getString("startView.languageButton"));
+  }
+
+  public void setOnLanguageAction(Runnable handler) {
+    this.languageButton.setOnAction(e -> handler.run());
+  }
 
   public void showError(String errorMessage) {}
 
