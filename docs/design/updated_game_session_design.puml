@@ -96,7 +96,9 @@ logic.
 end note
 
 note left of GameController::shouldHandleAction
-Checks the concrete type of the
+Checks that there is no local
+action in progress, then checks
+the concrete type of the given
 Action object in order to
 determine whether this
 controller should handle it.
