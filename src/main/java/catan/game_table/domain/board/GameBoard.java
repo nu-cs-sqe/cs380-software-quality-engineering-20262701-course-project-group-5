@@ -90,11 +90,27 @@ public class GameBoard extends Observed {
             adjacentVertices.put(vertex, new HashSet<>());
             incidentEdges.put(vertex, new HashSet<>());
         }
-        Map<Point, Vertex> vertexAt = indexVerticesByPoint();
-        edges.forEach(edge -> linkEndpointsOf(edge, vertexAt));
+        Map<Point, Vertex> verticesByPoint = indexVerticesByPoint();
+        edges.forEach(edge -> recordEdgeConnections(edge, verticesByPoint));
         adjacentVertices.replaceAll((vertex, neighbors) -> Set.copyOf(neighbors));
         incidentEdges.replaceAll((vertex, incident) -> Set.copyOf(incident));
         edges.forEach(this::recordAdjacentEdges);
+    }
+
+    private Map<Point, Vertex> indexVerticesByPoint() {
+        return vertices.stream().collect(toMap(Vertex::getPoint, Function.identity()));
+    }
+
+    private void recordEdgeConnections(Edge edge, Map<Point, Vertex> verticesByPoint) {
+        List<Vertex> endpoints = edge.getEndpoints().stream().map(verticesByPoint::get).toList();
+        endpointVertices.put(edge, Set.copyOf(endpoints));
+        endpoints.forEach(vertex -> incidentEdges.get(vertex).add(edge));
+        recordAdjacentVertices(endpoints.get(0), endpoints.get(1));
+    }
+
+    private void recordAdjacentVertices(Vertex first, Vertex second) {
+        adjacentVertices.get(first).add(second);
+        adjacentVertices.get(second).add(first);
     }
 
     private void recordAdjacentEdges(Edge edge) {
@@ -104,22 +120,6 @@ public class GameBoard extends Observed {
         }
         adjacent.remove(edge);
         adjacentEdges.put(edge, Set.copyOf(adjacent));
-    }
-
-    private Map<Point, Vertex> indexVerticesByPoint() {
-        return vertices.stream().collect(toMap(Vertex::getPoint, Function.identity()));
-    }
-
-    private void linkEndpointsOf(Edge edge, Map<Point, Vertex> vertexAt) {
-        List<Vertex> ends = edge.getEndpoints().stream().map(vertexAt::get).toList();
-        endpointVertices.put(edge, Set.copyOf(ends));
-        ends.forEach(vertex -> incidentEdges.get(vertex).add(edge));
-        link(ends.get(0), ends.get(1));
-    }
-
-    private void link(Vertex first, Vertex second) {
-        adjacentVertices.get(first).add(second);
-        adjacentVertices.get(second).add(first);
     }
 
     private static void requireValidTokenValue(int tokenValue) {
