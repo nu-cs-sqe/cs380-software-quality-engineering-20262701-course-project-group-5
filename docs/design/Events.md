@@ -49,13 +49,13 @@ classes will also update their observers during an event, but the event cannot b
     - TradeController FINISHES ConsiderTradeEvent
     - TradeController STARTS ConductTradeEvent
     - TradeController FINISHES ConductTradeEvent
-  - CASE 3
-    - TradeController INSERTS ConsiderTradeEvent
-    - TradeController FINISHES ProposeTradeEvent
-    - TradeController STARTS ConsiderTradeEvent
-    - TradeController INSERTS ProposeTradeEvent
-    - TradeController FINISHES ConsiderTradeEvent
-    - Go to [ Marker 1 ]
+- CASE 3
+  - TradeController INSERTS ConsiderTradeEvent
+  - TradeController FINISHES ProposeTradeEvent
+  - TradeController STARTS ConsiderTradeEvent
+  - TradeController INSERTS ProposeTradeEvent
+  - TradeController FINISHES ConsiderTradeEvent
+  - Go to [ Marker 1 ]
 - TableController STARTS FreePlayEvent
 
 ## Event Types
