@@ -15,29 +15,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class GameBoardTests {
 
-    private static GameBoard boardWithHexes(Hex... hexes) {
-        return new GameBoard(
-                new LinkedHashSet<>(List.of(hexes)),
-                Set.of(),
-                Set.of());
-    }
-
-    private static Hex hexExpectedToProduce(int tokenValue) {
-        Hex hex = EasyMock.createMock(Hex.class);
-        EasyMock.expect(hex.getTokenValue()).andStubReturn(tokenValue);
-        hex.produceResources();
-        EasyMock.expectLastCall();
-        EasyMock.replay(hex);
-        return hex;
-    }
-
-    private static Hex hexNotExpectedToProduce(int tokenValue) {
-        Hex hex = EasyMock.createMock(Hex.class);
-        EasyMock.expect(hex.getTokenValue()).andStubReturn(tokenValue);
-        EasyMock.replay(hex);
-        return hex;
-    }
-
     private static final int NO_TOKEN = 0;
     private static final int ROLLED_TOKEN = 8;
     private static final int[] LAND_HEX_TOKENS = {
@@ -46,78 +23,10 @@ class GameBoardTests {
             8, 8, 9, 9, 10, 10, 11, 11, 12
     };
 
-    private static List<Hex> fullBoardHexes() {
-        List<Hex> hexes = new ArrayList<>();
-        for (int token : LAND_HEX_TOKENS) {
-            if (token == ROLLED_TOKEN) {
-                hexes.add(hexExpectedToProduce(token));
-            } else {
-                hexes.add(hexNotExpectedToProduce(token));
-            }
-        }
-        return hexes;
-    }
-
-    private static Observer observerExpectingOneUpdate() {
-        Observer observer = EasyMock.createMock(Observer.class);
-        observer.update();
-        EasyMock.expectLastCall();
-        EasyMock.replay(observer);
-        return observer;
-    }
-
-    private static void assertLocationIsToldToAdd(Piece piece, Location location) {
-        location.addPiece(piece);
-        EasyMock.expectLastCall();
-        EasyMock.replay(piece, location);
-
-        boardWithHexes().addPieceAtLocation(piece, location);
-
-        EasyMock.verify(location);
-    }
-
     private static final PieceData SETTLEMENT_DATA = new PieceData(Color.RED, PieceType.SETTLEMENT);
     private static final PieceData ROAD_DATA = new PieceData(Color.RED, PieceType.ROAD);
     private static final PieceData HARBOR_DATA = new PieceData(Color.NONE, PieceType.HARBOR);
     private static final PieceData ROBBER_DATA = new PieceData(Color.NONE, PieceType.ROBBER);
-
-    private static void assertPieceIsRemovedAndObserversNotified(Location location, PieceData data) {
-        EasyMock.expect(location.holdsPieceWithData(data)).andStubReturn(true);
-        location.removePieceWithData(data);
-        EasyMock.expectLastCall();
-        EasyMock.replay(location);
-        Observer observer = observerExpectingOneUpdate();
-        GameBoard board = boardWithHexes();
-        board.addObserver(observer);
-
-        board.removePieceFromLocation(data, location);
-
-        EasyMock.verify(location, observer);
-    }
-
-    private static void assertLocationIsToldToRemove(Location location, PieceData data) {
-        EasyMock.expect(location.holdsPieceWithData(data)).andStubReturn(true);
-        location.removePieceWithData(data);
-        EasyMock.expectLastCall();
-        EasyMock.replay(location);
-
-        boardWithHexes().removePieceFromLocation(data, location);
-
-        EasyMock.verify(location);
-    }
-
-    private static void assertNothingRemoved(Location location, PieceData data) {
-        EasyMock.expect(location.holdsPieceWithData(data)).andStubReturn(false);
-        EasyMock.replay(location);
-
-        boardWithHexes().removePieceFromLocation(data, location);
-
-        EasyMock.verify(location);
-    }
-
-    private static GameBoard boardWithVerticesAndEdges(Set<Vertex> vertices, Set<Edge> edges) {
-        return new GameBoard(Set.of(), vertices, edges);
-    }
 
     private static final Point pointA = new Point(0, 0);
     private static final Point pointB = new Point(1, 0);
@@ -130,72 +39,10 @@ class GameBoardTests {
     private static final Point pointI = new Point(8, 0);
     private static final Point pointJ = new Point(9, 0);
 
-    private static Vertex vertexAt(Point point) {
-        Vertex vertex = EasyMock.createMock(Vertex.class);
-        EasyMock.expect(vertex.getPoint()).andStubReturn(point);
-        EasyMock.replay(vertex);
-        return vertex;
-    }
-
-    private static Edge edgeBetween(Point first, Point second) {
-        return edgeJoining(Set.of(first, second));
-    }
-
-    private static Edge edgeJoining(Set<Point> endpoints) {
-        Edge edge = EasyMock.createMock(Edge.class);
-        EasyMock.expect(edge.getEndpoints()).andStubReturn(endpoints);
-        EasyMock.replay(edge);
-        return edge;
-    }
-
-    @SafeVarargs
-    private static <T> Set<T> orderedSetOf(T... items) {
-        return new LinkedHashSet<>(List.of(items));
-    }
-
     private static final int[][] CORNER_OFFSETS = {
             {0, -2}, {1, -1}, {1, 1},
             {0, 2}, {-1, 1}, {-1, -1}
     };
-
-    private static long cornersWithNeighborCount(
-            GameBoard board, java.util.Collection<Vertex> vertices, int count) {
-        return vertices.stream()
-                .filter(vertex -> board.getAdjacentVertices(vertex).size() == count)
-                .count();
-    }
-
-    private static Set<Set<Point>> landEndpointPairs() {
-        int[][] hexCenters = {
-                {-2, -6}, {0, -6}, {2, -6},
-                {-3, -3}, {-1, -3}, {1, -3}, {3, -3},
-                {-4,  0}, {-2,  0}, {0,  0}, {2,  0}, {4,  0},
-                {-3,  3}, {-1,  3}, {1,  3}, {3,  3},
-                {-2,  6}, {0,  6}, {2,  6}
-        };
-
-        Set<Set<Point>> pairs = new LinkedHashSet<>();
-        for (int[] center : hexCenters) {
-            addRingPairs(pairs, cornersOfHexAt(center[0], center[1]));
-        }
-        return pairs;
-    }
-
-    private static List<Point> cornersOfHexAt(int centerX, int centerY) {
-        List<Point> corners = new ArrayList<>();
-        for (int[] offset : CORNER_OFFSETS) {
-            corners.add(new Point(centerX + offset[0], centerY + offset[1]));
-        }
-        return corners;
-    }
-
-    private static void addRingPairs(Set<Set<Point>> pairs, List<Point> corners) {
-        for (int i = 0; i < corners.size(); i++) {
-            Point first = corners.get(i);
-            Point second = corners.get((i + 1) % corners.size());
-            pairs.add(Set.of(first, second));
-        }
-    }
 
     // constructor tests
 
@@ -392,6 +239,29 @@ class GameBoardTests {
         EasyMock.verify(first, second);
     }
 
+    private static GameBoard boardWithHexes(Hex... hexes) {
+        return new GameBoard(
+                new LinkedHashSet<>(List.of(hexes)),
+                Set.of(),
+                Set.of());
+    }
+
+    private static Hex hexExpectedToProduce(int tokenValue) {
+        Hex hex = EasyMock.createMock(Hex.class);
+        EasyMock.expect(hex.getTokenValue()).andStubReturn(tokenValue);
+        hex.produceResources();
+        EasyMock.expectLastCall();
+        EasyMock.replay(hex);
+        return hex;
+    }
+
+    private static Hex hexNotExpectedToProduce(int tokenValue) {
+        Hex hex = EasyMock.createMock(Hex.class);
+        EasyMock.expect(hex.getTokenValue()).andStubReturn(tokenValue);
+        EasyMock.replay(hex);
+        return hex;
+    }
+
     @Test
     void ProduceResourcesForToken_OnFullBoardWithTwoHexesOfTokenEight_ExactlyThoseProduce() {
         List<Hex> hexes = fullBoardHexes();
@@ -400,6 +270,18 @@ class GameBoardTests {
         board.produceResourcesForToken(ROLLED_TOKEN);
 
         EasyMock.verify(hexes.toArray());
+    }
+
+    private static List<Hex> fullBoardHexes() {
+        List<Hex> hexes = new ArrayList<>();
+        for (int token : LAND_HEX_TOKENS) {
+            if (token == ROLLED_TOKEN) {
+                hexes.add(hexExpectedToProduce(token));
+            } else {
+                hexes.add(hexNotExpectedToProduce(token));
+            }
+        }
+        return hexes;
     }
 
     // addPieceAtLocation tests
@@ -419,6 +301,14 @@ class GameBoardTests {
         board.addPieceAtLocation(settlement, vertex);
 
         EasyMock.verify(vertex, observer);
+    }
+
+    private static Observer observerExpectingOneUpdate() {
+        Observer observer = EasyMock.createMock(Observer.class);
+        observer.update();
+        EasyMock.expectLastCall();
+        EasyMock.replay(observer);
+        return observer;
     }
 
     @Test
@@ -465,6 +355,16 @@ class GameBoardTests {
         EasyMock.verify(edge);
     }
 
+    private static void assertLocationIsToldToAdd(Piece piece, Location location) {
+        location.addPiece(piece);
+        EasyMock.expectLastCall();
+        EasyMock.replay(piece, location);
+
+        boardWithHexes().addPieceAtLocation(piece, location);
+
+        EasyMock.verify(location);
+    }
+
     // removePieceFromLocation tests
 
     @Test
@@ -473,10 +373,35 @@ class GameBoardTests {
                 EasyMock.createMock(Vertex.class), SETTLEMENT_DATA);
     }
 
+    private static void assertPieceIsRemovedAndObserversNotified(Location location, PieceData data) {
+        EasyMock.expect(location.holdsPieceWithData(data)).andStubReturn(true);
+        location.removePieceWithData(data);
+        EasyMock.expectLastCall();
+        EasyMock.replay(location);
+        Observer observer = observerExpectingOneUpdate();
+        GameBoard board = boardWithHexes();
+        board.addObserver(observer);
+
+        board.removePieceFromLocation(data, location);
+
+        EasyMock.verify(location, observer);
+    }
+
     @Test
     void RemovePieceFromLocation_OnlyRoadOnEdge_EdgeRemovesIt() {
         assertLocationIsToldToRemove(
                 EasyMock.createMock(Edge.class), ROAD_DATA);
+    }
+
+    private static void assertLocationIsToldToRemove(Location location, PieceData data) {
+        EasyMock.expect(location.holdsPieceWithData(data)).andStubReturn(true);
+        location.removePieceWithData(data);
+        EasyMock.expectLastCall();
+        EasyMock.replay(location);
+
+        boardWithHexes().removePieceFromLocation(data, location);
+
+        EasyMock.verify(location);
     }
 
     @Test
@@ -489,6 +414,15 @@ class GameBoardTests {
     void RemovePieceFromLocation_OnVertexWithNoPieces_NothingIsRemoved() {
         assertNothingRemoved(
                 EasyMock.createMock(Vertex.class), SETTLEMENT_DATA);
+    }
+
+    private static void assertNothingRemoved(Location location, PieceData data) {
+        EasyMock.expect(location.holdsPieceWithData(data)).andStubReturn(false);
+        EasyMock.replay(location);
+
+        boardWithHexes().removePieceFromLocation(data, location);
+
+        EasyMock.verify(location);
     }
 
     @Test
@@ -545,6 +479,10 @@ class GameBoardTests {
         assertDoesNotThrow(() -> boardWithVerticesAndEdges(Set.of(), Set.of()));
     }
 
+    private static GameBoard boardWithVerticesAndEdges(Set<Vertex> vertices, Set<Edge> edges) {
+        return new GameBoard(Set.of(), vertices, edges);
+    }
+
     @Test
     void CreateNeighbors_OnSingleHexRing_EachVertexHasItsTwoNeighbors() {
         Vertex vertexA = vertexAt(pointA);
@@ -560,6 +498,29 @@ class GameBoardTests {
 
         assertEquals(Set.of(vertexB, vertexF), board.getAdjacentVertices(vertexA));
         assertEquals(Set.of(vertexE, vertexA), board.getAdjacentVertices(vertexF));
+    }
+
+    private static Vertex vertexAt(Point point) {
+        Vertex vertex = EasyMock.createMock(Vertex.class);
+        EasyMock.expect(vertex.getPoint()).andStubReturn(point);
+        EasyMock.replay(vertex);
+        return vertex;
+    }
+
+    private static Edge edgeBetween(Point first, Point second) {
+        return edgeJoining(Set.of(first, second));
+    }
+
+    private static Edge edgeJoining(Set<Point> endpoints) {
+        Edge edge = EasyMock.createMock(Edge.class);
+        EasyMock.expect(edge.getEndpoints()).andStubReturn(endpoints);
+        EasyMock.replay(edge);
+        return edge;
+    }
+
+    @SafeVarargs
+    private static <T> Set<T> orderedSetOf(T... items) {
+        return new LinkedHashSet<>(List.of(items));
     }
 
     @Test
@@ -604,6 +565,45 @@ class GameBoardTests {
 
         assertEquals(36, cornersWithNeighborCount(board, vertices.values(), 3));
         assertEquals(18, cornersWithNeighborCount(board, vertices.values(), 2));
+    }
+
+    private static long cornersWithNeighborCount(
+            GameBoard board, java.util.Collection<Vertex> vertices, int count) {
+        return vertices.stream()
+                .filter(vertex -> board.getAdjacentVertices(vertex).size() == count)
+                .count();
+    }
+
+    private static Set<Set<Point>> landEndpointPairs() {
+        int[][] hexCenters = {
+                {-2, -6}, {0, -6}, {2, -6},
+                {-3, -3}, {-1, -3}, {1, -3}, {3, -3},
+                {-4,  0}, {-2,  0}, {0,  0}, {2,  0}, {4,  0},
+                {-3,  3}, {-1,  3}, {1,  3}, {3,  3},
+                {-2,  6}, {0,  6}, {2,  6}
+        };
+
+        Set<Set<Point>> pairs = new LinkedHashSet<>();
+        for (int[] center : hexCenters) {
+            addRingPairs(pairs, cornersOfHexAt(center[0], center[1]));
+        }
+        return pairs;
+    }
+
+    private static List<Point> cornersOfHexAt(int centerX, int centerY) {
+        List<Point> corners = new ArrayList<>();
+        for (int[] offset : CORNER_OFFSETS) {
+            corners.add(new Point(centerX + offset[0], centerY + offset[1]));
+        }
+        return corners;
+    }
+
+    private static void addRingPairs(Set<Set<Point>> pairs, List<Point> corners) {
+        for (int i = 0; i < corners.size(); i++) {
+            Point first = corners.get(i);
+            Point second = corners.get((i + 1) % corners.size());
+            pairs.add(Set.of(first, second));
+        }
     }
 
 }
