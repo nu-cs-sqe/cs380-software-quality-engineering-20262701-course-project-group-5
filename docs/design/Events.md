@@ -1,4 +1,13 @@
+# Event Concept Documentation
+
+This doc contains example use cases for events and how controllers will interact with events, as well as what data the
+event object need to contain.
+
 ## Event Use Cases
+
+The following are examples of game logic flow using events and controllers. A given Controller handles an event,
+interacting with View and/or domain-level classes, in between starting the event and finishing an event. Domain-level
+classes will also update their observers during an event, but the event cannot be interrupted.
 
 - QUEUES = [1 2 3] ——> [1 2 3 X]
 - INSERTS = [1 2 3] ——> [X 1 2 3]
@@ -50,6 +59,8 @@
 - TableController STARTS FreePlayEvent
 
 ## Event Types
+
+The following is a list of needed event types, namely subclasses of Event.
 
 ### FreePlayEvent
 
