@@ -6,9 +6,9 @@ Classpath: catan.game_table.domain.development.VictoryPointCard
 Helper class to help deal with development card logic, inherits `Development`
 
 
-### `package private finishEffect()`: void
+### `public beginEffect()`: void
 
-Called by `DevelopmentHelper` to signal that this card is done
+Sets `isFinished` to true
 
 ### `public canBePlayed(turnState: TurnState)`: boolean
 

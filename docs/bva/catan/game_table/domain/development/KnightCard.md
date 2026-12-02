@@ -5,13 +5,10 @@ Classpath: catan.game_table.domain.development.KnightCard
 
 Helper class to help deal with development card logic, inherits `Development`
 
-### `public moveRobber()`: void
 
-Triggers robber logic, defers to `RobberyHelper`
+### `public beginEffect()`: void
 
-### `package private finishEffect()`: void
-
-Called by `DevelopmentHelper` to signal that this card is done
+Called by `DevelopmentHelper` to begin the effect, Triggers robber logic, defers to `RobberyHelper`. Sets `isFinished` to true
 
 ### `public canBePlayed(turnState: TurnState)`: boolean
 

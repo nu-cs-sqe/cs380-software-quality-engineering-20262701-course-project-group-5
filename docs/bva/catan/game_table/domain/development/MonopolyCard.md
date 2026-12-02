@@ -1,18 +1,18 @@
 # Class MonopolyCard
 Classpath: catan.game_table.domain.development.MonopolyCard
 
-## `public class Monopoly acrd`
+## `public class Monopoly card`
 
 Helper class to help deal with development card logic, inherits `Development`
 
 ### `public monopolize(type : Class<? extends ResourceStack>, actor: Color, playerInventories : Map<Color, PlayerInventory>)`: void
 
 Gets all of the resources of the specified type from every player, and puts them in the hand of the player who played
-this card
+this card. Sets `isFinished` to true
 
-### `package private finishEffect()`: void
+### `public beginEffect()`: void
 
-Called by `DevelopmentHelper` to signal that this card is done
+Uses `DevelopmentHelper` implementation (does nothing)
 
 ### `public canBePlayed(turnState: TurnState)`: boolean
 

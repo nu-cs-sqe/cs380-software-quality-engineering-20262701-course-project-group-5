@@ -1,15 +1,23 @@
 # Abstract class Development
 Classpath: catan.game_table.domain.development.Development
 
-### `package private finishEffect()`: void
+### `public Development()`
 
-Called by `DevelopmentHelper` to signal that this card is done
+Consturcotr, sets `isFinished` to false
 
-### `public canBePlayed(turnState: TurnState)`: boolean
+### `public abstract beginEffect()`: void
+
+Called by `DevelopmentHelper` to begin the effect, does nothing by default
+
+### `public abstract canBePlayed(turnState: TurnState)`: boolean
 
 Returns whether the card can be
 
-### `public getType()`: DevelopmentType
+### `public isEffectFinished()`: boolean
+
+Getter, returns whether the effect is finished or not
+
+### `public abstract getType()`: DevelopmentType
 
 Returns the card development type
 

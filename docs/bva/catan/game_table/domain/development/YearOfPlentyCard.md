@@ -7,11 +7,12 @@ Helper class to help deal with development card logic, inherits `Development`
 
 ### `public getResources(cards : List<ResourceStack>, bank: Bank, inventory: PlayerInventory)`: void
 
-Fetches specified resources from the bank and puts them in the given inventory. Reraises bank exception if the bank does not have enough resources
+Fetches specified resources from the bank and puts them in the given inventory. Reraises bank exception if the bank does not have enough resources. 
+Sets `isFinished` to true
 
-### `package private finishEffect()`: void
+### `public beginEffect()`: void
 
-Called by `DevelopmentHelper` to signal that this card is done
+Uses `DevelopmentHelper` implementation (does nothing)
 
 ### `public canBePlayed(turnState: TurnState)`: boolean
 

@@ -112,15 +112,20 @@ package development {
 
 
         +abstract class Development {
-            +beginEffect(): void
+            -isFinished: boolean
+
+            ' sets finished to false, children dont need to reimplement this
+            +Development()
+            +isEffectFinished(): boolean
+
             ' empty, to be implemented by child classes
-            #{abstract}finishEffect(): void
+            +{abstract}beginEffect(): void
             +{abstract}canBePlayed(turnState: TurnState): boolean
             +{abstract}getType(): DevelopmentType
         }
 
         +class KnightCard {
-            +moveRobber(): void
+            ' moves the robber in perform effect
         }
 
         +class MonopolyCard {
@@ -139,6 +144,12 @@ package development {
         +class VictoryPointCard {
             ' victory point cards dont do anything on their own
         }
+
+        KnightCard --|> Development
+        MonopolyCard --|> Development
+        RoadBuilderCard --|> Development
+        YearOfPlentyCard --|> Development
+        VictoryPointCard --|> Development
 
         +class DevelopmentHelper {
             -{final} bank : Bank
