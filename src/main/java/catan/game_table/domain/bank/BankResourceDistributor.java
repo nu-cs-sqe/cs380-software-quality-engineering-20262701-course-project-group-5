@@ -8,11 +8,11 @@ import catan.mvc_util.Observed;
 import java.util.*;
 
 public class BankResourceDistributor extends Observed {
-    private Bank bank;
-    private Map<Color, ResourceInventory> playerInventories;
+    private final Bank bank;
+    private final Map<Color, ResourceInventory> playerInventories;
 
     // Nested maps... Have I become a monster?
-    private Map<Class<? extends ResourceStack>, Map<Color, ResourceStack>> payoutQueue;
+    private final Map<Class<? extends ResourceStack>, Map<Color, ResourceStack>> payoutQueue;
 
     public BankResourceDistributor(Map<Color, ResourceInventory> playerInventories, Bank bank) {
         this.playerInventories = playerInventories;
