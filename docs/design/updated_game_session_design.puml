@@ -18,7 +18,7 @@ package domain {
 }
 
 +class GameSession {
-    -actionDeque : Deque<Action>
+    -{final} actionDeque : Deque<Action>
     -pendingCompletions : int
     +queueLaterAction(action : Action) : void
     +pushFollowupAction(action : Action) : void
@@ -64,7 +64,7 @@ end note
 
 +abstract class GameController {
     #{final} gameSession : GameSession
-    -actionInProgress : Optional<Action>
+    #actionInProgress : Optional<Action>
     #GameController(gameSession : GameSession)
     +update() : void
     #{abstract} shouldHandleAction(action : Action) : boolean
