@@ -110,9 +110,38 @@ package development {
             VICTORY_POINT
         }
 
+
+        +abstract class Development {
+            +beginEffect(): void
+            ' empty, to be implemented by child classes
+            +{abstract}finishEffect(): void
+            +{abstract}canBePlayed(turnState: TurnState): boolean
+        }
+
+        +class KnightCard {
+            +moveRobber(): void
+        }
+
+        +class MonopolyCard {
+            +monopolize(type : Class<? extends ResourceStack>, actor: Color, playerInventories : Map<Color, PlayerInventory>): void
+        }
+
+        +class RoadBuilderCard {
+            +{static}{final} AMOUNT: int
+            +canBuildRoad(actor: Color, edge: Edge): void
+            +buildRoads(actor : Color, edge : List<Edge>): void
+        }
+
+        +class YearOfPlentyCard {
+            +getResources(cards : List<ResourceStack>, bank: Bank, inventory: PlayerInventory): void
+        }
+
+        +class VictoryPointCard {
+            +addPointsToTracker(pts: int, tracker: ScoreTracker): void
+        }
+
         +class DevelopmentHelper {
             -{final} bank : Bank
-            -{final} placementHelper : PlacementHelper
             -{final} playerInventories : Map<Color, PlayerInventory>
             +{final} devCardCost: List<ResourceStack>
             -purchaseTurnByCard : Map<DevelopmentType, Integer>
@@ -129,16 +158,18 @@ package development {
             +getPlayableCards(actor : Color) : List<DevelopmentType>
             ' Lists cards the actor can play now
 
-            +play(actor : Color, card : DevelopmentType) : void
+            +play(actor : Color, card : Development) : void
             ' Checks ownership and timing, then consumes the card and starts any pending choice.
             ' After a successful Knight play, GameSession starts the robber workflow.
 
             +getPendingEffect() : Optional<DevelopmentType>
             ' Returns the card effect awaiting input, or empty when there is no pending choice.
 
+            ' pass through to Monopoly.monopolize
             +chooseMonopoly(actor : Color, type : Class<? extends ResourceStack>) : void
             ' Transfers every card of the selected resource type from opponents to the actor.
 
+            ' pass through to YearOfPlenty.getResources
             +chooseYearOfPlenty(actor : Color, cards : List<ResourceStack>) : void
             ' Checks that the bank can supply both selected cards before transferring either.
 
