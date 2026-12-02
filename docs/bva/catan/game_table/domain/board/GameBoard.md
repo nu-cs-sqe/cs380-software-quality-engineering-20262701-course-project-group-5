@@ -43,7 +43,7 @@ All getters return unmodifiable, precomputed sets.
 **Step 1: Inputs / outputs**
 | Inputs | Outputs |
 |---|---|
-| `vertices` and `edges` describing the board. | A board whose four getters return the connected vertices and edges immediately after construction. |
+| `vertices` and `edges` describing the board. | A board with connections initialized by the constructor's private `createConnections()` helper. The four public getters expose those connections immediately after construction. |
 
 **Step 2: Data types**
 | Variable | Type |
