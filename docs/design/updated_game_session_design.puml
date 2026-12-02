@@ -1,0 +1,179 @@
+@startuml
+
+package domain {
+
++interface Action {
+}
+
++class PlacementAction {
+    -piece : Piece
+    -playerColor : Color
+    +PlacementAction(piece : Piece, playerColor : Color)
+    +getPiece() : Piece
+}
+
++class PlacementHelper {
+    …
+    …()
+}
+
++class GameSession {
+    -actionDeque : Deque<Action>
+    -pendingCompletions : int
+    +queueLaterAction(action : Action) : void
+    +pushFollowupAction(action : Action) : void
+    +peekQueuedAction() : Action
+    +beginQueuedAction() : void
+    +completeQueuedAction() : void
+    -popQueuedAction() : void
+}
+
+note left of GameSession::queueLaterAction
+Inserts a new action at the BACK
+of the session's action deque.
+end note
+
+note left of GameSession::pushFollowupAction
+Inserts a new action at the FRONT
+of the session's action deque, to
+be handled before any already-
+queued actions.
+end note
+
+note left of GameSession::peekQueuedAction
+Gets the action at the FRONT of
+the deque without modifying the
+deque.
+end note
+
+note left of GameSession::beginQueuedAction
+Called by a controller to declare
+the queued action to be in
+progress.
+end note
+
+note left of GameSession::completeQueuedAction
+Called by a controller to declare
+the queued action to be completed
+and no longer in progress. When
+all controllers that began this
+action have called this, the
+is popped from the action deque
+and observers are notified.
+end note
+
++abstract class GameController {
+    #{final} gameSession : GameSession
+    -actionInProgress : Optional<Action>
+    #GameController(gameSession : GameSession)
+    +update() : void
+    #{abstract} shouldHandleAction(action : Action) : boolean
+    #{abstract} handleAction(action : Action) : void
+    #{final} finishHandlingAction() : void
+}
+
+note left of GameController::update
+Calls GameSession#peekQueuedAction()
+on the stored GameSession to
+get the latest action, and then
+calls shouldHandleAction() to
+determine whether to perform any
+logic.
+end note
+
+note left of GameController::shouldHandleAction
+Checks the concrete type of the
+Action object in order to
+determine whether this
+controller should handle it.
+end note
+
+note left of GameController::handleAction
+Calls GameSession#beginQueuedAction()
+on the stored GameSession,
+saves the Action locally in
+actionInProgress, and proceeds.
+end note
+
+note left of GameController::finishHandlingAction
+Calls GameSession#completeQueuedAction()
+on the stored GameSession,
+and resets the locally-saved
+actionInProgress to empty.
+If the controller has begun
+handling and action, this
+method MUST eventually be called.
+end note
+
+}
+
+package ui {
+
++class PlacementController {
+    -{final} placementView : PlacementView
+    -{final} placementHelper : PlacementHelper
+    +PlacementController(gameSession : GameSession, view : PlacementView,
+    placementHelper : PlacementHelper, locationMap : LocationMap)
+    #handleAction(action : Action) : void
+    #shouldHandleAction(action : Action) : boolean
+}
+
++class PlacementView {
+    …
+    +PlacementView(locationMap : LocationMap)
+    +show() : void
+    +hide() : void
+    …()
+}
+
++class LocationMap {
+    …
+    …()
+}
+
+}
+
+package mvc_util {
+
++interface Observer {
+    +update() : void
+}
+
++abstract class Observed {
+    -observers : List<Observers>
+    +addObserver(observer : Observer) : void
+    +removeObserver(observer : Observer) : void
+    #notifyObservers() : void
+}
+
++interface View {
+    +show() : void
+    +hide() : void
+}
+
+}
+
+Observed --> Observer
+
+GameSession ---|> Observed
+GameSession --> Action
+
+GameController ..|> Observer
+GameController ---> GameSession
+GameController ..> Action
+
+PlacementController --d-|> GameController
+PlacementController -r-> PlacementView
+PlacementController -l-> PlacementHelper
+PlacementController -d-> GameSession
+PlacementController .d.> Action
+PlacementController .d.> PlacementAction
+PlacementController -d-> LocationMap
+
+PlacementView ..|> View
+
+PlacementAction ..|> Action
+
+PlacementHelper --|> Observed
+
+@enduml
