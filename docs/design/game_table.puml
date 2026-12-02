@@ -114,8 +114,9 @@ package development {
         +abstract class Development {
             +beginEffect(): void
             ' empty, to be implemented by child classes
-            +{abstract}finishEffect(): void
+            #{abstract}finishEffect(): void
             +{abstract}canBePlayed(turnState: TurnState): boolean
+            +{abstract}getType(): DevelopmentType
         }
 
         +class KnightCard {
@@ -128,7 +129,6 @@ package development {
 
         +class RoadBuilderCard {
             +{static}{final} AMOUNT: int
-            +canBuildRoad(actor: Color, edge: Edge): void
             +buildRoads(actor : Color, edge : List<Edge>): void
         }
 
@@ -137,7 +137,7 @@ package development {
         }
 
         +class VictoryPointCard {
-            +addPointsToTracker(pts: int, tracker: ScoreTracker): void
+            ' victory point cards dont do anything on their own
         }
 
         +class DevelopmentHelper {
@@ -145,15 +145,13 @@ package development {
             -{final} playerInventories : Map<Color, PlayerInventory>
             +{final} devCardCost: List<ResourceStack>
             -purchaseTurnByCard : Map<DevelopmentType, Integer>
-            -pendingEffect : Optional<DevelopmentType>
             -freeRoadsRemaining : int
+            -currentActiveCard: Optional<Development>
 
             +DevelopmentHelper(bank : Bank, playerInventories : Map<Color, PlayerInventory>)
             ' _GameSetup calls this._ Uses the same turn state, bank, placement helper, and inventories as the match.
 
     '_* GameSession calls each of the following methods_
-
-            +recordPurchase(card : DevelopmentType) : void
 
             +getPlayableCards(actor : Color) : List<DevelopmentType>
             ' Lists cards the actor can play now
