@@ -12,6 +12,31 @@ Sets `isFinished` to true
 
 ### `public getType()`: DevelopmentType
 
-Returns the card development type
+Returns `DevelopmentType.VICTORY_POINT`
 
 ## Boundary Value Analysis
+
+### Test: `public beginEffect()`: void
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| internal is finisheed | internal isFinished |
+
+
+**Step 2: Data types**
+| Variable | Type |
+| internal isFinished | boolean |
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| isFinished | true, false |
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                                        | Expected output                                                                 | Implemented?       |
+|--------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | isFinished = false | isFinished = true | :x: |
+| Test Case 2 | isFinished = true | isFinished = true | :x: |
