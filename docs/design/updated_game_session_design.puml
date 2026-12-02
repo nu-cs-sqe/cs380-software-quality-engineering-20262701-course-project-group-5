@@ -42,14 +42,16 @@ package domain {
 
 note left of GameSession::queueLaterAction
 Inserts a new action at the BACK
-of the session's action deque.
+of the session's action deque
+and notifies observers.
 end note
 
 note left of GameSession::pushFollowupAction
 Inserts a new action at the FRONT
-of the session's action deque, to
+of the session's action deque (to
 be handled before any already-
-queued actions.
+queued actions) and notifies
+observers.
 end note
 
 note left of GameSession::peekQueuedAction
