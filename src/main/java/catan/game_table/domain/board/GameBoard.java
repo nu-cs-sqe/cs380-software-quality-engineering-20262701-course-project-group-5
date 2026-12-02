@@ -99,7 +99,7 @@ public class GameBoard extends Observed {
     }
 
     public Set<Vertex> getAdjacentVertices(Vertex vertex) {
-        return null; // TODO
+        return getNeighbors(vertex);
     }
 
     public Set<Vertex> getEndpointVertices(Edge edge) {

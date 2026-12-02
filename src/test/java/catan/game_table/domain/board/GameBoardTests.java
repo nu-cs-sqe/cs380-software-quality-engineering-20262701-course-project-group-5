@@ -15,6 +15,27 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class GameBoardTests {
 
+    // constructor tests
+
+    @Test
+    void Constructor_OnTwoRings_GetAdjacentVerticesReturnsNeighborsOfTwoVertices() {
+        Vertex a = vertexAt(A);
+        Vertex b = vertexAt(B);
+        Vertex c = vertexAt(C);
+        Vertex d = vertexAt(D);
+        Vertex f = vertexAt(F);
+        Vertex j = vertexAt(J);
+        GameBoard board = boardWithVerticesAndEdges(
+                Set.of(a, b, c, d, vertexAt(E), f, vertexAt(G), vertexAt(H), vertexAt(I), j),
+                Set.of(edgeBetween(A, B), edgeBetween(B, C), edgeBetween(C, D),
+                        edgeBetween(D, E), edgeBetween(E, F), edgeBetween(F, A),
+                        edgeBetween(D, G), edgeBetween(G, H), edgeBetween(H, I),
+                        edgeBetween(I, J), edgeBetween(J, C)));
+
+        assertEquals(Set.of(b, f), board.getAdjacentVertices(a));
+        assertEquals(Set.of(b, d, j), board.getAdjacentVertices(c));
+    }
+
     // produceResourcesForToken tests
 
     @Test
