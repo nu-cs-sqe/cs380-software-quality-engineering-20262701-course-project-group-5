@@ -1,0 +1,95 @@
+## Event Use Cases
+
+- QUEUES = [1 2 3] ——> [1 2 3 X]
+- INSERTS = [1 2 3] ——> [X 1 2 3]
+
+### Beginning of a Player's Turn
+
+- (TableController is handling FreePlayEvent)
+- TableController QUEUES DiceRollEvent, FreePlayEvent
+- TableController BEGINS DiceRollEvent
+- CASE 1
+    - TableController INSERTS ProductionEvent
+    - TableController FINISHES DiceRollEvent
+    - TableController STARTS ProductionEvent
+    - TableController FINISHES ProductionEvent
+- CASE 2
+    - TableController INSERTS DiscardEvent, PlacementEvent, RobberyEvent
+    - DiscardController STARTS DiscardEvent
+    - DiscardController FINISHES DiscardEvent
+    - PlacementController HANDLES PlacementEvent
+    - PlacementController FINISHES PlacementEvent
+    - RobberyController STARTS RobberyEvent
+    - RobberyController FINISHES RobberyEvent
+- TableController STARTS FreePlayEvent
+
+### Inter-Player Trading
+
+- (TableController is handling FreePlayEvent)
+- TableController QUEUES ProposeTradeEvent, FreePlayEvent
+- TableController FINISHES FreePlayEvent
+- [ Marker 1 ]
+- TradeController STARTS ProposeTradeEvent
+- CASE 1
+    - TradeController FINISHES ProposeTradeEvent
+- CASE 2
+    - TradeController INSERTS ConsiderTradeEvent
+    - TradeController FINISHES ProposeTradeEvent
+    - TradeController STARTS ConsiderTradeEvent
+    - TradeController INSERTS ConductTradeEvent
+    - TradeController FINISHES ConsiderTradeEvent
+    - TradeController STARTS ConductTradeEvent
+    - TradeController FINISHES ConductTradeEvent
+      CASE 3
+    - TradeController INSERTS ConsiderTradeEvent
+    - TradeController FINISHES ProposeTradeEvent
+    - TradeController STARTS ConsiderTradeEvent
+    - TradeController INSERTS ProposeTradeEvent
+    - TradeController FINISHES ConsiderTradeEvent
+    - Go to [ Marker 1 ]
+- TableController STARTS FreePlayEvent
+
+## Event Types
+
+### FreePlayEvent
+
+Needs:
+
+- color of active player
+
+### DiceRollEvent
+
+Needs:
+
+- color of rolling player
+
+### ProductionEvent
+
+Needs:
+
+- number of token to produce resources
+
+### DiscardEvent
+
+Needs: N/A
+
+### RobberyEvent
+
+Needs:
+
+- color of player doing the stealing
+
+### PurchaseEvent
+
+Needs:
+
+- item being purchased
+- resources being spent
+- color of purchasing player
+
+### PlacementEvent
+
+Needs:
+
+- piece to place
+- color of placing player
