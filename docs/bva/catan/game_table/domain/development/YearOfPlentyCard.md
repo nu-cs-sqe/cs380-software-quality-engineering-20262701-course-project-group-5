@@ -14,10 +14,6 @@ Sets `isFinished` to true
 
 Uses `DevelopmentHelper` implementation (does nothing)
 
-### `public canBePlayed(turnState: TurnState)`: boolean
-
-Returns whether the card can be
-
 ### `public getType()`: DevelopmentType
 
 Returns the card development type

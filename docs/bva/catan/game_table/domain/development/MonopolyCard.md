@@ -14,42 +14,11 @@ this card. Sets `isFinished` to true
 
 Uses `DevelopmentHelper` implementation (does nothing)
 
-### `public canBePlayed(turnState: TurnState)`: boolean
-
-Returns whether the card can be played, for a monopoly, it can be during an action turn state
-
 ### `public getType()`: DevelopmentType
 
 Returns `DevelopmentType.MONOPOLY`
 
 ## Boundary Value Analysis
-
-### Test: `public canBePlayed(turnState: TurnState)`: boolean
-
-**Step 1: Inputs / outputs**
-| Inputs | Outputs |
-|---|---|
-| turn state | true/false  |
-
-
-**Step 2: Data types**
-| Variable | Type |
-|---|---|
-| turn state | turn state enum |
-| output | boolean |
-
-**Step 3: Concrete values**
-| Variable | Values |
-|---|---|
-| turn state | action, roll ( or other)|
-
-
-**Step 4: Each choice**
-
-|              | Inputs                                                                                        | Expected output                                                                 | Implemented?       |
-|--------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|--------------------|
-| Test Case 1 | turn state: action  | true | :x: |
-| Test Case 2 | turn state: roll  | false | :x: |
 
 ### Test: `public monopolize(type : Class<? extends ResourceStack>, actor: Color, playerInventories : Map<Color, PlayerInventory>)`: void
 

@@ -117,10 +117,10 @@ package development {
             ' sets finished to false, children dont need to reimplement this
             +Development()
             +isEffectFinished(): boolean
+            +canBePlayed(turnState: TurnState): boolean
 
             ' empty, to be implemented by child classes
             +{abstract}beginEffect(): void
-            +{abstract}canBePlayed(turnState: TurnState): boolean
             +{abstract}getType(): DevelopmentType
         }
 

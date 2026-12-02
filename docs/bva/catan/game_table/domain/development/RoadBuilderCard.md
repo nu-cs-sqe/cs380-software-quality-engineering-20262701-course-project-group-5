@@ -14,10 +14,6 @@ Builds roads at given edges, defers logic to `PlacementHelper`. Sets `isFinished
 
 Uses `DevelopmentHelper` implementation (does nothing)
 
-### `public canBePlayed(turnState: TurnState)`: boolean
-
-Returns whether the card can be
-
 ### `public getType()`: DevelopmentType
 
 Returns the card development type
