@@ -6,17 +6,16 @@ Classpath: catan.game_table.ui.controllers.GameTableController
 The constructor take the corresponding Model and View, along with the other Controllers that GameSession can toggle between to create a GameTableController class that can oversee the board of Catan during general gameplay and pass responsibilities off to the other controllers when GameSession deems necessary.
 
 ### `public void open()`
-When the users begin the game, `open()` is called to populate the `gameTableView` so users can see the game table and begin  
+When the users begin the game, `open()` is called to populate the `gameTableView` with `updatedDisplay()` so users can see the game table and begin playing.
 
 ### `public void close()`
 
-### `public void update(Object object)`
-Based on what 
+### `public void update()`
+
 
 ### `private void onReady()`
 
 ### `private void onRoll()`
-
 
 ### `private void onHexSelected(Hex hex)`
 
