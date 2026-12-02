@@ -70,8 +70,10 @@ class GameBoardTests {
                 Set.of(ab, bc, cd, edgeBetween(D, E), edgeBetween(E, F), fa,
                         edgeBetween(D, G), edgeBetween(G, H), edgeBetween(H, I), edgeBetween(I, J), cj));
 
-        assertEquals(Set.of(ab, fa), board.getIncidentEdges(a));
+        Set<Edge> incidentEdgesAtA = board.getIncidentEdges(a);
+        assertEquals(Set.of(ab, fa), incidentEdgesAtA);
         assertEquals(Set.of(bc, cd, cj), board.getIncidentEdges(c));
+        assertThrows(UnsupportedOperationException.class, incidentEdgesAtA::clear);
     }
 
     @Test
