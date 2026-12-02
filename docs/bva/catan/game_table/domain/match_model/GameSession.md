@@ -22,199 +22,199 @@ Constructor that lets you start at a specific game state
 
 Constructor that lets you specify all underlying subsystems
 
-# `getGamePhase()`: gamePhase
+### `getGamePhase()`: gamePhase
 
 Getter
 
-# `advanceGamePhase()`: void
+### `advanceGamePhase()`: void
 
 Called after set up ends, or when a player wins
 
-# `rollDice(player: Color, dice : Dice)` : void
+### `rollDice(player: Color, dice : Dice)` : void
 
 Rolls the dice on behalf of a player, triggers resource production, updates turn state
 
-# `getActivePlayer()` : Color
+### `getActivePlayer()` : Color
 
 Getter
 
-# `getGamePhase()` : GamePhase
+### `getGamePhase()` : GamePhase
 
 Getter
 
-# `getTurnPhase()` : TurnPhase
+### `getTurnPhase()` : TurnPhase
 
 Getter
 
-# `getBoard()` : GameBoard
+### `getBoard()` : GameBoard
 
 Getter
 
-# `getPlayers()` : List<GamePlayer>
+### `getPlayers()` : List<GamePlayer>
 
 Getter
 
-# `getResourceHand(player : Color)` : List<ResourceStack>
+### `getResourceHand(player : Color)` : List<ResourceStack>
 
 Gets a player's hand in terms of resources
 
-# `getDevelopmentHand(player : Color)` : List<Development>
+### `getDevelopmentHand(player : Color)` : List<Development>
 
 Gets a player's public development cards
 
-# `getPublicScore(player : Color)` : int
+### `getPublicScore(player : Color)` : int
 
 Gets a player's score, not counting victory point cards
 
-# `getWinner()` : Optional<Color>
+### `getWinner()` : Optional<Color>
 
 Getter, returns a player with more than 10 victory points, if any
 
-# `endTurn(player : Color)` : void
+### `endTurn(player : Color)` : void
 
 Ends a player's turn, updates game state info
 
-# `getLegalSetupLocations(player: Color)` : Set<Location>
+### `getLegalSetupLocations(player: Color)` : Set<Location>
 
 Calculates locations valid for placing of first settlement for each player
 
-# `placeStartingPiece(player : Color, location : Location)` : void
+### `placeStartingPiece(player : Color, location : Location)` : void
 
 Self explanatory, throws an exception if the location is not in the list returned by `getLegalSetupLocations`
 
-# `canBuyDevelopment(player : Color)` : boolean
+### `canBuyDevelopment(player : Color)` : boolean
 
 Checks whether player can afford to buy a development card
 
-# `buyDevelopment(player : Color)` : void
+### `buyDevelopment(player : Color)` : void
 
 Player buys a random development card from the bank, throws an exception if can't afford
 
-# `getPlayableDevelopmentCards(player : Color)` : List<Development>
+### `getPlayableDevelopmentCards(player : Color)` : List<Development>
 
 Gets the cards owned by a player that can be played at the current game and turn phase
 
-# `playDevelopment(player : Color, card : Development)` : void
+### `playDevelopment(player : Color, card : Development)` : void
 
 Plays a development card, if it is not in the list provided by getPlayableDevelopmentCards, throws an exception
 
-# `getPendingDevelopmentChoice()` : Optional<Development>
+### `getPendingDevelopmentChoice()` : Optional<Development>
 
 If a development card is played, but its effects have not yet resolved, that card is returned by this method
 
-# `canChooseYearOfPlenty(player : Color, cards : List<ResourceStack>)` : boolean
+### `canChooseYearOfPlenty(player : Color, cards : List<ResourceStack>)` : boolean
 
 Checks whether bank has enough of the resources requested to perform a year of plenty development card
 
-# `getLegalFreeRoads(player : Color)` : Set<Edge>
+### `getLegalFreeRoads(player : Color)` : Set<Edge>
 
 gets valid locations for roads
 
-# `chooseYearOfPlenty(player : Color, cards : List<ResourceStack>)` : void
+### `chooseYearOfPlenty(player : Color, cards : List<ResourceStack>)` : void
 
 Specifies resources requested for year of plenty dev card
 
-# `chooseMonopoly(player : Color, type : Class<? extends ResourceStack>)` : void
+### `chooseMonopoly(player : Color, type : Class<? extends ResourceStack>)` : void
 
 Specifies which resource to monopolize after a monopoly card gets played
 
-# `placeFreeRoad(player : Color, edge : Edge)` : void
+### `placeFreeRoad(player : Color, edge : Edge)` : void
 
 Places a road for free after a road builder card is played
 
-# `getValidBuildingPlacements(player: Color, piece : PieceType)` : List<Location>
+### `getValidBuildingPlacements(player: Color, piece : PieceType)` : List<Location>
 
 Gets list of valid places to build a city/settlement (returns vertices) or roads (returns edges)
 
-# `canAffordPiece(player: Color, type: PieceType)`: boolean
+### `canAffordPiece(player: Color, type: PieceType)`: boolean
 
 Checks whether a player can afford to buy a given piece
 
-# `build(player : Color, type : PieceType, location : Location)` : void
+### `build(player : Color, type : PieceType, location : Location)` : void
 
 Make the player buy and build the specified piece at the specified location, fails if can't afford, or illegal placement
 
-# `canPlaceForFree(player : Color, type : PieceType)` : boolean
+### `canPlaceForFree(player : Color, type : PieceType)` : boolean
 
 Checks whether the game is in the setup phase and players can still place buildings and roads for free
 
-# `place(player : Color, type : PieceType, location : Location)` : void
+### `place(player : Color, type : PieceType, location : Location)` : void
 
 Places a road/building for free, fails if not in game set up phase
 
-# `canOfferBeFulfilled(trade : TradeOffer)`: boolean
+### `canOfferBeFulfilled(trade : TradeOffer)`: boolean
 
 Checks whether both players specified in the trade offer can afford the trade
 
-# `proposePlayerTrade(player: Color, otherPlayer: Color, give: List<ResourceStack>, receive: List<ResourceStack>)` : int 
+### `proposePlayerTrade(player: Color, otherPlayer: Color, give: List<ResourceStack>, receive: List<ResourceStack>)` : int 
 Player publicly proposes a trade, may throw `InvalidTradeException` on a malformed trade.
 If successful, returns an integer representing an offer ID for the given offer
 
 
-# `counterPlayerTrade(player: Color, originalOfferID: int, give: List<ResourceStack>, receive: List<ResourceStack>)` : void 
+### `counterPlayerTrade(player: Color, originalOfferID: int, give: List<ResourceStack>, receive: List<ResourceStack>)` : void 
 Player publicly proposes a counter offer on any offer which they might have received, 
 may throw `InvalidTradeException` on a malformed trade, or if the original offer does not exist in the offer log
 
 
-# `acceptPlayerTrade(player: Color, offerID: int)` : void
+### `acceptPlayerTrade(player: Color, offerID: int)` : void
 
 Player accepts trade offer made towards them, if it exists in the offer log
 
-# `refusePlayerTrade(player: Color, offerID: int)` : void
+### `refusePlayerTrade(player: Color, offerID: int)` : void
 
 Player refuses a trade offer, if it exists in the offer log
 
-# `finalizePlayerTrade(player: Color, offerID: int)` : void
+### `finalizePlayerTrade(player: Color, offerID: int)` : void
 
 Original trade proposer acknowledges that their offer has been accepted by another player, the trade happens,
 throws an exception if trade is malformed or does not exist it the offer log
 
-# `canTradeWithBank(player: Color, give : ResourceStack, receive ResourceStack)`: boolean
+### `canTradeWithBank(player: Color, give : ResourceStack, receive ResourceStack)`: boolean
 
 Checks whether the trade ratio of a proposed bank trade is valid
 
-# `tradeWithBank(player: Color, give : ResourceStack, receive : ResourceStack)` : void 
+### `tradeWithBank(player: Color, give : ResourceStack, receive : ResourceStack)` : void 
 throws InvalidTradeException
 
 Player trades with the bank, raises an exception if the ratio is not valid
 
-# `isTradingOpen()` : boolean
+### `isTradingOpen()` : boolean
 
 Checks whether the current turn phase allows for trading
 
-# `getOpenTradeOffers(viewer : Color)` : Map<Integer, TradeOffer>
+### `getOpenTradeOffers(viewer : Color)` : Map<Integer, TradeOffer>
 
 Gets the trade offer log
 
-# `getNextDiscarder()` : Optional<Color>
+### `getNextDiscarder()` : Optional<Color>
 
 Gets a player that needs to discard cards upon a robber / knight card play
 
-# `getRequiredDiscardCount(player : Color)` : int
+### `getRequiredDiscardCount(player : Color)` : int
 
 Gets the amount of cards a player needs to discard upon a robber / knight card play
 
-# `getLegalRobberDestinations()` : Set<Hex>
+### `getLegalRobberDestinations()` : Set<Hex>
 
 Gets valid hexes for the robber to be placed next
 
-# `getEligibleRobberVictimsAtHex(hex: Hex)` : Set<Color>
+### `getEligibleRobberVictimsAtHex(hex: Hex)` : Set<Color>
 
 Gets players who can be robbed by the robber at a specified hex
 
-# `discardForRobber(player : Color, cards : List<ResourceStack>)` : void
+### `discardForRobber(player : Color, cards : List<ResourceStack>)` : void
 
 Player discards cards
 
-# `canMoveRobber(robber: Robber, hex: Hex)`: boolean
+### `canMoveRobber(robber: Robber, hex: Hex)`: boolean
 
 Checks whether robber can move to a given location
 
-# `moveRobber(player : Color, destination : Hex)` : void
+### `moveRobber(player : Color, destination : Hex)` : void
 
 Moves the robber
 
-# `stealForRobber(player : Color, victim : Color)` : void
+### `stealForRobber(player : Color, victim : Color)` : void
 
 Player steals a card from their victim
 
@@ -1145,3 +1145,104 @@ none
 |--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
 | Test Case 1 | viewer: blue | mock call to `PlayerTradeHelper.getOpenTradeOffers`, returns a map of int to trade offers filtered with viewer as receiver / proposer | :x: |
 | Test Case 1 | viewer: none | `Exception(viewer cant be none)` | :x: |
+
+
+### Method under test `getNextDiscarder() : Optional<Color>`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| internal discarders queue | player color or none | 
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| internal discarders queue | collection of color enum |
+| output | option(color or none) |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| internal discarders queue | empty, {blue}, {blue, red} |
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | internal queue: empty | empty | :x: |
+| Test Case 2 | internal queue: {blue} | blue | :x: |
+| Test Case 3 | internal queue: {blue, red} | blue | :x: |
+
+
+### Method under test `getRequiredDiscardCount(player : Color) : int`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, player inventories | number of cards to discard | 
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| player inventory | player inventory |
+| results | natural number |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue, none |
+| player inventory | has 7, has 8  resource stack totals|
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | player: none | `Exception(player cannot be none)` | :x: |
+| Test Case 2 | player: blue, inventory has 7 resource stacks total | 0 | :x: |
+| Test Case 3 | player: blue, inventory has 8 resource stacks total | 4 | :x: |
+
+### Method under test `discardForRobber(player : Color, cards : List<ResourceStack>) : void`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, cards, player inventories | call to discard helper | 
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| cards | collection of resource stack |
+| player inventories | player inventory |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue, none |
+| cards | sum total: 0, sum total: 4 |
+| player inventory | has 7, has 8  resource stack totals|
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | player: none | `Exception(player cannot be none)` | :x: |
+| Test Case 2 | player: blue, inventory has 7 resource stacks total, cards sum to 0 | call to `DiscardHelper` | :x: |
+| Test Case 3 | player: blue, inventory has 8 resource stacks total, cards sum to 4 | call to `DiscardHelper` | :x: |
+| Test Case 4 | player: blue, inventory has 8 resource stacks total, cards sum to 0 | `Exception(need to discard more)` | :x: |
