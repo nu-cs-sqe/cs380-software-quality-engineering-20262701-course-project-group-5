@@ -107,15 +107,15 @@ public class GameBoard extends Observed {
     }
 
     public Set<Vertex> getLandVertices() {
-        return null; // TODO
+        return vertices;
     }
 
     public Set<Edge> getLandEdges() {
-        return null; // TODO
+        return edges;
     }
 
     public Set<Hex> getLandHexes() {
-        return null; // TODO
+        return hexes;
     }
 
     public Set<Vertex> getAdjacentVertices(Vertex vertex) {
