@@ -146,12 +146,12 @@ package match_model {
              +place(player : Color, type : PieceType, location : Location) : void
 
              ' player trade stuff
-             +canOfferBeFulfilled(trade : TradeOffer): boolean ' trade offer already has proposer and receiver
-             +proposePlayerTrade(player: Color, trade : TradeOffer) : void throws InvalidTradeException
-             +counterPlayerTrade(player: Color, original : TradeOffer, counter : TradeOffer) : void throws InvalidTradeException
-             +acceptPlayerTrade(player: Color, trade : TradeOffer) : void throws InvalidTradeException
-             +refusePlayerTrade(player: Color, trade : TradeOffer) : void throws InvalidTradeException
-             +finalizePlayerTrade(player: Color, trade : TradeOffer) : void throws InvalidTradeException
+             +canOfferBeFulfilled(tradeOfferId : int): boolean ' trade offer already has proposer and receiver
+             +proposePlayerTrade(player: Color, otherPlayer: Color, give: List<ResourceStack>, receive: List<ResourceStack>) : int 'throws InvalidTradeException
+             +counterPlayerTrade(player: Color, originalTradeOfferId : int, give: List<ResourceStack>, receive: List<ResourceStack>) : void 'throws InvalidTradeException
+             +acceptPlayerTrade(player: Color, tradeOfferId : int) : void throws InvalidTradeException
+             +refusePlayerTrade(player: Color, tradeOfferId : int) : void throws InvalidTradeException
+             +finalizePlayerTrade(player: Color, tradeOfferId : int) : void throws InvalidTradeException
              +canTradeWithBank(player: Color, give : ResourceStack, receive ResourceStack): boolean
              +tradeWithBank(player: Color, give : ResourceStack, receive : ResourceStack) : void throws InvalidTradeException
              +isTradingOpen() : boolean

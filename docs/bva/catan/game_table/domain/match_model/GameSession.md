@@ -136,7 +136,7 @@ Make the player buy and build the specified piece at the specified location, fai
 
 # `canPlaceForFree(player : Color, type : PieceType, location : Location)` : boolean
 
-Checks whether the game is in the set up phase and players can still place buildings and roads for free
+Checks whether the game is in the setup phase and players can still place buildings and roads for free
 
 # `place(player : Color, type : PieceType, location : Location)` : void
 
@@ -146,24 +146,25 @@ Places a road/building for free, fails if not in game set up phase
 
 Checks whether both players specified in the trade offer can afford the trade
 
-# `proposePlayerTrade(player: Color, trade : TradeOffer)` : void 
-Player publicly proposes a trade, may throw `InvalidTradeException` on a malformed trade
+# `proposePlayerTrade(player: Color, otherPlayer: Color, give: List<ResourceStack>, receive: List<ResourceStack>)` : int 
+Player publicly proposes a trade, may throw `InvalidTradeException` on a malformed trade.
+If successful, returns an integer representing an offer ID for the given offer
 
 
-# `counterPlayerTrade(player: Color, original : TradeOffer, counter : TradeOffer)` : void 
+# `counterPlayerTrade(player: Color, originalOfferID: int, give: List<ResourceStack>, receive: List<ResourceStack>)` : void 
 Player publicly proposes a counter offer on any offer which they might have received, 
 may throw `InvalidTradeException` on a malformed trade, or if the original offer does not exist in the offer log
 
 
-# `acceptPlayerTrade(player: Color, trade : TradeOffer)` : void
+# `acceptPlayerTrade(player: Color, offerID: int)` : void
 
 Player accepts trade offer made towards them, if it exists in the offer log
 
-# `refusePlayerTrade(player: Color, trade : TradeOffer)` : void
+# `refusePlayerTrade(player: Color, offerID: int)` : void
 
 Player refuses a trade offer, if it exists in the offer log
 
-# `finalizePlayerTrade(player: Color, trade : TradeOffer)` : void
+# `finalizePlayerTrade(player: Color, offerID: int)` : void
 
 Original trade proposer acknowledges that their offer has been accepted by another player, the trade happens,
 throws an exception if trade is malformed or does not exist it the offer log
