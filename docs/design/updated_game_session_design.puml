@@ -133,6 +133,7 @@ package ui {
 }
 
 +class PlacementView {
+    -{final} locationMap : LocationMap
     …
     +PlacementView(locationMap : LocationMap)
     +show() : void
@@ -186,10 +187,11 @@ PlacementController -l-> PlacementHelper
 PlacementController -d-> GameSession
 PlacementController .d.> Action
 PlacementController .d.> PlacementAction
-PlacementController -d-> LocationMap
+PlacementController .d.> LocationMap
 PlacementController ..> GamePhase
 
 PlacementView ..|> View
+PlacementView --> LocationMap
 
 PlacementAction ..|> Action
 
