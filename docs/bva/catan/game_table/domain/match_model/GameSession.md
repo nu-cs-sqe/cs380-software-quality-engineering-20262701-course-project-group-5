@@ -221,4 +221,83 @@ Player steals a card from their victim
 
 ## Boundary-Value Analysis
 
-N/A for this class.
+### Method under test: `advanceGamePhase`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+|internal game phase| internal game phase|
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+|internal game phase| enum |
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+|internal game phase| SETUP, REGULAR, GAME_OVER|
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | internal game phase: SETUP | internal hame phase: REGULAR | :x: |
+| Test Case 2 | internal game phase: REGULAR | internal hame phase: GAME_OVER | :x: |
+| Test Case 3 | internal game phase: GAME_OVER | internal hame phase: GAME_OVER | :x: |
+
+### Method under test: `rollDice`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, dice | internal current player, triggering production|
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| current player | Enum |
+| dice | Dice |
+| internal current player | Enum |
+| production | call was made or not|
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player| blue, none |
+| dice | dice |
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: Color.Blue, dice: Dice | internal current player, calls `Hex.produceResources` | :x: |
+| Test Case 2 | player: Color.None | `Exception(a player must roll the dice)` | :x: |
+
+### Method under test: `getWinner`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| list of internal player states| winner (optional) |
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| list of internal player states| Collection of Player |
+| result/ winner | enum or empty |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| list of internal players| list of one player with 0 pts, list of one player with 10 pts |
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | list of players {Blue:o pts}  | Option.empty | :x: |
+| Test Case 2 | list of players {Blue:10 pts} | option.has(Colro.Blue) | :x: |
