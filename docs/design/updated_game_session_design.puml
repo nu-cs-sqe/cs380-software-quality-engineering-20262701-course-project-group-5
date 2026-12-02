@@ -11,13 +11,13 @@ package domain {
     REGULAR
 }
 
-+interface Action {
++abstract class Event {
 }
 
-+class PlacementAction {
++class PlacementEvent {
     -piece : Piece
     -playerColor : Color
-    +PlacementAction(piece : Piece, playerColor : Color)
+    +PlacementEvent(piece : Piece, playerColor : Color)
     +getPiece() : Piece
 }
 
@@ -27,108 +27,108 @@ package domain {
 }
 
 +class GameSession {
-    -{final} actionDeque : Deque<Action>
+    -{final} eventDeque : Deque<Event>
     -pendingCompletions : int
     -gamePhase : GamePhase
     +getGamePhase() : GamePhase
     +setGamePhase(gamePhase : GamePhase) : void
-    +queueLaterAction(action : Action) : void
-    +pushFollowupAction(action : Action) : void
-    +peekQueuedAction() : Action
-    +beginQueuedAction() : void
-    +completeQueuedAction() : void
-    -popQueuedAction() : void
+    +queueLaterEvent(event : Event) : void
+    +pushFollowupEvent(event : Event) : void
+    +peekQueuedEvent() : Event
+    +beginQueuedEvent() : void
+    +completeQueuedEvent() : void
+    -popQueuedEvent() : void
 }
 
-note left of GameSession::queueLaterAction
-Inserts a new action at the BACK
-of the session's action deque
+note left of GameSession::queueLaterEvent
+Inserts a new event at the BACK
+of the session's event deque
 and notifies observers if there
 are no pending completions.
 end note
 
-note left of GameSession::pushFollowupAction
-Inserts a new action at the FRONT
-of the session's action deque (to
+note left of GameSession::pushFollowupEvent
+Inserts a new event at the FRONT
+of the session's event deque (to
 be handled before any already-
-queued actions) and notifies
+queued events) and notifies
 observers if there are no pending
 completions.
 end note
 
-note left of GameSession::peekQueuedAction
-Gets the action at the FRONT of
+note left of GameSession::peekQueuedEvent
+Gets the event at the FRONT of
 the deque without modifying the
 deque.
 end note
 
-note left of GameSession::beginQueuedAction
+note left of GameSession::beginQueuedEvent
 Called by a controller to declare
-the queued action to be in
+the queued event to be in
 progress.
 end note
 
-note left of GameSession::completeQueuedAction
+note left of GameSession::completeQueuedEvent
 Called by a controller to declare
-the queued action to be completed
+the queued event to be completed
 and no longer in progress. When
 all controllers that began this
-action have called this, the
-is popped from the action deque
+event have called this, the
+is popped from the event deque
 and observers are notified.
 end note
 
 +abstract class GameController {
     #{final} gameSession : GameSession
-    #actionInProgress : Optional<Action>
+    #eventInProgress : Optional<Event>
     #GameController(gameSession : GameSession)
     +update() : void
-    #{abstract} canHandleActionType(action : Action) : boolean
-    #{abstract} handleAction(action : Action) : void
-    -shouldHandleAction(action : Action) : boolean
-    -isActionInProgress() : boolean
-    #{final} finishHandlingAction() : void
+    #{abstract} canHandleEventType(event : Event) : boolean
+    #{abstract} handleEvent(event : Event) : void
+    -shouldHandleEvent(event : Event) : boolean
+    -isEventInProgress() : boolean
+    #{final} finishHandlingEvent() : void
 }
 
 note left of GameController::update
-Calls GameSession#peekQueuedAction()
+Calls GameSession#peekQueuedEvent()
 on the stored GameSession to
-get the latest action, and then
-calls shouldHandleAction() to
+get the latest event, and then
+calls shouldHandleEvent() to
 determine whether to perform any
 logic.
 end note
 
-note left of GameController::canHandleActionType
+note left of GameController::canHandleEventType
 Checks the concrete type of
-the given Action object in
+the given Event object in
 order to determine whether this
 controller should handle it.
 end note
 
-note left of GameController::handleAction
-Calls GameSession#beginQueuedAction()
+note left of GameController::handleEvent
+Calls GameSession#beginQueuedEvent()
 on the stored GameSession,
-saves the Action locally in
-actionInProgress, and proceeds.
+saves the Event locally in
+eventInProgress, and proceeds.
 end note
 
-note left of GameController::shouldHandleAction
+note left of GameController::shouldHandleEvent
 Checks that there is no local
-action in progress, then calls
-canHandleActionType() to
+event in progress, then calls
+canHandleEventType() to
 determine whether this
 controller should handle the
-given action.
+given event.
 end note
 
-note left of GameController::finishHandlingAction
-Calls GameSession#completeQueuedAction()
+note left of GameController::finishHandlingEvent
+Calls GameSession#completeQueuedEvent()
 on the stored GameSession,
 and resets the locally-saved
-actionInProgress to empty.
+eventInProgress to empty.
 If the controller has begun
-handling and action, this
+handling and event, this
 method MUST eventually be called.
 end note
 
@@ -141,8 +141,8 @@ package ui {
     -{final} placementHelper : PlacementHelper
     +PlacementController(gameSession : GameSession, view : PlacementView,
     placementHelper : PlacementHelper, locationMap : LocationMap)
-    #handleAction(action : Action) : void
-    #shouldHandleAction(action : Action) : boolean
+    #handleEvent(event : Event) : void
+    #shouldHandleEvent(event : Event) : boolean
 }
 
 +class PlacementView {
@@ -186,11 +186,11 @@ Observed --> Observer
 GameSession ---|> Observed
 GameSession ...|> GamePhaseHolder
 GameSession --> GamePhase
-GameSession --> Action
+GameSession --> Event
 
 GameController ..|> Observer
 GameController ---> GameSession
-GameController ..> Action
+GameController --> Event
 
 GamePhaseHolder ..> GamePhase
 
@@ -198,15 +198,15 @@ PlacementController --d-|> GameController
 PlacementController -r-> PlacementView
 PlacementController -l-> PlacementHelper
 PlacementController -d-> GameSession
-PlacementController .d.> Action
-PlacementController .d.> PlacementAction
+PlacementController -d-> Event
+PlacementController .d.> PlacementEvent
 PlacementController .d.> LocationMap
 PlacementController ..> GamePhase
 
 PlacementView ..|> View
 PlacementView --> LocationMap
 
-PlacementAction ..|> Action
+PlacementEvent --|> Event
 
 PlacementHelper --|> Observed
 PlacementHelper -l-> GamePhaseHolder
