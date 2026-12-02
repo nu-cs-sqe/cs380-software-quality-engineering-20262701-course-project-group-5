@@ -1,13 +1,8 @@
 package catan.game_table.domain.board;
 
-import catan.game_table.domain.LocationType;
 import catan.game_table.domain.resource.ResourceStack;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 import static java.util.stream.Collectors.toSet;
 

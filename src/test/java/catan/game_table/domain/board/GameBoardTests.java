@@ -1,7 +1,6 @@
 package catan.game_table.domain.board;
 
 import catan.game_table.domain.Color;
-import catan.game_table.domain.PieceType;
 import catan.game_table.domain.piece.*;
 import catan.mvc_util.Observer;
 import org.easymock.EasyMock;

@@ -1,13 +1,15 @@
 package catan.game_table.domain.piece;
 
-public abstract class Piece {
-  protected final PieceData pieceData;
+import catan.game_table.domain.Color;
 
-  public Piece(PieceData data) {
-    this.pieceData = data;
-  }
+import java.util.Locale;
+
+public abstract class Piece {
+  private final PieceData data = new PieceData(
+        Color.NONE,
+        PieceType.valueOf(getClass().getSimpleName().toUpperCase(Locale.ROOT)));
 
   public PieceData getPieceData() {
-    return this.pieceData;
+    return data;
   }
 }
