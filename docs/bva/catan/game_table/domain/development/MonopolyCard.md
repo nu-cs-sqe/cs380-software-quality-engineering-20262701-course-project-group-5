@@ -48,7 +48,7 @@ Returns `DevelopmentType.MONOPOLY`
 
 |              | Inputs                                                                                        | Expected output                                                                 | Implemented?       |
 |--------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|--------------------|
-| Test Case 1 | actor: none  | `Exception(playere cannot be none)` | :x: |
+| Test Case 1 | actor: none  | `Exception(player cannot be none)` | :x: |
 | Test Case 2 | actor: blue, type: brick, player inventories: all empty  | inventories remain empty, isFinished = true | :x: |
 | Test Case 3 | actor: blue, type: ore, player inventories: all have 1 ore  | inventories<Blue: 4 ore, everyone else: empty>, isFinished = true | :x: |
 | Test Case 3 | actor: blue, type: grain, player inventories: all have 1 wool  | inventories: all have one wool, isFinished = true | :x: |

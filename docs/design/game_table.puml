@@ -134,7 +134,7 @@ package development {
 
         +class RoadBuilderCard {
             +{static}{final} AMOUNT: int
-            +buildRoads(actor : Color, edge : List<Edge>): void
+            +buildRoads(actor : Color, edges : List<Edge>): void
         }
 
         +class YearOfPlentyCard {
