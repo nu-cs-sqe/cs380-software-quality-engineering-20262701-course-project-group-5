@@ -1,8 +1,9 @@
-# Class GameTableController
+# Class GameTableController implements Observer
 
 Classpath: catan.game_table.ui.controllers.GameTableController
 
 ### `public GameTableController(GameTableView gameTableView, GameSession gameSession, TradeController tradeController, RobberyController robberyController, DiscardController discardController)`
+The constructor take the corresponding Model and View, along with the other Controllers that GameSession can toggle between to create a GameTableController class that can oversee the board of Catan during general gameplay and pass responsibilities off to the other controllers when GameSession deems necessary.
 
 ### `public void open()`
 
@@ -15,12 +16,6 @@ Based on what
 
 ### `private void onRoll()`
 
-
-### `private void onSelectBuild(PieceType type)`
-
-### `private void onVertexSelected(Vertex vertex)`
-
-### `private void onEdgeSelected(Edge edge)`
 
 ### `private void onHexSelected(Hex hex)`
 
