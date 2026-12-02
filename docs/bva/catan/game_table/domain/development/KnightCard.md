@@ -12,6 +12,31 @@ Called by `DevelopmentHelper` to begin the effect, Triggers robber logic, defers
 
 ### `public getType()`: DevelopmentType
 
-Returns the card development type
+Returns `DevelopmentType.KNIGHT`
 
 ## Boundary Value Analysis
+
+### Test: `public beginEffect()`: void
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| nothing | mock call to `RobberHelper`, internal isFinished  |
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| internal isFinished | boolean|
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| no inputs | no inputs |
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                                        | Expected output                                                                 | Implemented?       |
+|--------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|--------------------|
+| Test Case 1| no inputs | mock call to `RobberyHelper`, isFinished = True | :x: |

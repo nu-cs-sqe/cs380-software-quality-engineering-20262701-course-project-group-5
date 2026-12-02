@@ -16,7 +16,7 @@ Uses `DevelopmentHelper` implementation (does nothing)
 
 ### `public getType()`: DevelopmentType
 
-Returns `DevelopmentType.YearOfPlenty`
+Returns `DevelopmentType.YEAR_OF_PLENTY`
 
 ### Boundary Value Analysis
 
