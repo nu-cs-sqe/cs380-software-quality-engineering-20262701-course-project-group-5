@@ -43,7 +43,8 @@ package domain {
 note left of GameSession::queueLaterAction
 Inserts a new action at the BACK
 of the session's action deque
-and notifies observers.
+and notifies observers if there
+are no pending completions.
 end note
 
 note left of GameSession::pushFollowupAction
@@ -51,7 +52,8 @@ Inserts a new action at the FRONT
 of the session's action deque (to
 be handled before any already-
 queued actions) and notifies
-observers.
+observers if there are no pending
+completions.
 end note
 
 note left of GameSession::peekQueuedAction
