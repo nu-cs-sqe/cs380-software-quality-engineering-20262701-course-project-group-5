@@ -30,6 +30,61 @@ public class GameBoard extends Observed {
         createNeighbors();
     }
 
+    public void produceResourcesForToken(int tokenValue) {
+        requireValidTokenValue(tokenValue);
+        for (Hex hex : hexes) {
+            if (hex.getTokenValue() == tokenValue) {
+                hex.produceResources();
+            }
+        }
+    }
+
+    public void addPieceAtLocation(Piece piece, Location location) {
+        location.addPiece(piece);
+        notifyObservers();
+    }
+
+    public void removePieceFromLocation(PieceData pieceData, Location location) {
+        if (!location.holdsPieceWithData(pieceData)) {
+            return;
+        }
+        location.removePieceWithData(pieceData);
+        notifyObservers();
+    }
+
+    public Set<Harbor> getHarborsFor(Color player) {
+        // TODO: harbor eligibility
+        return Set.of();
+    }
+
+    public Set<Vertex> getLandVertices() {
+        return vertices;
+    }
+
+    public Set<Edge> getLandEdges() {
+        return edges;
+    }
+
+    public Set<Hex> getLandHexes() {
+        return hexes;
+    }
+
+    public Set<Vertex> getAdjacentVertices(Vertex vertex) {
+        return adjacentVertices.get(vertex);
+    }
+
+    public Set<Vertex> getEndpointVertices(Edge edge) {
+        return endpointVertices.get(edge);
+    }
+
+    public Set<Edge> getIncidentEdges(Vertex vertex) {
+        return incidentEdges.get(vertex);
+    }
+
+    public Set<Edge> getAdjacentEdges(Edge edge) {
+        return adjacentEdges.get(edge);
+    }
+
     private void createNeighbors() {
         for (Vertex vertex : vertices) {
             adjacentVertices.put(vertex, new HashSet<>());
@@ -67,67 +122,12 @@ public class GameBoard extends Observed {
         adjacentVertices.get(second).add(first);
     }
 
-    public Set<Harbor> getHarborsFor(Color player) {
-        // TODO: harbor eligibility
-        return Set.of();
-    }
-
-    public void produceResourcesForToken(int tokenValue) {
-        requireValidTokenValue(tokenValue);
-        for (Hex hex : hexes) {
-            if (hex.getTokenValue() == tokenValue) {
-                hex.produceResources();
-            }
-        }
-    }
-
     private static void requireValidTokenValue(int tokenValue) {
         if (tokenValue < MIN_TOKEN_VALUE || tokenValue > MAX_TOKEN_VALUE) {
             throw new IllegalArgumentException(String.format(
                     "Token value %d is outside the valid range [%d, %d]",
                     tokenValue, MIN_TOKEN_VALUE, MAX_TOKEN_VALUE));
         }
-    }
-
-    public void addPieceAtLocation(Piece piece, Location location) {
-        location.addPiece(piece);
-        notifyObservers();
-    }
-
-    public void removePieceFromLocation(PieceData pieceData, Location location) {
-        if (!location.holdsPieceWithData(pieceData)) {
-            return;
-        }
-        location.removePieceWithData(pieceData);
-        notifyObservers();
-    }
-
-    public Set<Vertex> getLandVertices() {
-        return vertices;
-    }
-
-    public Set<Edge> getLandEdges() {
-        return edges;
-    }
-
-    public Set<Hex> getLandHexes() {
-        return hexes;
-    }
-
-    public Set<Vertex> getAdjacentVertices(Vertex vertex) {
-        return adjacentVertices.get(vertex);
-    }
-
-    public Set<Vertex> getEndpointVertices(Edge edge) {
-        return endpointVertices.get(edge);
-    }
-
-    public Set<Edge> getIncidentEdges(Vertex vertex) {
-        return incidentEdges.get(vertex);
-    }
-
-    public Set<Edge> getAdjacentEdges(Edge edge) {
-        return adjacentEdges.get(edge);
     }
 
 }
