@@ -40,7 +40,7 @@
     - TradeController FINISHES ConsiderTradeEvent
     - TradeController STARTS ConductTradeEvent
     - TradeController FINISHES ConductTradeEvent
-      CASE 3
+  - CASE 3
     - TradeController INSERTS ConsiderTradeEvent
     - TradeController FINISHES ProposeTradeEvent
     - TradeController STARTS ConsiderTradeEvent
@@ -54,19 +54,16 @@
 ### FreePlayEvent
 
 Needs:
-
 - color of active player
 
 ### DiceRollEvent
 
 Needs:
-
 - color of rolling player
 
 ### ProductionEvent
 
 Needs:
-
 - number of token to produce resources
 
 ### DiscardEvent
@@ -76,13 +73,11 @@ Needs: N/A
 ### RobberyEvent
 
 Needs:
-
 - color of player doing the stealing
 
 ### PurchaseEvent
 
 Needs:
-
 - item being purchased
 - resources being spent
 - color of purchasing player
@@ -90,6 +85,26 @@ Needs:
 ### PlacementEvent
 
 Needs:
-
 - piece to place
 - color of placing player
+
+### ProposeTradeEvent
+
+Needs:
+
+- color of proposing player
+
+### ConsiderTradeEvent
+
+Needs:
+
+- color of proposing player
+- offered and requested resources
+
+### ConductTradeEvent
+
+Needs:
+
+- color of proposing player
+- color of accepting player
+- offered and requested resources
