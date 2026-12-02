@@ -5,7 +5,7 @@ Classpath: catan.game_table.domain.development.KnightCard
 
 Helper class to help deal with development card logic, inherits `Development`
 
-### `publicmoveRobber()`: void
+### `public moveRobber()`: void
 
 Triggers robber logic, defers to `RobberyHelper`
 

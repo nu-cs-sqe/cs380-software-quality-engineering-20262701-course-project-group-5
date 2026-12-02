@@ -23,11 +23,12 @@ Reports whether there is an active card in play, and if so, what type
 
 ### `chooseMonopoly(actor : Color, type : Class<? extends ResourceStack>)` : void
 
-Chooses options required for playing a monopoly card, defers logic to `MonopolyCard`
+Chooses options required for playing a monopoly card, defers logic to `MonopolyCard`. For Monopoly it involves picking a ResourceStack subclass like `GrainResourceStack` or `OreResourceStack`
 
 ### `chooseYearOfPlenty(actor : Color, cards : List<ResourceStack>)` : void
 
 Chooses options required for playing a year of plenty card, defers logic to `YearOfPlentyCard`
+For Year of Plenty it eans specifying sum total of 2 resources from the bank to get
 
 ### `getRoadsRemaining(actor: Color)` : int
 
