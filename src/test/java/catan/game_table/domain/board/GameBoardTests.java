@@ -484,8 +484,8 @@ class GameBoardTests {
                 orderedSetOf(edgeBetween(A, B), edgeBetween(B, C), edgeBetween(C, D),
                         edgeBetween(D, E), edgeBetween(E, F), edgeBetween(F, A)));
 
-        assertEquals(Set.of(b, f), board.getNeighbors(a));
-        assertEquals(Set.of(e, a), board.getNeighbors(f));
+        assertEquals(Set.of(b, f), board.getAdjacentVertices(a));
+        assertEquals(Set.of(e, a), board.getAdjacentVertices(f));
     }
 
     private static Vertex vertexAt(Point point) {
@@ -524,8 +524,8 @@ class GameBoardTests {
                         edgeBetween(D, G), edgeBetween(G, H), edgeBetween(H, I),
                         edgeBetween(I, J), edgeBetween(J, C)));
 
-        assertEquals(Set.of(b, d, j), board.getNeighbors(c));
-        assertEquals(Set.of(c, e, g), board.getNeighbors(d));
+        assertEquals(Set.of(b, d, j), board.getAdjacentVertices(c));
+        assertEquals(Set.of(c, e, g), board.getAdjacentVertices(d));
     }
 
     private static final int[][] CORNER_OFFSETS = {
@@ -557,7 +557,7 @@ class GameBoardTests {
     private static long cornersWithNeighborCount(
             GameBoard board, java.util.Collection<Vertex> vertices, int count) {
         return vertices.stream()
-                .filter(vertex -> board.getNeighbors(vertex).size() == count)
+                .filter(vertex -> board.getAdjacentVertices(vertex).size() == count)
                 .count();
     }
 

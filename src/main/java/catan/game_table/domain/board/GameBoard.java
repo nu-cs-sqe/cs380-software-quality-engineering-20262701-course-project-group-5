@@ -67,10 +67,6 @@ public class GameBoard extends Observed {
         adjacentVertices.get(second).add(first);
     }
 
-    public Set<Vertex> getNeighbors(Vertex vertex) {
-        return getAdjacentVertices(vertex);
-    }
-
     public Set<Harbor> getHarborsFor(Color player) {
         // TODO: harbor eligibility
         return Set.of();
