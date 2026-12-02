@@ -148,7 +148,7 @@ package match_model {
              ' player trade stuff
              +canOfferBeFulfilled(tradeOfferId : int): boolean ' trade offer already has proposer and receiver
              +proposePlayerTrade(player: Color, otherPlayer: Color, give: List<ResourceStack>, receive: List<ResourceStack>) : int 'throws InvalidTradeException
-             +counterPlayerTrade(player: Color, originalTradeOfferId : int, give: List<ResourceStack>, receive: List<ResourceStack>) : void 'throws InvalidTradeException
+             +counterPlayerTrade(player: Color, originalTradeOfferId : int, give: List<ResourceStack>, receive: List<ResourceStack>) : int 'throws InvalidTradeException
              +acceptPlayerTrade(player: Color, tradeOfferId : int) : void throws InvalidTradeException
              +refusePlayerTrade(player: Color, tradeOfferId : int) : void throws InvalidTradeException
              +finalizePlayerTrade(player: Color, tradeOfferId : int) : void throws InvalidTradeException

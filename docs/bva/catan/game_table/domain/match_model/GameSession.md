@@ -777,7 +777,7 @@ none
 | Test Case 8  | item: robber, rest of stuff doesnt matter                                 | `InvalidPlacementException`                                      |  :x: |
 
 
-### Method under test: `+canPlaceForFree(player : Color, type : PieceType) : boolean`
+### Method under test: `canPlaceForFree(player : Color, type : PieceType) : boolean`
 
 **Step 1: Inputs / outputs**
 | Inputs | Outputs |
@@ -818,3 +818,217 @@ none
 | Test Case 8 | player: blue, phase: regular, piece: road, pending effect: road builder | true | :x: |
 | Test Case 9 | player: blue, phase: regular, piece: road, pending effect: none | true | :x: |
 | Test Case 10 | player: blue, phase: regular, piece: road, pending effect: ,pmp[p;u] | true | :x: |
+
+
+### Method under test `canOfferBeFulfilled(tradeOfferId : int): boolean`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| offerID, player inventories, offer state, PlayerTradeHelper log | yes/no| 
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| offerID | int |
+| player inventories | player inventories |
+| player trade helper log | Map<int, TradeOffer> |
+| output | boolean |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| offerID | doesnt really matter, 0 |
+| player inventories | both have the stuff, 1 has the stuff (both directions). In this case Stuff: <give 1 ore, receive 1 brick> |
+| player trade helper log | condtains offer id, does not contain offer id |
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | tradeOfferId: 0, PlayerTradeHelper does not have it in its log | `Exception(offer does not exist)` | :x: |
+| Test Case 2 | tradeOfferID: 0, exists in playertradehelper log, proposer inv: empty | false | :x: |
+| Test Case 2 | tradeOfferID: 0, exists in playertradehelper log, receiver inv: empty | false | :x: |
+| Test Case 2 | tradeOfferID: 0, exists in playertradehelper log, proposer inv: empty | false | :x: |
+| Test Case 2 | tradeOfferID: 0, exists in playertradehelper log, proposer: 1 ore, reciver 1 brick | true | :x: |
+
+### Method under test `proposePlayerTrade(player: Color, otherPlayer: Color, give: List<ResourceStack>, receive: List<ResourceStack>) : int`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, other player, give, receive | trade offer id | 
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| other player | color enum |
+| give | collection of resource stack |
+| receive | collecdtion of resource stack |
+| offer id | int |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | none, blue |
+| other player | none, red, blue |
+| give | empty list, 1 lumber |
+| receive | empty list, 1 ore |
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | player: None | `InvalidTradeException(invalid player from)` | :x: |
+| Test Case 2 | otherPlayer: None | `InvalidTradeException(invalid player to)` | :x: |
+| Test Case 3 | player: blue, otherPlayer: blue | `InvalidTradeException(cannot go to same player)` | :x: |
+| Test Case 4 | player: blue, otherPlayer: red, give: empty, receive: 1 ore | mock call to `PlayerTradeHelper.proposePlayerTrade(trade offer)`, return hash | :x: |
+| Test Case 4 | player: blue, otherPlayer: red, give: 1 lubmer, receive: empty | mock call to `PlayerTradeHelper.proposePlayerTrade(trade offer)`, return hash | :x: |
+
+
+### Method under test `counterPlayerTrade(player: Color, originalTradeOfferId : int, give: List<ResourceStack>, receive: List<ResourceStack>) : int`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, original trade offer, give, receive | trade offer id | 
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| other player | color enum |
+| original offer id | int |
+| give | collection of resource stack |
+| receive | collecdtion of resource stack |
+| offer id | int |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | none, blue |
+| give | empty list, 1 lumber |
+| receive | empty list, 1 ore |
+| original offer id | -1 (doesnt exist in PlayerTradeHelper), 1 (Exists) |
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | player: None | `InvalidTradeException(invalid player from)` | :x: |
+| Test Case 2 | trade offer -1 is not in PlayerTradeHelper logo | `Exception(cant counter non existing trade offer)` | :x: |
+| Test Case 3 | trade offer 1 is in PlayerTradeHelper logo, give: 1 lumber, receive: empty | return trade offer hash | :x: |
+| Test Case 4 | trade offer 1 is in PlayerTradeHelper logo, give: empty, receive: 1 ore | return trade offer hash | :x: |
+
+### Method under test `acceptPlayerTrade(player: Color, tradeOfferId : int)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, trade offer id | call to `PlayerTradeHelper.acceptPlayerTrade` | 
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| trade offer id | int |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | none, blue |
+| trade offer id | -1 (doesnt exist in PlayerTradeHelper), 1 (Exists) |
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | player: None | `InvalidTradeException(invalid player from)` | :x: |
+| Test Case 2 | trade offer -1 is not in PlayerTradeHelper logo | `Exception(cant counter non existing trade offer)` | :x: |
+| Test Case 3 | trade offer 1 is in PlayerTradeHelper logo | mock call to `PlayerTradeHelper.acceptPlayerTrade` | :x: |
+
+### Method under test `refusePlayerTrade(player: Color, tradeOfferId : int)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, trade offer id | call to `PlayerTradeHelper.refusePlayerTrade` | 
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| trade offer id | int |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | none, blue |
+| trade offer id | -1 (doesnt exist in PlayerTradeHelper), 1 (Exists) |
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | player: None | `InvalidTradeException(invalid player from)` | :x: |
+| Test Case 2 | trade offer -1 is not in PlayerTradeHelper logo | `Exception(cant counter non existing trade offer)` | :x: |
+| Test Case 3 | trade offer 1 is in PlayerTradeHelper logo | mock call to `PlayerTradeHelper.refusePlayerTrade` | :x: |
+
+
+### Method under test `finalizePlayerTrade(player: Color, tradeOfferId : int)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, trade offer id | call to `PlayerTradeHelper.finalizePlayerTrade` | 
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| trade offer id | int |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | none, blue |
+| trade offer id | -1 (doesnt exist in PlayerTradeHelper), 1 (Exists) |
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | player: None | `InvalidTradeException(invalid player from)` | :x: |
+| Test Case 2 | trade offer -1 is not in PlayerTradeHelper logo | `Exception(cant counter non existing trade offer)` | :x: |
+| Test Case 3 | trade offer 1 is in PlayerTradeHelper logo | mock call to `PlayerTradeHelper.finalizePlayerTrade` | :x: |
