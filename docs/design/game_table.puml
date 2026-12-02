@@ -138,7 +138,7 @@ package development {
         }
 
         +class YearOfPlentyCard {
-            +getResources(cards : List<ResourceStack>, bank: Bank, inventory: PlayerInventory): void
+            +getResources(actor : Color, cards : List<ResourceStack>, bank: Bank): void
         }
 
         +class VictoryPointCard {
