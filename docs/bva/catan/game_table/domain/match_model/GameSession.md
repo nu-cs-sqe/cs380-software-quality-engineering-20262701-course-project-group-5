@@ -1032,3 +1032,116 @@ none
 | Test Case 1 | player: None | `InvalidTradeException(invalid player from)` | :x: |
 | Test Case 2 | trade offer -1 is not in PlayerTradeHelper logo | `Exception(cant counter non existing trade offer)` | :x: |
 | Test Case 3 | trade offer 1 is in PlayerTradeHelper logo | mock call to `PlayerTradeHelper.finalizePlayerTrade` | :x: |
+
+
+### Method under test `canTradeWithBank(player: Color, give : ResourceStack, receive ResourceStack): boolean`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, give, receive, board state | call to `BankTradeHelper.canTradeWithBank` | 
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| give | resource stack |
+| recieve | resource stack |
+| board state | game board |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | none, blue |
+| give | 1 lumber, 2 lumber, 3 lumber, 4 lumber |
+| receive | 1 ore, 2 ore |
+| game board state | player has harbor, player does not have harbor |
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | player: None | `InvalidTradeException(invalid player from)` | :x: |
+| Test Case 2 | player: blue, give: 1 lumber, receive: 1 ore, no harbor | false | :x: |
+| Test Case 3 | player: blue, give: 3 lumber, receive: 1 ore, no harbor | false | :x: |
+| Test Case 4 | player: blue, give: 2 lumber, receive: 1 ore, no harbor | false | :x: |
+| Test Case 5 | player: blue, give: 4 lumber, receive: 1 ore, no harbor | true | :x: |
+| Test Case 6 | player: blue, give: 3 lumber, receive: 1 ore, 3-1 harbor | true | :x: 
+| Test Case 7 | player: blue, give: 2 lumber, receive: 1 ore, 2-1 harbor | true | :x: |
+
+
+### Method under test `tradeWithBank(player: Color, give : ResourceStack, receive ResourceStack): boolean`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, give, receive, board state | call to `BankTradeHelper.tradeWithBank` | 
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| give | resource stack |
+| recieve | resource stack |
+| board state | game board |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | none, blue |
+| give | 1 lumber, 2 lumber, 3 lumber, 4 lumber |
+| receive | 1 ore, 2 ore |
+| game board state | player has harbor, player does not have harbor |
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | player: None | `InvalidTradeException(invalid player from)` | :x: |
+| Test Case 2 | player: blue, give: 1 lumber, receive: 1 ore, no harbor  | `Exception(trade ratio witout harbor should be give 4, receive 1)` | :x: |
+| Test Case 3 | player: blue, give: 3 lumber, receive: 1 ore, no harbor  | `Exception(trade ratio witout harbor should be give 4, receive 1)` | :x: |
+| Test Case 4 | player: blue, give: 2 lumber, receive: 1 ore, no harbor  | `Exception(trade ratio witout harbor should be give 4, receive 1)` | :x: |
+| Test Case 5 | player: blue, give: 4 lumber, receive: 1 ore, no harbor  | mock call to `Bank.tradeWithBank` | :x: |
+| Test Case 6 | player: blue, give: 3 lumber, receive: 1 ore, 3-1 harbor | mock call to `Bank.tradeWithBank` | :x: 
+| Test Case 7 | player: blue, give: 2 lumber, receive: 1 ore, 2-1 harbor | mock call to `Bank.tradeWithBank` | :x: |
+
+
+### Method under test `getOpenTradeOffers(viewer : Color) : Map<Integer, TradeOffer>`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| viewer | call to `PlayerTradeHelper.getOpenTradeOffers`, map of int -> offer | 
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| viewer | color enum |
+| output | map of int -> offer |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | none, blue |
+
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | viewer: blue | mock call to `PlayerTradeHelper.getOpenTradeOffers`, returns a map of int to trade offers filtered with viewer as receiver / proposer | :x: |
+| Test Case 1 | viewer: none | `Exception(viewer cant be none)` | :x: |
