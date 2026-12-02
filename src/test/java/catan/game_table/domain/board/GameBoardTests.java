@@ -32,8 +32,10 @@ class GameBoardTests {
                         edgeBetween(D, G), edgeBetween(G, H), edgeBetween(H, I),
                         edgeBetween(I, J), edgeBetween(J, C)));
 
-        assertEquals(Set.of(b, f), board.getAdjacentVertices(a));
+        Set<Vertex> neighborsOfA = board.getAdjacentVertices(a);
+        assertEquals(Set.of(b, f), neighborsOfA);
         assertEquals(Set.of(b, d, j), board.getAdjacentVertices(c));
+        assertThrows(UnsupportedOperationException.class, neighborsOfA::clear);
     }
 
     @Test
