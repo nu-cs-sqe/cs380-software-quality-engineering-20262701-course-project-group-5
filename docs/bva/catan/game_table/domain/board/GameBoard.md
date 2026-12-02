@@ -38,6 +38,44 @@ All getters return unmodifiable, precomputed sets.
 
 `GameBoard` is only called with valid arguments. Null cases and invalid-placement cases are not tested here (see `PlacementHelper`).
 
+### Test: `public GameBoard(Set<Hex> hexes, Set<Vertex> vertices, Set<Edge> edges)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| `vertices` and `edges` describing the board. | A board whose four getters return the connected vertices and edges immediately after construction. |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| `vertices` and `edges` | Pair of collections |
+| connections returned by each getter (output) | Set of board vertices or edges |
+| number of connections (output) | Count |
+
+**Operations:**
+Matching edge endpoints to board vertices and finding edges that share an endpoint.
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| `vertices` and `edges` | Both empty, or two six-sided rings sharing one edge (10 vertices, 11 edges) |
+| adjacent vertices or incident edges of a vertex | 2, 3 (whether the vertex is shared or not) |
+| endpoint vertices of an edge | Exactly 2 |
+| other edges adjacent to an edge | 2, 3, 4 |
+
+**Step 4: Each choice**
+
+Cases 2–5 use the rings `A-B-C-D-E-F-A` and `C-D-G-H-I-J-C`, which share edge `CD`. Each letter labels a board vertex at a distinct point. Two letters represent the edge between them. 
+The first test case is already marked completed because CreateNeighbors_WithNoVerticesOrEdges_DoesNotThrow() constructs a `GameBoard` with empty hex, vertices, and edges.
+
+|             | Inputs                                                                                                    | Expected output                                                  | Implemented?       |
+|-------------|-----------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | Construct with empty sets                                                                                 | Construction succeeds                                            | :white_check_mark: |
+| Test Case 2 | Construct the two rings. Call `getAdjacentVertices(A)` and `getAdjacentVertices(C)`.                      | `{B, F}` and `{B, D, J}`, respectively                           | :x:                |
+| Test Case 3 | Construct the two rings. Call `getEndpointVertices(AB)` and `getEndpointVertices(CD)`.                    | `{A, B}` and `{C, D}`, respectively                              | :x:                |
+| Test Case 4 | Construct the two rings. Call `getIncidentEdges(A)` and `getIncidentEdges(C)`.                            | `{AB, FA}` and `{BC, CD, CJ}`, respectively                      | :x:                |
+| Test Case 5 | Construct the two rings. Call `getAdjacentEdges(AB)`, `getAdjacentEdges(BC)`, and `getAdjacentEdges(CD)`. | `{FA, BC}`, `{AB, CD, CJ}`, and `{BC, CJ, DE, DG}`, respectively | :x:                |
+
 ### Test: `public void produceResourcesForToken(int tokenValue)`
 
 **Step 1: Inputs / outputs**
