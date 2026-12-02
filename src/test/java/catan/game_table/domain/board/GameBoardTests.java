@@ -36,6 +36,23 @@ class GameBoardTests {
         assertEquals(Set.of(b, d, j), board.getAdjacentVertices(c));
     }
 
+    @Test
+    void Constructor_OnTwoRings_GetEndpointVerticesReturnsEndpointsOfBothEdges() {
+        Vertex a = vertexAt(A);
+        Vertex b = vertexAt(B);
+        Vertex c = vertexAt(C);
+        Vertex d = vertexAt(D);
+        Edge ab = edgeBetween(A, B);
+        Edge cd = edgeBetween(C, D);
+        GameBoard board = boardWithVerticesAndEdges(
+                Set.of(a, b, c, d, vertexAt(E), vertexAt(F), vertexAt(G), vertexAt(H), vertexAt(I), vertexAt(J)),
+                Set.of(ab, edgeBetween(B, C), cd, edgeBetween(D, E), edgeBetween(E, F), edgeBetween(F, A),
+                        edgeBetween(D, G), edgeBetween(G, H), edgeBetween(H, I), edgeBetween(I, J), edgeBetween(J, C)));
+
+        assertEquals(Set.of(a, b), board.getEndpointVertices(ab));
+        assertEquals(Set.of(c, d), board.getEndpointVertices(cd));
+    }
+
     // produceResourcesForToken tests
 
     @Test
