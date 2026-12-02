@@ -2,6 +2,15 @@
 
 package domain {
 
++interface GamePhaseHolder {
+    +getGamePhase() : GamePhase
+}
+
++enum GamePhase {
+    SETUP,
+    REGULAR
+}
+
 +interface Action {
 }
 
@@ -20,6 +29,9 @@ package domain {
 +class GameSession {
     -{final} actionDeque : Deque<Action>
     -pendingCompletions : int
+    -gamePhase : GamePhase
+    +getGamePhase() : GamePhase
+    +setGamePhase(gamePhase : GamePhase) : void
     +queueLaterAction(action : Action) : void
     +pushFollowupAction(action : Action) : void
     +peekQueuedAction() : Action
@@ -156,11 +168,15 @@ package mvc_util {
 Observed --> Observer
 
 GameSession ---|> Observed
+GameSession ...|> GamePhaseHolder
+GameSession --> GamePhase
 GameSession --> Action
 
 GameController ..|> Observer
 GameController ---> GameSession
 GameController ..> Action
+
+GamePhaseHolder ..> GamePhase
 
 PlacementController --d-|> GameController
 PlacementController -r-> PlacementView
@@ -169,11 +185,14 @@ PlacementController -d-> GameSession
 PlacementController .d.> Action
 PlacementController .d.> PlacementAction
 PlacementController -d-> LocationMap
+PlacementController ..> GamePhase
 
 PlacementView ..|> View
 
 PlacementAction ..|> Action
 
 PlacementHelper --|> Observed
+PlacementHelper -l-> GamePhaseHolder
+PlacementHelper ..> GamePhase
 
 @enduml
