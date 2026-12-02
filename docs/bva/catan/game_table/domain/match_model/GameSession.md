@@ -134,7 +134,7 @@ Checks whether a player can afford to buy a given piece
 
 Make the player buy and build the specified piece at the specified location, fails if can't afford, or illegal placement
 
-# `canPlaceForFree(player : Color, type : PieceType, location : Location)` : boolean
+# `canPlaceForFree(player : Color, type : PieceType)` : boolean
 
 Checks whether the game is in the setup phase and players can still place buildings and roads for free
 
@@ -629,3 +629,192 @@ is a getter
 |--------------|----------------------------------------|----------------------------|--------------|
 | Test Case 1 | player: none  | `Exception(none player cant end turn)` | :x: |
 | Test Case 2 | player: blue | mock calls to `DevelopmentHelper.getLegalFreeRoads`| :x: |
+
+
+### Method under test: `getValidBuildingPlacements(player: Color, piece : PieceType) : List<Location>`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, piece | call to `PlacementHelper.getValidBuildingPlacements` |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| piece | road / city / settlement / harbor / robber |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue, none |
+| piece | road / city / settlement / harbor / robber |
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: none  | `Exception(none player cant end turn)` | :x: |
+| Test Case 2 | player: blue, piece: Robber | empty list | :x: |
+| Test Case 3 | player: blue, piece: harbor | empty list | :x: |
+| Test Case 4 | player: blue, piece: road | mock call to `PlacementHelper.getValidBuildingPlacements`, resulting list doesnt really matter | :x: |
+| Test Case 5 | player: blue, piece: settlement | mock call to `PlacementHelper.getValidBuildingPlacements`, resulting list doesnt really matter | :x: |
+| Test Case 6 | player: blue, piece: city | mock call to `PlacementHelper.getValidBuildingPlacements`, resulting list doesnt really matter | :x: |
+
+
+### Method under test: `canAffordPiece(player: Color, type: PieceType) : boolean`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, piece, player inventory | yes/no |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| piece | road / city / settlement / harbor / robber |
+| player inventory | has enough stuff, not enough stuff |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue, none |
+| piece | road / city / settlement / harbor / robber |
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: none  | `Exception(none player cant end turn)` | :x: |
+| Test Case 2 | player: blue, piece: robber  | `Exception(cant buy robber)` | :x: |
+| Test Case 3 | player: blue, piece: harbor  | `Exception(cant buy harbor)` | :x: |
+| Test Case 4 | player: blue, piece: road, inventory: has enough stuff  | true | :x: |
+| Test Case 5 | player: blue, piece: settlement, inventory: does  not have enough stuff  | false | :x: |
+| Test Case 6 | player: blue, piece: city, inventory: has enough stuff  | true | :x: |
+
+### Method under test: `build(player: Color, piece: Piece, location: Location)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, piece, location, player inventory | state of board, or `InvalidPlacementException`, or `NotEnoughResourcesException`, whether `PurchaseHelper#build()` has been called |
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| player inventory | player inventory |
+| piece | buyable piece (road / settlement / city are valid, harbor / robber are not valid) |
+| location | Hex, Edge, or vertex, roads go on edges, settlements/cities on points |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| piece | road, city, settlement, harbor, robber |
+| location | hex, edge, vertex (actual internal values don't really matter here) |
+| player inventory | player has or doesn't have enough resources |
+| player | blue, none |
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1  | item: City, location: vertex, player inventory: has enough resources       | add piece to inventory, `PurchaseHelper#build()` has been called | :x: |
+| Test Case 2  | item: Settlement, location: Hex, player inventory: has enough resources          | `InvalidPlacementException`                                      | :x: |
+| Test Case 3  | item: Settlement, location: Edge, player inventory: has enough resources         | `InvalidPlacementException`                                      | :x: |
+| Test Case 4  | item: road, location: Edge, player inventory:has enough resources          | add piece to inventory, `PurchaseHelper#build()` has been called | :x:                |
+| Test Case 5  | item: road, location: vertex, player inventory: has enough resources       | `InvalidPlacementException`                                      | :x:                |
+| Test Case 6  | item: road, location: hex, player inventory: has enough resources          | `InvalidPlacementException`                                      | :x:                |
+| Test Case 7  | item: harbor, rest of stuff doesnt matter                                 | `InvalidPlacementException`                                      | :x:                |
+| Test Case 8  | item: robber, rest of stuff doesnt matter                                 | `InvalidPlacementException`                                      |  :x: |
+| Test Case 9 | item: settlement, location: Vertex, player inventory: not enough resources   | rethrows `NotEnoughInventoryException`                           | :x:                |
+
+
+### Method under test: `place(player: Color, piece: Piece, location: Location)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, piece, location | state of board, or `InvalidPlacementException`, or `NotEnoughResourcesException`, whether `PlacementHelper#place()` has been called |
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| player inventory | player inventory |
+| piece | buyable piece (road / settlement / city are valid, harbor / robber are not valid) |
+| location | Hex, Edge, or vertex, roads go on edges, settlements/cities on points |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| piece | road, city, settlement, harbor, robber |
+| location | hex, edge, vertex (actual internal values don't really matter here) |
+| player | blue, none |
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1  | item: City, location: vertex     | add piece to inventory, `PurchaseHelper#build()` has been called | :x: |
+| Test Case 2  | item: Settlement, location: | `InvalidPlacementException`                                      | :x: |
+| Test Case 3  | item: Settlement, location: Edge    | `InvalidPlacementException`                                      | :x: |
+| Test Case 4  | item: road, location: Edge     | add piece to inventory, `PurchaseHelper#build()` has been called | :x:                |
+| Test Case 5  | item: road, location: vertex    | `InvalidPlacementException`                                      | :x:                |
+| Test Case 6  | item: road, location: hex   | `InvalidPlacementException`                                      | :x:                |
+| Test Case 7  | item: harbor, rest of stuff doesnt matter                                 | `InvalidPlacementException`                                      | :x:                |
+| Test Case 8  | item: robber, rest of stuff doesnt matter                                 | `InvalidPlacementException`                                      |  :x: |
+
+
+### Method under test: `+canPlaceForFree(player : Color, type : PieceType) : boolean`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, piece, game phase, pending effect | yes/no |
+
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| piece type | enum: harbor / settlement / city / robber/ building|
+| game phase | enum: set up, regular, game over |
+| pending effect | option(development or empty) |
+
+**Operations:**
+none
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| piece | road, city, settlement, harbor, robber |
+| game phase | setup, regular, game over |
+| player | blue, none |
+| pending effect | road builder, empty, other(lets choose monopoly) |
+
+**Step 4: Each choice**
+
+|              | Inputs                                                                    | Expected output                                                  | Implemented?       |
+|--------------|---------------------------------------------------------------------------|------------------------------------------------------------------|--------------------|
+| Test Case 1 | player: none | `Exception(player cant be none)` | :x: |
+| Test Case 2 | player: blue, phase: set up, piece: city | false | :x: |
+| Test Case 3 | player: blue, phase: set up, piece: settlement | true | :x: |
+| Test Case 4 | player: blue, phase: set up, piece: road | true | :x: |
+| Test Case 5 | player: blue, phase: regular, piece: city | false | :x: |
+| Test Case 6 | player: blue, phase: regular, piece: settlement | false | :x: |
+| Test Case 7 | player: blue, phase: regular, piece: settlement | false | :x: |
+| Test Case 8 | player: blue, phase: regular, piece: road, pending effect: road builder | true | :x: |
+| Test Case 9 | player: blue, phase: regular, piece: road, pending effect: none | true | :x: |
+| Test Case 10 | player: blue, phase: regular, piece: road, pending effect: ,pmp[p;u] | true | :x: |

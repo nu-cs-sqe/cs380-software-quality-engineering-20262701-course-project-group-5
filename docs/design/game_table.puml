@@ -139,10 +139,10 @@ package match_model {
 
              ' building
              +getValidBuildingPlacements(player: Color, piece : PieceType) : List<Location>
-             +canAffordPiece(player: Color, type: PieceType
+             +canAffordPiece(player: Color, type: PieceType) : boolean
              ' build checks for buying during regular phase, place only works during set up
              +build(player : Color, type : PieceType, location : Location) : void
-             +canPlaceForFree(player : Color, type : PieceType, location : Location) : boolean
+             +canPlaceForFree(player : Color, type : PieceType) : boolean
              +place(player : Color, type : PieceType, location : Location) : void
 
              ' player trade stuff
