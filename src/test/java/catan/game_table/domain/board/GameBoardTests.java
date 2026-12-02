@@ -201,86 +201,87 @@ class GameBoardTests {
 
     @Test
     void Constructor_OnTwoRings_GetAdjacentVerticesReturnsNeighborsOfTwoVertices() {
-        Vertex a = vertexAt(pointA);
-        Vertex b = vertexAt(pointB);
-        Vertex c = vertexAt(pointC);
-        Vertex d = vertexAt(pointD);
-        Vertex f = vertexAt(pointF);
-        Vertex j = vertexAt(pointJ);
+        Vertex vertexA = vertexAt(pointA);
+        Vertex vertexB = vertexAt(pointB);
+        Vertex vertexC = vertexAt(pointC);
+        Vertex vertexD = vertexAt(pointD);
+        Vertex vertexF = vertexAt(pointF);
+        Vertex vertexJ = vertexAt(pointJ);
         GameBoard board = boardWithVerticesAndEdges(
-                Set.of(a, b, c, d, vertexAt(pointE), f, vertexAt(pointG), vertexAt(pointH), vertexAt(pointI), j),
+                Set.of(vertexA, vertexB, vertexC, vertexD, vertexAt(pointE), vertexF,
+                        vertexAt(pointG), vertexAt(pointH), vertexAt(pointI), vertexJ),
                 Set.of(edgeBetween(pointA, pointB), edgeBetween(pointB, pointC), edgeBetween(pointC, pointD),
                         edgeBetween(pointD, pointE), edgeBetween(pointE, pointF), edgeBetween(pointF, pointA),
                         edgeBetween(pointD, pointG), edgeBetween(pointG, pointH), edgeBetween(pointH, pointI),
                         edgeBetween(pointI, pointJ), edgeBetween(pointJ, pointC)));
 
-        Set<Vertex> neighborsOfA = board.getAdjacentVertices(a);
-        assertEquals(Set.of(b, f), neighborsOfA);
-        assertEquals(Set.of(b, d, j), board.getAdjacentVertices(c));
+        Set<Vertex> neighborsOfA = board.getAdjacentVertices(vertexA);
+        assertEquals(Set.of(vertexB, vertexF), neighborsOfA);
+        assertEquals(Set.of(vertexB, vertexD, vertexJ), board.getAdjacentVertices(vertexC));
         assertThrows(UnsupportedOperationException.class, neighborsOfA::clear);
     }
 
     @Test
     void Constructor_OnTwoRings_GetEndpointVerticesReturnsEndpointsOfBothEdges() {
-        Vertex a = vertexAt(pointA);
-        Vertex b = vertexAt(pointB);
-        Vertex c = vertexAt(pointC);
-        Vertex d = vertexAt(pointD);
-        Edge ab = edgeBetween(pointA, pointB);
-        Edge cd = edgeBetween(pointC, pointD);
+        Vertex vertexA = vertexAt(pointA);
+        Vertex vertexB = vertexAt(pointB);
+        Vertex vertexC = vertexAt(pointC);
+        Vertex vertexD = vertexAt(pointD);
+        Edge edgeAB = edgeBetween(pointA, pointB);
+        Edge edgeCD = edgeBetween(pointC, pointD);
         GameBoard board = boardWithVerticesAndEdges(
-                Set.of(a, b, c, d, vertexAt(pointE), vertexAt(pointF), vertexAt(pointG),
+                Set.of(vertexA, vertexB, vertexC, vertexD, vertexAt(pointE), vertexAt(pointF), vertexAt(pointG),
                         vertexAt(pointH), vertexAt(pointI), vertexAt(pointJ)),
-                Set.of(ab, edgeBetween(pointB, pointC), cd,
+                Set.of(edgeAB, edgeBetween(pointB, pointC), edgeCD,
                         edgeBetween(pointD, pointE), edgeBetween(pointE, pointF),
                         edgeBetween(pointF, pointA), edgeBetween(pointD, pointG),
                         edgeBetween(pointG, pointH), edgeBetween(pointH, pointI),
                         edgeBetween(pointI, pointJ), edgeBetween(pointJ, pointC)));
 
-        assertEquals(Set.of(a, b), board.getEndpointVertices(ab));
-        assertEquals(Set.of(c, d), board.getEndpointVertices(cd));
+        assertEquals(Set.of(vertexA, vertexB), board.getEndpointVertices(edgeAB));
+        assertEquals(Set.of(vertexC, vertexD), board.getEndpointVertices(edgeCD));
     }
 
     @Test
     void Constructor_OnTwoRings_GetIncidentEdgesReturnsEdgesAtBothVertices() {
-        Vertex a = vertexAt(pointA);
-        Vertex c = vertexAt(pointC);
-        Edge ab = edgeBetween(pointA, pointB);
-        Edge fa = edgeBetween(pointF, pointA);
-        Edge bc = edgeBetween(pointB, pointC);
-        Edge cd = edgeBetween(pointC, pointD);
-        Edge cj = edgeBetween(pointC, pointJ);
+        Vertex vertexA = vertexAt(pointA);
+        Vertex vertexC = vertexAt(pointC);
+        Edge edgeAB = edgeBetween(pointA, pointB);
+        Edge edgeFA = edgeBetween(pointF, pointA);
+        Edge edgeBC = edgeBetween(pointB, pointC);
+        Edge edgeCD = edgeBetween(pointC, pointD);
+        Edge edgeCJ = edgeBetween(pointC, pointJ);
         GameBoard board = boardWithVerticesAndEdges(
-                Set.of(a, vertexAt(pointB), c, vertexAt(pointD), vertexAt(pointE), vertexAt(pointF),
+                Set.of(vertexA, vertexAt(pointB), vertexC, vertexAt(pointD), vertexAt(pointE), vertexAt(pointF),
                         vertexAt(pointG), vertexAt(pointH), vertexAt(pointI), vertexAt(pointJ)),
-                Set.of(ab, bc, cd, edgeBetween(pointD, pointE), edgeBetween(pointE, pointF), fa,
+                Set.of(edgeAB, edgeBC, edgeCD, edgeBetween(pointD, pointE), edgeBetween(pointE, pointF), edgeFA,
                         edgeBetween(pointD, pointG), edgeBetween(pointG, pointH),
-                        edgeBetween(pointH, pointI), edgeBetween(pointI, pointJ), cj));
+                        edgeBetween(pointH, pointI), edgeBetween(pointI, pointJ), edgeCJ));
 
-        Set<Edge> incidentEdgesAtA = board.getIncidentEdges(a);
-        assertEquals(Set.of(ab, fa), incidentEdgesAtA);
-        assertEquals(Set.of(bc, cd, cj), board.getIncidentEdges(c));
+        Set<Edge> incidentEdgesAtA = board.getIncidentEdges(vertexA);
+        assertEquals(Set.of(edgeAB, edgeFA), incidentEdgesAtA);
+        assertEquals(Set.of(edgeBC, edgeCD, edgeCJ), board.getIncidentEdges(vertexC));
         assertThrows(UnsupportedOperationException.class, incidentEdgesAtA::clear);
     }
 
     @Test
     void Constructor_OnTwoRings_GetAdjacentEdgesReturnsEdgesSharingEitherEndpoint() {
-        Edge ab = edgeBetween(pointA, pointB);
-        Edge bc = edgeBetween(pointB, pointC);
-        Edge cd = edgeBetween(pointC, pointD);
-        Edge de = edgeBetween(pointD, pointE);
-        Edge fa = edgeBetween(pointF, pointA);
-        Edge dg = edgeBetween(pointD, pointG);
-        Edge cj = edgeBetween(pointC, pointJ);
+        Edge edgeAB = edgeBetween(pointA, pointB);
+        Edge edgeBC = edgeBetween(pointB, pointC);
+        Edge edgeCD = edgeBetween(pointC, pointD);
+        Edge edgeDE = edgeBetween(pointD, pointE);
+        Edge edgeFA = edgeBetween(pointF, pointA);
+        Edge edgeDG = edgeBetween(pointD, pointG);
+        Edge edgeCJ = edgeBetween(pointC, pointJ);
         GameBoard board = boardWithVerticesAndEdges(
                 Set.of(vertexAt(pointA), vertexAt(pointB), vertexAt(pointC), vertexAt(pointD), vertexAt(pointE),
                         vertexAt(pointF), vertexAt(pointG), vertexAt(pointH), vertexAt(pointI), vertexAt(pointJ)),
-                Set.of(ab, bc, cd, de, edgeBetween(pointE, pointF), fa,
-                        dg, edgeBetween(pointG, pointH), edgeBetween(pointH, pointI), edgeBetween(pointI, pointJ), cj));
+                Set.of(edgeAB, edgeBC, edgeCD, edgeDE, edgeBetween(pointE, pointF), edgeFA,
+                        edgeDG, edgeBetween(pointG, pointH), edgeBetween(pointH, pointI), edgeBetween(pointI, pointJ), edgeCJ));
 
-        assertEquals(Set.of(fa, bc), board.getAdjacentEdges(ab));
-        assertEquals(Set.of(ab, cd, cj), board.getAdjacentEdges(bc));
-        assertEquals(Set.of(bc, cj, de, dg), board.getAdjacentEdges(cd));
+        assertEquals(Set.of(edgeFA, edgeBC), board.getAdjacentEdges(edgeAB));
+        assertEquals(Set.of(edgeAB, edgeCD, edgeCJ), board.getAdjacentEdges(edgeBC));
+        assertEquals(Set.of(edgeBC, edgeCJ, edgeDE, edgeDG), board.getAdjacentEdges(edgeCD));
     }
 
     // produceResourcesForToken tests
@@ -546,32 +547,42 @@ class GameBoardTests {
 
     @Test
     void CreateNeighbors_OnSingleHexRing_EachVertexHasItsTwoNeighbors() {
-        Vertex a = vertexAt(pointA); Vertex b = vertexAt(pointB); Vertex c = vertexAt(pointC);
-        Vertex d = vertexAt(pointD); Vertex e = vertexAt(pointE); Vertex f = vertexAt(pointF);
+        Vertex vertexA = vertexAt(pointA);
+        Vertex vertexB = vertexAt(pointB);
+        Vertex vertexC = vertexAt(pointC);
+        Vertex vertexD = vertexAt(pointD);
+        Vertex vertexE = vertexAt(pointE);
+        Vertex vertexF = vertexAt(pointF);
         GameBoard board = boardWithVerticesAndEdges(
-                orderedSetOf(a, b, c, d, e, f),
+                orderedSetOf(vertexA, vertexB, vertexC, vertexD, vertexE, vertexF),
                 orderedSetOf(edgeBetween(pointA, pointB), edgeBetween(pointB, pointC), edgeBetween(pointC, pointD),
                         edgeBetween(pointD, pointE), edgeBetween(pointE, pointF), edgeBetween(pointF, pointA)));
 
-        assertEquals(Set.of(b, f), board.getAdjacentVertices(a));
-        assertEquals(Set.of(e, a), board.getAdjacentVertices(f));
+        assertEquals(Set.of(vertexB, vertexF), board.getAdjacentVertices(vertexA));
+        assertEquals(Set.of(vertexE, vertexA), board.getAdjacentVertices(vertexF));
     }
 
     @Test
     void CreateNeighbors_OnTwoHexesSharingAnEdge_SharedVerticesMergeNeighbors() {
-        Vertex a = vertexAt(pointA); Vertex b = vertexAt(pointB); Vertex c = vertexAt(pointC);
-        Vertex d = vertexAt(pointD); Vertex e = vertexAt(pointE); Vertex f = vertexAt(pointF);
-        Vertex g = vertexAt(pointG); Vertex h = vertexAt(pointH); Vertex i = vertexAt(pointI);
-        Vertex j = vertexAt(pointJ);
+        Vertex vertexA = vertexAt(pointA);
+        Vertex vertexB = vertexAt(pointB);
+        Vertex vertexC = vertexAt(pointC);
+        Vertex vertexD = vertexAt(pointD);
+        Vertex vertexE = vertexAt(pointE);
+        Vertex vertexF = vertexAt(pointF);
+        Vertex vertexG = vertexAt(pointG);
+        Vertex vertexH = vertexAt(pointH);
+        Vertex vertexI = vertexAt(pointI);
+        Vertex vertexJ = vertexAt(pointJ);
         GameBoard board = boardWithVerticesAndEdges(
-                orderedSetOf(a, b, c, d, e, f, g, h, i, j),
+                orderedSetOf(vertexA, vertexB, vertexC, vertexD, vertexE, vertexF, vertexG, vertexH, vertexI, vertexJ),
                 orderedSetOf(edgeBetween(pointA, pointB), edgeBetween(pointB, pointC), edgeBetween(pointC, pointD),
                         edgeBetween(pointD, pointE), edgeBetween(pointE, pointF), edgeBetween(pointF, pointA),
                         edgeBetween(pointD, pointG), edgeBetween(pointG, pointH), edgeBetween(pointH, pointI),
                         edgeBetween(pointI, pointJ), edgeBetween(pointJ, pointC)));
 
-        assertEquals(Set.of(b, d, j), board.getAdjacentVertices(c));
-        assertEquals(Set.of(c, e, g), board.getAdjacentVertices(d));
+        assertEquals(Set.of(vertexB, vertexD, vertexJ), board.getAdjacentVertices(vertexC));
+        assertEquals(Set.of(vertexC, vertexE, vertexG), board.getAdjacentVertices(vertexD));
     }
 
     @Test
