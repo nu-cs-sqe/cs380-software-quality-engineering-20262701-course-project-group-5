@@ -18,7 +18,7 @@ public class GameBoard extends Observed {
 
     private final Set<Vertex> vertices;
     private final Set<Edge> edges;
-    private final Map<Vertex, Set<Vertex>> neighbors = new HashMap<>();
+    private final Map<Vertex, Set<Vertex>> adjacentVertices = new HashMap<>();
     private final Map<Edge, Set<Vertex>> endpointVertices = new HashMap<>();
     private final Map<Vertex, Set<Edge>> incidentEdges = new HashMap<>();
     private final Map<Edge, Set<Edge>> adjacentEdges = new HashMap<>();
@@ -31,9 +31,14 @@ public class GameBoard extends Observed {
     }
 
     private void createNeighbors() {
-        vertices.forEach(vertex -> neighbors.put(vertex, new HashSet<>()));
+        for (Vertex vertex : vertices) {
+            adjacentVertices.put(vertex, new HashSet<>());
+            incidentEdges.put(vertex, new HashSet<>());
+        }
         Map<Point, Vertex> vertexAt = indexVerticesByPoint();
         edges.forEach(edge -> linkEndpointsOf(edge, vertexAt));
+        adjacentVertices.replaceAll((vertex, neighbors) -> Set.copyOf(neighbors));
+        incidentEdges.replaceAll((vertex, incident) -> Set.copyOf(incident));
         edges.forEach(this::recordAdjacentEdges);
     }
 
@@ -53,17 +58,17 @@ public class GameBoard extends Observed {
     private void linkEndpointsOf(Edge edge, Map<Point, Vertex> vertexAt) {
         List<Vertex> ends = edge.getEndpoints().stream().map(vertexAt::get).toList();
         endpointVertices.put(edge, Set.copyOf(ends));
-        ends.forEach(vertex -> incidentEdges.computeIfAbsent(vertex, key -> new HashSet<>()).add(edge));
+        ends.forEach(vertex -> incidentEdges.get(vertex).add(edge));
         link(ends.get(0), ends.get(1));
     }
 
     private void link(Vertex first, Vertex second) {
-        neighbors.get(first).add(second);
-        neighbors.get(second).add(first);
+        adjacentVertices.get(first).add(second);
+        adjacentVertices.get(second).add(first);
     }
 
     public Set<Vertex> getNeighbors(Vertex vertex) {
-        return Set.copyOf(neighbors.get(vertex));
+        return getAdjacentVertices(vertex);
     }
 
     public Set<Harbor> getHarborsFor(Color player) {
@@ -114,7 +119,7 @@ public class GameBoard extends Observed {
     }
 
     public Set<Vertex> getAdjacentVertices(Vertex vertex) {
-        return getNeighbors(vertex);
+        return adjacentVertices.get(vertex);
     }
 
     public Set<Vertex> getEndpointVertices(Edge edge) {
@@ -122,7 +127,7 @@ public class GameBoard extends Observed {
     }
 
     public Set<Edge> getIncidentEdges(Vertex vertex) {
-        return Set.copyOf(incidentEdges.getOrDefault(vertex, Set.of()));
+        return incidentEdges.get(vertex);
     }
 
     public Set<Edge> getAdjacentEdges(Edge edge) {
