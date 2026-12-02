@@ -81,8 +81,10 @@ end note
     #actionInProgress : Optional<Action>
     #GameController(gameSession : GameSession)
     +update() : void
-    #{abstract} shouldHandleAction(action : Action) : boolean
+    #{abstract} canHandleActionType(action : Action) : boolean
     #{abstract} handleAction(action : Action) : void
+    -shouldHandleAction(action : Action) : boolean
+    -isActionInProgress() : boolean
     #{final} finishHandlingAction() : void
 }
 
@@ -95,12 +97,10 @@ determine whether to perform any
 logic.
 end note
 
-note left of GameController::shouldHandleAction
-Checks that there is no local
-action in progress, then checks
-the concrete type of the given
-Action object in order to
-determine whether this
+note left of GameController::canHandleActionType
+Checks the concrete type of
+the given Action object in
+order to determine whether this
 controller should handle it.
 end note
 
@@ -109,6 +109,15 @@ Calls GameSession#beginQueuedAction()
 on the stored GameSession,
 saves the Action locally in
 actionInProgress, and proceeds.
+end note
+
+note left of GameController::shouldHandleAction
+Checks that there is no local
+action in progress, then calls
+canHandleActionType() to
+determine whether this
+controller should handle the
+given action.
 end note
 
 note left of GameController::finishHandlingAction
