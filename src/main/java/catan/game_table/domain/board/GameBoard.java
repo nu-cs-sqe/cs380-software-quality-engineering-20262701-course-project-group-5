@@ -87,10 +87,9 @@ public class GameBoard extends Observed {
 
     private void createNeighbors() {
         initializeVertexConnections();
-        Map<Point, Vertex> verticesByPoint = indexVerticesByPoint();
-        edges.forEach(edge -> recordEdgeConnections(edge, verticesByPoint));
+        recordAllEdgeConnections();
         makeVertexConnectionSetsUnmodifiable();
-        edges.forEach(this::recordAdjacentEdges);
+        recordAllAdjacentEdges();
     }
 
     private void initializeVertexConnections() {
@@ -98,6 +97,11 @@ public class GameBoard extends Observed {
             adjacentVertices.put(vertex, new HashSet<>());
             incidentEdges.put(vertex, new HashSet<>());
         }
+    }
+
+    private void recordAllEdgeConnections() {
+        Map<Point, Vertex> verticesByPoint = indexVerticesByPoint();
+        edges.forEach(edge -> recordEdgeConnections(edge, verticesByPoint));
     }
 
     private Map<Point, Vertex> indexVerticesByPoint() {
@@ -119,6 +123,10 @@ public class GameBoard extends Observed {
     private void makeVertexConnectionSetsUnmodifiable() {
         adjacentVertices.replaceAll((vertex, neighbors) -> Set.copyOf(neighbors));
         incidentEdges.replaceAll((vertex, incident) -> Set.copyOf(incident));
+    }
+
+    private void recordAllAdjacentEdges() {
+        edges.forEach(this::recordAdjacentEdges);
     }
 
     private void recordAdjacentEdges(Edge edge) {
