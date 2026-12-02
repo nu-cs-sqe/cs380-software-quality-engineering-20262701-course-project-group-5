@@ -20,9 +20,6 @@ Removes the piece with matching `pieceData` from `location`. No operation happen
 ### `private void createNeighbors()`
 For every `Edge`, finds the two `Vertex` objects at its endpoints and records each as a neighbor of the other. Every vertex has an entry.
 
-### `public Set<Vertex> getNeighbors(Vertex vertex)`
-Returns the vertices joined to `vertex` by exactly one edge. Assumes `vertex` is on this board.
-
 ### `public Set<Vertex> getAdjacentVertices(Vertex vertex)`
 Returns the board vertices joined to `vertex` by exactly one edge. Excludes `vertex` itself. Used for the building distance rule.
 
