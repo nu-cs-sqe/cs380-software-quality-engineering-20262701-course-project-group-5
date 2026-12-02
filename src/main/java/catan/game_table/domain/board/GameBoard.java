@@ -21,6 +21,7 @@ public class GameBoard extends Observed {
     private final Map<Vertex, Set<Vertex>> neighbors = new HashMap<>();
     private final Map<Edge, Set<Vertex>> endpointVertices = new HashMap<>();
     private final Map<Vertex, Set<Edge>> incidentEdges = new HashMap<>();
+    private final Map<Edge, Set<Edge>> adjacentEdges = new HashMap<>();
 
     public GameBoard(Set<Hex> hexes, Set<Vertex> vertices, Set<Edge> edges) {
         this.hexes = Set.copyOf(hexes);
@@ -33,6 +34,16 @@ public class GameBoard extends Observed {
         vertices.forEach(vertex -> neighbors.put(vertex, new HashSet<>()));
         Map<Point, Vertex> vertexAt = indexVerticesByPoint();
         edges.forEach(edge -> linkEndpointsOf(edge, vertexAt));
+        edges.forEach(this::recordAdjacentEdges);
+    }
+
+    private void recordAdjacentEdges(Edge edge) {
+        Set<Edge> adjacent = new HashSet<>();
+        for (Vertex endpoint : endpointVertices.get(edge)) {
+            adjacent.addAll(incidentEdges.get(endpoint));
+        }
+        adjacent.remove(edge);
+        adjacentEdges.put(edge, Set.copyOf(adjacent));
     }
 
     private Map<Point, Vertex> indexVerticesByPoint() {
@@ -115,7 +126,7 @@ public class GameBoard extends Observed {
     }
 
     public Set<Edge> getAdjacentEdges(Edge edge) {
-        return null; // TODO
+        return adjacentEdges.get(edge);
     }
 
 }

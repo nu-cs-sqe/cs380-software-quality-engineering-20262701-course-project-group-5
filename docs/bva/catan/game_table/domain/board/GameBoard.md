@@ -80,7 +80,7 @@ The first test case is already marked completed because CreateNeighbors_WithNoVe
 | Test Case 2 | Construct the two rings. Call `getAdjacentVertices(A)` and `getAdjacentVertices(C)`.                      | `{B, F}` and `{B, D, J}`, respectively                           | :white_check_mark: |
 | Test Case 3 | Construct the two rings. Call `getEndpointVertices(AB)` and `getEndpointVertices(CD)`.                    | `{A, B}` and `{C, D}`, respectively                              | :white_check_mark: |
 | Test Case 4 | Construct the two rings. Call `getIncidentEdges(A)` and `getIncidentEdges(C)`.                            | `{AB, FA}` and `{BC, CD, CJ}`, respectively                      | :white_check_mark: |
-| Test Case 5 | Construct the two rings. Call `getAdjacentEdges(AB)`, `getAdjacentEdges(BC)`, and `getAdjacentEdges(CD)`. | `{FA, BC}`, `{AB, CD, CJ}`, and `{BC, CJ, DE, DG}`, respectively | :x:                |
+| Test Case 5 | Construct the two rings. Call `getAdjacentEdges(AB)`, `getAdjacentEdges(BC)`, and `getAdjacentEdges(CD)`. | `{FA, BC}`, `{AB, CD, CJ}`, and `{BC, CJ, DE, DG}`, respectively | :white_check_mark: |
 
 ### Test: `public void produceResourcesForToken(int tokenValue)`
 
