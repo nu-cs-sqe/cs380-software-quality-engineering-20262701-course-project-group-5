@@ -127,10 +127,10 @@ package match_model {
              ' dev cards
              +canBuyDevelopment(player : Color) : boolean
              +buyDevelopment(player : Color) : void
-             +getPlayableDevelopmentCards(player : Color) : List<Development>
+             +getPlayableDevelopmentCards(player : Color) : List<DevelopmentType>
              +playDevelopment(player : Color, card : Development) : void
              ' all of these are just passthrough to development helper
-             +getPendingDevelopmentChoice() : Optional<Development>
+             +getPendingDevelopmentChoice() : Optional<DevelopmentType>
              +canChooseYearOfPlenty(player : Color, cards : List<ResourceStack>) : boolean
              +getLegalFreeRoads(player : Color) : Set<Edge>
              +chooseYearOfPlenty(player : Color, cards : List<ResourceStack>) : void

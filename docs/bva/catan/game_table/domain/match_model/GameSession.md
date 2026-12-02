@@ -359,3 +359,273 @@ Player steals a card from their victim
 | Test Case 1 | internal turn phase: action  | true | :x: |
 | Test Case 2 | internal turn phase: roll | false | :x: |
 
+### Method under test: `canBuyDevelopment(player : Color)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player | boolean |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| output | boolean |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue (with enough stuff in inventory), none, blue (witout enough stuff)|
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: none | `Exception(must have a player)` | :x: |
+| Test Case 2 | player: blue (has enough resources, mock call to inventory get resources) | true | :x: |
+| Test Case 3 | player: blue (does not have enough resources, mock call to inventory get resources) | false | :x: |
+
+
+### Method under test: `buyDevelopment(player : Color) : void`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player | internal player inventory  |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| player inventory | Player Inventory |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue (with enough stuff in inventory), none, blue (witout enough stuff)|
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: none | `Exception(must have a player)` | :x: |
+| Test Case 2 | player: blue (has enough resources, mock call to inventory get resources) | mock call to bank for trade and to draw a random development card, player has that development card in their inventory | :x: |
+| Test Case 3 | player: blue (does not have enough resources, mock call to inventory get resources) | mock call to bank for trade, bank rejects, `Exception(player is broke)` | :x: |
+
+
+### Method under test: `getPlayableDevelopmentCards(player : Color) : List<DevelopmentType>`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, player inventory | list of development cards that are playable  |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| player inventory | Player Inventory |
+| result | Collection of DevelopmentType enum|
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | none, blue |
+| player inventory | has no cards, has one playable card, has one unplayable card |
+
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: none | `Exception(must have a player)` | :x: |
+| Test Case 2 | player: blue, inventory: no cards | mock call to development.canPlay, empty list | :x: |
+| Test Case 3 | player: blue, inventory: 1 unplayable card | mock call to development.canPlay, empty list | :x: |
+| Test Case 3 | player: blue, inventory: 1 playable card | mock call to development.canPlay, list with that one playable card | :x: |
+
+
+### Method under test: `playDevelopment(player : Color, card : Development)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, player inventory | internal pending effect, call to Development.beginEffect() |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| internal active development | Option(developmentType enum or empty) |
+| player inventory | Player inventory |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue, none |
+| player inventory | has 0 cards, has the card specified and is playable, has the card specified and is not playable |
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: none  | `Exception(none player cant end turn)` | :x: |
+| Test Case 2 | player: blue, inventory has no cards | `Exception(card doesnt exist)` | :x:|
+| Test Case 3 | player: blue, inventory has the card but is not playable | `Exception(that card is not playable)` | :x: |
+|
+| Test Case 4 | playber: blue, inventory has the card and is playable | mock call to Development.beginEffect() | :x: |
+
+
+### Method under test: `getPendingDevelopmentChoice(): Optional<DevelopmentType>`
+
+is a getter
+
+
+### Method under test: `canChooseYearOfPlenty(player : Color, card : cards : List<ResourceStack>)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, cards, bank inventory | yes/no |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| cards | list of resource stack |
+| bank | bank |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue, none |
+| cards | 1 resource total, 2 resources total, 3 resources total |
+| bank | has enough cards, does not have enough cards|
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: none  | `Exception(none player cant end turn)` | :x: |
+| Test Case 2 | player: blue, resources: 1 grain | false | :x: |
+| Test Case 3 | player: blue, resources: 3 grain | false | :x: |
+| Test Case 4 | player: blue, resources: 2 grain, bank dont have enough | mock call to bank inventory | false | :x: |
+| Test Case 5 | player: blue, resources: 2 grain, bank has enough | mock call to bank inventory, true | :x: |
+
+### Method under test: `ChooseYearOfPlenty(player : Color, card : cards : List<ResourceStack>)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, cards, bank inventory | call to `DevelopmentHelper.chooseYearOfPlenty` |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| cards | list of resource stack |
+| bank | bank |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue, none |
+| cards | 1 resource total, 2 resources total, 3 resources total |
+| bank | has enough cards, does not have enough cards|
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: none  | `Exception(none player cant end turn)` | :x: |
+| Test Case 2 | player: blue, resources: 1 grain | `Exception(must request 2)` | :x: |
+| Test Case 3 | player: blue, resources: 3 grain | `Exception(must request 2)` | :x: |
+| Test Case 4 | player: blue, resources: 2 grain, bank dont have enough | `Exception(bank is broke)` | false | :x: |
+| Test Case 5 | player: blue, resources: 2 grain, bank has enough | `mock call to DevelopmentHelper.chooseYearOfPlenty` | :x: |
+
+### Method under test: `chooseMonopoly(player : Color, type : Class<? extends ResourceStack>)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, resourceStack inheriting class | call to `Monopoly.monopolize` or exception |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| type | class type |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue, none |
+| type | Grain (does same thing regardless of class) |
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: none  | `Exception(none player cant end turn)` | :x: |
+| Test Case 2 | player: blue, type: grain | call to `DevelopmentHelper.chooseMonopoly` | :x: |
+
+
+### Method under test: `placeFreeRoad(player : Color, edge : Edge)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, edge | call to `DevelopmentHelper.placeFreeRoad` |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+| edge | edge |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue, none |
+| edge | valid edge, invalid edge (will just mock placement helper call anyway) |
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: none  | `Exception(none player cant end turn)` | :x: |
+| Test Case 2 | player: blue, type: valid edge | call to `DevelopmentHelper.placeFreeRoad` | :x: |
+| Test Case 3 | player: blue, type: invalid edge | `Exception(cant build there)` | :x: |
+
+
+### Method under test: `getLegalFreeRoads(player : Color) : Set<Edge>`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player | call to `DevelopmentHelper.getLegalFreeRoads` |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | color enum |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue, none |
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: none  | `Exception(none player cant end turn)` | :x: |
+| Test Case 2 | player: blue | mock calls to `DevelopmentHelper.getLegalFreeRoads`| :x: |
