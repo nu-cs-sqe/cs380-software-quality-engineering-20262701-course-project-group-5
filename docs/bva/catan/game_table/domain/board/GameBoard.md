@@ -23,9 +23,6 @@ For every `Edge`, finds the two `Vertex` objects at its endpoints and records ea
 ### `public Set<Vertex> getNeighbors(Vertex vertex)`
 Returns the vertices joined to `vertex` by exactly one edge. Assumes `vertex` is on this board.
 
-### `private void createConnections()`
-Initializes the connection lookups during construction. This is an implementation helper, tested indirectly through the constructor and the four public getters below.
-
 ### `public Set<Vertex> getAdjacentVertices(Vertex vertex)`
 Returns the board vertices joined to `vertex` by exactly one edge. Excludes `vertex` itself. Used for the building distance rule.
 
@@ -49,7 +46,7 @@ All getters return unmodifiable, precomputed sets.
 **Step 1: Inputs / outputs**
 | Inputs | Outputs |
 |---|---|
-| `vertices` and `edges` describing the board. | A board with connections initialized by the constructor's private `createConnections()` helper. The four public getters expose those connections immediately after construction. |
+| `vertices` and `edges` describing the board. | A board with connections initialized by the constructor's private helpers. The four public getters expose those connections immediately after construction. |
 
 **Step 2: Data types**
 | Variable | Type |
