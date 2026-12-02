@@ -13,19 +13,19 @@ public class Bank extends Observed {
     private WoolResourceStack woolSupply;
 
     public Bank(List<ResourceStack> startingResources, List<Development> startingDevelopments){
-        AssignResourceStacksToFields(startingResources);
+        assignResourceStacksToFields(startingResources);
     }
 
-    public void AddResources(ResourceStack stack){
-        ResourceStack stackToAddTo = FindBankSupplyOfType(stack.getClass());
-        AssignResourceStackToField(stackToAddTo.add(stack));
+    public void addResources(ResourceStack stack){
+        ResourceStack stackToAddTo = findBankSupplyOfType(stack.getClass());
+        assignResourceStackToField(stackToAddTo.add(stack));
     }
 
-    public int GetResourceCount(Class<? extends ResourceStack> resourceType){
-        return FindBankSupplyOfType(resourceType).getSize();
+    public int getResourceCount(Class<? extends ResourceStack> resourceType){
+        return findBankSupplyOfType(resourceType).getSize();
     }
 
-    private ResourceStack FindBankSupplyOfType(Class<? extends ResourceStack> stackType) {
+    private ResourceStack findBankSupplyOfType(Class<? extends ResourceStack> stackType) {
         // I wish this could be done with a switch statement,
         // but Java only supports that with instances of classes, not the class object itself
         if (stackType.equals(BrickResourceStack.class)){
@@ -49,13 +49,13 @@ public class Bank extends Observed {
         }
     }
 
-    private void AssignResourceStacksToFields(List<ResourceStack> stackList){
+    private void assignResourceStacksToFields(List<ResourceStack> stackList){
         for (ResourceStack stack : stackList){
-            AssignResourceStackToField(stack);
+            assignResourceStackToField(stack);
         }
     }
 
-    private void AssignResourceStackToField(ResourceStack stack) {
+    private void assignResourceStackToField(ResourceStack stack) {
         switch (stack){
             case BrickResourceStack startingBrickStack: {
                 brickSupply = startingBrickStack;
