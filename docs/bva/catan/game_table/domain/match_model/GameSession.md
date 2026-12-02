@@ -300,4 +300,62 @@ Player steals a card from their victim
 |              | Input | Expected output | Implemented? |
 |--------------|----------------------------------------|----------------------------|--------------|
 | Test Case 1 | list of players {Blue:o pts}  | Option.empty | :x: |
-| Test Case 2 | list of players {Blue:10 pts} | option.has(Colro.Blue) | :x: |
+| Test Case 2 | list of players {Blue:10 pts} | option.has(Color.Blue) | :x: |
+
+
+### Method under test: `endTurn`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| player, internal turn phase | internal turn phase, internal active player|
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| player | enum |
+| internal active player | Option(Color enm or empty) |
+| internal turn phase| turn phase enum |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| player | blue, none|
+| internal turn phase | roll, action (could be anything else) |
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | player: none  | `Exception(none player cant end turn)` | :x: |
+| Test Case 2 | player: blue, internal turn phase: action | internal player: blue, internal turn phase: roll | :x: |
+| Test Case 3 | player: blue, internal turn phase: roll | `Exception(player needs to roll before ending turn)` | :x: |
+
+
+### Method under test: `isTradingOpen`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| internal turn phase | yes/no |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| internal turn phase | enum of turn phase |
+| output | boolean |
+
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| internal turn phase| action, roll (or anything else) |
+
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|----------------------------------------|----------------------------|--------------|
+| Test Case 1 | internal turn phase: action  | true | :x: |
+| Test Case 2 | internal turn phase: roll | false | :x: |
+
