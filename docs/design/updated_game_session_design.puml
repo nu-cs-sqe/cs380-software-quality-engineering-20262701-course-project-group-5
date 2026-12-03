@@ -77,23 +77,38 @@ end note
 
 +abstract class GameController {
     #{final} gameSession : GameSession
-    #eventInProgress : Optional<Event>
+    #handledEvent : Optional<Event>
     #GameController(gameSession : GameSession)
-    +update() : void
+    +{final} update() : void
+    #updateWithoutEvent() : void
     #{abstract} canHandleEventType(event : Event) : boolean
-    #{abstract} handleEvent(event : Event) : void
-    -shouldHandleEvent(event : Event) : boolean
-    -isEventInProgress() : boolean
+    #{abstract} startHandlingEvent() : void
     #{final} finishHandlingEvent() : void
+    -shouldHandleEvent(event : Event) : boolean
+    -declareHandlingEvent(event : Event) : void
+    -isHandlingEvent() : boolean
+    -setCurrentEvent(event : Event) : void
+    -removeCurrentEvent() : void
 }
 
 note left of GameController::update
-Calls GameSession#peekCurrentEvent()
+Calls updateWithoutEvent(). Then,
+calls GameSession#peekCurrentEvent()
 on the stored GameSession to
 get the latest event, and then
 calls shouldHandleEvent() to
 determine whether to perform any
-logic.
+logic. If yes, then calls
+declareHandlingEvent() and then
+startHandlingEvent().
+end note
+
+note left of GameController::updateWithoutEvent
+Runs regardless of whether or not
+an event should or is being
+handled by this controller. The
+contained logic should not
+interact with events.
 end note
 
 note left of GameController::canHandleEventType
@@ -103,11 +118,31 @@ order to determine whether this
 controller should handle it.
 end note
 
-note left of GameController::handleEvent
-Calls GameSession#beginCurrentEvent()
+note left of GameController::startHandlingEvent
+Performs the initial logic for
+handling the event in progress.
+Any delayed logic that should
+be triggered by callbacks, from
+user interaction or otherwise,
+should be located in other
+methods defined in subclasses
+of this class.
+end note
+
+note left of GameController::finishHandlingEvent
+Calls GameSession#completeCurrentEvent()
 on the stored GameSession,
+and resets handledEvent to empty.
+If the controller has begun
+handling and event, this
+method MUST eventually be called.
+end note
+
+note left of GameController::declareHandlingEvent
+Calls GameSession#beginCurrentEvent()
+on the stored GameSession, and
 saves the Event locally in
-eventInProgress, and proceeds.
+handledEvent.
 end note
 
 note left of GameController::shouldHandleEvent
@@ -119,16 +154,6 @@ controller should handle the
 given event.
 end note
 
-note left of GameController::finishHandlingEvent
-Calls GameSession#completeCurrentEvent()
-on the stored GameSession,
-and resets the locally-saved
-eventInProgress to empty.
-If the controller has begun
-handling and event, this
-method MUST eventually be called.
-end note
-
 }
 
 package ui {
@@ -136,16 +161,17 @@ package ui {
 +class PlacementController {
     -{final} placementView : PlacementView
     -{final} placementHelper : PlacementHelper
+    -{final} locationMap : LocationMap
     +PlacementController(gameSession : GameSession, view : PlacementView,
     placementHelper : PlacementHelper, locationMap : LocationMap)
-    #handleEvent(event : Event) : void
-    #shouldHandleEvent(event : Event) : boolean
+    #updateWithoutEvent() : void
+    #{abstract} canHandleEventType(event : Event) : boolean
+    #{abstract} startHandlingEvent() : void
 }
 
 +class PlacementView {
-    -{final} locationMap : LocationMap
     …
-    +PlacementView(locationMap : LocationMap)
+    +PlacementView()
     +show() : void
     +hide() : void
     …()
@@ -197,11 +223,10 @@ PlacementController -l-> PlacementHelper
 PlacementController -d-> GameSession
 PlacementController -d-> Event
 PlacementController .d.> PlacementEvent
-PlacementController .d.> LocationMap
+PlacementController -d-> LocationMap
 PlacementController ..> GamePhase
 
 PlacementView ..|> View
-PlacementView --> LocationMap
 
 PlacementEvent --|> Event
 
