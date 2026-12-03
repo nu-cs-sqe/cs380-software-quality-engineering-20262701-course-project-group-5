@@ -74,8 +74,15 @@ classes will also update their observers during an event, but the event cannot b
 - PurchaseController INSERTS PlacementEvent
 - PurchaseController FINISHES PurchaseEvent
 - PlacementController STARTS PlacementEvent
+- CASE 1
+  - Nothing
+- CASE 2
+  - PlacementController INSERTS WinEvent
 - PlacementController FINISHES PlacementEvent
-- GameTableController STARTS FreePlayEvent
+- CASE 1
+  - GameTableController STARTS FreePlayEvent
+- CASE 2
+  - GameTableController STARTS WinEvent
 
 ### Buying a Development Card
 
