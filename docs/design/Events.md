@@ -184,20 +184,17 @@ Needs:
 ### ProposeTradeEvent
 
 Needs:
-
 - color of proposing player
 
 ### ConsiderTradeEvent
 
 Needs:
-
 - color of proposing player
 - offered and requested resources
 
 ### ConductTradeEvent
 
 Needs:
-
 - color of proposing player
 - color of accepting player or bank
 - offered and requested resources
@@ -205,6 +202,11 @@ Needs:
 ### DevelopmentEvent
 
 Needs:
-
 - color of player
 - type of development card
+
+### WinEvent
+
+Needs:
+
+- color of winning player
