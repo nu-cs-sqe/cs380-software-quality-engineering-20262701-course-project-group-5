@@ -87,7 +87,7 @@ end note
 }
 
 note left of GameController::update
-Calls GameSession#peekQueuedEvent()
+Calls GameSession#peekCurrentEvent()
 on the stored GameSession to
 get the latest event, and then
 calls shouldHandleEvent() to
@@ -103,7 +103,7 @@ controller should handle it.
 end note
 
 note left of GameController::handleEvent
-Calls GameSession#beginQueuedEvent()
+Calls GameSession#beginCurrentEvent()
 on the stored GameSession,
 saves the Event locally in
 eventInProgress, and proceeds.
@@ -119,7 +119,7 @@ given event.
 end note
 
 note left of GameController::finishHandlingEvent
-Calls GameSession#completeQueuedEvent()
+Calls GameSession#completeCurrentEvent()
 on the stored GameSession,
 and resets the locally-saved
 eventInProgress to empty.
