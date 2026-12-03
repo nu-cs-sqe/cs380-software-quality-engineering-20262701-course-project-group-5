@@ -1,7 +1,5 @@
 package catan.game_table.domain.piece;
 
-import catan.game_table.domain.Color;
-import catan.game_table.domain.PieceType;
 import catan.game_table.domain.resource.ResourceStack;
 
 import java.util.Optional;
@@ -14,13 +12,13 @@ public class Harbor extends Piece {
     private final Optional<ResourceStack> inputTrade;
 
     public Harbor() {
-        super(new PieceData(Color.NONE, PieceType.HARBOR));
+        super();
         tradeRate = GENERIC_TRADE_RATE;
         inputTrade = Optional.empty();
     }
 
     public Harbor(ResourceStack inputTrade) {
-        super(new PieceData(Color.NONE, PieceType.HARBOR));
+        super();
         tradeRate = RESOURCE_TRADE_RATE;
         this.inputTrade = Optional.of(inputTrade);
     }

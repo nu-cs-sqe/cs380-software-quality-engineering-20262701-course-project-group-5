@@ -16,7 +16,7 @@ public class Settlement extends Building {
 
   @Override
   public void produceResources(List<ResourceStack> products) {
-    Color pieceColor = this.pieceData.getColor();
+    Color pieceColor = this.data.getColor();
     bankResourceDistributor.produceResources(pieceColor, products);
   }
 }
