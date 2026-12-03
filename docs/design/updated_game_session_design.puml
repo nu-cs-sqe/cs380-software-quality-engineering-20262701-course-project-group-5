@@ -79,12 +79,15 @@ end note
     #{final} gameSession : GameSession
     #eventInProgress : Optional<Event>
     #GameController(gameSession : GameSession)
-    +update() : void
+    +{final} update() : void
     #{abstract} canHandleEventType(event : Event) : boolean
-    #{abstract} handleEvent(event : Event) : void
+    #{abstract} startHandlingEvent() : void
+    #{final} finishHandlingEvent() : void
+    -recordHandlingEvent(event : Event) : void
     -shouldHandleEvent(event : Event) : boolean
     -isEventInProgress() : boolean
-    #{final} finishHandlingEvent() : void
+    -setEventInProgress(event : Event) : void
+    -removeEventInProgress() : void
 }
 
 note left of GameController::update
@@ -103,20 +106,15 @@ order to determine whether this
 controller should handle it.
 end note
 
-note left of GameController::handleEvent
-Calls GameSession#beginCurrentEvent()
-on the stored GameSession,
-saves the Event locally in
-eventInProgress, and proceeds.
-end note
-
-note left of GameController::shouldHandleEvent
-Checks that there is no local
-event in progress, then calls
-canHandleEventType() to
-determine whether this
-controller should handle the
-given event.
+note left of GameController::startHandlingEvent
+Performs the initial logic for
+handling the event in progress.
+Any delayed logic that should
+be triggered by callbacks, from
+user interaction or otherwise,
+should be located in other
+methods defined in subclasses
+of this class.
 end note
 
 note left of GameController::finishHandlingEvent
@@ -127,6 +125,22 @@ eventInProgress to empty.
 If the controller has begun
 handling and event, this
 method MUST eventually be called.
+end note
+
+note left of GameController::recordHandlingEvent
+Calls GameSession#beginCurrentEvent()
+on the stored GameSession, and
+saves the Event locally in
+eventInProgress.
+end note
+
+note left of GameController::shouldHandleEvent
+Checks that there is no local
+event in progress, then calls
+canHandleEventType() to
+determine whether this
+controller should handle the
+given event.
 end note
 
 }
