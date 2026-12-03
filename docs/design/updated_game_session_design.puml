@@ -161,16 +161,17 @@ package ui {
 +class PlacementController {
     -{final} placementView : PlacementView
     -{final} placementHelper : PlacementHelper
+    -{final} locationMap : LocationMap
     +PlacementController(gameSession : GameSession, view : PlacementView,
     placementHelper : PlacementHelper, locationMap : LocationMap)
-    #handleEvent(event : Event) : void
-    #shouldHandleEvent(event : Event) : boolean
+    #updateWithoutEvent() : void
+    #{abstract} canHandleEventType(event : Event) : boolean
+    #{abstract} startHandlingEvent() : void
 }
 
 +class PlacementView {
-    -{final} locationMap : LocationMap
     …
-    +PlacementView(locationMap : LocationMap)
+    +PlacementView()
     +show() : void
     +hide() : void
     …()
@@ -222,11 +223,10 @@ PlacementController -l-> PlacementHelper
 PlacementController -d-> GameSession
 PlacementController -d-> Event
 PlacementController .d.> PlacementEvent
-PlacementController .d.> LocationMap
+PlacementController -d-> LocationMap
 PlacementController ..> GamePhase
 
 PlacementView ..|> View
-PlacementView --> LocationMap
 
 PlacementEvent --|> Event
 
