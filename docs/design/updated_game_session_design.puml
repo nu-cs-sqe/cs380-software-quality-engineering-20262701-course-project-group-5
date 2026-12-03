@@ -34,7 +34,7 @@ package domain {
     +getGamePhase() : GamePhase
     +setGamePhase(gamePhase : GamePhase) : void
     +queueLaterEvent(event : Event) : void
-    +insertFollowupEvent(event : Event) : void
+    +insertFollowupEvents(events : List<Event>) : void
     +peekCurrentEvent() : Event
     +beginCurrentEvent() : void
     +completeCurrentEvent() : void
@@ -46,11 +46,12 @@ Inserts a new event at the BACK
 of the session's event deque.
 end note
 
-note left of GameSession::insertFollowupEvent
-Inserts a new event at the FRONT
+note left of GameSession::insertFollowupEvents
+Inserts new events at the FRONT
 of the session's event deque, to
 be handled after the current
-event.
+event, in the order presented in
+the list.
 end note
 
 note left of GameSession::peekCurrentEvent
