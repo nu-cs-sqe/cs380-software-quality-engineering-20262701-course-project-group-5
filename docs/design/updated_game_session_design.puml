@@ -28,54 +28,50 @@ package domain {
 
 +class GameSession {
     -{final} eventDeque : Deque<Event>
+    -currentEvent : Event
     -pendingCompletions : int
     -gamePhase : GamePhase
     +getGamePhase() : GamePhase
     +setGamePhase(gamePhase : GamePhase) : void
     +queueLaterEvent(event : Event) : void
-    +pushFollowupEvent(event : Event) : void
-    +peekQueuedEvent() : Event
-    +beginQueuedEvent() : void
-    +completeQueuedEvent() : void
-    -popQueuedEvent() : void
+    +insertFollowupEvent(event : Event) : void
+    +peekCurrentEvent() : Event
+    +beginCurrentEvent() : void
+    +completeCurrentEvent() : void
+    -advanceCurrentEvent() : void
 }
 
 note left of GameSession::queueLaterEvent
 Inserts a new event at the BACK
-of the session's event deque
-and notifies observers if there
-are no pending completions.
+of the session's event deque.
 end note
 
-note left of GameSession::pushFollowupEvent
+note left of GameSession::insertFollowupEvent
 Inserts a new event at the FRONT
-of the session's event deque (to
-be handled before any already-
-queued events) and notifies
-observers if there are no pending
-completions.
+of the session's event deque, to
+be handled after the current
+event.
 end note
 
-note left of GameSession::peekQueuedEvent
-Gets the event at the FRONT of
-the deque without modifying the
-deque.
+note left of GameSession::peekCurrentEvent
+Gets the current event without
+modifying the event queue.
 end note
 
-note left of GameSession::beginQueuedEvent
+note left of GameSession::beginCurrentEvent
 Called by a controller to declare
-the queued event to be in
+the current event to be in
 progress.
 end note
 
-note left of GameSession::completeQueuedEvent
+note left of GameSession::completeCurrentEvent
 Called by a controller to declare
-the queued event to be completed
+the current event to be completed
 and no longer in progress. When
 all controllers that began this
-event have called this, the
-is popped from the event deque
-and observers are notified.
+event have called this, the queue
+is advanced and observers are
+notified.
 end note
 
 +abstract class GameController {
