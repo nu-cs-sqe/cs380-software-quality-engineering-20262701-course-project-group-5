@@ -4,11 +4,11 @@ Classpath: `catan.game_table.ui.controllers.TradeController`
 
 ## `public class TradeController`
 
-`TradeController` handle `TradeView` actions and renders the trade overlay. `GameTableController` opens the workflow, confirms who is viewing the table, and hosts or closes the overlay. `GameSession` creates and wires the match, supplies the active player, trading status, and active offers, and forwards trade commands to `PlayerTradeHelper` and `BankTradeHelper`. The helpers enforce trade rules and handle offer and inventory changes.
+`TradeController` extends `GameController` and handles trade events. `GameTableController` starts the trade workflow from free play and hosts the overlay. `TradeController` uses `GameSession` to schedule and complete events, and calls `PlayerTradeHelper` and `BankTradeHelper` directly. The helpers validate trades and update offers and inventories.
 
-The controller tracks the current screen and the selected offer for a response. The `int` IDs in the sketch identify individual offer instances for the match. The planned `GameSession` trade interface supplies stable IDs and resolves them against current offers, so an expired or replaced ID cannot select another offer. Commands use the confirmed viewer as the actor. Action handlers run through the current screen's callbacks, which are retired when the screen is replaced or closed.
+The active player submits an offer and returns to the overview. When that player selects **Request Response**, `TradeController` schedules a `ConsiderTradeEvent` for the selected offer and shows it once the recipient confirms **Ready**. Acceptance records agreement and returns the overview to the active player. Clicking **Finalize** schedules a `ConductTradeEvent`, which `TradeController` handles by asking `PlayerTradeHelper` to transfer the resources.
 
-On a successful command, clear the selected offer, return to the overview, and ask `GameTableController` to refresh the table and overlay. If `GameSession` rejects a command with `InvalidTradeException`, show a trade error in `TradeView` and retain the current screen while it remains valid. An unavailable offer shows an error when acted on. If the selected response offer stops being pending, the next render clears the selection and falls back to the overview when trading is still open. Turn-end offer expiry belongs to `GameSession`.
+`TradeController` tracks the current screen and selected offer, uses the confirmed viewer as the actor, and retires a screen's actions when that screen is replaced or closed. If a helper rejects a trade with `InvalidTradeException`, the controller shows an error in `TradeView` and keeps the current screen open while it remains valid. Closing the trade workflow completes its current event so free play can resume.
 
 ### `public void open()`
 
