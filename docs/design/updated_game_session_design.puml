@@ -21,10 +21,62 @@ package domain {
     +getPiece() : Piece
 }
 
++class ProposeTradeEvent {
+    -{final} activePlayer : Color
+    +ProposeTradeEvent(activePlayer : Color)
+    +getActivePlayer() : Color
+}
+
++class ConsiderTradeEvent {
+    -{final} offer : TradeOffer
+    +ConsiderTradeEvent(offer : TradeOffer)
+    +getOffer() : TradeOffer
+}
+
++class ConductTradeEvent {
+    -{final} actor : Color
+    -{final} offer : TradeOffer
+    +ConductTradeEvent(actor : Color, offer : TradeOffer)
+    +getActor() : Color
+    +getOffer() : TradeOffer
+}
+
++class TradeOffer
+
 +class PlacementHelper {
     …
     …()
 }
+
++class PlayerTradeHelper {
+    …
+    …()
+    +canProposeTrade(actor : Color, offer : TradeOffer) : boolean
+    +canCounterTrade(actor : Color, original : TradeOffer, counter : TradeOffer) : boolean
+    +canFinalizeTrade(actor : Color, offer : TradeOffer) : boolean
+}
+
++class BankTradeHelper {
+    …
+    …()
+    +canTradeWithBank(actor : Color, give : ResourceStack, receive : ResourceStack) : boolean
+}
+
+note bottom of PlayerTradeHelper
+canProposeTrade checks the active player,
+recipient, and proposed terms.
+canCounterTrade checks that the original
+offer is pending and the new terms are legal.
+canFinalizeTrade checks the actor, offer
+status, and both players' resources.
+So GUI displays legal options only, these are read-only.
+end note
+
+note bottom of BankTradeHelper
+canTradeWithBank checks the active player,
+trade rate, and both inventories.
+So GUI displays legal options only, read-only.
+end note
 
 +class GameSession {
     -{final} eventDeque : Deque<Event>
@@ -130,12 +182,11 @@ of this class.
 end note
 
 note left of GameController::finishHandlingEvent
-Calls GameSession#completeCurrentEvent()
-on the stored GameSession,
-and resets handledEvent to empty.
-If the controller has begun
-handling and event, this
-method MUST eventually be called.
+Clears handledEvent before calling
+GameSession#completeCurrentEvent().
+The notification can start another
+event on the same controller.
+Every begun event must be finished.
 end note
 
 note left of GameController::declareHandlingEvent
@@ -175,6 +226,59 @@ package ui {
     +show() : void
     +hide() : void
     …()
+}
+
++class TradeController {
+    -{final} tradeView : TradeView
+    -{final} playerTradeHelper : PlayerTradeHelper
+    -{final} bankTradeHelper : BankTradeHelper
+    +TradeController(gameSession : GameSession, view : TradeView,
+    playerTradeHelper : PlayerTradeHelper, bankTradeHelper : BankTradeHelper)
+    #canHandleEventType(event : Event) : boolean
+    #startHandlingEvent() : void
+    +requiredViewer() : Color
+    +render(viewer : Color) : Node
+    -onOpenProposal() : void
+    -onPropose(receiver : Color, give : List<ResourceStack>, receive : List<ResourceStack>) : void
+    -onRequestResponse(offer : TradeOffer) : void
+    -onAccept() : void
+    -onDecline() : void
+    -onCounter(give : List<ResourceStack>, receive : List<ResourceStack>) : void
+    -onFinalize(offer : TradeOffer) : void
+    -onOpenBankTrade() : void
+    -onBankTrade(give : ResourceStack, receive : ResourceStack) : void
+    -onClose() : void
+}
+
+note left of TradeController::startHandlingEvent
+Propose opens the active player's overview.
+Consider shows the selected offer after
+its recipient confirms Ready.
+Conduct transfers resources through
+PlayerTradeHelper.
+end note
+
+note left of TradeController::onRequestResponse
+Request Response schedules Consider.
+Accept records agreement and returns
+to the active player's overview.
+Finalize schedules Conduct.
+end note
+
+note left of TradeController::onOpenBankTrade
+The bank form runs within ProposeTradeEvent
+and submits through BankTradeHelper.
+end note
+
++class TradeView {
+    +TradeView()
+    +show() : void
+    +hide() : void
+    +showOverview(offers : Set<TradeOffer>) : Node
+    +showProposal() : Node
+    +showResponse(offer : TradeOffer) : Node
+    +showBankTrade() : Node
+    +showError(message : String) : void
 }
 
 +class LocationMap {
@@ -229,6 +333,23 @@ PlacementController ..> GamePhase
 PlacementView ..|> View
 
 PlacementEvent --|> Event
+ProposeTradeEvent --|> Event
+ConsiderTradeEvent --|> Event
+ConductTradeEvent --|> Event
+ConsiderTradeEvent --> TradeOffer
+ConductTradeEvent --> TradeOffer
+
+TradeController --d-|> GameController
+TradeController -r-> TradeView
+TradeController -l-> PlayerTradeHelper
+TradeController --> BankTradeHelper
+PlayerTradeHelper -[hidden]r- BankTradeHelper
+TradeController ..> ProposeTradeEvent
+TradeController ..> ConsiderTradeEvent
+TradeController ..> ConductTradeEvent
+TradeView ..|> View
+PlayerTradeHelper --|> Observed
+PlayerTradeHelper --> TradeOffer
 
 PlacementHelper --|> Observed
 PlacementHelper -l-> GamePhaseHolder
