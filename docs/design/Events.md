@@ -66,6 +66,17 @@ classes will also update their observers during an event, but the event cannot b
 - TradeController FINISHES ConductTradeEvent
 - GameTableController STARTS FreePlayEvent
 
+### Buying and Playing a Piece
+
+- (GameTableController is handling FreePlayEvent)
+- GameTableController QUEUES PurchaseEvent, FreePlayEvent
+- PurchaseController STARTS PurchaseEvent
+- PurchaseController INSERTS PlacementEvent
+- PurchaseController FINISHES PurchaseEvent
+- PlacementController STARTS PlacementEvent
+- PlacementController FINISHES PlacementEvent
+- GameTableController STARTS FreePlayEvent
+
 ## Event Types
 
 The following is a list of needed event types, namely subclasses of Event.
