@@ -48,6 +48,8 @@ Checkstyle runs on production and test Java sources. A violation fails the Gradl
   rewritten potentially not following strict TDD workflow.
 ### Others
 Note: the Resource package should be integration tested with the bank and player packages
+
+Note: Documentation and BVA for createNeighbors() in GameBoard.md was accidentally deleted on commit 27a59bc and restored on commit 50819d6. No relevant test nor production code was altered in this process. 
 ## Spotbugs
 URF_UNREAD_FIELD — "Field is written but never read"
 

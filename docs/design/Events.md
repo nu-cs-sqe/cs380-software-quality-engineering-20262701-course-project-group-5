@@ -14,29 +14,29 @@ classes will also update their observers during an event, but the event cannot b
 
 ### Beginning of a Player's Turn
 
-- (TableController is handling FreePlayEvent)
-- TableController QUEUES DiceRollEvent, FreePlayEvent
-- TableController BEGINS DiceRollEvent
+- (GameTableController is handling FreePlayEvent)
+- GameTableController QUEUES DiceRollEvent, FreePlayEvent
+- GameTableController BEGINS DiceRollEvent
 - CASE 1
-    - TableController INSERTS ProductionEvent
-    - TableController FINISHES DiceRollEvent
-    - TableController STARTS ProductionEvent
-    - TableController FINISHES ProductionEvent
+  - GameTableController INSERTS ProductionEvent
+  - GameTableController FINISHES DiceRollEvent
+  - GameTableController STARTS ProductionEvent
+  - GameTableController FINISHES ProductionEvent
 - CASE 2
-    - TableController INSERTS DiscardEvent, PlacementEvent, RobberyEvent
+  - GameTableController INSERTS DiscardEvent, PlacementEvent, RobberyEvent
     - DiscardController STARTS DiscardEvent
     - DiscardController FINISHES DiscardEvent
     - PlacementController HANDLES PlacementEvent
     - PlacementController FINISHES PlacementEvent
     - RobberyController STARTS RobberyEvent
     - RobberyController FINISHES RobberyEvent
-- TableController STARTS FreePlayEvent
+- GameTableController STARTS FreePlayEvent
 
 ### Inter-Player Trading
 
-- (TableController is handling FreePlayEvent)
-- TableController QUEUES ProposeTradeEvent, FreePlayEvent
-- TableController FINISHES FreePlayEvent
+- (GameTableController is handling FreePlayEvent)
+- GameTableController QUEUES ProposeTradeEvent, FreePlayEvent
+- GameTableController FINISHES FreePlayEvent
 - [ Marker 1 ]
 - TradeController STARTS ProposeTradeEvent
 - CASE 1
@@ -56,7 +56,89 @@ classes will also update their observers during an event, but the event cannot b
   - TradeController INSERTS ProposeTradeEvent
   - TradeController FINISHES ConsiderTradeEvent
   - Go to [ Marker 1 ]
-- TableController STARTS FreePlayEvent
+- GameTableController STARTS FreePlayEvent
+
+### Bank Trading
+
+- (GameTableController is handling FreePlayEvent)
+- GameTableController QUEUES ConductTradeEvent, FreePlayEvent
+- TradeController STARTS ConductTradeEvent
+- TradeController FINISHES ConductTradeEvent
+- GameTableController STARTS FreePlayEvent
+
+### Buying and Playing a Piece
+
+- (GameTableController is handling FreePlayEvent)
+- GameTableController QUEUES PurchaseEvent, FreePlayEvent
+- PurchaseController STARTS PurchaseEvent
+- PurchaseController INSERTS PlacementEvent
+- PurchaseController FINISHES PurchaseEvent
+- PlacementController STARTS PlacementEvent
+- CASE 1
+  - Nothing
+- CASE 2
+  - PlacementController INSERTS WinEvent
+- PlacementController FINISHES PlacementEvent
+- CASE 1
+  - GameTableController STARTS FreePlayEvent
+- CASE 2
+  - GameTableController STARTS WinEvent
+
+### Buying a Development Card
+
+- (GameTableController is handling FreePlayEvent)
+- GameTableController QUEUES PurchaseEvent, FreePlayEvent
+- PurchaseController STARTS PurchaseEvent
+- PurchaseController FINISHES PurchaseEvent
+- GameTableController STARTS FreePlayEvent
+
+### Playing a Development Card
+
+- (GameTableController is handling FreePlayEvent)
+- GameTableController QUEUES DevelopmentEvent, FreePlayEvent
+- DevelopmentController STARTS DevelopmentEvent
+- CASE 1 (victory point cards)
+  - DevelopmentController INSERTS WinEvent
+  - DevelopmentController FINISHES DevelopmentEvent
+  - GameTableController STARTS WinEvent
+- CASE 2 (road building card)
+  - DevelopmentController INSERTS PlacementEvent, PlacementEvent
+  - DevelopmentController FINISHES DevelopmentEvent
+  - PlacementController STARTS PlacementEvent
+  - CASE 1
+    - Nothing
+  - CASE 2
+    - PlacementController INSERTS WinEvent
+  - PlacementController FINISHES PlacementEvent
+    - PlacementController STARTS PlacementEvent
+  - CASE 1
+    - Nothing
+  - CASE 2
+    - PlacementController INSERTS WinEvent
+  - PlacementController FINISHES PlacementEvent
+  - CASE 1
+    - GameTableController STARTS FreePlayEvent
+  - CASE 2
+    - GameTableController STARTS WinEvent
+- CASE 3 (knight card)
+  - CASE 1
+    - DevelopmentController INSERTS PlacementEvent, RobberyEvent
+    - DevelopmentController FINISHES DevelopmentEvent
+    - PlacementController STARTS PlacementEvent
+    - PlacementController FINISHES PlacementEvent
+    - RobberyController STARTS RobberyEvent
+    - RobberyController FINISHES RobberyEvent
+    - GameTableController STARTS FreePlayEvent
+  - CASE 2
+    - DevelopmentController INSERTS WinEvent
+    - DevelopmentController FINISHES DevelopmentEvent
+    - GameTableController STARTS WinEvent
+- CASE 4 (year of plenty)
+  - DevelopmentController FINISHES DevelopmentEvent
+  - GameTableController STARTS FreePlayEvent
+- CASE 5 (monopoly)
+  - DevelopmentController FINISHES DevelopmentEvent
+  - GameTableController STARTS FreePlayEvent
 
 ## Event Types
 
@@ -102,20 +184,29 @@ Needs:
 ### ProposeTradeEvent
 
 Needs:
-
 - color of proposing player
 
 ### ConsiderTradeEvent
 
 Needs:
-
 - color of proposing player
 - offered and requested resources
 
 ### ConductTradeEvent
 
 Needs:
-
 - color of proposing player
-- color of accepting player
+- color of accepting player or bank
 - offered and requested resources
+
+### DevelopmentEvent
+
+Needs:
+- color of player
+- type of development card
+
+### WinEvent
+
+Needs:
+
+- color of winning player
