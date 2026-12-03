@@ -14,29 +14,29 @@ classes will also update their observers during an event, but the event cannot b
 
 ### Beginning of a Player's Turn
 
-- (TableController is handling FreePlayEvent)
-- TableController QUEUES DiceRollEvent, FreePlayEvent
-- TableController BEGINS DiceRollEvent
+- (GameTableController is handling FreePlayEvent)
+- GameTableController QUEUES DiceRollEvent, FreePlayEvent
+- GameTableController BEGINS DiceRollEvent
 - CASE 1
-    - TableController INSERTS ProductionEvent
-    - TableController FINISHES DiceRollEvent
-    - TableController STARTS ProductionEvent
-    - TableController FINISHES ProductionEvent
+  - GameTableController INSERTS ProductionEvent
+  - GameTableController FINISHES DiceRollEvent
+  - GameTableController STARTS ProductionEvent
+  - GameTableController FINISHES ProductionEvent
 - CASE 2
-    - TableController INSERTS DiscardEvent, PlacementEvent, RobberyEvent
+  - GameTableController INSERTS DiscardEvent, PlacementEvent, RobberyEvent
     - DiscardController STARTS DiscardEvent
     - DiscardController FINISHES DiscardEvent
     - PlacementController HANDLES PlacementEvent
     - PlacementController FINISHES PlacementEvent
     - RobberyController STARTS RobberyEvent
     - RobberyController FINISHES RobberyEvent
-- TableController STARTS FreePlayEvent
+- GameTableController STARTS FreePlayEvent
 
 ### Inter-Player Trading
 
-- (TableController is handling FreePlayEvent)
-- TableController QUEUES ProposeTradeEvent, FreePlayEvent
-- TableController FINISHES FreePlayEvent
+- (GameTableController is handling FreePlayEvent)
+- GameTableController QUEUES ProposeTradeEvent, FreePlayEvent
+- GameTableController FINISHES FreePlayEvent
 - [ Marker 1 ]
 - TradeController STARTS ProposeTradeEvent
 - CASE 1
@@ -56,7 +56,15 @@ classes will also update their observers during an event, but the event cannot b
   - TradeController INSERTS ProposeTradeEvent
   - TradeController FINISHES ConsiderTradeEvent
   - Go to [ Marker 1 ]
-- TableController STARTS FreePlayEvent
+- GameTableController STARTS FreePlayEvent
+
+### Bank Trading
+
+- (GameTableController is handling FreePlayEvent)
+- GameTableController QUEUES ConductTradeEvent, FreePlayEvent
+- TradeController STARTS ConductTradeEvent
+- TradeController FINISHES ConductTradeEvent
+- GameTableController STARTS FreePlayEvent
 
 ## Event Types
 
@@ -117,5 +125,5 @@ Needs:
 Needs:
 
 - color of proposing player
-- color of accepting player
+- color of accepting player or bank
 - offered and requested resources
