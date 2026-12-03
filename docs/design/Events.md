@@ -92,6 +92,54 @@ classes will also update their observers during an event, but the event cannot b
 - PurchaseController FINISHES PurchaseEvent
 - GameTableController STARTS FreePlayEvent
 
+### Playing a Development Card
+
+- (GameTableController is handling FreePlayEvent)
+- GameTableController QUEUES DevelopmentEvent, FreePlayEvent
+- DevelopmentController STARTS DevelopmentEvent
+- CASE 1 (victory point cards)
+  - DevelopmentController INSERTS WinEvent
+  - DevelopmentController FINISHES DevelopmentEvent
+  - GameTableController STARTS WinEvent
+- CASE 2 (road building card)
+  - DevelopmentController INSERTS PlacementEvent, PlacementEvent
+  - DevelopmentController FINISHES DevelopmentEvent
+  - PlacementController STARTS PlacementEvent
+  - CASE 1
+    - Nothing
+  - CASE 2
+    - PlacementController INSERTS WinEvent
+  - PlacementController FINISHES PlacementEvent
+    - PlacementController STARTS PlacementEvent
+  - CASE 1
+    - Nothing
+  - CASE 2
+    - PlacementController INSERTS WinEvent
+  - PlacementController FINISHES PlacementEvent
+  - CASE 1
+    - GameTableController STARTS FreePlayEvent
+  - CASE 2
+    - GameTableController STARTS WinEvent
+- CASE 3 (knight card)
+  - CASE 1
+    - DevelopmentController INSERTS PlacementEvent, RobberyEvent
+    - DevelopmentController FINISHES DevelopmentEvent
+    - PlacementController STARTS PlacementEvent
+    - PlacementController FINISHES PlacementEvent
+    - RobberyController STARTS RobberyEvent
+    - RobberyController FINISHES RobberyEvent
+    - GameTableController STARTS FreePlayEvent
+  - CASE 2
+    - DevelopmentController INSERTS WinEvent
+    - DevelopmentController FINISHES DevelopmentEvent
+    - GameTableController STARTS WinEvent
+- CASE 4 (year of plenty)
+  - DevelopmentController FINISHES DevelopmentEvent
+  - GameTableController STARTS FreePlayEvent
+- CASE 5 (monopoly)
+  - DevelopmentController FINISHES DevelopmentEvent
+  - GameTableController STARTS FreePlayEvent
+
 ## Event Types
 
 The following is a list of needed event types, namely subclasses of Event.
@@ -153,3 +201,10 @@ Needs:
 - color of proposing player
 - color of accepting player or bank
 - offered and requested resources
+
+### DevelopmentEvent
+
+Needs:
+
+- color of player
+- type of development card
