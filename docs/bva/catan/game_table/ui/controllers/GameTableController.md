@@ -37,4 +37,35 @@ Needs:
 Needs:
 - number of token to produce resources
 
+## Boundary-Value Analysis
+
+### Method under test: `shouldHandleEvent(Event event)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| `event: Event` | a value indicating if the event should be handled by `GameTableController` |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| Input  | Cases |
+| Output  | Boolean |
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| Input | `GameTableController` domain events, `DiscardController` domain event, `PlacementController` domain event, `RobberyController` domain event |
+| Output | True, False |
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | `FreePlayEvent` | true | :x: |
+| Test Case 2  | `DiceRollEvent` | true | :x: |
+| Test Case 3  | `ProductionEvent` | true | :x: |
+| Test Case 4  | `PlacementEvent` | false | :x: |
+| Test Case 5  | `RobberyEvent` | false | :x: |
+| Test Case 6  | `ProposeTradeEvent` | false | :x: |
+
 
