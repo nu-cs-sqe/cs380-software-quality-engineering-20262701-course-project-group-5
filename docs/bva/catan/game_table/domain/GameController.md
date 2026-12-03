@@ -51,8 +51,6 @@ Should return true if and only if the provided `event` is of a type that this co
 Should define behavior for immediately after `handledEvent` has been set, and this controller has already notified
 `gameSession` that it is handling the current event.
 
-Throws `IllegalStateException` if `handledEvent` is empty.
-
 ### `protected final void finishHandlingEvent()`
 
 Notifies `gameSession` that this controller is done handling `handledEvent`, and resets `handledEvent` to empty. If
@@ -62,3 +60,28 @@ Event logic should be utilized such that there is at least one subsequent event 
 method is called.
 
 Throws `IllegalStateException` if `handledEvent` is empty.
+
+## Boundary-Value Analysis
+
+### Test: `public final void update()`
+
+Note: partial mocking must be used when writing unit tests in order to expect the internal method calls.
+
+|             | Inputs                                                                                         | Expected output                                                                                                                                                                                                                                                                   | Implemented? |
+|-------------|------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
+| Test Case 1 | `handledEvent` is empty, `gameSession` has a current event that this controller CANNOT handle  | `updateWithoutEvent` is called, then `peekCurrentEvent` is called on `gameSession`, then `canHandleEventOfType` is called with the current event. `handledEvent` stays empty                                                                                                      | :x:          |
+| Test Case 2 | `handledEvent` is empty, `gameSession` has a current event that this controller CAN handle     | `updateWithoutEvent` is called, then `peekCurrentEvent` is called on `gameSession`, then `canHandleEventOfType` is called with the current event. `beginCurrentEvent` is called on `gameSession`, `handledEvent` is set to the current event, then `startHandlingEvent` is called | :x:          |
+| Test Case 3 | `handledEvent` is NOT empty, `gameSession` has a current event that this controller CAN handle | `updateWithoutEvent` is called, and `handledEvent` stays the same                                                                                                                                                                                                                 | :x:          |
+
+### Test: `protected void updateWithoutEvent()`
+
+|             | Inputs                | Expected output        | Implemented? |
+|-------------|-----------------------|------------------------|--------------|
+| Test Case 1 | This method is called | Nothing happens at all | :x:          |
+
+### Test: `protected final void finishHandlingEvent()`
+
+|             | Inputs                      | Expected output                                                                      | Implemented? |
+|-------------|-----------------------------|--------------------------------------------------------------------------------------|--------------|
+| Test Case 1 | `handledEvent` is empty     | `IllegalStateException`                                                              | :x:          |
+| Test Case 2 | `handledEvent` is not empty | `completeCurrentEvent` is called on `gameSession` and `handledEvent` is set to empty | :x:          |
