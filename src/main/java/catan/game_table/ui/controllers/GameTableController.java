@@ -3,17 +3,22 @@ package catan.game_table.ui.controllers;
 import catan.game_table.domain.GameController;
 import catan.game_table.domain.GameTableHolder;
 import catan.game_table.domain.events.Event;
+import catan.game_table.domain.events.FreePlayEvent;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.ui.views.GameTableView;
+
+import java.util.List;
 
 public class GameTableController extends GameController {
   public final GameTableView gameTableView;
   public final GameTableHolder gameTableHolder;
+  private final List<Class<?>> validEventTypes;
 
   public GameTableController(GameTableView gameTableView, GameSession gameSession, GameTableHolder gameTableHolder) {
     super(gameSession);
     this.gameTableView = gameTableView;
     this.gameTableHolder = gameTableHolder;
+    this.validEventTypes =  List.of(FreePlayEvent.class);
   }
 
   @Override
@@ -23,6 +28,6 @@ public class GameTableController extends GameController {
 
   @Override
   protected boolean canHandleEventType(Event event) {
-    return true;
+    return validEventTypes.contains(event.getClass());
   }
 }

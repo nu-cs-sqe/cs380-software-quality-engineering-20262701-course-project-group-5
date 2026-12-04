@@ -88,9 +88,9 @@ Needs:
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | `FreePlayEvent` | true | :white_check_mark: |
-| Test Case 2  | `DiceRollEvent` | true | :x: |
-| Test Case 3  | `ProductionEvent` | true | :x: |
-| Test Case 4  | `PlacementEvent` | false | :x: |
+| Test Case 3  | `PlacementEvent` | false | :x: |
+| Test Case 3  | `DiceRollEvent` | true | :x: |
+| Test Case 4  | `ProductionEvent` | true | :x: |
 
 ### Method under test: `startHandlingEvent()`
 
