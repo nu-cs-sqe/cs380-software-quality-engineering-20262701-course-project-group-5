@@ -84,6 +84,7 @@ end note
 +abstract class GameController {
     #{final} gameSession : GameSession
     #handledEvent : Optional<Event>
+    -lastHandledEvent : Event
     #GameController(gameSession : GameSession)
     +{final} update() : void
     #updateWithoutEvent() : void
