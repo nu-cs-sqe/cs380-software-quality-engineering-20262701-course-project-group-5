@@ -62,4 +62,20 @@ public class GameTableControllerTests {
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
+
+    @Test
+    public void canHandleEventType_DiceRollEvent_True() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        DiceRollEvent event = new DiceRollEvent();
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        assertTrue(gameTableController.canHandleEventType(event));
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+    }
 }
