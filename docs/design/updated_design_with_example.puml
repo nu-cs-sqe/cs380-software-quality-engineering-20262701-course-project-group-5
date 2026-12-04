@@ -30,7 +30,7 @@ package domain {
     -{final} eventDeque : Deque<Event>
     -currentEvent : Event
     -gameStarted : boolean
-    -pendingCompletions : int
+    -pendingCompletions : Set<Observer>
     -gamePhase : GamePhase
     +startGame() : void
     +stopGame() : void
@@ -39,8 +39,8 @@ package domain {
     +queueLaterEvent(event : Event) : void
     +insertFollowupEvents(events : List<Event>) : void
     +peekCurrentEvent() : Event
-    +beginCurrentEvent() : void
-    +completeCurrentEvent() : void
+    +beginCurrentEvent(handler : Observer) : void
+    +completeCurrentEvent(handler : Observer) : void
     -advanceCurrentEvent() : void
 }
 
