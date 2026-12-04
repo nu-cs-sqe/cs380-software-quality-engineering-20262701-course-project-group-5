@@ -42,22 +42,22 @@ classes will also update their observers during an event, but the event cannot b
 - CASE 1
   - TradeController FINISHES InitiateTradeEvent
 - CASE 2
-    - TradeController INSERTS ConsiderTradeEvent
+    - TradeController INSERTS ConsiderPlayerTradeEvent
   - TradeController FINISHES InitiateTradeEvent
-    - TradeController STARTS ConsiderTradeEvent
+    - TradeController STARTS ConsiderPlayerTradeEvent
   - TradeController INSERTS InitiateTradeEvent
-    - TradeController FINISHES ConsiderTradeEvent
+    - TradeController FINISHES ConsiderPlayerTradeEvent
   - TradeController STARTS InitiateTradeEvent
   - TradeController INSERTS FinalizePlayerTradeEvent
   - TradeController FINISHES InitiateTradeEvent
   - TradeController STARTS FinalizePlayerTradeEvent
   - TradeController FINISHES FinalizePlayerTradeEvent
 - CASE 3
-  - TradeController INSERTS ConsiderTradeEvent
+  - TradeController INSERTS ConsiderPlayerTradeEvent
   - TradeController FINISHES InitiateTradeEvent
-  - TradeController STARTS ConsiderTradeEvent
+  - TradeController STARTS ConsiderPlayerTradeEvent
   - TradeController INSERTS InitiateTradeEvent
-  - TradeController FINISHES ConsiderTradeEvent
+  - TradeController FINISHES ConsiderPlayerTradeEvent
   - Go to [ Marker 1 ]
 - GameTableController STARTS FreePlayEvent
 
