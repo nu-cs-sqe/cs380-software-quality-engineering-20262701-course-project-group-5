@@ -147,6 +147,10 @@ classes will also update their observers during an event, but the event cannot b
 
 The following is a list of needed event types, namely subclasses of Event.
 
+### StartGameEvent
+
+Needs: N/A
+
 ### FreePlayEvent
 
 Needs:
