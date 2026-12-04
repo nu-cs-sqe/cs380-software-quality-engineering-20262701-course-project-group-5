@@ -2,11 +2,13 @@ package catan.game_table.ui.controllers;
 
 import catan.game_table.domain.GameTableHolder;
 import catan.game_table.domain.events.FreePlayEvent;
+import catan.game_table.domain.events.PlacementEvent;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.ui.views.GameTableView;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class GameTableControllerTests {
@@ -36,12 +38,28 @@ public class GameTableControllerTests {
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
         FreePlayEvent event = EasyMock.createMock(FreePlayEvent.class);
 
-        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder, event);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
         assertTrue(gameTableController.canHandleEventType(event));
 
-        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder, event);
+    }
+
+    @Test
+    public void canHandleEventType_PlacementEvent_False() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        PlacementEvent event = EasyMock.createMock(PlacementEvent.class);
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder, event);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        assertFalse(gameTableController.canHandleEventType(event));
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder, event);
     }
 }
