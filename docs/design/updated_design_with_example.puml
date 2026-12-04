@@ -237,7 +237,8 @@ package ui {
     #canHandleEventType(event : Event) : boolean
     #startHandlingEvent() : void
     +requiredViewer() : Color
-    +render(viewer : Color) : Node
+    -showScreen() : void
+    -handleAction(action : TradeAction) : void
     -onOpenProposal() : void
     -onPropose(receiver : Color, give : List<ResourceStack>, receive : List<ResourceStack>) : void
     -onRequestResponse(offer : TradeOffer) : void
@@ -251,11 +252,10 @@ package ui {
 }
 
 note left of TradeController::startHandlingEvent
-Initiate Trade opens the player's overview.
-Consider Player Trade shows the offer after
-its recipient confirms Ready.
-Finalize Player Trade transfers resources through
-PlayerTradeHelper.
+InitiateTradeEvent opens the player's overview.
+ConsiderPlayerTradeEvent prompts the recipient
+to confirm Ready before displaying the offer.
+The controller sends each screen to TradeView.
 end note
 
 note left of TradeController::onRequestResponse
@@ -263,6 +263,7 @@ Request Response schedules ConsiderPlayerTradeEvent.
 Accept records agreement and returns
 to the active player's overview.
 Finalize schedules FinalizePlayerTradeEvent.
+GameTableController handles the finalization event.
 end note
 
 note left of TradeController::onOpenBankTrade
@@ -270,16 +271,23 @@ The bank form runs within InitiateTradeEvent
 and submits through BankTradeHelper.
 end note
 
-+class TradeView {
-    +TradeView()
-    +show() : void
++interface TradeView {
+    +show(screen : TradeScreen, onAction : Consumer<TradeAction>) : void
     +hide() : void
-    +showOverview(offers : Set<TradeOffer>) : Node
-    +showProposal() : Node
-    +showResponse(offer : TradeOffer) : Node
-    +showBankTrade() : Node
-    +showError(message : String) : void
 }
+
++class CliTradeView {
+    +show(screen : TradeScreen, onAction : Consumer<TradeAction>) : void
+    +hide() : void
+}
+
+note right of CliTradeView
+Prints the menu and passes player choices
+back through the callback.
+end note
+
++class TradeScreen
++class TradeAction
 
 +class LocationMap {
     …
@@ -346,8 +354,10 @@ TradeController --> BankTradeHelper
 PlayerTradeHelper -[hidden]r- BankTradeHelper
 TradeController ..> InitiateTradeEvent
 TradeController ..> ConsiderPlayerTradeEvent
-TradeController ..> FinalizePlayerTradeEvent
-TradeView ..|> View
+TradeController ..> FinalizePlayerTradeEvent : queues
+CliTradeView ..|> TradeView
+TradeView ..> TradeScreen
+TradeView ..> TradeAction
 PlayerTradeHelper --|> Observed
 PlayerTradeHelper --> TradeOffer
 
