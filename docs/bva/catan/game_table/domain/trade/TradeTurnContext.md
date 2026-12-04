@@ -16,8 +16,7 @@ Returns whether the current event permits trading. The shared context returns `f
 
 ## Boundary-Value Analysis
 
-Test the shared context where it is created in `GameSetup`. The trade helper tests can continue to stub the interface.
-This test covers the handoff between players.
+Call both methods on the same `TradeTurnContext` instance that `GameSetup` passes to `PlayerTradeHelper` and `BankTradeHelper`. This case checks how that instance answers as the current event changes during the handoff between players. The trade helper tests can continue to stub the interface.
 
 **Step 1: Inputs / outputs**
 
@@ -43,6 +42,6 @@ This test covers the handoff between players.
 
 **Step 4: Each choice**
 
-| ID  | State and action                                                                                                                                                        | Expected output                                                                     | Implemented? |
-|-----|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|--------------|
-| TC1 | Use one shared context. Query both methods during the response to Red's offer, after advancing to the dice roll, and after advancing to the trade event on Blue's turn. | The same instance returns `(RED, true)`, then `(NONE, false)`, then `(BLUE, true)`. | :x:          |
+| ID  | Methods under test                          | State and action                                                                                                        | Expected output                                                                     | Implemented? |
+|-----|---------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|--------------|
+| TC1 | `getActivePlayerColor()`, `isTradingOpen()` | Query both methods while Blue responds to Red's offer, during the dice roll, and during the trade event on Blue's turn. | The same instance returns `(RED, true)`, then `(NONE, false)`, then `(BLUE, true)`. | :x:          |
