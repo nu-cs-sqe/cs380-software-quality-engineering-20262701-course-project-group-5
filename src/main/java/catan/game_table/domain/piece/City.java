@@ -18,7 +18,7 @@ public class City extends Building {
   public void produceResources(List<ResourceStack> products) {
     ResourceStack resourceStack = products.getFirst();
     products.set(0, resourceStack.add(resourceStack));
-    Color pieceColor = pieceData.getColor();
+    Color pieceColor = data.getColor();
     bankResourceDistributor.produceResources(pieceColor, products);
   }
 }

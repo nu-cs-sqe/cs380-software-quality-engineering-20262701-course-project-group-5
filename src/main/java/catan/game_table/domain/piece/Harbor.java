@@ -12,11 +12,13 @@ public class Harbor extends Piece {
     private final Optional<ResourceStack> inputTrade;
 
     public Harbor() {
+        super();
         tradeRate = GENERIC_TRADE_RATE;
         inputTrade = Optional.empty();
     }
 
     public Harbor(ResourceStack inputTrade) {
+        super();
         tradeRate = RESOURCE_TRADE_RATE;
         this.inputTrade = Optional.of(inputTrade);
     }

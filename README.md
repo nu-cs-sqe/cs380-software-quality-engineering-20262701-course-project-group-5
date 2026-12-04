@@ -52,13 +52,13 @@ Note: the Resource package should be integration tested with the bank and player
 Note: Documentation and BVA for createNeighbors() in GameBoard.md was accidentally deleted on commit 27a59bc and restored on commit 50819d6. No relevant test nor production code was altered in this process. 
 ## Spotbugs
 URF_UNREAD_FIELD — "Field is written but never read"
-
 Files:
 src/main/java/catan/game_table/domain/piece/City.java (class-level)
 Why: The City class has a ScoreTracker field of the player that owns it. The City class initializes the field so that when placed on the board, the PlacementHelper can trigger an update to the owning players points. Because the write and the read are in different methods, SpotBugs treats the field as written but never read.
 src/main/java/catan/game_table/domain/piece/Settlement.java (class-level)
 Why: The Settlement class has a ScoreTracker field of the player that owns it. The Settlement class initializes the field so that when placed on the board, the PlacementHelper can trigger an update to the owning players points. Because the write and the read are in different methods, SpotBugs treats the field as written but never read.
 
+EI_EXPOSE_REP — Returns a reference to a mutable field
 EI_EXPOSE_REP2 — Stores a reference to an externally mutable object
 
 The filter applies to the `board` and `bank` assignments in the `BankTradeHelper` constructor. The helper shares the live `GameBoard` so harbor access reflects current placements, and it shares the live `Bank` so trades update the game's resource supply. 
