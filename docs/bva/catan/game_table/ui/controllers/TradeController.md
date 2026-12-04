@@ -85,52 +85,40 @@ Combines cases and uses parameterized tests for repeated setups.
 
 **Step 1: Inputs / outputs**
 
-| Inputs                                                                                      | Outputs                                    |
-|---------------------------------------------------------------------------------------------|--------------------------------------------|
-| Trading open, current screen, active player, viewer, selected response offer, active offers | Required viewer, rendered node and actions |
-| View action and its arguments (`offerId`, `receiver`, `give`, `receive`), model result      | Trade command, view update                 |
+| Inputs                                                                                                  | Outputs                                                                                                              |
+|---------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
+| Current event, trading availability, current screen, active player, confirmed viewer, and active offers | Whether the controller handles the event, required viewer, and rendered screen and actions                           |
+| View action, selected `TradeOffer`, recipient and resource terms as applicable, and helper results      | Helper command and its arguments, screen or error shown, and any follow-up event inserted or current event completed |
 
 **Step 2: Data types**
 
-| Variable                  | Type                                                                                                     |
-|---------------------------|----------------------------------------------------------------------------------------------------------|
-| Trading open              | Boolean                                                                                                  |
-| Current screen            | Cases                                                                                                    |
-| Active player             | `Color`                                                                                                  |
-| Viewer                    | `Color`                                                                                                  |
-| Selected response offer   | Cases                                                                                                    |
-| Active offers             | Collection of offers keyed by ID                                                                         |
-| View action               | Cases                                                                                                    |
-| `offerId`                 | `int` used as a search key                                                                               |
-| `receiver`                | `Color`                                                                                                  |
-| `give`, `receive`         | Pair of `List<ResourceStack>` values for player trades or pair of `ResourceStack` values for bank trades |
-| Model result              | Cases                                                                                                    |
-| Required viewer           | `Color`                                                                                                  |
-| Rendered node and actions | `Node` and its view callbacks                                                                            |
-| Trade command             | Model call with actor and trade arguments                                                                |
-| View update               | Cases                                                                                                    |
+| Variable                                              | Type                                                                                                |
+|-------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| Current event, screen, and view action                | Cases                                                                                               |
+| Trading availability and action eligibility           | Boolean                                                                                             |
+| Active player, viewer, recipient, and required viewer | `Color`                                                                                             |
+| Active offers                                         | `Set<TradeOffer>`, a collection                                                                     |
+| Selected offer                                        | `TradeOffer` instance, present in or absent from the active set                                     |
+| `give` and `receive`                                  | Two `List<ResourceStack>` values for a player trade, or two `ResourceStack` values for a bank trade |
+| Helper command result                                 | Success or `InvalidTradeException`                                                                  |
+| Rendered screen and available actions                 | `Node` and view actions                                                                             |
+| Trade command and event transitions                   | Calls to the trade helpers and event operations                                                     |
 
 **Step 3: Concrete values**
 
-| Variable                  | Values                                                                                                                                                                                                       |
-|---------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Trading open              | `true`, `false`                                                                                                                                                                                              |
-| Current screen            | Closed, overview, proposal form, response, bank form                                                                                                                                                         |
-| Active player             | `Color.RED` in the test fixtures                                                                                                                                                                             |
-| Viewer                    | Red for the active player's screens, Red before the handoff to Blue, Blue after the handoff                                                                                                                  |
-| Selected response offer   | No selection, selected offer still pending, selected offer no longer pending                                                                                                                                 |
-| Active offers             | Zero, one, or multiple offers, including two with identical terms and distinct IDs. Offer cases include unanswered outgoing, accepted outgoing, and unanswered incoming counteroffers                        |
-| View action               | Open proposal, propose, request response, accept, decline, counter, finalize, open bank trade, bank trade, close, or invoke a retired callback                                                               |
-| `offerId`                 | `42` matches one of two offers with identical terms, `42` is missing with two other offers still active, or `42` matches an offer that has already been accepted. `57` identifies a replacement counteroffer |
-| `receiver`                | `Color.BLUE` for Red's proposal                                                                                                                                                                              |
-| `give`, `receive`         | Different lists for a proposal or counteroffer, and different stacks for a bank trade. For example, `[1 brick, 1 lumber]` and `[1 ore]`, or `4 brick` and `1 ore`                                            |
-| Model result              | Success or `InvalidTradeException`                                                                                                                                                                           |
-| Required viewer           | `Color.NONE` when the overlay is closed or trading has ended, `Color.RED` for the active player's screens, or `Color.BLUE` for the pending response                                                          |
-| Rendered node and actions | Empty node or handoff prompt without trade actions, or the current screen with its actions                                                                                                                   |
-| Trade command             | Propose, accept, refuse, counter, finalize, or bank trade with the confirmed actor and corresponding arguments. Other actions may send no trade command                                                      |
-| View update               | Refresh the overlay for a screen change, refresh the table and overlay on successful submission, show an error, close the overlay, or leave the view as it is                                                |
-
-`GameSession` and the trade helpers do resource validation, so controller tests check how it forwards `give` and `receive`. 
+| Variable                                    | Values                                                                                                                                                                                                                                                                                                                    |
+|---------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Current event                               | `FreePlayEvent` (handled by the table), `ProposeTradeEvent`, `ConsiderTradeEvent`, or `ConductTradeEvent`                                                                                                                                                                                                                 |
+| Current screen                              | Closed, overview, proposal form, response, or bank form                                                                                                                                                                                                                                                                   |
+| Active player, viewer, and recipient        | Red stays active. Red views the overview and forms, then sees only the Ready prompt before Blue confirms. Blue views the selected offer after confirming.                                                                                                                                                                 |
+| Trading availability and action eligibility | Trading open or closed. A helper's eligibility check returns `true` or `false`.                                                                                                                                                                                                                                           |
+| Active offers and selected offer            | Zero, one, or multiple offers. Two distinct instances can have identical terms. The selected instance may be pending, accepted, or absent while other offers remain. An incoming counteroffer replaces the original.                                                                                                      |
+| View action                                 | Open the proposal or bank form, submit terms, request a response, accept, decline, counter, finalize, close, or invoke a retired action.                                                                                                                                                                                  |
+| `give` and `receive`                        | For example, Red gives `[1 brick, 1 lumber]` for `[1 ore]`, or selects `4 brick` for `1 ore` in the bank form. Counter terms are from Blue's perspective.                                                                                                                                                                 |
+| Helper command result                       | The command succeeds, or the helper rejects a previously available action with `InvalidTradeException`.                                                                                                                                                                                                                   |
+| Required viewer and rendered screen         | `Color.NONE` and no trade actions when closed, Red's overview or form, a Ready prompt with no offer details, or Blue's response screen. An unavailable action is hidden or disabled as specified.                                                                                                                         |
+| Trade command                               | Propose, accept, refuse, counter, conduct, or trade with the bank. Check the actor, exact offer instance, and terms where applicable. A disabled or retired action sends no command.                                                                                                                                      |
+| Event transition                            | Request Response inserts `ConsiderTradeEvent`. A successful response inserts `ProposeTradeEvent` for Red. Finalize inserts `ConductTradeEvent`. Each follow-up is inserted before the current event completes. Bank trades stay within `ProposeTradeEvent`, and closing the panel lets the queued `FreePlayEvent` resume. |
 
 **Step 4: Each choice**
 
