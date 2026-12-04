@@ -57,6 +57,14 @@ Needs:
 
 ## Boundary-Value Analysis
 
+### Method under test: `updateWithoutEvent()`
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | state of: `GameTableView` | `GameTableView::refresh` is called | :x: |
+
+
 ### Method under test: `canHandleEventType(Event event)`
 
 **Step 1: Inputs / outputs**
@@ -84,12 +92,38 @@ Needs:
 | Test Case 3  | `ProductionEvent` | true | :x: |
 | Test Case 4  | `PlacementEvent` | false | :x: |
 
+### Method under test: `startHandlingEvent()`
 
-### Method under test: `updateWithoutEvent()`
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| state of: `handledEvent`, player actions | state of: `GameSession::eventDeque`, `GameTableView` |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| Input: `handledEvent`  | Cases |
+| Input/Outcome: player actions  | Cases |
+| Output: `GameSession::eventDeque` | Cases |
+| Outcome/Output: `GameTableView` | Cases |
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| Input/Outcome: `handledEvent` | `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent`, `WinEvent` |
+| Input/Action: player actions | selects to roll dice and rolls 7, selects to roll dice and rolls non-7, selects to trade, selects to purchase, selects to play dev card, makes no selection |
+| Output: `GameSession::eventDeque` | no additional events are queued/inserted, a `ProductionEvent` is inserted, `DiscardEvent`->`PlacementEvent`->`RobberyEvent` are inserted, a `FreePlayEvent` is queued, an `InitiateTradeEvent` is queued, `DiceRollEvent` is finished  |
+| Output: `GameTableView` | `displayDiceRoll(Color color, int rolledNum)` is called, `refresh()` is called, `displayActionOptions()` is called, `displayWinner()` is called, no change to view  |
 
 **Step 4: Each choice**
-|              | Input | Expected output | Implemented? |
-|--------------|-------|-----------------|--------------|
-| Test Case 1  | state of: `GameTableView` | `GameTableView::refresh` is called | :x: |
-
-
+|              | Input | Actions/Outcomes | Expected output | Implemented? |
+|--------------|-------|-----------------|-----------------|--------------|
+| Test Case 1  | `handledEvent`: `FreePlayEvent` | player action: selects to roll dice and rolls non-7 | `GameTableView::displayDiceRoll(Color color, int rolledNum)` is called as is `GameTableView::refresh()`, `GameSession::eventDeque`: a `DiceRollEvent` is inserted, a `ProductionEvent` is inserted, a `FreePlayEvent` is queued and the `DiceRollEvent` is finished | :x: |
+| Test Case 2  | `handledEvent`: `FreePlayEvent` | player action: selects to roll dice and rolls 7 | `GameTableView::displayDiceRoll(Color color, int rolledNum)` is called as is `GameTableView::refresh()`, `GameSession::eventDeque`: a `DiceRollEvent` is inserted and then handled, a `FreePlayEvent` is queued, `DiscardEvent`->`PlacementEvent`->`RobberyEvent` are inserted | :x: |
+| Test Case 3  | `handledEvent`: `FreePlayEvent` | player action: selects to trade | `GameTableView`: no change, `GameSession::eventDeque`: a `InitiateTradeEvent` is queued, a `FreePlayEvent` is queued | :x: |
+| Test Case 4  | `handledEvent`: `FreePlayEvent` | player action: selects to play dev card | `GameTableView`: no change, `GameSession::eventDeque`: a `DevelopmentEvent` is queued, a `FreePlayEvent` is queued | :x: |
+| Test Case 5  | `handledEvent`: `FreePlayEvent` | player action: selects to purchase | `GameTableView`: no change, `GameSession::eventDeque`: a `PurchaseEvent` is queued, a `FreePlayEvent` is queued | :x: |
+| Test Case 6  | `handledEvent`: `DiceRollEvent` | player action: rolls non-7 | `GameTableView::displayDiceRoll(Color color, int rolledNum)` is called as is `GameTableView::refresh()`, `GameSession::eventDeque`: a `ProductionEvent` is inserted and the `DiceRollEvent` is finished | :x: |
+| Test Case 7  | `handledEvent`: `DiceRollEvent` | player action: rolls 7 | `GameTableView::displayDiceRoll(Color color, int rolledNum)` is called as is `GameTableView::refresh()`, `GameSession::eventDeque`: `DiscardEvent`->`PlacementEvent`->`RobberyEvent` are inserted and the `DiceRollEvent` is finished | :x: |
+| Test Case 8  | `handledEvent`: `ProductionEvent` | using an integer from a previous dice roll, `GameBoard::produceResourcesForToken()` is called | `GameTableView::refresh()` is called, `GameSession::eventDeque`: is unchanged | :x: |
+| Test Case 9  | `handledEvent`: `WinEvent` | no player action is taken | `GameTableView::displayWinner()` is called, `GameSession::eventDeque`: is unchanged | :x: |
