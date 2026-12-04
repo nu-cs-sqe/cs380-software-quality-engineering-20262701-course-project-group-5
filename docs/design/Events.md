@@ -193,6 +193,7 @@ Needs:
 ### ConsiderPlayerTradeEvent
 
 Needs:
+- whether trading is open or not
 - color of proposing player
 - offered and requested resources
 
@@ -212,5 +213,4 @@ Needs:
 ### WinEvent
 
 Needs:
-
 - color of winning player
