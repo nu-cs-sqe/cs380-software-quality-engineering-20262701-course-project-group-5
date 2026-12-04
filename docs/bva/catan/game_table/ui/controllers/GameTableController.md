@@ -21,7 +21,7 @@ relevant domain logic for the given event.
 Regardless of what event is occurring, this function should always call `GameTableView:refresh`, to update the view with
 any changes that might have occurred from other actions.
 
-### `private boolean canHandleEventType(Event event)`
+### `protected boolean canHandleEventType(Event event)`
 The method returns true if the passed in `event` should be handled in the domain of the `GameTableController`. 
 As this class oversees the general state of the board during non-action specific play (ie trade or development/building), 
 the events it handles are `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent` or `WinEvent`. The passed in `event`'s type
