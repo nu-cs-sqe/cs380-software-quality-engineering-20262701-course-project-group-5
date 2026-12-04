@@ -12,6 +12,8 @@ The active player submits an offer and returns to the overview. When that player
 
 ### Trade events
 
+`InitiateTradeEvent`, `ConsiderPlayerTradeEvent`, and `FinalizePlayerTradeEvent` implement `TradeTurnContext`. They supply the active player's color and report that trading is open. `GameSetup` passes one shared context to `PlayerTradeHelper` and `BankTradeHelper`. That context reads `GameSession.peekCurrentEvent()` on each query and delegates to the current event.
+
 | Event                      | What it does                                                                                                                                                                                                           |
 |----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `InitiateTradeEvent`       | Opens the active player's trade overview. The player can make an offer, trade with the bank, or act on an existing offer. After the recipient responds, a new `InitiateTradeEvent` returns the panel to this overview. |
