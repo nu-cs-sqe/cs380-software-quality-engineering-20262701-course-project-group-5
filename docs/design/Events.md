@@ -187,18 +187,23 @@ Needs:
 ### InitiateTradeEvent
 
 Needs:
+
+- whether trading is open or not
 - color of proposing player
 - optional offered and requested resources
 
 ### ConsiderPlayerTradeEvent
 
 Needs:
+- whether trading is open or not
 - color of proposing player
 - offered and requested resources
 
 ### FinalizePlayerTradeEvent
 
 Needs:
+
+- whether trading is open or not
 - color of proposing player
 - color of accepting player
 - offered and requested resources
@@ -212,5 +217,4 @@ Needs:
 ### WinEvent
 
 Needs:
-
 - color of winning player
