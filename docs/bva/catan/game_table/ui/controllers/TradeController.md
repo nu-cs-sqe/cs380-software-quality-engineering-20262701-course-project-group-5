@@ -12,14 +12,15 @@ The active player submits an offer and returns to the overview. When that player
 
 ### Trade events
 
+`FinalizePlayerTradeEvent` is not handled by this controller.
 `InitiateTradeEvent`, `ConsiderPlayerTradeEvent`, and `FinalizePlayerTradeEvent` implement `TradeTurnContext`. They supply the active player's color and report that trading is open. `GameSetup` passes one shared context to `PlayerTradeHelper` and `BankTradeHelper`. That context reads `GameSession.peekCurrentEvent()` on each query and delegates to the current event.
 
-| Event                      | What it does                                                                                                                                                                                                           |
-|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `InitiateTradeEvent`       | Opens the active player's trade overview. The player can make an offer, trade with the bank, or act on an existing offer. After the recipient responds, a new `InitiateTradeEvent` returns the panel to this overview. |
-| `ConsiderPlayerTradeEvent` | Carries the selected `TradeOffer`. It starts when the active player clicks **Request Response**. The recipient confirms **Ready**, then accepts, declines, or counters. The active player keeps their turn.            |
-| `FinalizePlayerTradeEvent` | Carries the selected `TradeOffer` and the active player's color. It starts when the active player clicks **Finalize**. `TradeController` calls `PlayerTradeHelper` to complete the exchange.                           |
-| `FreePlayEvent`            | Lets the active player take regular turn actions. It waits in the queue while Trade is open and resumes when the player closes the panel. `GameTableController` handles it.                                            |
+| Event                                            | What it does                                                                                                                                                                                                           |
+|--------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `InitiateTradeEvent`                             | Opens the active player's trade overview. The player can make an offer, trade with the bank, or act on an existing offer. After the recipient responds, a new `InitiateTradeEvent` returns the panel to this overview. |
+| `ConsiderPlayerTradeEvent`                       | Carries the selected `TradeOffer`. It starts when the active player clicks **Request Response**. The recipient confirms **Ready**, then accepts, declines, or counters. The active player keeps their turn.            |
+| `FinalizePlayerTradeEvent`                       | Carries the selected `TradeOffer` and the active player's color. It starts when the active player clicks **Finalize**. `TradeController` calls `PlayerTradeHelper` to complete the exchange.                           |
+| `FreePlayEvent` (not handled by this controller) | Lets the active player take regular turn actions. It waits in the queue while Trade is open and resumes when the player closes the panel. `GameTableController` handles it.                                            |
 
 ### `public TradeController(GameSession gameSession, TradeView view, PlayerTradeHelper playerTradeHelper, BankTradeHelper bankTradeHelper)`
 
