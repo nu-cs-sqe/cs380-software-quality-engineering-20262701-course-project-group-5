@@ -60,6 +60,7 @@ Needs:
 ### Method under test: `updateWithoutEvent()`
 
 **Step 4: Each choice**
+
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | state of: `GameTableView` | `GameTableView::refresh` is called | :white_check_mark: |
@@ -68,23 +69,27 @@ Needs:
 ### Method under test: `canHandleEventType(Event event)`
 
 **Step 1: Inputs / outputs**
+
 | Inputs | Outputs |
 |---|---|
 | `event: Event` | a value indicating if the event should be handled by `GameTableController` |
 
 **Step 2: Data types**
+
 | Variable | Type |
 |---|---|
 | Input  | Cases |
 | Output  | Boolean |
 
 **Step 3: Concrete values**
+
 | Variable | Values |
 |---|---|
 | Input | `GameTableController` domain events, non domain event (for example a `PlacementEvent`) |
 | Output | True, False |
 
 **Step 4: Each choice**
+
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | `FreePlayEvent` | true | :white_check_mark: |
@@ -95,11 +100,13 @@ Needs:
 ### Method under test: `startHandlingEvent()`
 
 **Step 1: Inputs / outputs**
+
 | Inputs | Outputs |
 |---|---|
 | state of: `handledEvent`, player actions | state of: `GameSession::eventDeque`, `GameTableView` |
 
 **Step 2: Data types**
+
 | Variable | Type |
 |---|---|
 | Input: `handledEvent`  | Cases |
@@ -108,6 +115,7 @@ Needs:
 | Outcome/Output: `GameTableView` | Cases |
 
 **Step 3: Concrete values**
+
 | Variable | Values |
 |---|---|
 | Input/Outcome: `handledEvent` | `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent`, `WinEvent` |
@@ -116,6 +124,7 @@ Needs:
 | Output: `GameTableView` | `displayDiceRoll(Color color, int rolledNum)` is called, `refresh()` is called, `displayActionOptions()` is called, `displayWinner()` is called, no change to view  |
 
 **Step 4: Each choice**
+
 |              | Input | Actions/Outcomes | Expected output | Implemented? |
 |--------------|-------|-----------------|-----------------|--------------|
 | Test Case 1  | `handledEvent`: `FreePlayEvent` | player action: selects to trade | `GameTableView`: no change, `GameSession::eventDeque`: a `InitiateTradeEvent` is queued, a `FreePlayEvent` is queued | :x: |
