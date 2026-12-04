@@ -21,22 +21,22 @@ package domain {
     +getPiece() : Piece
 }
 
-+class ProposeTradeEvent {
++class InitiateTradeEvent {
     -{final} activePlayer : Color
-    +ProposeTradeEvent(activePlayer : Color)
+    +InitiateTradeEvent(activePlayer : Color)
     +getActivePlayer() : Color
 }
 
-+class ConsiderTradeEvent {
++class ConsiderPlayerTradeEvent {
     -{final} offer : TradeOffer
-    +ConsiderTradeEvent(offer : TradeOffer)
+    +ConsiderPlayerTradeEvent(offer : TradeOffer)
     +getOffer() : TradeOffer
 }
 
-+class ConductTradeEvent {
++class FinalizePlayerTradeEvent {
     -{final} actor : Color
     -{final} offer : TradeOffer
-    +ConductTradeEvent(actor : Color, offer : TradeOffer)
+    +FinalizePlayerTradeEvent(actor : Color, offer : TradeOffer)
     +getActor() : Color
     +getOffer() : TradeOffer
 }
@@ -251,22 +251,22 @@ package ui {
 }
 
 note left of TradeController::startHandlingEvent
-Propose opens the active player's overview.
-Consider shows the selected offer after
+Initiate Trade opens the player's overview.
+Consider Player Trade shows the offer after
 its recipient confirms Ready.
-Conduct transfers resources through
+Finalize Player Trade transfers resources through
 PlayerTradeHelper.
 end note
 
 note left of TradeController::onRequestResponse
-Request Response schedules Consider.
+Request Response schedules ConsiderPlayerTradeEvent.
 Accept records agreement and returns
 to the active player's overview.
-Finalize schedules Conduct.
+Finalize schedules FinalizePlayerTradeEvent.
 end note
 
 note left of TradeController::onOpenBankTrade
-The bank form runs within ProposeTradeEvent
+The bank form runs within InitiateTradeEvent
 and submits through BankTradeHelper.
 end note
 
@@ -333,20 +333,20 @@ PlacementController ..> GamePhase
 PlacementView ..|> View
 
 PlacementEvent --|> Event
-ProposeTradeEvent --|> Event
-ConsiderTradeEvent --|> Event
-ConductTradeEvent --|> Event
-ConsiderTradeEvent --> TradeOffer
-ConductTradeEvent --> TradeOffer
+InitiateTradeEvent --|> Event
+ConsiderPlayerTradeEvent --|> Event
+FinalizePlayerTradeEvent --|> Event
+ConsiderPlayerTradeEvent --> TradeOffer
+FinalizePlayerTradeEvent --> TradeOffer
 
 TradeController --d-|> GameController
 TradeController -r-> TradeView
 TradeController -l-> PlayerTradeHelper
 TradeController --> BankTradeHelper
 PlayerTradeHelper -[hidden]r- BankTradeHelper
-TradeController ..> ProposeTradeEvent
-TradeController ..> ConsiderTradeEvent
-TradeController ..> ConductTradeEvent
+TradeController ..> InitiateTradeEvent
+TradeController ..> ConsiderPlayerTradeEvent
+TradeController ..> FinalizePlayerTradeEvent
 TradeView ..|> View
 PlayerTradeHelper --|> Observed
 PlayerTradeHelper --> TradeOffer
