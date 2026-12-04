@@ -10,58 +10,74 @@ The active player submits an offer and returns to the overview. When that player
 
 `TradeController` tracks the current screen and selected offer, uses the confirmed viewer as the actor, and retires a screen's actions when that screen is replaced or closed. If a helper rejects a trade with `InvalidTradeException`, the controller shows an error in `TradeView` and keeps the current screen open while it remains valid. Closing the trade workflow completes its current event so free play can resume.
 
-### `public void open()`
+### Trade events
 
-If `GameSession` reports that trading is open, start on the overview for the active player and request an overlay refresh. If trading is closed, keep the overlay closed.
+| Event                | What it does                                                                                                                                                                                                          |
+|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ProposeTradeEvent`  | Opens the active player's trade overview. The player can make an offer, trade with the bank, or act on an existing offer. After the recipient responds, a new `ProposeTradeEvent` returns the panel to this overview. |
+| `ConsiderTradeEvent` | Carries the selected `TradeOffer`. It starts when the active player clicks **Request Response**. The recipient confirms **Ready**, then accepts, declines, or counters. The active player keeps their turn.           |
+| `ConductTradeEvent`  | Carries the selected `TradeOffer` and the active player's color. It starts when the active player clicks **Finalize**. `TradeController` calls `PlayerTradeHelper` to complete the exchange.                          |
+| `FreePlayEvent`      | Lets the active player take regular turn actions. It waits in the queue while Trade is open and resumes when the player closes the panel. `GameTableController` handles it.                                           |
+
+### `public TradeController(GameSession gameSession, TradeView view, PlayerTradeHelper playerTradeHelper, BankTradeHelper bankTradeHelper)`
+
+### `protected boolean canHandleEventType(Event event)`
+
+Return true for `ProposeTradeEvent`, `ConsiderTradeEvent`, and `ConductTradeEvent`.
+
+### `protected void startHandlingEvent()`
+
+For `ProposeTradeEvent`, open the active player's trade overview. For `ConsiderTradeEvent`, show the selected offer after its recipient confirms **Ready**. For `ConductTradeEvent`, call `PlayerTradeHelper.conductTrade(actor, offer)` with the event's actor and offer. If it throws `InvalidTradeException`, show an error. If trading remains open, insert `ProposeTradeEvent` for the active player before finishing `ConductTradeEvent`.
 
 ### `public Color requiredViewer()`
 
-Return `Color.NONE` when the overlay is closed or trading has ended. Return the receiver of the current pending offer on the response screen. Return the active player's color on the overview, proposal form, or bank form, and when the selected response offer is no longer pending.
+Return the active player's color for the overview, proposal form, and bank form during `ProposeTradeEvent`. Return the offer's recipient during `ConsiderTradeEvent` while the offer is still pending. Return `Color.NONE` when trading has ended or there is no trade screen to show.
 
 ### `public Node render(Color viewer)`
 
-Return an empty node when there is no required viewer. If `viewer` differs from `requiredViewer()`, render a handoff prompt for the required viewer without exposing trade details or handling trade actions. Once the viewer is confirmed, render the current screen through `TradeView` and handle its actions. 
-The overview shows current offers involving the active player, using their IDs. Handle Request Response for unanswered outgoing offers and Finalize for accepted outgoing offers and incoming counteroffers. The response screen shows only the selected offer and its response controls.
+Return an empty node when there is no required viewer. If `viewer` differs from `requiredViewer()`, show the **Ready** handoff prompt and hide trade details. Once the viewer is confirmed, render the current screen through `TradeView`.
+
+Read the overview's offers from `PlayerTradeHelper.getActiveTradeOffers()` and show those involving the active player. Each row uses its existing `TradeOffer` instance. Show **Request Response** for unanswered outgoing offers and **Finalize** for offers that `PlayerTradeHelper.canFinalizeTrade(...)` allows the active player to finalize. The response screen shows the event's pending offer and its response controls. Enable each form's **Submit** action only when the relevant trade helper approves the terms.
 
 ### `private void onOpenProposal()`
 
-From the overview, open the proposal form for the active player and request an overlay refresh.
+Open the active player's proposal form from the overview during the same `ProposeTradeEvent`. Enable **Submit** when `PlayerTradeHelper.canProposeTrade(...)` approves the draft.
 
 ### `private void onPropose(Color receiver, List<ResourceStack> give, List<ResourceStack> receive)`
 
-Send a new offer to `GameSession` with the confirmed active player as proposer, `receiver` as recipient, `give` as offered resources, and `receive` as requested resources. `TradeOffer` takes requested resources before offered resources in its constructor.
+Construct `new TradeOffer(actor, receiver, receive, give)` using the confirmed active player as `actor`. Call `PlayerTradeHelper.proposeTrade(actor, offer)`. On success, show the pending offer in the overview during the same `ProposeTradeEvent`.
 
-### `private void onRequestResponse(int offerId)`
+### `private void onRequestResponse(TradeOffer offer)`
 
-Look up the selected ID in `GameSession`. If it identifies an unanswered offer sent by the active player, select the offer, switch to the response screen, and request a handoff to the receiver through the overlay refresh. If the offer is unavailable or ineligible, show a trade error and keep the overview open.
+Check that the selected offer is still active, unanswered, and from the active player. Insert a `ConsiderTradeEvent` carrying that offer before finishing `ProposeTradeEvent`. If the offer is unavailable or ineligible, show an error and keep the overview open.
 
-### `private void onAccept(int offerId)`
+### `private void onAccept()`
 
-Submit acceptance of the selected offer to `GameSession` as the confirmed receiver. The session routes to `acceptTrade()`, which records agreement. Finalization is a separate action for the active player.
+Call `PlayerTradeHelper.acceptTrade(actor, offer)` using the confirmed recipient and the offer from `ConsiderTradeEvent`. On success, insert `ProposeTradeEvent` for the active player before finishing `ConsiderTradeEvent`. The accepted offer appears in the active player's overview for a separate **Finalize** action.
 
-### `private void onDecline(int offerId)`
+### `private void onDecline()`
 
-Submit refusal of the selected offer to `GameSession` as the confirmed receiver. The session routes to `refuseTrade()`, which removes the unanswered offer.
+Call `PlayerTradeHelper.refuseTrade(actor, offer)` using the confirmed recipient and the offer from `ConsiderTradeEvent`. On success, insert `ProposeTradeEvent` for the active player before finishing `ConsiderTradeEvent`. The removed offer no longer appears in the overview.
 
-### `private void onCounter(int offerId, List<ResourceStack> give, List<ResourceStack> receive)`
+### `private void onCounter(List<ResourceStack> give, List<ResourceStack> receive)`
 
-Submit the selected original offer and a new counteroffer to `GameSession`. The confirmed receiver becomes the counteroffer's proposer, and the original proposer becomes its receiver. `give` and `receive` are from the countering player's perspective. The session routes to `counterTrade()`, which replaces the original on success.
+Read the original offer from `ConsiderTradeEvent`. Construct `new TradeOffer(actor, original.getProposer(), receive, give)` using the confirmed recipient as `actor`. Call `PlayerTradeHelper.counterTrade(actor, original, counter)`. On success, insert `ProposeTradeEvent` for the active player before finishing `ConsiderTradeEvent`. The overview shows the counteroffer in place of the original.
 
-### `private void onFinalize(int offerId)`
+### `private void onFinalize(TradeOffer offer)`
 
-Ask `GameSession` to finalize the selected offer as the confirmed active player. The session routes to `conductTrade()`. The active player can finalize their accepted proposal or a counteroffer addressed to them, including one they have yet to accept.
+Check `PlayerTradeHelper.canFinalizeTrade(actor, offer)` for the confirmed active player and selected offer. If allowed, insert `ConductTradeEvent(actor, offer)` before finishing `ProposeTradeEvent`. If the check fails, show an error and keep the overview open.
 
 ### `private void onOpenBankTrade()`
 
-From the overview, open the bank trade form for the active player and request an overlay refresh.
+Open the bank trade form for the active player during the same `ProposeTradeEvent`. Use `BankTradeHelper.canTradeWithBank(...)` to determine whether to enable **Submit**.
 
 ### `private void onBankTrade(ResourceStack give, ResourceStack receive)`
 
-Send the confirmed active player, `give`, and `receive` to `GameSession` for `tradeWithBank()`.
+Call `BankTradeHelper.tradeWithBank(actor, give, receive)` using the confirmed active player. On success, return to the overview during the same `ProposeTradeEvent`.
 
 ### `private void onClose()`
 
-Clear the controller's screen and selected offer, then ask `GameTableController` to close the overlay. Any outstanding offers remain available if the player reopens trading on the same turn.
+Clear the controller's screen and selected offer, then call the inherited `finishHandlingEvent()` so the queued `FreePlayEvent` can resume. Outstanding offers remain available if the player reopens trading on the same turn.
 
 ## Boundary-Value Analysis
 
