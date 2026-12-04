@@ -1,10 +1,13 @@
 package catan.game_table.ui.controllers;
 
 import catan.game_table.domain.GameTableHolder;
+import catan.game_table.domain.events.FreePlayEvent;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.ui.views.GameTableView;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class GameTableControllerTests {
     @Test
@@ -21,6 +24,23 @@ public class GameTableControllerTests {
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
         gameTableController.updateWithoutEvent();
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+    }
+
+    // canHandleEventType(Event event) tests
+    @Test
+    public void canHandleEventType_FreePlayEvent_True() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        FreePlayEvent event = EasyMock.createMock(FreePlayEvent.class);
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        assertTrue(gameTableController.canHandleEventType(event));
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
