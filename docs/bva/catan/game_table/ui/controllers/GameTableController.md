@@ -62,7 +62,7 @@ Needs:
 **Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | state of: `GameTableView` | `GameTableView::refresh` is called | :x: |
+| Test Case 1  | state of: `GameTableView` | `GameTableView::refresh` is called | :white_check_mark: |
 
 
 ### Method under test: `canHandleEventType(Event event)`
