@@ -48,10 +48,10 @@ classes will also update their observers during an event, but the event cannot b
   - TradeController INSERTS InitiateTradeEvent
     - TradeController FINISHES ConsiderTradeEvent
   - TradeController STARTS InitiateTradeEvent
-  - TradeController INSERTS AcceptTradeEvent
+  - TradeController INSERTS FinalizeTradeEvent
   - TradeController FINISHES InitiateTradeEvent
-  - TradeController STARTS AcceptTradeEvent
-  - TradeController FINISHES AcceptTradeEvent
+  - TradeController STARTS FinalizeTradeEvent
+  - TradeController FINISHES FinalizeTradeEvent
 - CASE 3
   - TradeController INSERTS ConsiderTradeEvent
   - TradeController FINISHES InitiateTradeEvent
@@ -196,7 +196,7 @@ Needs:
 - color of proposing player
 - offered and requested resources
 
-### AcceptTradeEvent
+### FinalizeTradeEvent
 
 Needs:
 - color of proposing player
