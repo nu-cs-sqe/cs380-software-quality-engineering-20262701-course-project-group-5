@@ -18,7 +18,10 @@ public class GameBoard extends Observed {
 
     private final Set<Vertex> vertices;
     private final Set<Edge> edges;
-    private final Map<Vertex, Set<Vertex>> neighbors = new HashMap<>();
+    private final Map<Vertex, Set<Vertex>> adjacentVertices = new HashMap<>();
+    private final Map<Edge, Set<Vertex>> endpointVertices = new HashMap<>();
+    private final Map<Vertex, Set<Edge>> incidentEdges = new HashMap<>();
+    private final Map<Edge, Set<Edge>> adjacentEdges = new HashMap<>();
 
     public GameBoard(Set<Hex> hexes, Set<Vertex> vertices, Set<Edge> edges) {
         this.hexes = Set.copyOf(hexes);
@@ -27,49 +30,12 @@ public class GameBoard extends Observed {
         createNeighbors();
     }
 
-    private void createNeighbors() {
-        vertices.forEach(vertex -> neighbors.put(vertex, new HashSet<>()));
-        Map<Point, Vertex> vertexAt = indexVerticesByPoint();
-        edges.forEach(edge -> linkEndpointsOf(edge, vertexAt));
-    }
-
-    private Map<Point, Vertex> indexVerticesByPoint() {
-        return vertices.stream().collect(toMap(Vertex::getPoint, Function.identity()));
-    }
-
-    private void linkEndpointsOf(Edge edge, Map<Point, Vertex> vertexAt) {
-        List<Vertex> ends = edge.getEndpoints().stream().map(vertexAt::get).toList();
-        link(ends.get(0), ends.get(1));
-    }
-
-    private void link(Vertex first, Vertex second) {
-        neighbors.get(first).add(second);
-        neighbors.get(second).add(first);
-    }
-
-    public Set<Vertex> getNeighbors(Vertex vertex) {
-        return Set.copyOf(neighbors.get(vertex));
-    }
-
-    public Set<Harbor> getHarborsFor(Color player) {
-        // TODO: harbor eligibility
-        return Set.of();
-    }
-
     public void produceResourcesForToken(int tokenValue) {
         requireValidTokenValue(tokenValue);
         for (Hex hex : hexes) {
             if (hex.getTokenValue() == tokenValue) {
                 hex.produceResources();
             }
-        }
-    }
-
-    private static void requireValidTokenValue(int tokenValue) {
-        if (tokenValue < MIN_TOKEN_VALUE || tokenValue > MAX_TOKEN_VALUE) {
-            throw new IllegalArgumentException(String.format(
-                    "Token value %d is outside the valid range [%d, %d]",
-                    tokenValue, MIN_TOKEN_VALUE, MAX_TOKEN_VALUE));
         }
     }
 
@@ -85,4 +51,99 @@ public class GameBoard extends Observed {
         location.removePieceWithData(pieceData);
         notifyObservers();
     }
+
+    public Set<Harbor> getHarborsFor(Color player) {
+        // TODO: harbor eligibility
+        return Set.of();
+    }
+
+    public Set<Vertex> getLandVertices() {
+        return vertices;
+    }
+
+    public Set<Edge> getLandEdges() {
+        return edges;
+    }
+
+    public Set<Hex> getLandHexes() {
+        return hexes;
+    }
+
+    public Set<Vertex> getAdjacentVertices(Vertex vertex) {
+        return adjacentVertices.get(vertex);
+    }
+
+    public Set<Vertex> getEndpointVertices(Edge edge) {
+        return endpointVertices.get(edge);
+    }
+
+    public Set<Edge> getIncidentEdges(Vertex vertex) {
+        return incidentEdges.get(vertex);
+    }
+
+    public Set<Edge> getAdjacentEdges(Edge edge) {
+        return adjacentEdges.get(edge);
+    }
+
+    private void createNeighbors() {
+        initializeVertexConnections();
+        recordAllEdgeConnections();
+        makeVertexConnectionSetsUnmodifiable();
+        recordAllAdjacentEdges();
+    }
+
+    private void initializeVertexConnections() {
+        for (Vertex vertex : vertices) {
+            adjacentVertices.put(vertex, new HashSet<>());
+            incidentEdges.put(vertex, new HashSet<>());
+        }
+    }
+
+    private void recordAllEdgeConnections() {
+        Map<Point, Vertex> verticesByPoint = indexVerticesByPoint();
+        edges.forEach(edge -> recordEdgeConnections(edge, verticesByPoint));
+    }
+
+    private Map<Point, Vertex> indexVerticesByPoint() {
+        return vertices.stream().collect(toMap(Vertex::getPoint, Function.identity()));
+    }
+
+    private void recordEdgeConnections(Edge edge, Map<Point, Vertex> verticesByPoint) {
+        List<Vertex> endpoints = edge.getEndpoints().stream().map(verticesByPoint::get).toList();
+        endpointVertices.put(edge, Set.copyOf(endpoints));
+        endpoints.forEach(vertex -> incidentEdges.get(vertex).add(edge));
+        recordAdjacentVertices(endpoints.get(0), endpoints.get(1));
+    }
+
+    private void recordAdjacentVertices(Vertex first, Vertex second) {
+        adjacentVertices.get(first).add(second);
+        adjacentVertices.get(second).add(first);
+    }
+
+    private void makeVertexConnectionSetsUnmodifiable() {
+        adjacentVertices.replaceAll((vertex, neighbors) -> Set.copyOf(neighbors));
+        incidentEdges.replaceAll((vertex, incident) -> Set.copyOf(incident));
+    }
+
+    private void recordAllAdjacentEdges() {
+        edges.forEach(this::recordAdjacentEdges);
+    }
+
+    private void recordAdjacentEdges(Edge edge) {
+        Set<Edge> adjacent = new HashSet<>();
+        for (Vertex endpoint : endpointVertices.get(edge)) {
+            adjacent.addAll(incidentEdges.get(endpoint));
+        }
+        adjacent.remove(edge);
+        adjacentEdges.put(edge, Set.copyOf(adjacent));
+    }
+
+    private static void requireValidTokenValue(int tokenValue) {
+        if (tokenValue < MIN_TOKEN_VALUE || tokenValue > MAX_TOKEN_VALUE) {
+            throw new IllegalArgumentException(String.format(
+                    "Token value %d is outside the valid range [%d, %d]",
+                    tokenValue, MIN_TOKEN_VALUE, MAX_TOKEN_VALUE));
+        }
+    }
+
 }

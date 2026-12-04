@@ -29,16 +29,7 @@ public class BankTradeHelper {
     }
 
     public void tradeWithBank(Color actor, ResourceStack give, ResourceStack receive) throws InvalidTradeException {
-        if (!turnContext.isTradingOpen() || actor != turnContext.getActivePlayerColor()) {
-            throw new InvalidTradeException();
-        }
-        if (!requestsSingleDifferentResource(give, receive) || !hasAvailableTradeRate(actor, give)) {
-            throw new InvalidTradeException();
-        }
-        ResourceInventory playerInventory = playerInventories.get(actor);
-        if (!playerInventory.hasResources(give) || !bank.hasResources(receive)) {
-            throw new InvalidTradeException();
-        }
+        ResourceInventory playerInventory = validateTrade(actor, give, receive);
 
         try {
             withdrawTradeResources(playerInventory, give, receive);
@@ -49,6 +40,21 @@ public class BankTradeHelper {
         }
         bank.addResources(give);
         playerInventory.addResources(receive);
+    }
+
+    private ResourceInventory validateTrade(Color actor, ResourceStack give, ResourceStack receive)
+            throws InvalidTradeException {
+        if (!turnContext.isTradingOpen() || actor != turnContext.getActivePlayerColor()) {
+            throw new InvalidTradeException();
+        }
+        if (!requestsSingleDifferentResource(give, receive) || !hasAvailableTradeRate(actor, give)) {
+            throw new InvalidTradeException();
+        }
+        ResourceInventory playerInventory = playerInventories.get(actor);
+        if (!playerInventory.hasResources(give) || !bank.hasResources(receive)) {
+            throw new InvalidTradeException();
+        }
+        return playerInventory;
     }
 
     private boolean requestsSingleDifferentResource(ResourceStack give, ResourceStack receive) {
