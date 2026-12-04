@@ -1,0 +1,368 @@
+@startuml
+
+package domain {
+
++interface GamePhaseHolder {
+    +getGamePhase() : GamePhase
+}
+
++enum GamePhase {
+    SETUP,
+    REGULAR
+}
+
++abstract class Event {
+}
+
++class PlacementEvent {
+    -piece : Piece
+    -playerColor : Color
+    +PlacementEvent(piece : Piece, playerColor : Color)
+    +getPiece() : Piece
+}
+
++class InitiateTradeEvent {
+    -{final} activePlayer : Color
+    +InitiateTradeEvent(activePlayer : Color)
+    +getActivePlayer() : Color
+}
+
++class ConsiderPlayerTradeEvent {
+    -{final} offer : TradeOffer
+    +ConsiderPlayerTradeEvent(offer : TradeOffer)
+    +getOffer() : TradeOffer
+}
+
++class FinalizePlayerTradeEvent {
+    -{final} actor : Color
+    -{final} offer : TradeOffer
+    +FinalizePlayerTradeEvent(actor : Color, offer : TradeOffer)
+    +getActor() : Color
+    +getOffer() : TradeOffer
+}
+
++class TradeOffer
+
++class PlacementHelper {
+    …
+    …()
+}
+
++class PlayerTradeHelper {
+    …
+    …()
+    +canProposeTrade(actor : Color, offer : TradeOffer) : boolean
+    +canCounterTrade(actor : Color, original : TradeOffer, counter : TradeOffer) : boolean
+    +canFinalizeTrade(actor : Color, offer : TradeOffer) : boolean
+}
+
++class BankTradeHelper {
+    …
+    …()
+    +canTradeWithBank(actor : Color, give : ResourceStack, receive : ResourceStack) : boolean
+}
+
+note bottom of PlayerTradeHelper
+canProposeTrade checks the active player,
+recipient, and proposed terms.
+canCounterTrade checks that the original
+offer is pending and the new terms are legal.
+canFinalizeTrade checks the actor, offer
+status, and both players' resources.
+So GUI displays legal options only, these are read-only.
+end note
+
+note bottom of BankTradeHelper
+canTradeWithBank checks the active player,
+trade rate, and both inventories.
+So GUI displays legal options only, read-only.
+end note
+
++class GameSession {
+    -{final} eventDeque : Deque<Event>
+    -currentEvent : Event
+    -pendingCompletions : int
+    -gamePhase : GamePhase
+    +getGamePhase() : GamePhase
+    +setGamePhase(gamePhase : GamePhase) : void
+    +queueLaterEvent(event : Event) : void
+    +insertFollowupEvents(events : List<Event>) : void
+    +peekCurrentEvent() : Event
+    +beginCurrentEvent() : void
+    +completeCurrentEvent() : void
+    -advanceCurrentEvent() : void
+}
+
+note left of GameSession::queueLaterEvent
+Inserts a new event at the BACK
+of the session's event deque.
+end note
+
+note left of GameSession::insertFollowupEvents
+Inserts new events at the FRONT
+of the session's event deque, to
+be handled after the current
+event, in the order presented in
+the list.
+end note
+
+note left of GameSession::peekCurrentEvent
+Gets the current event without
+modifying the event queue.
+end note
+
+note left of GameSession::beginCurrentEvent
+Called by a controller to declare
+the current event to be in
+progress.
+end note
+
+note left of GameSession::completeCurrentEvent
+Called by a controller to declare
+the current event to be completed
+and no longer in progress. When
+all controllers that began this
+event have called this, the queue
+is advanced and observers are
+notified.
+end note
+
++abstract class GameController {
+    #{final} gameSession : GameSession
+    #handledEvent : Optional<Event>
+    #GameController(gameSession : GameSession)
+    +{final} update() : void
+    #updateWithoutEvent() : void
+    #{abstract} canHandleEventType(event : Event) : boolean
+    #{abstract} startHandlingEvent() : void
+    #{final} finishHandlingEvent() : void
+    -shouldHandleEvent(event : Event) : boolean
+    -declareHandlingEvent(event : Event) : void
+    -isHandlingEvent() : boolean
+    -setCurrentEvent(event : Event) : void
+    -removeCurrentEvent() : void
+}
+
+note left of GameController::update
+Calls updateWithoutEvent(). Then,
+calls GameSession#peekCurrentEvent()
+on the stored GameSession to
+get the latest event, and then
+calls shouldHandleEvent() to
+determine whether to perform any
+logic. If yes, then calls
+declareHandlingEvent() and then
+startHandlingEvent().
+end note
+
+note left of GameController::updateWithoutEvent
+Runs regardless of whether or not
+an event should or is being
+handled by this controller. The
+contained logic should not
+interact with events.
+end note
+
+note left of GameController::canHandleEventType
+Checks the concrete type of
+the given Event object in
+order to determine whether this
+controller should handle it.
+end note
+
+note left of GameController::startHandlingEvent
+Performs the initial logic for
+handling the event in progress.
+Any delayed logic that should
+be triggered by callbacks, from
+user interaction or otherwise,
+should be located in other
+methods defined in subclasses
+of this class.
+end note
+
+note left of GameController::finishHandlingEvent
+Clears handledEvent before calling
+GameSession#completeCurrentEvent().
+The notification can start another
+event on the same controller.
+Every begun event must be finished.
+end note
+
+note left of GameController::declareHandlingEvent
+Calls GameSession#beginCurrentEvent()
+on the stored GameSession, and
+saves the Event locally in
+handledEvent.
+end note
+
+note left of GameController::shouldHandleEvent
+Checks that there is no local
+event in progress, then calls
+canHandleEventType() to
+determine whether this
+controller should handle the
+given event.
+end note
+
+}
+
+package ui {
+
++class PlacementController {
+    -{final} placementView : PlacementView
+    -{final} placementHelper : PlacementHelper
+    -{final} locationMap : LocationMap
+    +PlacementController(gameSession : GameSession, view : PlacementView,
+    placementHelper : PlacementHelper, locationMap : LocationMap)
+    #updateWithoutEvent() : void
+    #{abstract} canHandleEventType(event : Event) : boolean
+    #{abstract} startHandlingEvent() : void
+}
+
++class PlacementView {
+    …
+    +PlacementView()
+    +show() : void
+    +hide() : void
+    …()
+}
+
++class TradeController {
+    -{final} tradeView : TradeView
+    -{final} playerTradeHelper : PlayerTradeHelper
+    -{final} bankTradeHelper : BankTradeHelper
+    +TradeController(gameSession : GameSession, view : TradeView,
+    playerTradeHelper : PlayerTradeHelper, bankTradeHelper : BankTradeHelper)
+    #canHandleEventType(event : Event) : boolean
+    #startHandlingEvent() : void
+    +requiredViewer() : Color
+    -showScreen() : void
+    -handleAction(action : TradeAction) : void
+    -onOpenProposal() : void
+    -onPropose(receiver : Color, give : List<ResourceStack>, receive : List<ResourceStack>) : void
+    -onRequestResponse(offer : TradeOffer) : void
+    -onAccept() : void
+    -onDecline() : void
+    -onCounter(give : List<ResourceStack>, receive : List<ResourceStack>) : void
+    -onFinalize(offer : TradeOffer) : void
+    -onOpenBankTrade() : void
+    -onBankTrade(give : ResourceStack, receive : ResourceStack) : void
+    -onClose() : void
+}
+
+note left of TradeController::startHandlingEvent
+InitiateTradeEvent opens the player's overview.
+ConsiderPlayerTradeEvent prompts the recipient
+to confirm Ready before displaying the offer.
+The controller sends each screen to TradeView.
+end note
+
+note left of TradeController::onRequestResponse
+Request Response schedules ConsiderPlayerTradeEvent.
+Accept records agreement and returns
+to the active player's overview.
+Finalize schedules FinalizePlayerTradeEvent.
+GameTableController handles the finalization event.
+end note
+
+note left of TradeController::onOpenBankTrade
+The bank form runs within InitiateTradeEvent
+and submits through BankTradeHelper.
+end note
+
++interface TradeView {
+    +show(screen : TradeScreen, onAction : Consumer<TradeAction>) : void
+    +hide() : void
+}
+
++class CliTradeView {
+    +show(screen : TradeScreen, onAction : Consumer<TradeAction>) : void
+    +hide() : void
+}
+
+note right of CliTradeView
+Prints the menu and passes player choices
+back through the callback.
+end note
+
++class TradeScreen
++class TradeAction
+
++class LocationMap {
+    …
+    …()
+}
+
+}
+
+package mvc_util {
+
++interface Observer {
+    +update() : void
+}
+
++abstract class Observed {
+    -observers : List<Observers>
+    +addObserver(observer : Observer) : void
+    +removeObserver(observer : Observer) : void
+    #notifyObservers() : void
+}
+
++interface View {
+    +show() : void
+    +hide() : void
+}
+
+}
+
+Observed --> Observer
+
+GameSession ---|> Observed
+GameSession ...|> GamePhaseHolder
+GameSession --> GamePhase
+GameSession --> Event
+
+GameController ..|> Observer
+GameController ---> GameSession
+GameController --> Event
+
+GamePhaseHolder ..> GamePhase
+
+PlacementController --d-|> GameController
+PlacementController -r-> PlacementView
+PlacementController -l-> PlacementHelper
+PlacementController -d-> GameSession
+PlacementController -d-> Event
+PlacementController .d.> PlacementEvent
+PlacementController -d-> LocationMap
+PlacementController ..> GamePhase
+
+PlacementView ..|> View
+
+PlacementEvent --|> Event
+InitiateTradeEvent --|> Event
+ConsiderPlayerTradeEvent --|> Event
+FinalizePlayerTradeEvent --|> Event
+ConsiderPlayerTradeEvent --> TradeOffer
+FinalizePlayerTradeEvent --> TradeOffer
+
+TradeController --d-|> GameController
+TradeController -r-> TradeView
+TradeController -l-> PlayerTradeHelper
+TradeController --> BankTradeHelper
+PlayerTradeHelper -[hidden]r- BankTradeHelper
+TradeController ..> InitiateTradeEvent
+TradeController ..> ConsiderPlayerTradeEvent
+TradeController ..> FinalizePlayerTradeEvent : queues
+CliTradeView ..|> TradeView
+TradeView ..> TradeScreen
+TradeView ..> TradeAction
+PlayerTradeHelper --|> Observed
+PlayerTradeHelper --> TradeOffer
+
+PlacementHelper --|> Observed
+PlacementHelper -l-> GamePhaseHolder
+PlacementHelper ..> GamePhase
+
+@enduml
