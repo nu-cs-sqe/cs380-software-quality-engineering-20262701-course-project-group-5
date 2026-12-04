@@ -2,7 +2,6 @@ package catan.game_table.ui.controllers;
 
 import catan.game_table.domain.GameTableHolder;
 import catan.game_table.domain.events.FreePlayEvent;
-import catan.game_table.domain.events.PlacementEvent;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.ui.views.GameTableView;
 import org.easymock.EasyMock;
@@ -38,13 +37,13 @@ public class GameTableControllerTests {
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
         FreePlayEvent event = EasyMock.createMock(FreePlayEvent.class);
 
-        EasyMock.replay(gameTableView, gameSession, gameTableHolder, event);
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
         assertTrue(gameTableController.canHandleEventType(event));
 
-        EasyMock.verify(gameTableView, gameSession, gameTableHolder, event);
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
 
     @Test
