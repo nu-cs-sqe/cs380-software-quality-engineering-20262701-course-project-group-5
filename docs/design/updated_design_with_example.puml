@@ -30,17 +30,20 @@ package domain {
     -{final} eventDeque : Deque<Event>
     -currentEvent : Event
     -gameStarted : boolean
-    -pendingCompletions : int
+    -viableHandlers : Set<Observer>
+    -pendingCompletions : Set<Observer>
     -gamePhase : GamePhase
-    +startGame(firstEvent : Event) : void
+    +addObserver(observer : Observer) : void
+    +removeObserver(observer : Observer) : void
+    +startGame() : void
     +stopGame() : void
     +getGamePhase() : GamePhase
     +setGamePhase(gamePhase : GamePhase) : void
     +queueLaterEvent(event : Event) : void
     +insertFollowupEvents(events : List<Event>) : void
     +peekCurrentEvent() : Event
-    +beginCurrentEvent() : void
-    +completeCurrentEvent() : void
+    +beginCurrentEvent(handler : Observer) : void
+    +completeCurrentEvent(handler : Observer) : void
     -advanceCurrentEvent() : void
 }
 
