@@ -29,8 +29,11 @@ package domain {
 +class GameSession {
     -{final} eventDeque : Deque<Event>
     -currentEvent : Event
+    -gameStarted : boolean
     -pendingCompletions : int
     -gamePhase : GamePhase
+    +startGame() : void
+    +stopGame() : void
     +getGamePhase() : GamePhase
     +setGamePhase(gamePhase : GamePhase) : void
     +queueLaterEvent(event : Event) : void
