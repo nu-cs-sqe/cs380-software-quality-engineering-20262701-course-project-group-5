@@ -35,25 +35,28 @@ classes will also update their observers during an event, but the event cannot b
 ### Inter-Player Trading
 
 - (GameTableController is handling FreePlayEvent)
-- GameTableController QUEUES ProposeTradeEvent, FreePlayEvent
+- GameTableController QUEUES InitiateTradeEvent, FreePlayEvent
 - GameTableController FINISHES FreePlayEvent
 - [ Marker 1 ]
-- TradeController STARTS ProposeTradeEvent
+- TradeController STARTS InitiateTradeEvent
 - CASE 1
-    - TradeController FINISHES ProposeTradeEvent
+  - TradeController FINISHES InitiateTradeEvent
 - CASE 2
     - TradeController INSERTS ConsiderTradeEvent
-    - TradeController FINISHES ProposeTradeEvent
+  - TradeController FINISHES InitiateTradeEvent
     - TradeController STARTS ConsiderTradeEvent
-    - TradeController INSERTS ConductTradeEvent
+  - TradeController INSERTS InitiateTradeEvent
     - TradeController FINISHES ConsiderTradeEvent
-    - TradeController STARTS ConductTradeEvent
-    - TradeController FINISHES ConductTradeEvent
+  - TradeController STARTS InitiateTradeEvent
+  - TradeController INSERTS AcceptTradeEvent
+  - TradeController FINISHES InitiateTradeEvent
+  - TradeController STARTS AcceptTradeEvent
+  - TradeController FINISHES AcceptTradeEvent
 - CASE 3
   - TradeController INSERTS ConsiderTradeEvent
-  - TradeController FINISHES ProposeTradeEvent
+  - TradeController FINISHES InitiateTradeEvent
   - TradeController STARTS ConsiderTradeEvent
-  - TradeController INSERTS ProposeTradeEvent
+  - TradeController INSERTS InitiateTradeEvent
   - TradeController FINISHES ConsiderTradeEvent
   - Go to [ Marker 1 ]
 - GameTableController STARTS FreePlayEvent
@@ -61,9 +64,9 @@ classes will also update their observers during an event, but the event cannot b
 ### Bank Trading
 
 - (GameTableController is handling FreePlayEvent)
-- GameTableController QUEUES ConductTradeEvent, FreePlayEvent
-- TradeController STARTS ConductTradeEvent
-- TradeController FINISHES ConductTradeEvent
+- GameTableController QUEUES InitiateTradeEvent, FreePlayEvent
+- TradeController STARTS InitiateTradeEvent
+- TradeController FINISHES InitiateTradeEvent
 - GameTableController STARTS FreePlayEvent
 
 ### Buying and Playing a Piece
@@ -181,10 +184,11 @@ Needs:
 - piece to place
 - color of placing player
 
-### ProposeTradeEvent
+### InitiateTradeEvent
 
 Needs:
 - color of proposing player
+- optional offered and requested resources
 
 ### ConsiderTradeEvent
 
@@ -192,11 +196,11 @@ Needs:
 - color of proposing player
 - offered and requested resources
 
-### ConductTradeEvent
+### AcceptTradeEvent
 
 Needs:
 - color of proposing player
-- color of accepting player or bank
+- color of accepting player
 - offered and requested resources
 
 ### DevelopmentEvent
