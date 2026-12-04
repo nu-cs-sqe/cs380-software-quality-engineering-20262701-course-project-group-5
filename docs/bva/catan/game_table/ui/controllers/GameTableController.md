@@ -85,3 +85,11 @@ Needs:
 | Test Case 4  | `PlacementEvent` | false | :x: |
 
 
+### Method under test: `updateWithoutEvent()`
+
+**Step 4: Each choice**
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | state of: `GameTableView` | `GameTableView::refresh` is called | :x: |
+
+
