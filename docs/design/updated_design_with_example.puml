@@ -31,6 +31,7 @@ package domain {
     -currentEvent : Event
     -gameStarted : boolean
     -viableHandlers : Set<Observer>
+    -currentEventHandlers : Set<Observer>
     -pendingCompletions : Set<Observer>
     -gamePhase : GamePhase
     +addObserver(observer : Observer) : void
