@@ -1,7 +1,6 @@
 package catan.game_table.domain;
 
 import catan.game_table.domain.events.Event;
-import catan.game_table.domain.events.FreePlayEvent;
 import catan.game_table.domain.match_model.GameSession;
 
 public abstract class GameController {

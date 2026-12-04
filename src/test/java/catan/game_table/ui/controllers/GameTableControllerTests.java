@@ -1,6 +1,7 @@
 package catan.game_table.ui.controllers;
 
 import catan.game_table.domain.GameTableHolder;
+import catan.game_table.domain.events.DiceRollEvent;
 import catan.game_table.domain.events.FreePlayEvent;
 import catan.game_table.domain.events.PlacementEvent;
 import catan.game_table.domain.match_model.GameSession;
