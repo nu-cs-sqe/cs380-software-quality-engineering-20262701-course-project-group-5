@@ -87,7 +87,7 @@ Needs:
 **Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `FreePlayEvent` | true | :x: |
+| Test Case 1  | `FreePlayEvent` | true | :white_check_mark: |
 | Test Case 2  | `DiceRollEvent` | true | :x: |
 | Test Case 3  | `ProductionEvent` | true | :x: |
 | Test Case 4  | `PlacementEvent` | false | :x: |
