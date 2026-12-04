@@ -127,12 +127,3 @@ Needs:
 | Test Case 7  | `handledEvent`: `DiceRollEvent` | player action: `rollDice()` produces 7 | `GameTableView::displayDiceRoll(Color color, int rolledNum)` is called as is `GameTableView::refresh()`, `GameSession::eventDeque`: `DiscardEvent`->`PlacementEvent`->`RobberyEvent` are inserted and the `DiceRollEvent` is finished | :x: |
 | Test Case 8  | `handledEvent`: `ProductionEvent` | using an integer from a previous dice roll, `GameBoard::produceResourcesForToken()` is called | `GameTableView::refresh()` is called, `GameSession::eventDeque`: is unchanged | :x: |
 | Test Case 9  | `handledEvent`: `WinEvent` | no player action is taken | `GameTableView::displayWinner()` is called, `GameSession::eventDeque`: is unchanged | :x: |
-
-
-### Method under test: `update()`
-
-**Step 4: Each choice**
-|              | Input | Expected output | Implemented? |
-|--------------|-------|-----------------|--------------|
-| Test Case 1  | `GameSession::eventDeque` head: `PlacementEvent` | `updateWithoutEvent` is called, `GameSession::peekCurrentEvent()` is called, `shouldHandleEvent()` is called | :x: |
-| Test Case 2  | `GameSession::eventDeque` head: `FreePlayEvent` | `updateWithoutEvent` is called, `GameSession::peekCurrentEvent()` is called, `shouldHandleEvent()` is called, `declareHandlingEvent()` is called, `handleEvent` is set to `FreePlayEvent`, `startHandlingEvent()` is called | :x: |
