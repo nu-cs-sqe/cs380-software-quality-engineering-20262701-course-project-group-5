@@ -1,5 +1,6 @@
 package catan.game_table.ui.controllers;
 
+import catan.game_table.domain.GameTableHolder;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.ui.views.GameTableView;
 import org.easymock.EasyMock;

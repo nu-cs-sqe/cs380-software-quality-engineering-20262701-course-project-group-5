@@ -4,4 +4,6 @@ import javafx.scene.layout.StackPane;
 
 public class GameTableView extends StackPane {
   public GameTableView() {}
+
+  public void refresh () {}
 }
