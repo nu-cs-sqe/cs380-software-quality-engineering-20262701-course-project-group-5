@@ -2,26 +2,40 @@
 
 Classpath: catan.game_table.ui.controllers.GameTableController
 
-### `public GameTableController(GameTableView gameTableView, GameSession gameSession)`
-The constructor take the corresponding Model and View for the game table, in this case the `GameTableView` and `
-GameSession`, and assigns them to local private fields so that the event driven methods can access their relevant 
-data to modify the Game Table and update its display. 
+### `public GameTableController(GameTableView gameTableView, GameSession gameSession, GameTableHolder gameTableHolder)`
+The constructor take in a`GameTableView` and `GameSession`, and assigns them to local private fields so that 
+the event driven methods can access their relevant data to modify the Game Table and update its display. The constructor 
+also takes a GameTableHolder object to have access to a Set<PlayerData>, GameBoard, Dice and Bank which are assigned 
+to local fields so the game table can manipulate and update this data as needed.
+
+### `public void update()`
+Update is final in the `GameController` abstract class, but its effects differ based on controller because of the
+implementation of the various abstract methods. In the `GameTableController`, the function calls `updateWithoutEvent()` 
+so the `gameTableView` can be updated prior to any event handling occurring. It then peeks at the head event and calls
+`shouldHandleEvent()` on it (which should then call `canHandleEventType()`) to see if this event is within the scope 
+of `GameTableController`'s domain, ie if the event is a `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent` or `WinEvent`. 
+If it is, call `declareHandlingEvent()` to assign `eventHandled` and then calls `startHandlingEvent()` to enact the 
+relevant domain logic for the given event.
 
 ### `protected void updateWithoutEvent()`
+Regardless of what event is occurring, this function should always call `GameTableView:refresh`, to update the view with
+any changes that might have occurred from other actions.
 
-### `protected boolean shouldHandleEvent(Event event)`
+### `private boolean canHandleEventType(Event event)`
 The method returns true if the passed in `event` should be handled in the domain of the `GameTableController`. 
 As this class oversees the general state of the board during non-action specific play (ie trade or development/building), 
-the events it handles and that this method returns true for are `FreePlayEvent`, `DiceRollEvent`, or `ProductionEvent`. 
-For all other event types, the method should return false.
+the events it handles are `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent` or `WinEvent`. The passed in `event`'s type
+is checked against a private list of these event types and if it matches one of them, true is returned. If there's no
+match, false is returned.
 
 ### `protected void startHandlingEvent()`
-Given the `handledEvent`, queues appropriate events to correspond to players actions. For example, a 
-`FreePlayEvent` might be the `handledEvent` and a player has also selected to roll dice, so a `DiceRollEvent`
-is queue. While `FreePlayEvent` is active, `GameTableController` oversees the insertion and completion of
-the dice and production related events. However, for example, a 7 is rolled and the `RobberyEvent` is triggered,
-`GameTableController` should toggle its view and cede control to the relevant controllers for the events not 
-in its domain and should only regain control after the events are handled.
+Given the `handledEvent`, updates the view or inserts appropriate events to correspond to players actions. There are 4
+valid event types and their handling starts as such:
+
+- `FreePlayEvent`: The view of the GameTable should be updated with `GameTableView::displayActionOptions` to show the player valid action they can take during their turn.
+- `DiceRollEvent`: The controller calls `Dice:roll()` and displays the outcome to the player via `GameTableView::displayDiceRoll(active player color, int rolledNum)`. If the rolled number is a 7, the events necessary for a Robbery are inserted. For any other number a `ProductionEvent` is inserted.
+- `ProductionEvent`: With an integer from a `DiceRollEvent`, `GameBoard::produceResourcesForToken` is called to produce resources. `GameTableView:refresh()` is then called to update players view of resources.
+- `WinEvent`: The win event carries the color of the player who has won and calls `GameTableView::displayWinner()` to display a message indicating the player is victorious.
 
 ## Relevant Event Definitions
 
@@ -37,9 +51,13 @@ Needs:
 Needs:
 - number of token to produce resources
 
+### WinEvent
+Needs:
+- color of winning player
+
 ## Boundary-Value Analysis
 
-### Method under test: `shouldHandleEvent(Event event)`
+### Method under test: `canHandleEventType(Event event)`
 
 **Step 1: Inputs / outputs**
 | Inputs | Outputs |
@@ -55,7 +73,7 @@ Needs:
 **Step 3: Concrete values**
 | Variable | Values |
 |---|---|
-| Input | `GameTableController` domain events, `DiscardController` domain event, `PlacementController` domain event, `RobberyController` domain event |
+| Input | `GameTableController` domain events, non domain event (for example a `PlacementEvent`) |
 | Output | True, False |
 
 **Step 4: Each choice**
@@ -65,7 +83,5 @@ Needs:
 | Test Case 2  | `DiceRollEvent` | true | :x: |
 | Test Case 3  | `ProductionEvent` | true | :x: |
 | Test Case 4  | `PlacementEvent` | false | :x: |
-| Test Case 5  | `RobberyEvent` | false | :x: |
-| Test Case 6  | `ProposeTradeEvent` | false | :x: |
 
 
