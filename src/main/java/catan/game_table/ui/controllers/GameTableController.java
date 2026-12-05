@@ -27,7 +27,7 @@ public class GameTableController extends GameController {
 
   @Override
   protected void updateWithoutEvent() {
-    gameTableView.refresh();
+    gameTableView.show();
   }
 
   @Override
