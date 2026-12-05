@@ -116,6 +116,9 @@ Throws `NoSuchElementException` if the event queue becomes empty.
 
 ## Boundary-Value Analysis
 
+General Note: Many cases require checking for `notifyObservers` to be called, but because `notifyObservers` is not
+public in `Observed`, a check for the call to `Observer#update` is the best case.
+
 ### Test: `public Color getCurrentPlayer()`
 
 Note: Partial implementation of `startGame` and `stopGame` is necessary.
