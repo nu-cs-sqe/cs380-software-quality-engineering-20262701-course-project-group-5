@@ -37,7 +37,7 @@ public class GameTableControllerTests {
 
     // canHandleEventType(Event event) tests
     @Test
-    public void canHandleEventType_FreePlayEvent_True() {
+    public void canHandleEventType_FreePlayEventForBluePlayer_True() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
