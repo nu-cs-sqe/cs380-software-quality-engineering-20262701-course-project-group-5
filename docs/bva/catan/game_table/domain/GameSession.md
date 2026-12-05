@@ -186,7 +186,8 @@ N/A
 
 ### Test: `public void queueLaterEvent(Event event)`
 
-Note: All cases except case 5 require a `peekCurrentEvent` implementation. Cases 2-4 require an essentially-complete
+Note: All cases except case 5 require implementations of `peekCurrentEvent` and `addEventHandler`. Cases 2-4 require an
+essentially-complete
 `startGame` implementation. Cases 3-4 require a `completeCurrentEvent` implementation. Case 5 requires partial
 implementations of `startGame` and `stopGame`.
 
@@ -200,7 +201,8 @@ implementations of `startGame` and `stopGame`.
 
 ### Test: `public void insertFollowupEvents(List<Event> events)`
 
-Note: All cases except case 7 require a `peekCurrentEvent` implementation. Cases 2-6 require an essentially-complete
+Note: All cases except case 7 require implementations of `peekCurrentEvent` and `addEventHandler`. Cases 2-6 require an
+essentially-complete
 `startGame` implementation. Cases 3-6 require a `completeCurrentEvent` implementation. Case 7 requires partial
 implementations of `startGame` and `stopGame`.
 
