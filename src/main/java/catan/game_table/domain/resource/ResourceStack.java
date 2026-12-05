@@ -40,6 +40,10 @@ public abstract class ResourceStack {
         return this.makeNewStackOfSameType(this.size - otherStack.size);
     }
 
+    public ResourceStack subtract(int amount){
+        return this.makeNewStackOfSameType(this.size - amount);
+    }
+
     private void requireSameTypeAs(ResourceStack otherStack) throws IllegalArgumentException {
         if (this.getClass() != otherStack.getClass()){
             throw new IllegalArgumentException(String.format("Incompatible ResourceStack types: %s and %s",
