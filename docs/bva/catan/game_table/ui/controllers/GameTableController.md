@@ -104,7 +104,7 @@ Needs:
 
 | Inputs | Outputs |
 |---|---|
-| state of: `handledEvent`, player actions | state of: `GameTableView` |
+| state of: `handledEvent`, player actions | state of: `GameTableView`, `GameSession` |
 
 **Step 2: Data types**
 
@@ -113,6 +113,7 @@ Needs:
 | Input: `handledEvent`  | Cases |
 | Input/Outcome: player actions  | Cases |
 | Outcome/Output: `GameTableView` | Cases |
+| Output: `GameSession` | Cases |
 
 **Step 3: Concrete values**
 
