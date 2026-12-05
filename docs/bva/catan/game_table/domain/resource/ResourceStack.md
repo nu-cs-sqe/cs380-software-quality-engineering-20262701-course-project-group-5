@@ -13,13 +13,13 @@ Initializes a `ResourceStack` with the given `size`.
 ### `public ResourceStack add(ResourceStack otherStack)`
 Returns a new `ResourceStack` with the sum of the sizes of this and `otherStack`. Throws an `IllegalArgumentException` if `otherStack` is not the same type as this.
 
-### @Override public ResourceStack add(int amount)
+### `public ResourceStack add(int amount)`
 Returns a new `ResourceStack` with the sum of the size of this and the input.
 
 ### `public ResourceStack subtract(ResourceStack otherStack)`
 Returns a new `ResourceStack` with the size of `this` minus the size of `otherStack`. Throws an `IllegalArgumentException` if `otherStack` is not the same type as this.
 
-### @Override public ResourceStack subtract(int amount)
+### `public ResourceStack subtract(int amount)`
 Returns a new `ResourceStack` with the difference of the size of this minus the input.
 
 The return type of the add and subtract methods have 5 different cases for their return type because they could return any of the different subclasses of ResourceStack.
