@@ -26,8 +26,11 @@ To begin Setup, hit enter
 There are 3 users and the game has just begun. Blue player is set to go first.
 
 Blue Player Anthony’s Turn Begins
+Inventory:
+ - Resources:
+ - Development Cards:
+Actions to Take (type letter hit Enter):
 [B]uild
-[I]nventory
 [V]iew Board
 
 If the player chooses to build, the PlacementController takes over and the PlacementView is populated. 
@@ -54,8 +57,11 @@ Road (As Point Pairs):
 There are 3 users and the game is in free play.  It’s the Red players turn and they can see the full menu of actions they can take.
 
 Red Player Breanna’s Turn Begins
+Inventory:
+- Resources: 1 Grain, 3 Wood, 4 Wool
+- Development Cards: Victory Point Card
+  Actions to Take (type letter hit Enter):
 [B]uild
-[I]nventory
 [P]lay Development Card
 [R]oll Dice
 [T]rade
@@ -87,35 +93,11 @@ Road (As Point Pairs):
 
 If the player chooses [R] then a `DiceRollEvent Occurs`. Depending on what number is rolled, a `Hex` with that number token will produce and update the relevant player's inventory. If the active player's inventory is updated they will be notified.
 
-Red Player Breanna’s Turn Begins
-R
+R <- (user's entered character to begin action)
 Breanna rolled a 5.
 Breanna received 2 Wood.
 Red Player Breanna’s Turn Ends
 
-### `GameTableView` User Story 3
-There are 3 users and the game is in free play.  It’s the Orange players turn and they can see the full menu of actions they can take but aren't sure what they want to do so they consult their inventory.
-
-Orange Player Daniel’s Turn Begins
-[B]uild
-[I]nventory
-[P]lay Development Card
-[R]oll Dice
-[T]rade
-[V]iew Board
-I
-
-We display the user's inventory for them. And then redisplay their options
-
-Resources: 1 Wood, 2 Grain, 3 Wool
-Development Cards:
-
-[B]uild
-[I]nventory
-[P]lay Development Card
-[R]oll Dice
-[T]rade
-[V]iew Board
 
 
 
