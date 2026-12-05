@@ -89,6 +89,29 @@ Breanna rolled a 5.
 Breanna received 2 Wood.
 Red Player Breanna’s Turn Ends
 
+### `GameTableView` User Story 3
+There are 3 users and the game is in free play.  It’s the Orange players turn and they can see the full menu of actions they can take but aren't sure what they want to do so they consult their inventory.
+Orange Player Daniel’s Turn Begins
+[B]uild
+[I]nventory
+[P]lay Development Card
+[R]oll Dice
+[T]rade
+[V]iew Board
+I
+
+We display the user's inventory for them. And then redisplay their options
+
+Resources: 1 Wood, 2 Grain, 3 Wool
+Development Cards:
+
+[B]uild
+[I]nventory
+[P]lay Development Card
+[R]oll Dice
+[T]rade
+[V]iew Board
+
 
 
 
