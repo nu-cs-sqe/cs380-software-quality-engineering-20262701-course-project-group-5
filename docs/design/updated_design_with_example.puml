@@ -46,18 +46,25 @@ package domain {
     -{final} sessionPlayers : PlayerTurnQueue
     -{final} eventDeque : Deque<Event>
     -currentEvent : Event
-    -pendingCompletions : int
+    -gameStarted : boolean
+    -viableHandlers : Set<Observer>
+    -currentEventHandlers : Set<Observer>
+    -pendingCompletions : Set<Observer>
     -gamePhase : GamePhase
     +GameSession(sessionPlayers : PlayerTurnQueue)
     +getCurrentPlayer() : Color
     +advanceToNextPlayer() : void
+    +addObserver(observer : Observer) : void
+    +removeObserver(observer : Observer) : void
+    +startGame() : void
+    +stopGame() : void
     +getGamePhase() : GamePhase
     +setGamePhase(gamePhase : GamePhase) : void
     +queueLaterEvent(event : Event) : void
     +insertFollowupEvents(events : List<Event>) : void
     +peekCurrentEvent() : Event
-    +beginCurrentEvent() : void
-    +completeCurrentEvent() : void
+    +beginCurrentEvent(handler : Observer) : void
+    +completeCurrentEvent(handler : Observer) : void
     -advanceCurrentEvent() : void
 }
 
@@ -98,6 +105,7 @@ end note
 +abstract class GameController {
     #{final} gameSession : GameSession
     #handledEvent : Optional<Event>
+    -lastHandledEvent : Event
     #GameController(gameSession : GameSession)
     +{final} update() : void
     #updateWithoutEvent() : void
@@ -228,9 +236,9 @@ Observed --> Observer
 
 GameSession ---|> Observed
 GameSession ...|> GamePhaseHolder
-GameSession ...|> CurrentPlayerHolder
 GameSession --> GamePhase
 GameSession --> Event
+GameSession ...|> CurrentPlayerHolder
 GameSession --> PlayerTurnQueue
 GameSession ..> Color
 
@@ -254,6 +262,7 @@ PlacementController ..> GamePhase
 PlacementController ..> Color
 
 PlacementView ..|> View
+PlacementView ..> Color
 
 PlacementEvent --|> Event
 PlacementEvent --> Color
