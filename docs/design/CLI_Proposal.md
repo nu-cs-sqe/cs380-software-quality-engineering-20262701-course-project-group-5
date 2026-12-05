@@ -18,6 +18,36 @@ Enter Orange Player’s name: Daniel
 The user is then prompted to start the game by hitting enter.
 To begin Setup, hit enter
 
+## `GameTableView`
+### `GameTableView` User Story 1
+There are 3 users and the game has just begun. Blue player is set to go first.
+
+Blue Player Anthony’s Turn Begins
+[B]uild
+[I]nventory
+[V]iew Board
+
+If the player chooses to build, the PlacementController takes over and the PlacementView is populated. 
+If the player chooses to view the board, it displays as completely empty with no road, cities, or settlements.
+
+   A B C D E F G H I J K 
+1        *   *   *
+2      *   *   *   *
+3      *   *   *   *
+4    *   *   *   *   *
+5    *   *   *   *   *
+6  *   *   *   *   *   *
+7  *   *   *   *   *   *
+8    *   *   *   *   *
+9    *   *   *   *   *
+10     *   *   *   *
+11     *   *   *   *
+12       *   *   *
+Lowercase letters represent that color player’s settlements.
+Uppercase letters represent that color player’s cities.
+Road (As Point Pairs):
+
+
 
 
 
