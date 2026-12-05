@@ -123,7 +123,7 @@ public class ResourceStackTests {
     }
 
     @Test
-    public void Add_StackOfWool_WithAnAmount_ProducesStackOfWool() {
+    public void AddInt_StackOfWool_WithAnAmount_ProducesStackOfWool() {
         WoolResourceStack stackOfWool = new WoolResourceStack(0);
 
         int amountToAdd = 0;
