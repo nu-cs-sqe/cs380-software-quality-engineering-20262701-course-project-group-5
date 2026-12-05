@@ -74,27 +74,45 @@ package ui {
 
     ' all of these extend a View class right?
     +class DevelopmentView {
+        -locale: String
+
+        +DevelopmentView(locale: String)
         +update() : void
         -updateView() : void
         ' devController gets them from the player and passes them into here
-        -showCards(cards: List<Development>): void
-        ' for when the player has one selected but has not played yet
-        -showCards(cards: List<Development>, highlight: int): void
+        ' also all of these are assuming that the interface is a CLI
+        +showCards(cards: List<Development>): void
+        +showCards(cards: List<Development>, highlight: int): void
+        +showMonopolyPrompt(): void
+        +showYearOfPlentyPrompt(): void
+
         ...()
     }
 
-    ' all of these extend a controller class right?
+
     +class DevelopmentController {
         -{final} view: DevelopmentView
-        -{final} devCardHelper: DevelopmentHelper
-        -{final} players: List<GamePlayer>
-        +DevelopmentController(players : List<GamePlayer>, view: DevelopmentView, gameBoard : gameBoard, devCardHelper: DevelopmentHelper)
-        -turnPhase : TurnPhase
-        -selectCard(): void
-        -playCard(): void
-        ..()
+        -{final} helpers: Map<DevelopmentType, DevelopmentHelper>
+        -{final} handleAbleEvents: List<Class<? extends Event>>
+        -cardInPlay: Optional<DevelopmentType>
+        +DevelopmentController(view: DevelopmentView, gameSession : gameSession, helpers: Map<DevelopmentType, DevelopmentHelper>)
+
+
+
+
+
+        +playCards(player: Color, card: DevelopmentType, amount: int): boolean
+        +canPlayCards(player: Color, card: DevelopmentType, amount: int) : boolean
+        +cancelCardPlay(player: Color): void
+        -removeCardFromInventory(player: Color, card: DevelopmentType): void
+
+        ' these two get user input in a loop until a good
+        -monopolyPrompt(): void
+        -yearOfPlentyPrompt(): void
 
     }
+
+    DevelopmentController --|> GameController
 
 }
 
@@ -103,103 +121,72 @@ package domain {
 
 package development {
         +enum DevelopmentType {
-            KNIGHT
             MONOPOLY
-            ROAD_BUILDING
             YEAR_OF_PLENTY
             VICTORY_POINT
         }
 
-
-        +abstract class Development {
-            -isFinished: boolean
-
-            ' sets finished to false, children dont need to reimplement this
-            +Development()
-            +isEffectFinished(): boolean
-            +canBePlayed(turnState: TurnState): boolean
-
-            ' empty, to be implemented by child classes
-            +{abstract}beginEffect(): void
-            +{abstract}getType(): DevelopmentType
+        +class DevelopmentPlayEvent {
+            +{final}type: DevelopmentType
+            +{final}player: Color
         }
 
-        +class KnightCard {
-            ' moves the robber in perform effect
+        +class MonopolyEvent {
+            +{final}player: Color
+            +{final}class: Class<? extends ResourceStack>
         }
 
-        +class MonopolyCard {
-            +monopolize(type : Class<? extends ResourceStack>, actor: Color, playerInventories : Map<Color, PlayerInventory>): void
-        }
+       +class YearOfPlentyEvent {
+            +{final}player: Color
+            +{final}resources: List<ResourceStack> ' must add up to 2
+       }
 
-        +class RoadBuilderCard {
-            +{static}{final} AMOUNT: int
-            +buildRoads(actor : Color, edges : List<Edge>): void
-        }
+       +class VictoryPointCardEvent {
+            +{final}player: Color
+            +{final}amount: int
+       }
 
-        +class YearOfPlentyCard {
-            +getResources(actor : Color, cards : List<ResourceStack>, bank: Bank): void
-        }
-
-        +class VictoryPointCard {
-            ' victory point cards dont do anything on their own
-        }
-
-        KnightCard --|> Development
-        MonopolyCard --|> Development
-        RoadBuilderCard --|> Development
-        YearOfPlentyCard --|> Development
-        VictoryPointCard --|> Development
+       DevelopmentPlayEvent --|> Event
+       MonopolyEvent --|> Event
+       YearOfPlentyEvent --|> Event
+       VictoryPointCardEvent --|> Event
 
         +class DevelopmentHelper {
-            -{final} bank : Bank
-            -{final} playerInventories : Map<Color, PlayerInventory>
-            +{final} devCardCost: List<ResourceStack>
-            -purchaseTurnByCard : Map<DevelopmentType, Integer>
-            -freeRoadsRemaining : int
-            -currentActiveCard: Optional<Development>
-
-            +DevelopmentHelper(bank : Bank, playerInventories : Map<Color, PlayerInventory>)
-            ' _GameSetup calls this._ Uses the same turn state, bank, placement helper, and inventories as the match.
-
-    '_* GameSession calls each of the following methods_
-
-            +getPlayableCards(actor : Color) : List<DevelopmentType>
-            ' Lists cards the actor can play now
-
-            +play(actor : Color, card : Development) : void
-            ' Checks ownership and timing, then consumes the card and starts any pending choice.
-            ' After a successful Knight play, GameSession starts the robber workflow.
-
-            +getPendingEffect() : Optional<DevelopmentType>
-            ' Returns the card effect awaiting input, or empty when there is no pending choice.
-
-            ' pass through to Monopoly.monopolize
-            +chooseMonopoly(actor : Color, type : Class<? extends ResourceStack>) : void
-            ' Transfers every card of the selected resource type from opponents to the actor.
-
-            ' pass through to YearOfPlenty.getResources
-            +chooseYearOfPlenty(actor : Color, cards : List<ResourceStack>) : void
-            ' Checks that the bank can supply both selected cards before transferring either.
-
-            +getRoadsRemaining() : int
-            ' Returns the number of free road placements remaining in the current effect.
-
-            +getLegalFreeRoads(actor : Color) : Set<Edge>
-            ' Returns legal edges for the next free road, taking road-piece availability into account.
-
-            +placeFreeRoad(actor : Color, edge : Edge) : void
-            ' Uses PlacementHelper to place one road without charging resources.
-            ' Completes the effect after two placements or when no further road can be placed.
-
-            +countVictoryPointCards(player : Color) : int
-            ' Counts the player's hidden Victory Point cards for GameSession's victory check.
+            ' needs a reference to the player inventories
+            ' alternative is passing this directly to each function, which I think is better
+            ' but not OOP-pilled
+            -playerInventories: Map<Color, PlayerInventory>
+            +DevelopmentHelper(inventories: Map<Color, PlayerInventory>)
+            +{abstract}canPlayCards(player: Color, turnState: turnState, amount: int): boolean
+            +removeCardFromInventory(player: Color, card: DevelopmentType): void
         }
+
+
+        ' I think it makes more sense to make the logic of each card be in a helper subclass
+        ' than an actual card object
+        ' since the card objects have basically nothing in common
+        +class MonopolyHelper {
+            +monopolize(player: Color, type: Class<? extends ResourceStack>): void
+        }
+
+        +class YearOfPlentyHelper {
+            -{final} resourceAmount: int
+            +validateYearOfPlentyRequest(resources: List<ResourceStack>): boolean
+            +performYearOfPlenty(player: Color, bank: Bank, resources: List<ResourceStack>): void
+        }
+
+        class VictoryPointHelper {
+            +{override}canPlayCards(player: Color, turnState: turnState, amount: int): boolean
+        }
+
+        MonopolyHelper --|> DevelopmentHelper
+        YearOfPlentyHelper --|> DevelopmentHelper
+        VictoryPointHelper --|> DevelopmentHelper
 
         DevelopmentHelper --> DevelopmentType
         DevelopmentHelper --> TurnState
         DevelopmentHelper --> Bank
-        DevelopmentHelper --> PlacementHelper
+        DevelopmentHelper --> ResourceStack
         DevelopmentHelper --> PlayerInventory
 
 }
