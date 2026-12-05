@@ -69,7 +69,7 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void canHandleEventType_DiceRollEvent_True() {
+    public void canHandleEventType_DiceRollEvent_RolledFive_True() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
