@@ -33,17 +33,15 @@ Changes the current player to be the next player in the session's turn queue.
 
 Throws `IllegalStateException` if called before the game has started, or after the game is already stopped.
 
-### `@Override public void addObserver(Observer observer)`
+### `public void addEventHandler(Observer handler)`
 
-Registers `observer` as an observer of this object, which also makes it a valid potential handler if `beginCurrentEvent`
-or `completeCurrentEvent` is called with it as the argument.
+Registers `handler` as a valid potential handler for this session if `beginCurrentEvent`
+or `completeCurrentEvent` is called with it as the argument. Does nothing if `handler` was already
+registered.
 
-`Observer#update` will be called on `observer` whenever
-`notifyObservers` is called.
+### `public void removeEventHandler(Observer handler)`
 
-### `@Override public void removeObserver(Observer observer)`
-
-Deregisters `observer` as an observer of this object.
+Deregisters `handler` as a event handler for this session. Does nothing if `handler` was not registered beforehand.
 
 ### `public void startGame()`
 
@@ -91,8 +89,8 @@ Throws `IllegalStateException` if called before the game has started, or after t
 
 ### `public void beginCurrentEvent(Observer handler)`
 
-Records that the current event is being handled by `handler`, which must already be declared an observer of this
-`GameSession` via `addObserver`.
+Records that the current event is being handled by `handler`, which must already be declared an event handler of this
+`GameSession` via `addEventHandler`.
 
 This method can be called by any number handlers for a given current
 event, but the event queue may only advance once `completeCurrentEvent` is called by all the same handlers.
