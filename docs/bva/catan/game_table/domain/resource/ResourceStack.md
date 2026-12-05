@@ -49,13 +49,13 @@ Returns an integer dependent on the size and the concrete subclass of this `Reso
 
 ### Test: `public ResourceStack add(int amount)`
 
-|             | State of the System                                      | Expected output                          | Implemented? |
-|-------------|----------------------------------------------------------|------------------------------------------|--------------|
-| Test Case 1 | `BrickResourceStack` with size `1` and  int`INT_MAX - 1` | `BrickResourceStack` with size `INT_MAX` | :x:          |
-| Test Case 2 | `LumberResourceStack` with size `0` and int `0`          | `LumberResourceStack` with size `0`      | :x:          |
-| Test Case 4 | `OreResourceStack` of any size with any int              | `OreResourceStack`                       | :x:          |
-| Test Case 5 | `GrainResourceStack` of any size with any int            | `GrainResourceStack`                     | :x:          |
-| Test Case 6 | `WoolResourceStack` of any size with any int             | `WoolResourceStack`                      | :x:          |
+|             | State of the System                                      | Expected output                          | Implemented?       |
+|-------------|----------------------------------------------------------|------------------------------------------|--------------------|
+| Test Case 1 | `BrickResourceStack` with size `1` and  int`INT_MAX - 1` | `BrickResourceStack` with size `INT_MAX` | :white_check_mark: |
+| Test Case 2 | `LumberResourceStack` with size `0` and int `0`          | `LumberResourceStack` with size `0`      | :white_check_mark: |
+| Test Case 4 | `OreResourceStack` of any size with any int              | `OreResourceStack`                       | :white_check_mark: |
+| Test Case 5 | `GrainResourceStack` of any size with any int            | `GrainResourceStack`                     | :white_check_mark: |
+| Test Case 6 | `WoolResourceStack` of any size with any int             | `WoolResourceStack`                      | :white_check_mark: |
 
 ### Test: `public ResourceStack subtract(ResourceStack otherStack)`
 

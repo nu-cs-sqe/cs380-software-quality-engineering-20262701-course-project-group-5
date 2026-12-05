@@ -74,7 +74,63 @@ public class ResourceStackTests {
         assertInstanceOf(WoolResourceStack.class, resultStack);
     }
 
+    @Test
+    public void AddInt_NearMaxStack_WithOne_ProducesMaxStack() {
+        BrickResourceStack stackOfNearMax = new BrickResourceStack(Integer.MAX_VALUE - 1);
 
+        int amountToAdd = 1;
+
+        ResourceStack resultStack = stackOfNearMax.add(amountToAdd);
+
+        int expectedSize = Integer.MAX_VALUE;
+
+        assertEquals(new BrickResourceStack(expectedSize), resultStack);
+    }
+
+    @Test
+    public void AddInt_EmptyStack_WithZero_ProducesEmptyStack() {
+        LumberResourceStack stackOfEmpty = new LumberResourceStack(0);
+
+        int amountToAdd = 0;
+
+        ResourceStack resultStack = stackOfEmpty.add(amountToAdd);
+
+        int expectedSize = 0;
+
+        assertEquals(new LumberResourceStack(expectedSize), resultStack);
+    }
+
+    @Test
+    public void AddInt_StackOfOre_AnAmount_ProducesStackOfOre() {
+        OreResourceStack stackOfOre = new OreResourceStack(0);
+
+        int amountToAdd = 0;
+
+        ResourceStack resultStack = stackOfOre.add(amountToAdd);
+
+        assertInstanceOf(OreResourceStack.class, resultStack);
+    }
+
+    @Test
+    public void AddInt_StackOfGrain_AnAmount_ProducesStackOfGrain() {
+        GrainResourceStack stackOfGrain = new GrainResourceStack(0);
+
+        int amountToAdd = 0;
+
+        ResourceStack resultStack = stackOfGrain.add(amountToAdd);
+
+        assertInstanceOf(GrainResourceStack.class, resultStack);
+    }
+
+    @Test
+    public void Add_StackOfWool_WithAnAmount_ProducesStackOfWool() {
+        WoolResourceStack firstStackOfWool = new WoolResourceStack(0);
+        WoolResourceStack secondStackOfWool = new WoolResourceStack(0);
+
+        ResourceStack resultStack = firstStackOfWool.add(secondStackOfWool);
+
+        assertInstanceOf(WoolResourceStack.class, resultStack);
+    }
 
     @Test
     public void Subtract_MaxStack_WithStackOfOne_ProducesMaxMinusOneStack() {
