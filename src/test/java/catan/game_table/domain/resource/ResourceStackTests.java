@@ -124,10 +124,11 @@ public class ResourceStackTests {
 
     @Test
     public void Add_StackOfWool_WithAnAmount_ProducesStackOfWool() {
-        WoolResourceStack firstStackOfWool = new WoolResourceStack(0);
-        WoolResourceStack secondStackOfWool = new WoolResourceStack(0);
+        WoolResourceStack stackOfWool = new WoolResourceStack(0);
 
-        ResourceStack resultStack = firstStackOfWool.add(secondStackOfWool);
+        int amountToAdd = 0;
+
+        ResourceStack resultStack = stackOfWool.add(amountToAdd);
 
         assertInstanceOf(WoolResourceStack.class, resultStack);
     }
