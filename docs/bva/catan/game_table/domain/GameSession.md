@@ -78,7 +78,7 @@ Throws `IllegalStateException` if called after the game is already stopped.
 ### `public void insertFollowupEvents(List<Event> events)`
 
 Inserts all the `Event`s in `events` directly after the current event in the queue, in the order that they appear
-indexed in the list.
+indexed in the list. If `events` is empty, nothing happens.
 
 Throws `IllegalStateException` if called after the game is already stopped.
 
