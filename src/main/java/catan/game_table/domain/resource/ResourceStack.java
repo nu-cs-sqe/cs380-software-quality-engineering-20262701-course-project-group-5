@@ -31,9 +31,17 @@ public abstract class ResourceStack {
         return this.makeNewStackOfSameType(this.size + otherStack.size);
     }
 
+    public ResourceStack add(int amount){
+        return this.makeNewStackOfSameType(this.size + amount);
+    }
+
     public ResourceStack subtract(ResourceStack otherStack) {
         requireSameTypeAs(otherStack);
         return this.makeNewStackOfSameType(this.size - otherStack.size);
+    }
+
+    public ResourceStack subtract(int amount){
+        return this.makeNewStackOfSameType(this.size - amount);
     }
 
     private void requireSameTypeAs(ResourceStack otherStack) throws IllegalArgumentException {
