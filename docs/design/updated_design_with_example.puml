@@ -262,6 +262,7 @@ PlacementController ..> GamePhase
 PlacementController ..> Color
 
 PlacementView ..|> View
+PlacementView ..> Color
 
 PlacementEvent --|> Event
 PlacementEvent --> Color
