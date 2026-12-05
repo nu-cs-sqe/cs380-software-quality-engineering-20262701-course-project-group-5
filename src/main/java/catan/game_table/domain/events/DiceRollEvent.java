@@ -1,5 +1,7 @@
 package catan.game_table.domain.events;
 
+import catan.game_table.domain.Color;
+
 public class DiceRollEvent extends Event {
-  public DiceRollEvent(int tokenRolled) {}
+  public DiceRollEvent(Color playerColor) {}
 }
