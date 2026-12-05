@@ -53,7 +53,7 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void canHandleEventType_PlacementEvent_False() {
+    public void canHandleEventType_PlacementEventOfOrangeRoad_False() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
