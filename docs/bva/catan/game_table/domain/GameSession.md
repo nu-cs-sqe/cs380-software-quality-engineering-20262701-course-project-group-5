@@ -134,3 +134,21 @@ Note: Partial implementation of `startGame` and `stopGame` is necessary.
 | Test Case 1 | `GameSession` just initialized                                    | `IllegalStateException`                                              | :x:          |
 | Test Case 2 | `GameSession` initialized, `startGame` called                     | `PlayerTurnQueue#advanceCurrentPlayer` called on the injected object | :x:          |
 | Test Case 3 | `GameSession` initialized, `startGame` and then `stopGame` called | `IllegalStateException`                                              | :x:          |
+
+### Test: `public void addEventHandler(Observer handler)`
+
+Note: Verifying that `addObserver` is not called is only a sanity check.
+
+|             | State of the System                  | Expected output                         | Implemented? |
+|-------------|--------------------------------------|-----------------------------------------|--------------|
+| Test Case 1 | Just called with `handler`           | Nothing fails. `addObserver` not called | :x:          |
+| Test Case 2 | Called with `handler` twice in a row | Nothing fails                           | :x:          |
+
+### Test: `public void removeEventHandler(Observer handler)`
+
+Note: Verifying that `removeObserver` is not called is only a sanity check.
+
+|             | State of the System                  | Expected output                            | Implemented? |
+|-------------|--------------------------------------|--------------------------------------------|--------------|
+| Test Case 1 | Just called with `handler`           | Nothing fails. `removeObserver` not called | :x:          |
+| Test Case 2 | Called with `handler` twice in a row | Nothing fails                              | :x:          |
