@@ -150,8 +150,8 @@ Needs:
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` is called and returns "T", `handleTradeSelect()` is called | :x: |
-| Test Case 2  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` is called and returns "P", `handleDevSelect()` is called  | :x: |
+| Test Case 1  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` is called and returns "P", `handleDevSelect()` is called  | :x: |
+| Test Case 2  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` is called and returns "T", `handleTradeSelect()` is called | :x: |
 | Test Case 3  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` is called and returns "M", `handlePurchaseSelect()` is called | :x: |
 | Test Case 4  | `handledEvent`: `DiceRollEvent` | `GameTableView`: `show()` is called, `handleDiceRoll()` is called | :x: |
 | Test Case 5  | `handledEvent`: `ProductionEvent` | `handleProduction()` is called | :x: |
