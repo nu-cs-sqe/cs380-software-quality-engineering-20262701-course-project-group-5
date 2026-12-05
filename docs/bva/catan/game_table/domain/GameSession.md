@@ -181,3 +181,17 @@ N/A
 ### Test: `public void setGamePhase(GamePhase gamePhase)`
 
 N/A
+
+### Test: `public void queueLaterEvent(Event event)`
+
+Note: All cases except case 5 require a `peekCurrentEvent` implementation. Cases 2-4 require an essentially-complete
+`startGame` implementation. Cases 3-4 require a `completeCurrentEvent` implementation. Case 5 requires partial
+implementations of `startGame` and `stopGame`.
+
+|             | State of the System                                                                                                                                                                                                                           | Expected output                                                                                                                                                                  | Implemented? |
+|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
+| Test Case 1 | Called with a `FreePlayEvent` before game is started                                                                                                                                                                                          | A subsequent call to `peekCurrentEvent` still returns the initial `StartGameEvent`                                                                                               | :x:          |
+| Test Case 2 | Called with a `FreePlayEvent` before game is started. A handler that will handle `FreePlayEvent` is registered, and `startGame` is called                                                                                                     | A subsequent call to `peekCurrentEvent` returns the `FreePlayEvent`                                                                                                              | :x:          |
+| Test Case 3 | Called with a `FreePlayEvent` before game is started. A handler that will handle `FreePlayEvent` is registered, and `startGame` is called. Called again with a new `FreePlayEvent`, and then `completeCurrentEvent` is called                 | A subsequent call to `peekCurrentEvent` returns the second `FreePlayEvent`                                                                                                       | :x:          |
+| Test Case 4 | Called with a `FreePlayEvent` before game is started. A handler that will handle `FreePlayEvent` is registered, and `startGame` is called. Called twice more, each time with a new `FreePlayEvent`, and then `completeCurrentEvent` is called | A subsequent call to `peekCurrentEvent` returns the second `FreePlayEvent`. Then after another `completeCurrentEvent` call, `peekCurrentEvent` returns the third `FreePlayEvent` | :x:          |
+| Test Case 5 | Called after `startGame` and `stopGame`                                                                                                                                                                                                       | `IllegalStateException`                                                                                                                                                          | :x:          |
