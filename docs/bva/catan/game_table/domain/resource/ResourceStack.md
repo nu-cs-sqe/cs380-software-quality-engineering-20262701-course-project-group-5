@@ -13,11 +13,17 @@ Initializes a `ResourceStack` with the given `size`.
 ### `public ResourceStack add(ResourceStack otherStack)`
 Returns a new `ResourceStack` with the sum of the sizes of this and `otherStack`. Throws an `IllegalArgumentException` if `otherStack` is not the same type as this.
 
+### @Override public ResourceStack add(int amount)
+Returns a new `ResourceStack` with the sum of the size of this and the input.
+
 ### `public ResourceStack subtract(ResourceStack otherStack)`
 Returns a new `ResourceStack` with the size of `this` minus the size of `otherStack`. Throws an `IllegalArgumentException` if `otherStack` is not the same type as this.
 
+### @Override public ResourceStack subtract(int amount)
+Returns a new `ResourceStack` with the difference of the size of this minus the input.
+
 The return type of the add and subtract methods have 5 different cases for their return type because they could return any of the different subclasses of ResourceStack.
-Therefore, our tests for the add and subtract methods must return each of the 5 subclasses at least once
+Therefore, our tests for the add and subtract methods must return each of the 5 subclasses at least once. This is true for both overrides of the methods
 
 ### `public final int getSize()`
 Returns the size of this `ResourceStack`.
@@ -41,6 +47,16 @@ Returns an integer dependent on the size and the concrete subclass of this `Reso
 | Test Case 5 | `GrainResourceStack` of any size with `GrainResourceStack` of any size                        | `GrainResourceStack`                                                     | :white_check_mark: |
 | Test Case 6 | `WoolResourceStack` of any size with `WoolResourceStack` of any size                          | `WoolResourceStack`                                                      | :white_check_mark: |
 
+### Test: `public ResourceStack add(int amount)`
+
+|             | State of the System                                      | Expected output                          | Implemented? |
+|-------------|----------------------------------------------------------|------------------------------------------|--------------|
+| Test Case 1 | `BrickResourceStack` with size `1` and  int`INT_MAX - 1` | `BrickResourceStack` with size `INT_MAX` | :x:          |
+| Test Case 2 | `LumberResourceStack` with size `0` and int `0`          | `LumberResourceStack` with size `0`      | :x:          |
+| Test Case 4 | `OreResourceStack` of any size with any int              | `OreResourceStack`                       | :x:          |
+| Test Case 5 | `GrainResourceStack` of any size with any int            | `GrainResourceStack`                     | :x:          |
+| Test Case 6 | `WoolResourceStack` of any size with any int             | `WoolResourceStack`                      | :x:          |
+
 ### Test: `public ResourceStack subtract(ResourceStack otherStack)`
 
 |             | State of the System                                                                           | Expected output                                                          | Implemented?       |
@@ -49,8 +65,18 @@ Returns an integer dependent on the size and the concrete subclass of this `Reso
 | Test Case 2 | `LumberResourceStack` with size `1` and `LumberResourceStack` with size `1`                   | `LumberResourceStack` with size `0`                                      | :white_check_mark: |
 | Test Case 3 | `OreResourceStack` with size `INT_MAX` and `OreResourceStack` with size `INT_MAX`             | `OreResourceStack` with size `0`                                         | :white_check_mark: |
 | Test Case 4 | Let this be a `LumberResourceStack` with size `0`, input a `BrickResourceStack` with size `0` | `IllegalArgumentException` "Incompatible ResourceStack types: %s and %s" | :white_check_mark: |
-| Test Case 5 | `GrainResourceStack` of any size with `GrainResourceStack` of any size                        | `GrainResourceStack`                                                     | :white_check_mark: |
+| Test Case 5 | `GrainResourceStack` of size `1` with `GrainResourceStack` of size `0`                        | `GrainResourceStack`                                                     | :x:                |
 | Test Case 6 | `WoolResourceStack` of any size with `WoolResourceStack` of any size                          | `WoolResourceStack`                                                      | :white_check_mark: |
+
+### Test: `public ResourceStack subtract(int amount)`
+
+|             | State of the System                                      | Expected output                              | Implemented? |
+|-------------|----------------------------------------------------------|----------------------------------------------|--------------|
+| Test Case 1 | `BrickResourceStack` with size `INT_MAX` and int `1`     | `BrickResourceStack` with size `INT_MAX - 1` | :x:          |
+| Test Case 2 | `LumberResourceStack` with size `1` and int `1`          | `LumberResourceStack` with size `0`          | :x:          |
+| Test Case 3 | `OreResourceStack` with size `INT_MAX` and int `INT_MAX` | `OreResourceStack` with size `0`             | :x:          |
+| Test Case 5 | `GrainResourceStack` of size `1` with int `0`            | `GrainResourceStack`                         | :x:          |
+| Test Case 6 | `WoolResourceStack` of any size with any int             | `WoolResourceStack`                          | :x:          |
 
 ### Test: `public boolean equals(Object other)`
 
