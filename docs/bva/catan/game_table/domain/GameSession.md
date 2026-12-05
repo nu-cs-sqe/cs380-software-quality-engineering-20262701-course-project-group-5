@@ -96,7 +96,7 @@ Records that the current event is being handled by `handler`, which must already
 This method can be called by any number handlers for a given current
 event, but the event queue may only advance once `completeCurrentEvent` is called by all the same handlers.
 
-Throws `IllegalArgumentException` if `handler` is not an observer of this object.
+Throws `IllegalArgumentException` if `handler` is not a handler of this object.
 
 Throws `IllegalStateException` if called before the game has started, or after the game is already stopped, or if
 `handler` has already called this method for the current event.
@@ -107,7 +107,7 @@ Records that the current event is done being handled by `handler`. If there are 
 this event, the event queue advances and observers are notified via `notifyObservers` until `beginCurrentEvent` is
 called on a later event.
 
-Throws `IllegalArgumentException` if `handler` is not an observer of this object.
+Throws `IllegalArgumentException` if `handler` is not a handler of this object.
 
 Throws `IllegalStateException` if called before the game has started, or after the game is already stopped, or if
 `handler` has already called this method for the current event.
