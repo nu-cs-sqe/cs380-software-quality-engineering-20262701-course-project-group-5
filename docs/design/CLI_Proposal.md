@@ -96,6 +96,7 @@ If the player chooses [R] then a `DiceRollEvent Occurs`. Depending on what numbe
 R <- (user's entered character to begin action)
 Breanna rolled a 5.
 Breanna received 2 Wood.
+Resources: 1 Grain, 5 Wood, 4 Wool
 Red Player Breanna’s Turn Ends
 
 
