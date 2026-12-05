@@ -215,3 +215,12 @@ implementations of `startGame` and `stopGame`.
 | Test Case 5 | Called with a list containing two distinct `FreePlayEvent` objects before game is started. A handler that will handle `FreePlayEvent` is registered, and `startGame` is called                                                                                                        | A subsequent call to `peekCurrentEvent` returns the first `FreePlayEvent`, in original list order. Then after a `completeCurrentEvent` call, `peekCurrentEvent` returns the second `FreePlayEvent` | :x:          |
 | Test Case 6 | Called with a list containing a `FreePlayEvent` before game is started. Called again with an empty list. A handler that will handle `FreePlayEvent` is registered, and `startGame` is called                                                                                          | A subsequent call to `peekCurrentEvent` returns the `FreePlayEvent`                                                                                                                                | :x:          |
 | Test Case 7 | Called after `startGame` and `stopGame`                                                                                                                                                                                                                                               | `IllegalStateException`                                                                                                                                                                            | :x:          |
+
+### Test: `public Event peekCurrentEvent()`
+
+Note: Case 2 requires partial implementations of `startGame` and `stopGame`.
+
+|             | State of the System                     | Expected output                          | Implemented? |
+|-------------|-----------------------------------------|------------------------------------------|--------------|
+| Test Case 1 | Called before game is started           | The initial `StartGameEvent` is returned | :x:          |
+| Test Case 2 | Called after `startGame` and `stopGame` | `IllegalStateException`                  | :x:          |
