@@ -70,13 +70,13 @@ Returns an integer dependent on the size and the concrete subclass of this `Reso
 
 ### Test: `public ResourceStack subtract(int amount)`
 
-|             | State of the System                                      | Expected output                              | Implemented? |
-|-------------|----------------------------------------------------------|----------------------------------------------|--------------|
-| Test Case 1 | `BrickResourceStack` with size `INT_MAX` and int `1`     | `BrickResourceStack` with size `INT_MAX - 1` | :x:          |
-| Test Case 2 | `LumberResourceStack` with size `1` and int `1`          | `LumberResourceStack` with size `0`          | :x:          |
-| Test Case 3 | `OreResourceStack` with size `INT_MAX` and int `INT_MAX` | `OreResourceStack` with size `0`             | :x:          |
-| Test Case 5 | `GrainResourceStack` of size `1` with int `0`            | `GrainResourceStack`                         | :x:          |
-| Test Case 6 | `WoolResourceStack` of any size with any int             | `WoolResourceStack`                          | :x:          |
+|             | State of the System                                      | Expected output                              | Implemented?       |
+|-------------|----------------------------------------------------------|----------------------------------------------|--------------------|
+| Test Case 1 | `BrickResourceStack` with size `INT_MAX` and int `1`     | `BrickResourceStack` with size `INT_MAX - 1` | :white_check_mark: |
+| Test Case 2 | `LumberResourceStack` with size `1` and int `1`          | `LumberResourceStack` with size `0`          | :white_check_mark: |
+| Test Case 3 | `OreResourceStack` with size `INT_MAX` and int `INT_MAX` | `OreResourceStack` with size `0`             | :white_check_mark: |
+| Test Case 5 | `GrainResourceStack` of size `1` with int `0`            | `GrainResourceStack`                         | :white_check_mark: |
+| Test Case 6 | `WoolResourceStack` of any size with any int             | `WoolResourceStack`                          | :white_check_mark: |
 
 ### Test: `public boolean equals(Object other)`
 
