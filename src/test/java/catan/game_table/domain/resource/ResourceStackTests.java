@@ -74,6 +74,8 @@ public class ResourceStackTests {
         assertInstanceOf(WoolResourceStack.class, resultStack);
     }
 
+
+
     @Test
     public void Subtract_MaxStack_WithStackOfOne_ProducesMaxMinusOneStack() {
         BrickResourceStack stackOfMax = new BrickResourceStack(Integer.MAX_VALUE);
@@ -121,13 +123,15 @@ public class ResourceStackTests {
     }
 
     @Test
-    public void Subtract_StackOfGrain_WithStackOfGrain_ProducesStackOfGrain() {
-        GrainResourceStack firstStackOfGrain = new GrainResourceStack(0);
+    public void Subtract_StackOfOne_WithStackOfEmpty_ProducesStackOfOne() {
+        GrainResourceStack firstStackOfGrain = new GrainResourceStack(1);
         GrainResourceStack secondStackOfGrain = new GrainResourceStack(0);
 
         ResourceStack resultStack = firstStackOfGrain.subtract(secondStackOfGrain);
 
-        assertInstanceOf(GrainResourceStack.class, resultStack);
+        int expectedSize = 1;
+
+        assertEquals(new GrainResourceStack(expectedSize), resultStack);
     }
 
     @Test
