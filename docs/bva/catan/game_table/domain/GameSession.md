@@ -14,14 +14,31 @@ instances. By enforcement, the event queue is never empty after an instance of t
 a "current" event. New events can be queued to the back, or inserted right after the current event, but only the current
 event is accessible at any given time. When the current event is done, it is removed, and the queue advances.
 
-### `public GameSession()`
+### `public GameSession(PlayerEventQueue sessionPlayers)`
 
-Constructs a new `GameSession` with a dummy event in the event queue and `GamePhase` set to `SETUP`. The game is not
+Constructs a new `GameSession` with the given `sessionPlayers`, a dummy event in the event queue and `GamePhase` set to
+`SETUP`. The game is not
 started yet upon instance creation.
+
+### `public Color getCurrentPlayer()`
+
+Returns the color of the current player whose turn is active in the session. If the game is not yet started, returns the
+color of the player who will go first once the game is started.
+
+Throws `IllegalStateException` if called after the game has been stopped.
+
+### `public void advanceToNextPlayer()`
+
+Changes the current player to be the next player in the session's turn queue.
+
+Throws `IllegalStateException` if called before the game has started, or after the game is already stopped.
 
 ### `@Override public void addObserver(Observer observer)`
 
-Registers `observer` as an observer of this object. `Observer#update` will be called on `observer` whenever
+Registers `observer` as an observer of this object, which also makes it a valid potential handler if `beginCurrentEvent`
+or `completeCurrentEvent` is called with it as the argument.
+
+`Observer#update` will be called on `observer` whenever
 `notifyObservers` is called.
 
 ### `@Override public void removeObserver(Observer observer)`
