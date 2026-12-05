@@ -45,7 +45,8 @@ Deregisters `handler` as a event handler for this session. Does nothing if `hand
 
 ### `public void startGame()`
 
-Starts the game by advancing the event queue until `beginCurrentEvent` is called to indicate an event is being handled.
+Starts the game by advancing the event queue and calling `notifyObservers` until `beginCurrentEvent` is called to
+indicate an event is being handled.
 This method should only be called once in the lifetime of this object.
 
 Throws `IllegalStateException` if called after the game is already started or stopped, or if the queue is empty after
