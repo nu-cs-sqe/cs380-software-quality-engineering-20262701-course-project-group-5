@@ -37,6 +37,30 @@ valid event types and their handling starts as such:
 - `ProductionEvent`: With an integer from a `DiceRollEvent`, `GameBoard::produceResourcesForToken` is called to produce resources. `GameTableView:refresh()` is then called to update players view of resources.
 - `WinEvent`: The win event carries the color of the player who has won and calls `GameTableView::displayWinner()` to display a message indicating the player is victorious.
 
+### `private void handleTradeSelect()`
+When a player chooses to trade, `GameSession::queueLaterEvent` is called with a `InitiateTradeEvent` to allow the
+view and controller to be switched later on and a `FreePlayEvent` to call back to. The current event is then finished.
+
+### `private void handleDevSelect()`
+When a player chooses to trade, `GameSession::queueLaterEvent` is called with a `DevelopmentEvent` to allow the
+view and controller to be switched and a `FreePlayEvent` to call back to. The current event is then finished.
+
+### `private void handlePurchaseSelect()`
+When a player chooses to trade, `GameSession::queueLaterEvent` is called with a `PurchaseEvent` to allow the
+view and controller to be switched and a `FreePlayEvent` to call back to. The current event is then finished.
+
+### `private void handleDiceRoll()`
+Dice roll events occur automatically at the start of the players turn so they don't have an option to be selected as
+and action, they just occur. This function handles that and calls `Dice::rollDice()` to get and integer to pass to
+`GameTableView::displayDiceRoll(Color color, int rolledNum)` to tell the player how the roll turned out. If the result
+is 7, a `DiscardEvent` and `FreePlayEvent` are inserted, but for any other number `GameSession::insertFollowupEvents` 
+is called with a `FreePlayEvent` and `ProductionEvent`. The current event is then finished.
+
+### `private void handleProduction(int rolledNumber)`
+Using an integer from a previous dice roll, `GameBoard::produceResourcesForToken()` is called to prompt the resource
+production rolled Hexes. Once production completes, `GameTableView::displayProducedResources()` is called to show
+players how their inventory has updated. The current event is then finished.
+
 ## Relevant Event Definitions
 
 ### FreePlayEvent
@@ -104,33 +128,31 @@ Needs:
 
 | Inputs | Outputs |
 |---|---|
-| state of: `handledEvent`, player actions | state of: `GameTableView`, `GameSession` |
+| state of: `handledEvent` | state of: `GameTableView`, calls to handle events |
 
 **Step 2: Data types**
 
 | Variable | Type |
 |---|---|
 | Input: `handledEvent`  | Cases |
-| Input/Outcome: player actions  | Cases |
-| Outcome/Output: `GameTableView` | Cases |
-| Output: `GameSession` | Cases |
+| Output: calls to handle events | Cases |
+| Output: `GameTableView` | Cases |
 
 **Step 3: Concrete values**
 
 | Variable | Values |
 |---|---|
-| Input/Outcome: `handledEvent` | `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent`, `WinEvent` |
-| Input/Action: player actions | selects to trade, selects to purchase, selects to play dev card, makes no selection |
-| Output: `GameTableView` | `displayDiceRoll(Color color, int rolledNum)` is called, `show()` is called, `displayActionOptions()` is called, `displayWinner()` is called, `displayProducedResources()` is called, no change to view  |
-| Output: `GameSession` | `insertFollowupEvents()` is called, `queueLaterEvent()` is called, no calls are made |
+| Input: `handledEvent` | `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent`, `WinEvent` |
+| Output: calls to handle events | `handleTradeSelect()` is called, `handleDevSelect()` is called, `handlePurchaseSelect()` is called, `handleDiceRoll()` is called, `handleProduction()` is called, no calls are made |
+| Output: `GameTableView` | `show()` is called, `displayActionOptions()` is called, `displayWinner()` is called, no calls to view are made |
 
 **Step 4: Each choice**
 
-|              | Input | Actions/Outcomes | Expected output | Implemented? |
-|--------------|-------|-----------------|-----------------|--------------|
-| Test Case 1  | `handledEvent`: `FreePlayEvent` | player action: selects to trade | `GameTableView`: `show()` and then `displayActionOptions()` are called, `GameSession::queueLaterEvent` is called with a `InitiateTradeEvent` | :x: |
-| Test Case 2  | `handledEvent`: `FreePlayEvent` | player action: selects to play dev card | `GameTableView`: `show()` and then `displayActionOptions()` are called, `GameSession::queueLaterEvent` is called with a `DevelopmentEvent` | :x: |
-| Test Case 3  | `handledEvent`: `FreePlayEvent` | player action: selects to purchase | `GameTableView`: `show()` and then `displayActionOptions()` are called, `GameSession::queueLaterEvent` is called with a `PurchaseEvent` | :x: |
-| Test Case 4  | `handledEvent`: `DiceRollEvent` | player action: none, action occurs on start of turn | `GameTableView::displayDiceRoll(Color color, int rolledNum)` is called, `GameSession::insertFollowupEvents` is called with a `FreePlayEvent` and `ProductionEvent` | :x: |
-| Test Case 5  | `handledEvent`: `ProductionEvent` | using an integer from a previous dice roll, `GameBoard::produceResourcesForToken()` is called | `GameTableView::displayProducedResources()` is called | :x: |
-| Test Case 6  | `handledEvent`: `WinEvent` | no player action is taken | `GameTableView::displayWinner(Color color)` is called | :x: |
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` is called and returns "T", `handleTradeSelect()` is called | :x: |
+| Test Case 2  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` is called and returns "P", `handleDevSelect()` is called  | :x: |
+| Test Case 3  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` is called and returns "M", `handlePurchaseSelect()` is called | :x: |
+| Test Case 4  | `handledEvent`: `DiceRollEvent` | `GameTableView`: `show()` is called, `handleDiceRoll()` is called | :x: |
+| Test Case 5  | `handledEvent`: `ProductionEvent` | `handleProduction()` is called | :x: |
+| Test Case 6  | `handledEvent`: `WinEvent` | `GameTableView` : `displayWinner()` is called | :x: |
