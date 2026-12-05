@@ -41,7 +41,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
-        FreePlayEvent event = new FreePlayEvent();
+        FreePlayEvent event = new FreePlayEvent(Color.BLUE);
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
 
