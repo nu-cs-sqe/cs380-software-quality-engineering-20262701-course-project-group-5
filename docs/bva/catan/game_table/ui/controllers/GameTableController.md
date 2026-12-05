@@ -119,16 +119,17 @@ Needs:
 | Variable | Values |
 |---|---|
 | Input/Outcome: `handledEvent` | `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent`, `WinEvent` |
-| Input/Action: player actions | selects to roll dice and rolls 7, selects to roll dice and rolls non-7, selects to trade, selects to purchase, selects to play dev card, makes no selection |
-| Output: `GameTableView` | `displayDiceRoll(Color color, int rolledNum)` is called, `refresh()` is called, `displayActionOptions()` is called, `displayWinner()` is called, no change to view  |
+| Input/Action: player actions | selects to trade, selects to purchase, selects to play dev card, makes no selection |
+| Output: `GameTableView` | `displayDiceRoll(Color color, int rolledNum)` is called, `show()` is called, `displayActionOptions()` is called, `displayWinner()` is called, `displayProducedResources()` is called, no change to view  |
+| Output: `GameSession` | `insertFollowupEvents()` is called, `queueLaterEvent()` is called, no calls are made |
 
 **Step 4: Each choice**
 
 |              | Input | Actions/Outcomes | Expected output | Implemented? |
 |--------------|-------|-----------------|-----------------|--------------|
-| Test Case 1  | `handledEvent`: `FreePlayEvent` | player action: selects to trade | `GameTableView`: `displayActionOptions()` is called, `GameSession::insertFollowupEvents` is called with a `TradeEvent`, `GameTableView::refresh()` is called | :x: |
-| Test Case 2  | `handledEvent`: `FreePlayEvent` | player action: selects to play dev card | `GameTableView`: `displayActionOptions()` is called, `GameSession::insertFollowupEvents` is called with a `DevelopmentEvent`, `GameTableView::refresh()` is called | :x: |
-| Test Case 3  | `handledEvent`: `FreePlayEvent` | player action: selects to purchase | `GameTableView`: `displayActionOptions()` is called, `GameSession::insertFollowupEvents` is called with a `PurchaseEvent`, `GameTableView::refresh()` is called | :x: |
-| Test Case 4  | `handledEvent`: `DiceRollEvent` | player action: `rollDice()` | `GameTableView::displayDiceRoll(Color color, int rolledNum)` is called, `GameSession::insertFollowupEvents` is called with a `ProductionEvent`, `GameTableView::refresh()` is called | :x: |
-| Test Case 5  | `handledEvent`: `ProductionEvent` | using an integer from a previous dice roll, `GameBoard::produceResourcesForToken()` is called | `GameTableView::refresh()` is called | :x: |
-| Test Case 6  | `handledEvent`: `WinEvent` | no player action is taken | `GameTableView::displayWinner()` is called | :x: |
+| Test Case 1  | `handledEvent`: `FreePlayEvent` | player action: selects to trade | `GameTableView`: `show()` and then `displayActionOptions()` are called, `GameSession::queueLaterEvent` is called with a `InitiateTradeEvent` | :x: |
+| Test Case 2  | `handledEvent`: `FreePlayEvent` | player action: selects to play dev card | `GameTableView`: `show()` and then `displayActionOptions()` are called, `GameSession::queueLaterEvent` is called with a `DevelopmentEvent` | :x: |
+| Test Case 3  | `handledEvent`: `FreePlayEvent` | player action: selects to purchase | `GameTableView`: `show()` and then `displayActionOptions()` are called, `GameSession::queueLaterEvent` is called with a `PurchaseEvent` | :x: |
+| Test Case 4  | `handledEvent`: `DiceRollEvent` | player action: none, action occurs on start of turn | `GameTableView::displayDiceRoll(Color color, int rolledNum)` is called, `GameSession::insertFollowupEvents` is called with a `FreePlayEvent` and `ProductionEvent` | :x: |
+| Test Case 5  | `handledEvent`: `ProductionEvent` | using an integer from a previous dice roll, `GameBoard::produceResourcesForToken()` is called | `GameTableView::displayProducedResources()` is called | :x: |
+| Test Case 6  | `handledEvent`: `WinEvent` | no player action is taken | `GameTableView::displayWinner(Color color)` is called | :x: |
