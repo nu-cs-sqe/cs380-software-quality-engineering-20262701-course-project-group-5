@@ -241,7 +241,7 @@ public class ResourceStackTests {
     }
 
     @Test
-    public void Subtract_StackOfOne_WithStackOfEmpty_ProducesStackOfOne() {
+    public void SubtractInt_StackOfOne_WithStackOfEmpty_ProducesStackOfOne() {
         GrainResourceStack stackOfOne = new GrainResourceStack(1);
 
         int amountToSubtract = 0;
