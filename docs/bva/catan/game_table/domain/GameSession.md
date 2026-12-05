@@ -156,9 +156,9 @@ Note: Verifying that `removeObserver` is not called is only a sanity check.
 
 ### Test: `public void startGame()`
 
-Note: Cases 2-5 require significant partial implementation of `queueLaterEvent`. Cases 3-5 require partial
-implementation of `beginCurrentEvent`. Despite usage of "registered" handlers, implementation of `addEventHandler` is
-not technically necessary for cases 2-5.
+Note: Cases 2-5 require significant partial implementation of `queueLaterEvent`. Cases 2-5 require implementation of
+`addEventHandler`. Cases 3-5 require partial
+implementation of `beginCurrentEvent`.
 
 |             | State of the System                                                                                                                                            | Expected output                                                 | Implemented? |
 |-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|--------------|
