@@ -11,11 +11,14 @@ Number of Players (3 or 4): 2
 Error: Can only have 3 or 4 players
 
 If the user enters 3 or 4 they proceed to a set of prompts for each player’s name. The prompts will come up with a pre-assigned color.
+
 Number of Players (3 or 4): 3
 Enter Blue Player’s name: Anthony
 Enter Red Player’s name: Breanna
 Enter Orange Player’s name: Daniel
+
 The user is then prompted to start the game by hitting enter.
+
 To begin Setup, hit enter
 
 ## `GameTableView`
@@ -49,6 +52,7 @@ Road (As Point Pairs):
 
 ### `GameTableView` User Story 2
 There are 3 users and the game is in free play.  It’s the Red players turn and they can see the full menu of actions they can take.
+
 Red Player Breanna’s Turn Begins
 [B]uild
 [I]nventory
@@ -91,6 +95,7 @@ Red Player Breanna’s Turn Ends
 
 ### `GameTableView` User Story 3
 There are 3 users and the game is in free play.  It’s the Orange players turn and they can see the full menu of actions they can take but aren't sure what they want to do so they consult their inventory.
+
 Orange Player Daniel’s Turn Begins
 [B]uild
 [I]nventory
