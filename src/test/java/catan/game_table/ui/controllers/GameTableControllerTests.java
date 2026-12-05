@@ -2,10 +2,7 @@ package catan.game_table.ui.controllers;
 
 import catan.game_table.domain.Color;
 import catan.game_table.domain.GameTableHolder;
-import catan.game_table.domain.events.DiceRollEvent;
-import catan.game_table.domain.events.FreePlayEvent;
-import catan.game_table.domain.events.PlacementEvent;
-import catan.game_table.domain.events.ProductionEvent;
+import catan.game_table.domain.events.*;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.domain.piece.Road;
 import catan.game_table.ui.views.GameTableView;
