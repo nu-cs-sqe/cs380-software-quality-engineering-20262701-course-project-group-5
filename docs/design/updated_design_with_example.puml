@@ -54,8 +54,8 @@ package domain {
     +GameSession(sessionPlayers : PlayerTurnQueue)
     +getCurrentPlayer() : Color
     +advanceToNextPlayer() : void
-    +addObserver(observer : Observer) : void
-    +removeObserver(observer : Observer) : void
+    +addEventHandler(handler : Observer) : void
+    +removeEventHandler(handler : Observer) : void
     +startGame() : void
     +stopGame() : void
     +getGamePhase() : GamePhase
