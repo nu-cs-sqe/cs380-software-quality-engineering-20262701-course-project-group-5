@@ -56,7 +56,7 @@ and action, they just occur. This function handles that and calls `Dice::rollDic
 is 7, a `DiscardEvent` and `FreePlayEvent` are inserted, but for any other number `GameSession::insertFollowupEvents` 
 is called with a `FreePlayEvent` and `ProductionEvent`. The current event is then finished.
 
-### `private void handleProduction(int rolledNumber)`
+### `private void handleProduction()`
 Using an integer from a previous dice roll, `GameBoard::produceResourcesForToken()` is called to prompt the resource
 production rolled Hexes. Once production completes, `GameTableView::displayProducedResources()` is called to show
 players how their inventory has updated. The current event is then finished.
@@ -117,7 +117,7 @@ Needs:
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | `FreePlayEvent` | true | :white_check_mark: |
-| Test Case 3  | `PlacementEvent` | false | :white_check_mark: |
+| Test Case 2  | `PlacementEvent` | false | :white_check_mark: |
 | Test Case 3  | `DiceRollEvent` | true | :white_check_mark: |
 | Test Case 4  | `ProductionEvent` | true | :white_check_mark: |
 | Test Case 5  | `WinEvent` | true | :white_check_mark: |
@@ -128,14 +128,13 @@ Needs:
 
 | Inputs | Outputs |
 |---|---|
-| state of: `handledEvent` | state of: `GameTableView`, calls to handle events |
+| state of: `handledEvent` | state of: `GameTableView` |
 
 **Step 2: Data types**
 
 | Variable | Type |
 |---|---|
 | Input: `handledEvent`  | Cases |
-| Output: calls to handle events | Cases |
 | Output: `GameTableView` | Cases |
 
 **Step 3: Concrete values**
@@ -143,16 +142,16 @@ Needs:
 | Variable | Values |
 |---|---|
 | Input: `handledEvent` | `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent`, `WinEvent` |
-| Output: calls to handle events | `handleTradeSelect()` is called, `handleDevSelect()` is called, `handlePurchaseSelect()` is called, `handleDiceRoll()` is called, `handleProduction()` is called, no calls are made |
 | Output: `GameTableView` | `show()` is called, `displayActionOptions()` is called, `displayWinner()` is called, no calls to view are made |
 
 **Step 4: Each choice**
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` is called and returns "P", `handleDevSelect()` is called  | :x: |
-| Test Case 2  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` is called and returns "T", `handleTradeSelect()` is called | :x: |
-| Test Case 3  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` is called and returns "M", `handlePurchaseSelect()` is called | :x: |
-| Test Case 4  | `handledEvent`: `DiceRollEvent` | `GameTableView`: `show()` is called, `handleDiceRoll()` is called | :x: |
-| Test Case 5  | `handledEvent`: `ProductionEvent` | `handleProduction()` is called | :x: |
-| Test Case 6  | `handledEvent`: `WinEvent` | `GameTableView` : `displayWinner()` is called | :x: |
+| Test Case 1  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` | :x: |
+| Test Case 2  | `handledEvent`: `DiceRollEvent` | `GameTableView`: `show()` is called, `handleDiceRoll()` is called | :x: |
+| Test Case 3  | `handledEvent`: `ProductionEvent` | `handleProduction()` is called | :x: |
+| Test Case 4  | `handledEvent`: `WinEvent` | `GameTableView` : `displayWinner()` is called | :x: |
+
+
+|
