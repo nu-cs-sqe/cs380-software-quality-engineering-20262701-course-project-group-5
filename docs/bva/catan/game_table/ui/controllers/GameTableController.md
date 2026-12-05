@@ -126,9 +126,9 @@ Needs:
 
 |              | Input | Actions/Outcomes | Expected output | Implemented? |
 |--------------|-------|-----------------|-----------------|--------------|
-| Test Case 1  | `handledEvent`: `FreePlayEvent` | player action: selects to trade | `GameTableView`: `displayActionOptions()` and then `hide()` are called | :x: |
-| Test Case 2  | `handledEvent`: `FreePlayEvent` | player action: selects to play dev card | `GameTableView`: `displayActionOptions()` and then `hide()` are called | :x: |
-| Test Case 3  | `handledEvent`: `FreePlayEvent` | player action: selects to purchase | `GameTableView`: `displayActionOptions()` and then `hide()` are called | :x: |
-| Test Case 4  | `handledEvent`: `DiceRollEvent` | player action: `rollDice()` | `GameTableView::displayDiceRoll(Color color, int rolledNum)` is called as is `GameTableView::refresh()` | :x: |
+| Test Case 1  | `handledEvent`: `FreePlayEvent` | player action: selects to trade | `GameTableView`: `displayActionOptions()` is called, `GameSession::insertFollowupEvents` is called with a `TradeEvent`, `GameTableView::refresh()` is called | :x: |
+| Test Case 2  | `handledEvent`: `FreePlayEvent` | player action: selects to play dev card | `GameTableView`: `displayActionOptions()` is called, `GameSession::insertFollowupEvents` is called with a `DevelopmentEvent`, `GameTableView::refresh()` is called | :x: |
+| Test Case 3  | `handledEvent`: `FreePlayEvent` | player action: selects to purchase | `GameTableView`: `displayActionOptions()` is called, `GameSession::insertFollowupEvents` is called with a `PurchaseEvent`, `GameTableView::refresh()` is called | :x: |
+| Test Case 4  | `handledEvent`: `DiceRollEvent` | player action: `rollDice()` | `GameTableView::displayDiceRoll(Color color, int rolledNum)` is called, `GameSession::insertFollowupEvents` is called with a `ProductionEvent`, `GameTableView::refresh()` is called | :x: |
 | Test Case 5  | `handledEvent`: `ProductionEvent` | using an integer from a previous dice roll, `GameBoard::produceResourcesForToken()` is called | `GameTableView::refresh()` is called | :x: |
 | Test Case 6  | `handledEvent`: `WinEvent` | no player action is taken | `GameTableView::displayWinner()` is called | :x: |
