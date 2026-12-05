@@ -96,6 +96,7 @@ Needs:
 | Test Case 3  | `PlacementEvent` | false | :white_check_mark: |
 | Test Case 3  | `DiceRollEvent` | true | :white_check_mark: |
 | Test Case 4  | `ProductionEvent` | true | :x: |
+| Test Case 5  | `WinEvent` | true | :x: |
 
 ### Method under test: `startHandlingEvent()`
 
