@@ -73,7 +73,8 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
-        DiceRollEvent event = new DiceRollEvent();
+        int tokenRolled = 5;
+        DiceRollEvent event = new DiceRollEvent(tokenRolled);
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
 
