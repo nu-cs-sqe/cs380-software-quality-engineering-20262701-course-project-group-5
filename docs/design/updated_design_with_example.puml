@@ -26,7 +26,24 @@ package domain {
     …()
 }
 
++enum Color {
+    …
+}
+
++interface CurrentPlayerHolder {
+    +getCurrentPlayer() : Color
+}
+
++class PlayerTurnQueue {
+    -{final} players : List<Color>
+    -currentPlayer : Color
+    +PlayerTurnQueue(players : List<Color>)
+    +getCurrentPlayer() : Color
+    +advanceToNextPlayer() : void
+}
+
 +class GameSession {
+    -{final} sessionPlayers : PlayerTurnQueue
     -{final} eventDeque : Deque<Event>
     -currentEvent : Event
     -gameStarted : boolean
@@ -34,6 +51,9 @@ package domain {
     -currentEventHandlers : Set<Observer>
     -pendingCompletions : Set<Observer>
     -gamePhase : GamePhase
+    +GameSession(sessionPlayers : PlayerTurnQueue)
+    +getCurrentPlayer() : Color
+    +advanceToNextPlayer() : void
     +addObserver(observer : Observer) : void
     +removeObserver(observer : Observer) : void
     +startGame() : void
@@ -218,9 +238,15 @@ GameSession ---|> Observed
 GameSession ...|> GamePhaseHolder
 GameSession --> GamePhase
 GameSession --> Event
+GameSession ...|> CurrentPlayerHolder
+GameSession --> PlayerTurnQueue
+GameSession ..> Color
+
+PlayerTurnQueue ...|> CurrentPlayerHolder
+PlayerTurnQueue --> Color
 
 GameController ..|> Observer
-GameController ---> GameSession
+GameController --> GameSession
 GameController --> Event
 
 GamePhaseHolder ..> GamePhase
@@ -233,13 +259,16 @@ PlacementController -d-> Event
 PlacementController .d.> PlacementEvent
 PlacementController -d-> LocationMap
 PlacementController ..> GamePhase
+PlacementController ..> Color
 
 PlacementView ..|> View
 
 PlacementEvent --|> Event
+PlacementEvent --> Color
 
 PlacementHelper --|> Observed
 PlacementHelper -l-> GamePhaseHolder
 PlacementHelper ..> GamePhase
+PlacementHelper ..> Color
 
 @enduml
