@@ -5,46 +5,20 @@ Classpath: catan.game_table.domain.development.DevelopmentHelper
 
 Helper class to help deal with development card logic
 
-### `DevelopmentHelper(bank : Bank, playerInventories : Map<Color, PlayerInventory>)`
+### `public DevelopmentHelper(inventories: Map<Color, PlayerInventory>)`
 
-Constructor
+Constructor, takes in player inventories to edit later
 
-### `getPlayableCards(actor : Color)` : List<DevelopmentType>
+### `public playCards(player: Color, amount: int)`: void
 
-Returns a list of playable cards a given player has
+Plays `amount` amount of cards of the same type
 
-### `play(actor : Color, card : Development)` : void
+### `public canPlayCards(player: Color, turnState: turnState, amount: int)`: boolean
 
-Plays a development card if able, effect depends on the card
+Returns whether a number of cards can be played this turn. By default it only allows one card at a time, and only on turnState `ACTION`
 
-### `getPendingEffect()` : Optional<DevelopmentType>
+### `public removeCardFromInventory(player: Color, card: DevelopmentType)`: void
 
-Reports whether there is an active card in play, and if so, what type
-
-### `chooseMonopoly(actor : Color, type : Class<? extends ResourceStack>)` : void
-
-Chooses options required for playing a monopoly card, defers logic to `MonopolyCard`. For Monopoly it involves picking a ResourceStack subclass like `GrainResourceStack` or `OreResourceStack`
-
-### `chooseYearOfPlenty(actor : Color, cards : List<ResourceStack>)` : void
-
-Chooses options required for playing a year of plenty card, defers logic to `YearOfPlentyCard`
-For Year of Plenty it eans specifying sum total of 2 resources from the bank to get
-
-### `getRoadsRemaining(actor: Color)` : int
-
-Returns the number of free road placements remaining in the current effect, defers logic to `Bank`
-
-### `getLegalFreeRoads(actor : Color)` : Set<Edge>
-
-Gets legal free roads for a player to play during a `RoadBuilderCard`, defers logic to `PlacementHelper`
-
-### `placeFreeRoad(actor : Color, edge : Edge)` : void
-
-Chooses options required for playing a road builder card, defers logic to `RoadBuilderCard`
-
-### `countVictoryPointCards(player : Color)` : int
-
-Counts up how many victory points a given player would get from their victory point cards
-
+Removes a card from the player inventory after it is played
 
 ## Boundary-Value Analysis
