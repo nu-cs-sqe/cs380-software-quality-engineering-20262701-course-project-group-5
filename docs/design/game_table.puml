@@ -172,44 +172,34 @@ package bank {
 package player {
 
     +class GamePlayer {
-        -{final} color : Color
-        -{final} victoryPointsTracker : ScoreTracker
-        -{final} roadLengthTracker : ScoreTracker
-        -{final} armySizeTracker : ScoreTracker
+        -{final} playerData: PlayerData
         -{final} inventory : PlayerInventory
-        -{final} placementHelper : PlacementHelper
-        -{final} playerTradeHelper : PlayerTradeHelper
-        -{final} bankTradeHelper : BankTradeHelper
-        -{final} purchaseHelper : PurchaseHelper
-        -awards : List<Award>
-        +GamePlayer(color : Color, placementHelper : PlacementHelper, playerTradeHelper : PlayerTradeHelper, bankTradeHelper : BankTradeHelper)
+        -victoryPoints: int
+
+        +GamePlayer(playerData : PlayerData, inventory : PlayerInventory)
+        +getPlayerData() : PlayerData
         +getInventory() : PlayerInventory
-        +rollDice(dice : Dice) : void
-        +play(item : Playable) : void
-        +buy(item : Buyable) : void
-        +getValidPlacements(piece : Piece) : List<Location>
-        +place(piece : Piece, location : Location) : void
-        +proposePlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
-        +counterPlayerTrade(original : TradeOffer, counter : TradeOffer) : void throws InvalidTradeException
-        +acceptPlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
-        +refusePlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
-        +finalizePlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
-        +tradeWithBank(give : ResourceStack, receive : ResourceStack) : void throws InvalidTradeException
+        +getVictoryPoints() : int
+        +addVictoryPoints(points : int) : void
+        +removeVictoryPoints(points : int) : void
+        +getAwards() : List<Award>
+        +addAward(award : Award) : void
+        +removeAward(award : Award) : void
     }
 
     +class PlayerInventory {
         -pieces : List<Piece>
         -resourceStacks : List<ResourceStack>
-        -developments : List<Development>
+        -developments : List<DevelopmentType>
         +addPiece(piece : Piece) : void
         +hasPiece(piece : Piece) : boolean
         +removePiece(piece : Piece) : void
         +addResources(stack : ResourceStack) : void
         +hasResources(stack : ResourceStack) : boolean
         +removeResources(stack : ResourceStack) : void
-        +addDevelopment(development : Development) : void
-        +hasDevelopment(development : Development) : boolean
-        +removeDevelopment(development : Development) : void
+        +addDevelopment(development : DevelopmentType) : void
+        +hasDevelopment(development : DevelopmentType) : boolean
+        +removeDevelopment(development : DevelopmentType) : void
     }
 
     +class PlayerData {
