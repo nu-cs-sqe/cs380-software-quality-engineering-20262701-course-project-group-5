@@ -73,20 +73,20 @@ Sets the `GamePhase` stored by this `GameSession` instance to `gamePhase`.
 
 Adds `event` to the back of the event queue.
 
-Throws `IllegalStateException` if called before the game has started, or after the game is already stopped.
+Throws `IllegalStateException` if called after the game is already stopped.
 
 ### `public void insertFollowupEvents(List<Event> events)`
 
 Inserts all the `Event`s in `events` directly after the current event in the queue, in the order that they appear
 indexed in the list.
 
-Throws `IllegalStateException` if called before the game has started, or after the game is already stopped.
+Throws `IllegalStateException` if called after the game is already stopped.
 
 ### `public Event peekCurrentEvent()`
 
 Returns the current event.
 
-Throws `IllegalStateException` if called before the game has started, or after the game is already stopped.
+Throws `IllegalStateException` if called after the game is already stopped.
 
 ### `public void beginCurrentEvent(Observer handler)`
 
