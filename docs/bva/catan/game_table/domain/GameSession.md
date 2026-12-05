@@ -114,3 +114,25 @@ Throws `IllegalStateException` if called before the game has started, or after t
 `handler` has already called this method for the current event.
 
 Throws `NoSuchElementException` if the event queue becomes empty.
+
+## Boundary-Value Analysis
+
+### Test: `public Color getCurrentPlayer()`
+
+Note: Partial implementation of `startGame` and `stopGame` is necessary.
+
+|             | State of the System                                               | Expected output                                                                                | Implemented? |
+|-------------|-------------------------------------------------------------------|------------------------------------------------------------------------------------------------|--------------|
+| Test Case 1 | `GameSession` just initialized                                    | `PlayerTurnQueue#getCurrentPlayer` called on the injected object, and result returned directly | :x:          |
+| Test Case 2 | `GameSession` initialized and `startGame` called                  | `PlayerTurnQueue#getCurrentPlayer` called on the injected object, and result returned directly | :x:          |
+| Test Case 3 | `GameSession` initialized, `startGame` and then `stopGame` called | `IllegalStateException`                                                                        | :x:          |
+
+### Test: `public Color advanceToNextPlayer()`
+
+Note: Partial implementation of `startGame` and `stopGame` is necessary.
+
+|             | State of the System                                               | Expected output                                                      | Implemented? |
+|-------------|-------------------------------------------------------------------|----------------------------------------------------------------------|--------------|
+| Test Case 1 | `GameSession` just initialized                                    | `IllegalStateException`                                              | :x:          |
+| Test Case 2 | `GameSession` initialized, `startGame` called                     | `PlayerTurnQueue#advanceCurrentPlayer` called on the injected object | :x:          |
+| Test Case 3 | `GameSession` initialized, `startGame` and then `stopGame` called | `IllegalStateException`                                              | :x:          |
