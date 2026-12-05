@@ -153,3 +153,31 @@ Note: Verifying that `removeObserver` is not called is only a sanity check.
 |-------------|--------------------------------------|--------------------------------------------|--------------|
 | Test Case 1 | Just called with `handler`           | Nothing fails. `removeObserver` not called | :x:          |
 | Test Case 2 | Called with `handler` twice in a row | Nothing fails                              | :x:          |
+
+### Test: `public void startGame()`
+
+Note: Cases 2-5 require significant partial implementation of the internal event queue.
+
+|             | State of the System                                                                                                                                            | Expected output                                                      | Implemented? |
+|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|--------------|
+| Test Case 1 | This `GameSession` is initialized, but no more events are queued                                                                                               | `NoSuchElementException`                                             | :x:          |
+| Test Case 2 | This `GameSession` is initialized, and a `FreePlayEvent` is added to the queue via `queueLaterEvent`, but no registered handlers can handle `FreePlayEvent`    | `notifyObservers` is called once, then `NoSuchElementException`      | :x:          |
+| Test Case 3 | This `GameSession` is initialized, a `FreePlayEvent` is added to the queue via `queueLaterEvent`, and a handler is registered that will handle `FreePlayEvent` | `notifyObservers` is called once, then `beginCurrentEvent` is called | :x:          |
+| Test Case 4 | Called TWICE in an otherwise safe situation (see Test Case 3)                                                                                                  | `IllegalStateException`                                              | :x:          |
+| Test Case 5 | Called after `stopGame` in an otherwise safe situation (see Test Case 3)                                                                                       | `IllegalStateException`                                              | :x:          |
+
+### Test: `public void stopGame()`
+
+|             | State of the System                            | Expected output         | Implemented? |
+|-------------|------------------------------------------------|-------------------------|--------------|
+| Test Case 1 | Called just after `GameSession` is initialized | `IllegalStateException` | :x:          |
+| Test Case 2 | Called after `startGame` is called             | Nothing fails           | :x:          |
+| Test Case 3 | Called twice after `startGame` is called       | `IllegalStateException` | :x:          |
+
+### Test: `public GamePhase getGamePhase()`
+
+N/A
+
+### Test: `public void setGamePhase(GamePhase gamePhase)`
+
+N/A
