@@ -14,12 +14,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class GameTableControllerTests {
     @Test
-    public void updateWithoutEvent_ViewIsRefreshed() {
+    public void updateWithoutEvent_ViewIsShown() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
 
-        gameTableView.refresh();
+        gameTableView.show();
         EasyMock.expectLastCall();
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
