@@ -69,12 +69,11 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void canHandleEventType_DiceRollEvent_RolledFive_True() {
+    public void canHandleEventType_DiceRollEvent_BluePlayer_True() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
-        int tokenRolled = 5;
-        DiceRollEvent event = new DiceRollEvent(tokenRolled);
+        DiceRollEvent event = new DiceRollEvent(Color.BLUE);
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
 
