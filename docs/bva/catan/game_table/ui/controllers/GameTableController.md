@@ -154,4 +154,33 @@ Needs:
 | Test Case 4  | `handledEvent`: `WinEvent` | `GameTableView` : `displayWinner()` is called | :x: |
 
 
+### Method under test: `handleTradeSelect()`
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|---|---|
+| state of: trade open, active player color | state of: `GameSession:Deque` |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|---|---|
+| Input: state of trade open  | Boolean |
+| Input: active player color  | Cases |
+| Output  | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: state of trade open | true, false |
+| Input: active player color  | the players color is valid ie (Blue) |
+| Output | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | trade open: false, active player color: Blue | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
+| Test Case 2  | trade open: true, active player color: Blue | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
 |
