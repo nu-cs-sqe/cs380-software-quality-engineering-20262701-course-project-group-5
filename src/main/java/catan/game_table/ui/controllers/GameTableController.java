@@ -1,6 +1,7 @@
 package catan.game_table.ui.controllers;
 
 import catan.game_table.domain.Color;
+import catan.game_table.domain.Dice;
 import catan.game_table.domain.GameController;
 import catan.game_table.domain.GameTableHolder;
 import catan.game_table.domain.development.DevelopmentType;
@@ -72,11 +73,21 @@ public class GameTableController extends GameController {
   }
 
   public void handleDiceRoll() {
+    Dice dice = gameTableHolder.getDice();
+    int rolledNum = dice.roll();
     Color playerColor = gameSession.getCurrentPlayer();
-    DiscardEvent discardEvent = new DiscardEvent();
-    gameSession.queueLaterEvent(discardEvent);
-    FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
-    gameSession.queueLaterEvent(freePlayEvent);
+    if(rolledNum == 7) {
+      DiscardEvent discardEvent = new DiscardEvent();
+      gameSession.queueLaterEvent(discardEvent);
+      FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
+      gameSession.queueLaterEvent(freePlayEvent);
+    }
+    else {
+      ProductionEvent productionEvent = new ProductionEvent(rolledNum);
+      gameSession.queueLaterEvent(productionEvent);
+      FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
+      gameSession.queueLaterEvent(freePlayEvent);
+    }
     super.finishHandlingEvent();
   }
 }
