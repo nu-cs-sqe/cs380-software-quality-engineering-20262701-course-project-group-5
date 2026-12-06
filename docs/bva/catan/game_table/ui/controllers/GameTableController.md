@@ -281,13 +281,13 @@ Needs:
 
 | Inputs | Outputs |
 |---|---|
-| `rolledNum` | state of: `GameSession:Deque`, `GameTableView` |
+|  state of: `GameSession:Deque` | state of: `GameSession:Deque`, `GameTableView` |
 
 **Step 2: Data types**
 
 | Variable | Type |
 |---|---|
-| Input: `rolledNum`  | Interval |
+| Input: `GameSession:Deque` | Cases |
 | Output: `GameSession:Deque`  | Cases |
 | Output: `GameBoard`  | Cases |
 | Output: `GameTableView`  | Cases |
@@ -296,8 +296,7 @@ Needs:
 
 | Variable | Values |
 |---|---|
-| Input: `rolledNum`  | 1, 12 |
-| Output: `GameSession:Deque`  | `ProductionEvent` is finished |
+| Input: `GameSession:Deque` | Active event is `ProductionEvent` |
 | Output: `GameBoard` | A call to `produceResourcesForToken()` is made |
 | Output: `GameTableView`  | a call to `displayProducedResources` is made |
 
@@ -305,5 +304,4 @@ Needs:
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `rolledNum`: 1 | `GameSession:Deque`:  `ProductionEvent` is finished, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `displayProducedResources` is made | :x: |
-| Test Case 2  | `rolledNum`: 12 | `GameSession:Deque`:  `ProductionEvent` is finished, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `displayProducedResources` is made | :x: |
+| Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `displayProducedResources` is made | :x: |
