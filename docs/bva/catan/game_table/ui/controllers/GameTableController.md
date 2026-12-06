@@ -42,11 +42,11 @@ When a player chooses to trade, `GameSession::queueLaterEvent` is called with a 
 view and controller to be switched later on and a `FreePlayEvent` to call back to. The current event is then finished.
 
 ### `protected void handleDevSelect(DevelopmentType cardType)`
-When a player chooses to trade, `GameSession::queueLaterEvent` is called with a `DevelopmentPlayEvent` to allow the
+When a player chooses to play dev card, `GameSession::queueLaterEvent` is called with a `DevelopmentPlayEvent` to allow the
 view and controller to be switched and a `FreePlayEvent` to call back to. The current event is then finished.
 
 ### `protected void handlePurchaseSelect()`
-When a player chooses to trade, `GameSession::queueLaterEvent` is called with a `PurchaseEvent` to allow the
+When a player chooses to purchase item, `GameSession::queueLaterEvent` is called with a `PurchaseEvent` to allow the
 view and controller to be switched and a `FreePlayEvent` to call back to. The current event is then finished.
 
 ### `protected void handleDiceRoll()`
