@@ -33,30 +33,30 @@ Given the `handledEvent`, updates the view or inserts appropriate events to corr
 valid event types and their handling starts as such:
 
 - `FreePlayEvent`: The view of the GameTable should be updated with `GameTableView::displayActionOptions` to show the player valid action they can take during their turn.
-- `DiceRollEvent`: The controller calls `Dice:roll()` and displays the outcome to the player via `GameTableView::displayDiceRoll(active player color, int rolledNum)`. If the rolled number is a 7, the events necessary for a Robbery are inserted. For any other number a `ProductionEvent` is inserted.
+- `DiceRollEvent`: The controller calls `Dice:roll()` and displays the outcome to the player via `GameTableView::displayDiceRoll(active player color, int rolledNum)`. If the rolled number is a 7, the events necessary for a Discard are inserted. For any other number a `ProductionEvent` is inserted.
 - `ProductionEvent`: With an integer from a `DiceRollEvent`, `GameBoard::produceResourcesForToken` is called to produce resources. `GameTableView:refresh()` is then called to update players view of resources.
 - `WinEvent`: The win event carries the color of the player who has won and calls `GameTableView::displayWinner()` to display a message indicating the player is victorious.
 
-### `private void handleTradeSelect()`
+### `protected void handleTradeSelect()`
 When a player chooses to trade, `GameSession::queueLaterEvent` is called with a `InitiateTradeEvent` to allow the
 view and controller to be switched later on and a `FreePlayEvent` to call back to. The current event is then finished.
 
-### `private void handleDevSelect(DevelopmentType cardType)`
+### `protected void handleDevSelect(DevelopmentType cardType)`
 When a player chooses to trade, `GameSession::queueLaterEvent` is called with a `DevelopmentPlayEvent` to allow the
 view and controller to be switched and a `FreePlayEvent` to call back to. The current event is then finished.
 
-### `private void handlePurchaseSelect()`
+### `protected void handlePurchaseSelect()`
 When a player chooses to trade, `GameSession::queueLaterEvent` is called with a `PurchaseEvent` to allow the
 view and controller to be switched and a `FreePlayEvent` to call back to. The current event is then finished.
 
-### `private void handleDiceRoll()`
+### `protected void handleDiceRoll()`
 Dice roll events occur automatically at the start of the players turn so they don't have an option to be selected as
 and action, they just occur. This function handles that and calls `Dice::rollDice()` to get and integer to pass to
 `GameTableView::displayDiceRoll(Color color, int rolledNum)` to tell the player how the roll turned out. If the result
 is 7, a `DiscardEvent` and `FreePlayEvent` are inserted, but for any other number `GameSession::insertFollowupEvents` 
 is called with a `FreePlayEvent` and `ProductionEvent`. The current event is then finished.
 
-### `private void handleProduction()`
+### `protected void handleProduction(int rolledNum)`
 Using an integer from a previous dice roll, `GameBoard::produceResourcesForToken()` is called to prompt the resource
 production rolled Hexes. Once production completes, `GameTableView::displayProducedResources()` is called to show
 players how their inventory has updated. The current event is then finished.
@@ -213,3 +213,38 @@ Needs:
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | trade open: false, active player color: Blue | an `DevelopmentPlayEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
+
+
+
+
+
+
+### Method under test: `handleDiceRoll()`
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|---|---|
+| state of: active player color, dice roll | state of: `GameSession:Deque` |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|---|---|
+| Input: active player color  | Cases |
+| Input: dice roll  | Cases |
+| Output  | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: active player color  | the players color is valid ie (Blue) |
+| Input: dice roll  | Rolls a 7, rolls a non-7 value |
+| Output | a `ProductionEvent` is queued, a `DiscardEvent` is inserted,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | active player color: Blue, dice roll: 7 | an `DiscardEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
+| Test Case 2  | active player color: Blue, dice roll: 7 | an `ProductionEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
