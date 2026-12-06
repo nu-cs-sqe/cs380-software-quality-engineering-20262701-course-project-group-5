@@ -3,6 +3,7 @@ package catan.game_table.domain.trade;
 import catan.game_table.domain.Color;
 import catan.game_table.domain.bank.Bank;
 import catan.game_table.domain.board.GameBoard;
+import catan.game_table.domain.development.Development;
 import catan.game_table.domain.exception.InvalidTradeException;
 import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.game_table.domain.piece.Harbor;
@@ -15,6 +16,7 @@ import catan.game_table.domain.resource.ResourceStack;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -183,12 +185,14 @@ class BankTradeHelperTests {
         assertStockedTradeRejected(new LumberResourceStack(4), new LumberResourceStack(1), Set.of());
     }
 
+    final List<Development> emptyDevList = new ArrayList<>();
+
     @Test
     void TradeWithBank_WhenPlayerIsOneLumberShort_RejectsTrade() {
         ResourceStack lumber = new LumberResourceStack(4);
         ResourceStack ore = new OreResourceStack(1);
-        Bank redInventory = new Bank(List.of(new LumberResourceStack(3), new BrickResourceStack(1)));
-        Bank bank = new Bank(List.of(ore));
+        Bank redInventory = new Bank(List.of(new LumberResourceStack(3), new BrickResourceStack(1)), emptyDevList);
+        Bank bank = new Bank(List.of(ore), emptyDevList);
 
         GameBoard board = EasyMock.createMock(GameBoard.class);
         EasyMock.expect(board.getHarborsFor(Color.RED)).andStubReturn(Set.of());
@@ -211,8 +215,8 @@ class BankTradeHelperTests {
     void TradeWithBank_WhenBankHasNoOre_RejectsTrade() {
         ResourceStack lumber = new LumberResourceStack(4);
         ResourceStack ore = new OreResourceStack(1);
-        Bank redInventory = new Bank(List.of(lumber));
-        Bank bank = new Bank(List.of(new BrickResourceStack(1)));
+        Bank redInventory = new Bank(List.of(lumber), emptyDevList);
+        Bank bank = new Bank(List.of(new BrickResourceStack(1)), emptyDevList);
 
         GameBoard board = EasyMock.createMock(GameBoard.class);
         EasyMock.expect(board.getHarborsFor(Color.RED)).andStubReturn(Set.of());
@@ -235,8 +239,8 @@ class BankTradeHelperTests {
     void TradeWithBank_WhenBlueTradesDuringRedsTurn_RejectsTrade() {
         ResourceStack lumber = new LumberResourceStack(4);
         ResourceStack ore = new OreResourceStack(1);
-        Bank blueInventory = new Bank(List.of(lumber));
-        Bank bank = new Bank(List.of(ore));
+        Bank blueInventory = new Bank(List.of(lumber), emptyDevList);
+        Bank bank = new Bank(List.of(ore), emptyDevList);
 
         GameBoard board = EasyMock.createMock(GameBoard.class);
         EasyMock.expect(board.getHarborsFor(Color.BLUE)).andStubReturn(Set.of());
@@ -258,8 +262,8 @@ class BankTradeHelperTests {
     void TradeWithBank_AfterTradingCloses_RejectsTrade() {
         ResourceStack lumber = new LumberResourceStack(4);
         ResourceStack ore = new OreResourceStack(1);
-        Bank redInventory = new Bank(List.of(lumber));
-        Bank bank = new Bank(List.of(ore));
+        Bank redInventory = new Bank(List.of(lumber), emptyDevList);
+        Bank bank = new Bank(List.of(ore), emptyDevList);
 
         GameBoard board = EasyMock.createMock(GameBoard.class);
         EasyMock.expect(board.getHarborsFor(Color.RED)).andStubReturn(Set.of());
@@ -281,7 +285,7 @@ class BankTradeHelperTests {
     void TradeWithBank_WhenBankWithdrawalFails_RestoresPlayerResources() throws NotEnoughInventoryException {
         ResourceStack lumber = new LumberResourceStack(4);
         ResourceStack ore = new OreResourceStack(1);
-        Bank redInventory = new Bank(List.of(lumber));
+        Bank redInventory = new Bank(List.of(lumber), emptyDevList);
         Bank bank = EasyMock.createMock(Bank.class);
         EasyMock.expect(bank.hasResources(ore)).andReturn(true);
         bank.removeResources(ore);
