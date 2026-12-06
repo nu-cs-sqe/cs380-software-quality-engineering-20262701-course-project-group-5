@@ -159,7 +159,7 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void startHandlingEvent_ProductionEventForBlue_ShowTable() {
+    public void startHandlingEvent_ProductionEventForRollSix_ShowTable() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
