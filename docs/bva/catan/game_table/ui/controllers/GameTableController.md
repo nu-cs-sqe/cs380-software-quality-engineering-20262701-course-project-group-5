@@ -150,7 +150,7 @@ Needs:
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` | :white_check_mark: |
 | Test Case 2  | `handledEvent`: `DiceRollEvent` | `GameTableView`: `show()` is called | :white_check_mark: |
-| Test Case 3  | `handledEvent`: `ProductionEvent` | `GameTableView` : `show()` is called | :x: |
+| Test Case 3  | `handledEvent`: `ProductionEvent` | `GameTableView` : `show()` is called | :white_check_mark: |
 | Test Case 4  | `handledEvent`: `WinEvent` | `GameTableView` : `displayWinner()` is called | :x: |
 
 
