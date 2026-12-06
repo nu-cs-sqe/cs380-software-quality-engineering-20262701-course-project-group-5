@@ -273,7 +273,7 @@ Needs:
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | active player color: Blue, dice roll: 7 | `GameTableView`: a call to `displayDiceRoll` is made, `GameSession:Deque`: a `DiscardEvent` is queued,  a `FreePlayEvent` is queued, a `DiceRollEvent` is finished | :white_check_mark: |
-| Test Case 2  | active player color: Blue, dice roll: 2 | `GameTableView`: a call to `displayDiceRoll` is made, `GameSession:Deque`: a `ProductionEvent` is queued,  a `FreePlayEvent` is queued, a `DiceRollEvent` is finished | :x: |
+| Test Case 2  | active player color: Blue, dice roll: 2 | `GameTableView`: a call to `displayDiceRoll` is made, `GameSession:Deque`: a `ProductionEvent` is queued,  a `FreePlayEvent` is queued, a `DiceRollEvent` is finished | :white_check_mark: |
 
 
 ### Method under test: `handleProduction(int rolledNum)`
