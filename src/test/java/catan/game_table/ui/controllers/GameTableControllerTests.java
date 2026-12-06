@@ -115,7 +115,7 @@ public class GameTableControllerTests {
 
     // startHandlingEvent()
     @Test
-    public void startHandlingEvent_FreePlayEventForBlue_SelectsToPlayDevCard() {
+    public void startHandlingEvent_FreePlayEventForBlue_ShowsTableDisplayActionsOptions() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
