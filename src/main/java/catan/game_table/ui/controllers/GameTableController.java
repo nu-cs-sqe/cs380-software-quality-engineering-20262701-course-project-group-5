@@ -43,7 +43,7 @@ public class GameTableController extends GameController {
         gameTableView.show();
         gameTableView.displayActionOptions();
       }
-      else if(handledEventClass == DiceRollEvent.class) {
+      else if(handledEventClass == DiceRollEvent.class || handledEventClass == ProductionEvent.class) {
         gameTableView.show();
       }
     }
