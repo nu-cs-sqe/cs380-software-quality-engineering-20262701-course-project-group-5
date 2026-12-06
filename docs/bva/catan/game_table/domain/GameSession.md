@@ -233,9 +233,10 @@ Note: Case 2 requires partial implementations of `startGame` and `stopGame`.
 
 ### Test: `public void beginCurrentEvent(Observer handler)`
 
-Note: Cases 1-2 require partial implementations of `startGame` and `stopGame`. Cases 3-4 require a better implementation
+Note: Cases 1-2 require partial implementations of `startGame` and `stopGame`. Cases 3-5 require a better implementation
 of
-`startGame`. Cases 3-4 require an implementation of `addEventHandler`.
+`startGame`. Cases 3-5 require an implementation of `addEventHandler`. Case 5 requires an implementation of
+`removeEventHandler`.
 
 |             | State of the System                                                                                                                                                                                                                                                                                                      | Expected output            | Implemented? |
 |-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------|--------------|
