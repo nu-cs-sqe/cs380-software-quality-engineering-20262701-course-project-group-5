@@ -34,4 +34,14 @@ public class GameTableController extends GameController {
   protected boolean canHandleEventType(Event event) {
     return validEventTypes.contains(event.getClass());
   }
+
+  @Override
+  protected void startHandlingEvent() {
+    if(handledEvent.isPresent()) {
+      if (handledEvent.get().getClass() == FreePlayEvent.class) {
+        gameTableView.show();
+        gameTableView.displayActionOptions();
+      }
+    }
+  }
 }

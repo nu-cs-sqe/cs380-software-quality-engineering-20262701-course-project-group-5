@@ -6,4 +6,6 @@ public class GameTableView extends StackPane {
   public GameTableView() {}
 
   public void show () {}
+
+  public void displayActionOptions() {}
 }
