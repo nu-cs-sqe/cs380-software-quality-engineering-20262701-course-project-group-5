@@ -215,8 +215,32 @@ Needs:
 | Test Case 1  | trade open: false, active player color: Blue | an `DevelopmentPlayEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
 
 
+### Method under test: `handlePurchaseSelect()` 
+**Step 1: Inputs / outputs**
 
+| Inputs | Outputs |
+|---|---|
+| state of: active player color | state of: `GameSession:Deque` |
 
+**Step 2: Data types**
+
+| Variable | Type |
+|---|---|
+| Input: active player color  | Cases |
+| Output: `GameSession:Deque`  | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: active player color  | the players color is valid ie (Blue) |
+| Output: `GameSession:Deque` | a `PurchaseEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | active player color: Blue | `GameSession:Deque`: a `PurchaseEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
 
 
 ### Method under test: `handleDiceRoll()`
