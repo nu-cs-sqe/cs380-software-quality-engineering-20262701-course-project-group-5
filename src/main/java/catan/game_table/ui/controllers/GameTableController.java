@@ -46,7 +46,7 @@ public class GameTableController extends GameController {
       else if(handledEventClass == DiceRollEvent.class || handledEventClass == ProductionEvent.class) {
         gameTableView.show();
       }
-      else if(handledEventClass == WinEvent.class) {
+      else {
         WinEvent winEvent = (WinEvent) handledEvent.get();
         gameTableView.displayWinner(winEvent.getColor());
       }
