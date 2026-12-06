@@ -7,6 +7,6 @@ Helper class to help deal with development card logic. Inherits from `Developmen
 
 ### `public monopolize(player: Color, type: Class<? extends ResourceStack>)`: void
 
-Takes all the cards across each players' hands of a specific resource type, and adds them to the inventory of the specified player
+Takes all the cards across each opponents' hands of a specific resource type, and adds them to the inventory of the specified player
 
 ## Boundary-Value Analysis

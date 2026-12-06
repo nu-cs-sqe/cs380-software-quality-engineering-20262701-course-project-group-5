@@ -5,9 +5,9 @@ Classpath: catan.game_table.domain.development.YearOfPlentyHelper
 
 Helper class to help deal with development card logic. Inherits from `DevelopmentHelper`
 
-### `public validateYearOfPlentyRequest(resources: List<ResourceStack>)`: boolean
+### `public validateYearOfPlentyRequest(resources: List<ResourceStack>, bank: Bank)`: boolean
 
-Checks whether the amount of resources specified add up to required amount for Year Of Plenty.
+Checks whether the amount of resources specified add up to required amount for Year Of Plenty, and whether the bank can fullfil that request
 
 ### `public performYearOfPlenty(player: Color, bank: Bank, resources: List<ResourceStack>)`: void
 

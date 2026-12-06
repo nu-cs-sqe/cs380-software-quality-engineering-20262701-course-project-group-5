@@ -170,7 +170,7 @@ package development {
 
         +class YearOfPlentyHelper {
             -{final} resourceAmount: int
-            +validateYearOfPlentyRequest(resources: List<ResourceStack>): boolean
+            +validateYearOfPlentyRequest(resources: List<ResourceStack>, bank: Bank): boolean
             +performYearOfPlenty(player: Color, bank: Bank, resources: List<ResourceStack>): void
         }
 
