@@ -19,6 +19,6 @@ Returns whether a number of cards can be played this turn. By default it only al
 
 ### `public removeCardFromInventory(player: Color, card: DevelopmentType)`: void
 
-Removes a card from the player inventory after it is played
+Removes a card from the player inventory after it is played. Only to be called after the event of each card is successfully completed
 
 ## Boundary-Value Analysis

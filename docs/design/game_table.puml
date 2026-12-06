@@ -157,6 +157,8 @@ package development {
             -players: Map<Color, GamePlayer>
             +DevelopmentHelper(inventories: Map<Color, GamePlayer>)
             +{abstract}canPlayCards(player: Color, turnState: turnState, amount: int): boolean
+
+            ' only called after the specific event (e.g. Monopoly/YearOfPlenty/VictoryPoint event happens)
             +removeCardFromInventory(player: Color, card: DevelopmentType): void
         }
 
