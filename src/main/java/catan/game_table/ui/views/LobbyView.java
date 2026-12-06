@@ -21,7 +21,7 @@ public class LobbyView {
   private void chooseLanguage() {
     Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
     final String languageOptions = messages.getString("languageOptions");
-    final String languagePrompt = messages.getString("languageOptions");
+    final String languagePrompt = messages.getString("languagePrompt");
     final String invalidChoice = messages.getString("invalidChoice");
     System.out.println(languageOptions);
     System.out.println(languagePrompt);
