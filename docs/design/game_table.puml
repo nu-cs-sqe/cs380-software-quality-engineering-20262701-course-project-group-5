@@ -72,9 +72,124 @@ package ui {
         …()
     }
 
+    ' all of these extend a View class right?
+    +class DevelopmentView {
+        -locale: String
+
+        +DevelopmentView(locale: String)
+        +update() : void
+        -updateView() : void
+        ' devController gets them from the player and passes them into here
+        ' also all of these are assuming that the interface is a CLI
+        +showCards(cards: List<Development>): void
+        +showCards(cards: List<Development>, highlight: int): void
+        +showMonopolyPrompt(): void
+        +showYearOfPlentyPrompt(): void
+
+        ...()
+    }
+
+
+    +class DevelopmentController {
+        -{final} view: DevelopmentView
+        -{final} helpers: Map<DevelopmentType, DevelopmentHelper>
+        -{final} handleAbleEvents: List<Class<? extends Event>>
+        -cardInPlay: Optional<DevelopmentType>
+        +DevelopmentController(view: DevelopmentView, gameSession : gameSession, helpers: Map<DevelopmentType, DevelopmentHelper>)
+
+
+
+
+
+        +playCards(player: Color, card: DevelopmentType, amount: int): boolean
+        +canPlayCards(player: Color, card: DevelopmentType, amount: int) : boolean
+        +cancelCardPlay(player: Color): void
+        -removeCardFromInventory(player: Color, card: DevelopmentType): void
+
+        ' these two get user input in a loop until a good
+        -monopolyPrompt(): void
+        -yearOfPlentyPrompt(): void
+
+    }
+
+    DevelopmentController --|> GameController
+
 }
 
 package domain {
+
+
+package development {
+        +enum DevelopmentType {
+            MONOPOLY
+            YEAR_OF_PLENTY
+            VICTORY_POINT
+        }
+
+        +class DevelopmentPlayEvent {
+            +{final}type: DevelopmentType
+            +{final}player: Color
+        }
+
+        +class MonopolyEvent {
+            +{final}player: Color
+            +{final}class: Class<? extends ResourceStack>
+        }
+
+       +class YearOfPlentyEvent {
+            +{final}player: Color
+            +{final}resources: List<ResourceStack> ' must add up to 2
+       }
+
+       +class VictoryPointCardEvent {
+            +{final}player: Color
+            +{final}amount: int
+       }
+
+       DevelopmentPlayEvent --|> Event
+       MonopolyEvent --|> Event
+       YearOfPlentyEvent --|> Event
+       VictoryPointCardEvent --|> Event
+
+        +class DevelopmentHelper {
+            ' needs a reference to the players so it can get their inventories
+            ' inventory will be interacted with through the GamePlayer object for data encapsulation reasons
+            -players: Map<Color, GamePlayer>
+            +DevelopmentHelper(inventories: Map<Color, GamePlayer>)
+            +{abstract}canPlayCards(player: Color, turnState: turnState, amount: int): boolean
+            +removeCardFromInventory(player: Color, card: DevelopmentType): void
+        }
+
+
+        ' I think it makes more sense to make the logic of each card be in a helper subclass
+        ' than an actual card object
+        ' since the card objects have basically nothing in common
+        +class MonopolyHelper {
+            +monopolize(player: Color, type: Class<? extends ResourceStack>): void
+        }
+
+        +class YearOfPlentyHelper {
+            -{final} resourceAmount: int
+            +validateYearOfPlentyRequest(resources: List<ResourceStack>): boolean
+            +performYearOfPlenty(player: Color, bank: Bank, resources: List<ResourceStack>): void
+        }
+
+        class VictoryPointHelper {
+            +{override}canPlayCards(player: Color, turnState: turnState, amount: int): boolean
+        }
+
+        MonopolyHelper --|> DevelopmentHelper
+        YearOfPlentyHelper --|> DevelopmentHelper
+        VictoryPointHelper --|> DevelopmentHelper
+
+        DevelopmentHelper --> DevelopmentType
+        DevelopmentHelper --> TurnState
+        DevelopmentHelper --> Bank
+        DevelopmentHelper --> ResourceStack
+        DevelopmentHelper --> PlayerInventory
+
+}
+
 
 +enum Color {
     NONE,
@@ -134,8 +249,8 @@ package bank {
 
     +class Bank {
         -resourceStacks : List<ResourceStack>
-        -developments : List<Development>
-        +Bank(startingResources : List<ResourceStack>, startingDevelopments : List<Development>)
+        -developments : List<DevelopmentType>
+        +Bank(startingResources : List<ResourceStack>, startingDevelopments : List<DevelopmentType>)
         +addResources(stack : ResourceStack) : void
         +hasResources(stack : ResourceStack) : boolean
         +removeResources(stack : ResourceStack) : void
@@ -200,16 +315,16 @@ package player {
     +class PlayerInventory {
         -pieces : List<Piece>
         -resourceStacks : List<ResourceStack>
-        -developments : List<Development>
+        -developments : List<DevelopmentType>
         +addPiece(piece : Piece) : void
         +hasPiece(piece : Piece) : boolean
         +removePiece(piece : Piece) : void
         +addResources(stack : ResourceStack) : void
         +hasResources(stack : ResourceStack) : boolean
         +removeResources(stack : ResourceStack) : void
-        +addDevelopment(development : Development) : void
-        +hasDevelopment(development : Development) : boolean
-        +removeDevelopment(development : Development) : void
+        +addDevelopment(development : DevelopmentType) : void
+        +hasDevelopment(development : DevelopmentType) : boolean
+        +removeDevelopment(development : DevelopmentType) : void
     }
 
     +class PlayerData {
@@ -491,14 +606,6 @@ package resource {
 
 }
 
-package development {
-
-    +abstract class Development {
-        +onPlayEffect() : void
-        +getCost() : List<ResourceStack>
-    }
-
-}
 
 package award {
 
