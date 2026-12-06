@@ -242,6 +242,7 @@ of
 | Test Case 3 | `handler` is an object that will try to handle `FreePlayEvent` and will never finish. `FreePlayEvent` is queued, `handler` is added as an observer with `addObserver`, and `startGame` is called. Called with `handler`, which is not registered with `addEventHandler`                                                  | `IllegalArgumentException` | :x:          |
 | Test Case 4 | `handler` is an object that will try to handle `FreePlayEvent` and will never finish. `FreePlayEvent` is queued, `handler` is added as a proper handler with `addObserver` and `addEventHandler`, and `startGame` is called. Called with `handler`                                                                       | Nothing fails              | :x:          |
 | Test Case 4 | `handler` is an object that will try to handle `FreePlayEvent` and will never finish. `FreePlayEvent` is queued, both `handler` and a second observer that will handle `FreePlayEvent` are added with `addObserver` and `addEventHandler`, and `startGame` is called. Called with both `handler` and the second observer | Nothing fails              | :x:          |
+| Test Case 5 | `handler` is an object that will try to handle `FreePlayEvent` and will never finish. `FreePlayEvent` is queued, `handler` is added with `addObserver` and `addEventHandler`. `removeEventHandler` is immediately called with `handler`, and `startGame` is called. Called with `handler`.                               | `IllegalArgumentException` | :x:          |
 
 ### Test: `public void completeCurrentEvent(Observer handler)`
 
