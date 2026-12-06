@@ -157,4 +157,26 @@ public class GameTableControllerTests {
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
+
+    @Test
+    public void startHandlingEvent_ProductionEventForBlue_ShowTable() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+
+        gameTableView.show();
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        int rolledNum = 6;
+        ProductionEvent productionEvent = new ProductionEvent(rolledNum);
+        gameTableController.declareHandlingEvent(productionEvent);
+
+        gameTableController.startHandlingEvent();
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+    }
 }
