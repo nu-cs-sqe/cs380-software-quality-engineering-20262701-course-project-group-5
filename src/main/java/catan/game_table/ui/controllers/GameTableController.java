@@ -70,4 +70,13 @@ public class GameTableController extends GameController {
     gameSession.queueLaterEvent(freePlayEvent);
     super.finishHandlingEvent();
   }
+
+  public void handleDiceRoll() {
+    Color playerColor = gameSession.getCurrentPlayer();
+    DiscardEvent discardEvent = new DiscardEvent();
+    gameSession.queueLaterEvent(discardEvent);
+    FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
+    gameSession.queueLaterEvent(freePlayEvent);
+    super.finishHandlingEvent();
+  }
 }
