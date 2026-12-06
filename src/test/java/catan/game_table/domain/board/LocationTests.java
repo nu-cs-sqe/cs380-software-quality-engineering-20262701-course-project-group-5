@@ -1,13 +1,7 @@
 package catan.game_table.domain.board;
 
 import catan.game_table.domain.Color;
-import catan.game_table.domain.PieceType;
-import catan.game_table.domain.piece.Harbor;
-import catan.game_table.domain.piece.Piece;
-import catan.game_table.domain.piece.PieceData;
-import catan.game_table.domain.piece.Robber;
-import catan.game_table.domain.piece.Road;
-import catan.game_table.domain.piece.Settlement;
+import catan.game_table.domain.piece.*;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
@@ -15,9 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class LocationTests {
 

@@ -287,29 +287,30 @@ package bank {
 package player {
 
     +class GamePlayer {
-        -{final} color : Color
-        -{final} victoryPointsTracker : ScoreTracker
-        -{final} roadLengthTracker : ScoreTracker
-        -{final} armySizeTracker : ScoreTracker
+        -{final} playerData: PlayerData
         -{final} inventory : PlayerInventory
-        -{final} placementHelper : PlacementHelper
-        -{final} playerTradeHelper : PlayerTradeHelper
-        -{final} bankTradeHelper : BankTradeHelper
-        -{final} purchaseHelper : PurchaseHelper
-        -awards : List<Award>
-        +GamePlayer(color : Color, placementHelper : PlacementHelper, playerTradeHelper : PlayerTradeHelper, bankTradeHelper : BankTradeHelper)
-        +getInventory() : PlayerInventory
-        +rollDice(dice : Dice) : void
-        +play(item : Playable) : void
-        +buy(item : Buyable) : void
-        +getValidPlacements(piece : Piece) : List<Location>
-        +place(piece : Piece, location : Location) : void
-        +proposePlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
-        +counterPlayerTrade(original : TradeOffer, counter : TradeOffer) : void throws InvalidTradeException
-        +acceptPlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
-        +refusePlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
-        +finalizePlayerTrade(trade : TradeOffer) : void throws InvalidTradeException
-        +tradeWithBank(give : ResourceStack, receive : ResourceStack) : void throws InvalidTradeException
+        -victoryPoints: int
+
+        +GamePlayer(playerData : PlayerData, inventory : PlayerInventory)
+        +getPlayerData() : PlayerData
+        +getVictoryPoints() : int
+        +addVictoryPoints(points : int) : void
+        +removeVictoryPoints(points : int) : void
+        +getAwards() : List<Award>
+        +addAward(award : Award) : void
+        +removeAward(award : Award) : void
+
+        ' these are all passthrough for data hiding of the inventory and stuff
+        ' so spotbugs doesnt get mad for returning mutable pointers
+        +addPiece(piece : Piece) : void
+        +hasPiece(piece : Piece) : boolean
+        +removePiece(piece : Piece) : void
+        +addResources(stack : ResourceStack) : void
+        +hasResources(stack : ResourceStack) : boolean
+        +removeResources(stack : ResourceStack) : void
+        +addDevelopment(development : DevelopmentType) : void
+        +hasDevelopment(development : DevelopmentType) : boolean
+        +removeDevelopment(development : DevelopmentType) : void
     }
 
     +class PlayerInventory {
@@ -399,28 +400,28 @@ package board {
         -indexVerticesByPoint() : Map<Point, Vertex>
         -linkEndpointsOf(edge : Edge, vertexAt : Map<Point, Vertex>) : void
         -link(first : Vertex, second : Vertex) : void
-        +getNeighbors(vertex : Vertex) : Set<Vertex>
-        +getHarborsFor(player : Color) : Set<Harbor>
+        +getAdjacentVertices(vertex : Vertex) : Set<Vertex>
+        +getEndpointVertices(edge : Edge) : Set<Vertex>
+        +getIncidentEdges(vertex : Vertex) : Set<Edge>
+        +getAdjacentEdges(edge : Edge) : Set<Edge>
+
         +produceResourcesForToken(tokenValue : int) : void
         -{static} requireValidTokenValue(tokenValue : int) : void
         +addPieceAtLocation(piece : Piece, location : Location) : void
         +removePieceFromLocation(pieceData : PieceData, location : Location) : void
     }
 
-    class PlacementHelper {
+    +class PlacementHelper {
         -{final} board : GameBoard
         -{final} gamePhaseHolder : GamePhaseHolder
-        +getValidBuildingSpots(color : Color) : List<Vertex>
-        +getValidRoadSpots(color : Color) : List<Edge>
-        ' build
+        -cachedValidSpots : Set<? extends Location>
+        +PlacementHelper(board : GameBoard, gamePhaseHolder : GamePhaseHolder)
+        +getAndCacheValidSpots(piece : Piece) : Set<? extends Location>
         +place(piece : Piece, location : Location) : void
-        ' checks for validity, ties to highlighting
-        -isValidBuildingSpot(vertex : Vertex) : boolean
-        -isValidRoadSpot(edge : Edge) : boolean
-        -isFarEnoughFromBuildings(vertex : Vertex) : boolean
-        -isVertexConnectedToOwnRoad(color : Color, vertex : Vertex) : boolean
-        -isEdgeConnectedToOwnPieces(color : Color, edge : Edge) : boolean
-        -touchesSetupSettlement(color : Color, edge : Edge) : boolean
+        ~getValidSettlementSpots(color : Color) : Set<Vertex>
+        ~getValidCitySpots(color : Color) : Set<Vertex>
+        ~getValidRoadSpots(color : Color) : Set<Edge>
+        ~getFirstPieceDataWithType(location : Location, pieceType : PieceType)
     }
 
     +abstract class Hex {
@@ -623,7 +624,6 @@ package award {
 }
 
 }
-
 
 Observed --> Observer
 
