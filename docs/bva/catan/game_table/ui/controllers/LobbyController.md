@@ -6,7 +6,7 @@ Classpath: catan.game_table.ui.controllers.LobbyController
 
 The `LobbyController` links the `LobbyView` and `Main`. When changes to player number, color selection, or 
 language are made in `LobbyView`, the `LobbyController` triggers the view to update. Once the players enter 
-all the relevant information and hit start, `LobbyView` prompts `LobbyController` queue an event to begin the game.
+all the relevant information and hits start, `LobbyView` prompts `LobbyController` queue an event to begin the game.
 
 ### `public LobbyController(LobbyView lobbyView, LobbyModel lobbyModel)`
 The constructor take in a`LobbyView` and `LobbyModel`, and assigns them to local private fields so that
@@ -32,9 +32,9 @@ true is returned. If there's no match, false is returned.
 
 ### `protected void startHandlingEvent()`
 Given the `handledEvent`, updates the view or inserts appropriate events to correspond to players actions. Since
-`LobbyController` handles information gathering, it calls to `LobbyView:getPlayerCount()`, which will handle getting
-the number of players (subsequent calls to other view functions will gather color/names). The resulting information 
-will be handled later in the `handleStartGame()` function.
+`LobbyController` handles information gathering, it calls to `LobbyView:getPlayerCount(List<PlayerData> playerList)`, 
+which will handle getting the number of players (subsequent calls to other view functions will gather color/names). The 
+resulting information will be handled later in the `handleStartGame()` function.
 
 ### `protected void handleStartGame()`
 Creates a `PlayerTurnQueue` and then uses it as a parameter to construct a `GameSession`. Calls `GameSession:startGame()`
@@ -77,3 +77,63 @@ and then `GameSession:queueLaterEvent()`, passing it a `FreePlayEvent` for the f
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | `StartGameEvent` | true | :x: |
 | Test Case 2  | `FreePlayEvent` | false | :x: |
+
+
+### Method under test: `startHandlingEvent()`
+
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|---|---|
+| state of: `handledEvent` | state of: `LobbyView` |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|---|---|
+| Input: `handledEvent`  | Cases |
+| Output: `LobbyView` | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: `handledEvent` | `StartGameEvent` |
+| Output: `LobbyView` | `show()` is called |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | `handledEvent`: `StartGameEvent` | `LobbyView`: `show()` is called | :x: |
+
+
+### Method under test: `handleStartGame()`
+
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|---|---|
+| state of: `playerList` | state of: `PlayerTurnQueue`, `GameSession` |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|---|---|
+| Input: `playerList`  | Cases |
+| Output: `PlayerTurnQueue`  | Cases |
+| Output: `GameSession`  | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: `playerList` | the list is valid |
+| Output: `PlayerTurnQueue`  | the turn queue is created |
+| Output: `GameSession`  | the game session is created, `startGame()` is called, `queueLaterEvent()` is called w `FreePlayEvent`  |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | `playerList` : the list is valid | `PlayerTurnQueue`: the turn queue is created, `GameSession`: the game session is created, `startGame()` is called, `queueLaterEvent()` is called w `FreePlayEvent` | :x: |
