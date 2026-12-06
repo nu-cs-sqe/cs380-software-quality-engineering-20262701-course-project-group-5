@@ -240,7 +240,7 @@ Needs:
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | active player color: Blue | `GameSession:Deque`: a `PurchaseEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
+| Test Case 1  | active player color: Blue | `GameSession:Deque`: a `PurchaseEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :white_check_mark: |
 
 
 ### Method under test: `handleDiceRoll()`
