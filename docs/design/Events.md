@@ -178,8 +178,6 @@ Needs:
 ### PurchaseEvent
 
 Needs:
-- item being purchased
-- resources being spent
 - color of purchasing player
 
 ### PlacementEvent
