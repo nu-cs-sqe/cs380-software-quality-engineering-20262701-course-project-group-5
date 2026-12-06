@@ -51,10 +51,8 @@ public class PlayerInventory implements ResourceInventory {
       throw new IllegalArgumentException("player cannot own a harbor");
     }
 
-
     int indexToRemove = -1;
     int size = this.pieces.size();
-
 
     // remove from the end
     for (int i = size - 1; i > -1; i--) {

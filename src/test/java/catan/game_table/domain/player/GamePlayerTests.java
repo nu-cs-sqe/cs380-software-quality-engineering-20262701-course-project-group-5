@@ -23,7 +23,7 @@ public class GamePlayerTests {
     static PlayerData playerData = new PlayerData(Color.BLUE, "Blue");
 
     @ParameterizedTest
-    @CsvSource({"1,1", "2,2", "0, 0"})
+    @CsvSource({ "1,1", "2,2", "0, 0" })
     public void GamePlayer_addVictoryPoints_tests(int delta, int after) {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
@@ -33,7 +33,7 @@ public class GamePlayerTests {
         assertEquals(after, player.getVictoryPoints());
     }
 
-    @Test 
+    @Test
     public void GamePlayer_addVictoryPoints_negative_throws_exception() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
@@ -42,20 +42,19 @@ public class GamePlayerTests {
     }
 
     @ParameterizedTest
-    @CsvSource({"5,1,4", "2,2,0", "0,0,0"})
+    @CsvSource({ "5,1,4", "2,2,0", "0,0,0" })
     public void GamePlayer_removeVictoryPoints_tests(int initial, int delta, int after) {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
 
         player.addVictoryPoints(initial);
 
-
         player.removeVictoryPoints(delta);
-        
+
         assertEquals(after, player.getVictoryPoints());
     }
 
-    @Test 
+    @Test
     public void GamePlayer_removeVictoryPoints_negative_throws_exception() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
@@ -114,7 +113,7 @@ public class GamePlayerTests {
         assertTrue(awards.contains(award2));
     }
 
-    @Test 
+    @Test
     public void GamePlayer_removeAward_RemoveOne_From_List_With_One_Award() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
@@ -129,7 +128,7 @@ public class GamePlayerTests {
         assertEquals(0, awards.size());
     }
 
-    @Test 
+    @Test
     public void GamePlayer_removeAward_RemoveOne_From_List_With_Two_Awards() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
@@ -149,7 +148,7 @@ public class GamePlayerTests {
         assertTrue(awards.contains(award2));
     }
 
-    @Test 
+    @Test
     public void GamePlayer_removeAward_RemoveFromEmptyList_ThrowsException() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
@@ -159,7 +158,7 @@ public class GamePlayerTests {
         assertThrows(NoSuchElementException.class, () -> player.removeAward(award1));
     }
 
-    @Test 
+    @Test
     public void GamePlayer_removeAward_RemoveOne_From_List_With_Different_Awards_ThrowsException() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
@@ -176,7 +175,6 @@ public class GamePlayerTests {
         assertThrows(NoSuchElementException.class, () -> player.removeAward(award1));
     }
 
-
     @Test
     public void GamePlayer_getPlayerData() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
@@ -190,7 +188,7 @@ public class GamePlayerTests {
     public void GamePlayer_hasResources_Passthrough() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
-        
+
         ResourceStack stack = EasyMock.createMock(ResourceStack.class);
 
         EasyMock.expect(inventory.hasResources(stack)).andReturn(true);
@@ -201,11 +199,11 @@ public class GamePlayerTests {
         EasyMock.verify(inventory);
     }
 
-    @Test 
+    @Test
     public void GamePlayer_addResources_Passthrough() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
-        
+
         ResourceStack stack = EasyMock.createMock(ResourceStack.class);
 
         inventory.addResources(stack);
@@ -217,8 +215,8 @@ public class GamePlayerTests {
         EasyMock.verify(inventory);
     }
 
-    @Test 
-    public void GamePlayer_removeResources_Passthrough(){
+    @Test
+    public void GamePlayer_removeResources_Passthrough() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
 
@@ -243,11 +241,11 @@ public class GamePlayerTests {
         }
     }
 
-    @Test 
+    @Test
     public void GamePlayer_addPiece_Passthrough() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
-        
+
         Piece piece = EasyMock.createMock(Piece.class);
 
         inventory.addPiece(piece);
@@ -263,7 +261,7 @@ public class GamePlayerTests {
     public void GamePlayer_removePiece_Passthrough() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
-        
+
         Piece piece = EasyMock.createMock(Piece.class);
 
         // add it so it doesn't throw an exception
@@ -284,11 +282,11 @@ public class GamePlayerTests {
         }
     }
 
-    @Test 
+    @Test
     public void GamePlayer_hasPiece_Passthrough() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
-        
+
         Piece piece = EasyMock.createMock(Piece.class);
 
         EasyMock.expect(inventory.hasPiece(piece)).andReturn(true);
@@ -299,11 +297,11 @@ public class GamePlayerTests {
         EasyMock.verify(inventory);
     }
 
-    @Test 
+    @Test
     public void GamePlayer_addDevelopment_Passthrough() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
-        
+
         DevelopmentType card = DevelopmentType.MONOPOLY;
 
         inventory.addDevelopment(card);
@@ -315,11 +313,11 @@ public class GamePlayerTests {
         EasyMock.verify(inventory);
     }
 
-    @Test 
+    @Test
     public void GamePlayer_hasDevelopment_Passthrough() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
-        
+
         DevelopmentType card = DevelopmentType.MONOPOLY;
 
         EasyMock.expect(inventory.hasDevelopment(card)).andReturn(true);
@@ -330,13 +328,12 @@ public class GamePlayerTests {
         EasyMock.verify(inventory);
     }
 
-    @Test 
+    @Test
     public void GamePlayer_removeDevelopment_Passthrough() {
         PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
         GamePlayer player = new GamePlayer(playerData, inventory);
-        
-        DevelopmentType card = DevelopmentType.MONOPOLY;
 
+        DevelopmentType card = DevelopmentType.MONOPOLY;
 
         // add it so it doesn't throw an exception
         player.addDevelopment(card);

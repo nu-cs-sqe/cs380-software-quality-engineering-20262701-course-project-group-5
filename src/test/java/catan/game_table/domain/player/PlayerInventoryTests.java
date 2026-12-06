@@ -17,10 +17,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class PlayerInventoryTests {
 
-
   @ParameterizedTest
   @CsvSource({
-    "player cannot own a harbor", // harbor test and error message
+      "player cannot own a harbor", // harbor test and error message
   })
   public void Add_Piece_With_Exception(String msg) {
     PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
@@ -33,20 +32,21 @@ public class PlayerInventoryTests {
 
   }
 
-
   @ParameterizedTest
-  @CsvSource({"Settlement, e, s", // empty before, 1 settlement after
-          "City, e, c", // empty before, 1 city after
-          "Road, e, r", // empty before road after
-          "Settlement, scr, scrs", // one of each before, 2 settlements after
-          "City, scr, scrc", // one of each before, 2 cities after
-          "Road, scr, scrr", // one of each before, 2 roads after
-          "Settlement, r, rs", // one road before, road and settlement after
-          "City, r, rc", // one road before, road and city after
-          "Road, r, rr", // one road before, 2 roads after
+  @CsvSource({
+      "Settlement, e, s", // empty before, 1 settlement after
+      "City, e, c", // empty before, 1 city after
+      "Road, e, r", // empty before road after
+      "Settlement, scr, scrs", // one of each before, 2 settlements after
+      "City, scr, scrc", // one of each before, 2 cities after
+      "Road, scr, scrr", // one of each before, 2 roads after
+      "Settlement, r, rs", // one road before, road and settlement after
+      "City, r, rc", // one road before, road and city after
+      "Road, r, rr", // one road before, 2 roads after
   })
   public void Add_Piece_Tests(String type, String listConstructBefore, String listConstructAfter) {
-    PlayerInventory inv = new PlayerInventory(this.listOfPiecesConstruct(listConstructBefore), new ArrayList<>(), new ArrayList<>());
+    PlayerInventory inv = new PlayerInventory(this.listOfPiecesConstruct(listConstructBefore), new ArrayList<>(),
+        new ArrayList<>());
 
     List<Piece> expected_pieces = this.listOfPiecesConstruct(listConstructAfter);
 
@@ -74,10 +74,9 @@ public class PlayerInventoryTests {
     }
   }
 
-
   @ParameterizedTest
   @CsvSource({
-    "player cannot own a harbor", // harbor test and error message
+      "player cannot own a harbor", // harbor test and error message
   })
   public void Has_Piece_Illegal_Pieces(String msg) {
     PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
@@ -89,26 +88,26 @@ public class PlayerInventoryTests {
     assertEquals(expected.getMessage(), actual.getMessage());
   }
 
-
   @ParameterizedTest
   @CsvSource({
-    "Settlement, e, false", // e means emtpy list
-    "City, e, false", // no match on empty list
-    "Road, e, false", // no match on empty list
-    "Settlement, s, true", // s is list with one settlement
-    "City, s, false", // no match on list with one settlement
-    "Road, s, false", // no match on list with one settlement
-    "Settlement, r, false", // r is list with one road
-    "City, r, false", // no match on list with one road
-    "Road, r, true", // match on list with one road
-    "Settlement, c, false", // c is list with one city
-    "City, c, true", // match on list with one city
-    "Road, c, false", // no match on list with one city
-    "Road, cr, true", // list of two elements has one match, return true
-    "City, rs, false" // list of two elements has no match, return false
+      "Settlement, e, false", // e means emtpy list
+      "City, e, false", // no match on empty list
+      "Road, e, false", // no match on empty list
+      "Settlement, s, true", // s is list with one settlement
+      "City, s, false", // no match on list with one settlement
+      "Road, s, false", // no match on list with one settlement
+      "Settlement, r, false", // r is list with one road
+      "City, r, false", // no match on list with one road
+      "Road, r, true", // match on list with one road
+      "Settlement, c, false", // c is list with one city
+      "City, c, true", // match on list with one city
+      "Road, c, false", // no match on list with one city
+      "Road, cr, true", // list of two elements has one match, return true
+      "City, rs, false" // list of two elements has no match, return false
   })
   public void Has_Piece_Tests(String type, String listConstructBefore, boolean expected_result) {
-    PlayerInventory inv = new PlayerInventory(this.listOfPiecesConstruct(listConstructBefore), new ArrayList<>(), new ArrayList<>());
+    PlayerInventory inv = new PlayerInventory(this.listOfPiecesConstruct(listConstructBefore), new ArrayList<>(),
+        new ArrayList<>());
 
     PieceData data = EasyMock.createMock(PieceData.class);
     BankResourceDistributor dist = EasyMock.createMock(BankResourceDistributor.class);
@@ -131,7 +130,7 @@ public class PlayerInventoryTests {
   }
 
   @ParameterizedTest
-  @CsvSource({"player cannot own a harbor"})
+  @CsvSource({ "player cannot own a harbor" })
   public void Remove_Piece_With_Exceptions(String msg) {
     PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
 
@@ -145,20 +144,21 @@ public class PlayerInventoryTests {
 
   @ParameterizedTest
   @CsvSource({
-    "Road, e, e", // if there is nothing to remove then it is already in a good state
-    "Settlement, s, e", // 1 settlement before, nothing after
-    "Settlement, r, r", // keeps the road
-    "City, c, e", // removes the one city
-    "City, r, r", // keeps the road
-    "Road, r, e", // removes the road
-    "Road, c, c", // keeps the city
-    "Road, cr, c", // removes the one road
-    "Settlement, ss, s", // removes one settlement
-    "Settlement, cr, cr", // keeps the pieces
-    "Settlement, sscr, scr", // keeps the pieces
+      "Road, e, e", // if there is nothing to remove then it is already in a good state
+      "Settlement, s, e", // 1 settlement before, nothing after
+      "Settlement, r, r", // keeps the road
+      "City, c, e", // removes the one city
+      "City, r, r", // keeps the road
+      "Road, r, e", // removes the road
+      "Road, c, c", // keeps the city
+      "Road, cr, c", // removes the one road
+      "Settlement, ss, s", // removes one settlement
+      "Settlement, cr, cr", // keeps the pieces
+      "Settlement, sscr, scr", // keeps the pieces
   })
   public void Remove_Piece_Tests(String type, String listConstructBefore, String listConstructAfter) {
-    PlayerInventory inv = new PlayerInventory(this.listOfPiecesConstruct(listConstructBefore), new ArrayList<>(), new ArrayList<>());
+    PlayerInventory inv = new PlayerInventory(this.listOfPiecesConstruct(listConstructBefore), new ArrayList<>(),
+        new ArrayList<>());
 
     List<Piece> expected_pieces = this.listOfPiecesConstruct(listConstructAfter);
 
@@ -186,33 +186,31 @@ public class PlayerInventoryTests {
     }
   }
 
-
   @ParameterizedTest
   @CsvSource({
-    // notation is <resource type><amount>
-    "l1, e0, l1", // adding 1 lumber to empty
-    "o1, e0, o1", // adding 1 ore to empty
-    "w1, e0, w1", // adding 1 wool to empty
-    "b1, e0, b1", // adding 1 brick to empty
-    "g1, e0, g1", // adding 1 grain to empty
-    "l1, l1, l2", // adding 1 lumber into another lumber -> 2 lumbers
-    "w1, w1, w2", // adding 1 wool into another wool -> 2 wools
-    "g1, g1, g2", // adding 1 grain into another grain -> 2 grains
-    "b1, b1, b2", // adding 1 brick into another brick -> 2 brick
-    "g1, g1b1o1w1l1, g2b1o1w1l1", // adding 1 grain into one of each -> 2 grains + one of the rest
-    "g1, w1, w1g1" // adding 1 grain into 1 wool -> 1 wool + 1 grain
+      // notation is <resource type><amount>
+      "l1, e0, l1", // adding 1 lumber to empty
+      "o1, e0, o1", // adding 1 ore to empty
+      "w1, e0, w1", // adding 1 wool to empty
+      "b1, e0, b1", // adding 1 brick to empty
+      "g1, e0, g1", // adding 1 grain to empty
+      "l1, l1, l2", // adding 1 lumber into another lumber -> 2 lumbers
+      "w1, w1, w2", // adding 1 wool into another wool -> 2 wools
+      "g1, g1, g2", // adding 1 grain into another grain -> 2 grains
+      "b1, b1, b2", // adding 1 brick into another brick -> 2 brick
+      "g1, g1b1o1w1l1, g2b1o1w1l1", // adding 1 grain into one of each -> 2 grains + one of the rest
+      "g1, w1, w1g1" // adding 1 grain into 1 wool -> 1 wool + 1 grain
   })
   public void Add_Resources_Tests(String to_add, String before, String after) {
 
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before), new ArrayList<>());
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before),
+        new ArrayList<>());
 
     // too much effort to write a separate switch case for all of this
     List<ResourceStack> to_add_as_list = this.listOfResourcesConstruct(to_add);
     ResourceStack to_add_as_stack = to_add_as_list.getFirst();
 
-
     inv.addResources(to_add_as_stack);
-
 
     List<ResourceStack> actual_resources = inv.getResources();
     List<ResourceStack> expected_resources = this.listOfResourcesConstruct(after);
@@ -230,41 +228,41 @@ public class PlayerInventoryTests {
 
   }
 
-
   @ParameterizedTest
   @CsvSource({
-    // notation is <resource type><amount>
-    // I don't want to make a complicated parser
-    // so I will take the executive decision that INT_MAX = 9 because it doenst really matter that much
-    // and testing int overflow can be done in another test I suppose
-    "l1, e0, false", // check if empty list has the resource, returns false
-    "w1, e0, false", // check if empty list has the resource, returns false
-    "g1, e0, false", // check if empty list has the resource, returns false
-    "o1, e0, false", // check if empty list has the resource, returns false
-    "b1, e0, false", // check if empty list has the resource, returns false
-    "l1, l1, true", // list has the resource exactly, returns true 
-    "w1, w1, true", // list has the resource exactly, returns true
-    "g1, g1, true", // list has the resource exactly, returns true
-    "o1, o1, true", // list has the resource exactly, returns true
-    "b1, b1, true", // list has the resource exactly, returns true
-    "l9, l1, false", // list has that resource but not enough, returns false
-    "w9, w1, false", // list has that resource but not enough, returns false
-    "g9, g1, false", // list has that resource but not enough, returns false
-    "o9, o1, false", // list has that resource but not enough, returns false
-    "b9, b1, false", // list has that resource but not enough, returns false
-    "g1, o1, false", // list has a different resource, returns false
-    "g1, o1g1, true", // list has the resource and another resource, returns true
-    "g1, o1l1, false", // list has two unrelated resources, returns false
-    "b1, b2, true" // list has more than enough of the resource, returns true
+      // notation is <resource type><amount>
+      // I don't want to make a complicated parser
+      // so I will take the executive decision that INT_MAX = 9 because it doenst
+      // really matter that much
+      // and testing int overflow can be done in another test I suppose
+      "l1, e0, false", // check if empty list has the resource, returns false
+      "w1, e0, false", // check if empty list has the resource, returns false
+      "g1, e0, false", // check if empty list has the resource, returns false
+      "o1, e0, false", // check if empty list has the resource, returns false
+      "b1, e0, false", // check if empty list has the resource, returns false
+      "l1, l1, true", // list has the resource exactly, returns true
+      "w1, w1, true", // list has the resource exactly, returns true
+      "g1, g1, true", // list has the resource exactly, returns true
+      "o1, o1, true", // list has the resource exactly, returns true
+      "b1, b1, true", // list has the resource exactly, returns true
+      "l9, l1, false", // list has that resource but not enough, returns false
+      "w9, w1, false", // list has that resource but not enough, returns false
+      "g9, g1, false", // list has that resource but not enough, returns false
+      "o9, o1, false", // list has that resource but not enough, returns false
+      "b9, b1, false", // list has that resource but not enough, returns false
+      "g1, o1, false", // list has a different resource, returns false
+      "g1, o1g1, true", // list has the resource and another resource, returns true
+      "g1, o1l1, false", // list has two unrelated resources, returns false
+      "b1, b2, true" // list has more than enough of the resource, returns true
   })
   public void Has_Resources_Tests(String to_check, String before, boolean expected_res) {
 
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before), new ArrayList<>());
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before),
+        new ArrayList<>());
 
     // too much effort to write a separate switch case for all of this
     List<ResourceStack> to_check_as_list = this.listOfResourcesConstruct(to_check);
     ResourceStack to_check_as_stack = to_check_as_list.getFirst();
-
 
     boolean actual_res = inv.hasResources(to_check_as_stack);
 
@@ -272,29 +270,28 @@ public class PlayerInventoryTests {
 
   }
 
-
   @ParameterizedTest
   @CsvSource({
-          // notation is <resource type><amount>
-          "l1, l1, e0", // 1 lumber, remove 1 lumber, rest is empty
-          "w1, w1, e0", // 1 wool, remove 1 wool, rest is empty
-          "b1, b1, e0", // 1 brick, remove 1 brick, rest is empty
-          "o1, o1, e0", // 1 ore, remove 1 ore, rest is empty
-          "b1, b1, e0", // 1 grain, remove 1 grain, rest is empty
-          "w1, w1o1, o1", // have 1 wool and 1 ore, remove 1 wool, leaves 1 ore
-          "w1, w2, w1", // have 2 remove 1, leaves 1
-          "w2, w5, w3", // have 5 remove 2, leaves 3
-          "l1, l2, l1"  // have 2 remove 1, leaves 1 but for lumber
+      // notation is <resource type><amount>
+      "l1, l1, e0", // 1 lumber, remove 1 lumber, rest is empty
+      "w1, w1, e0", // 1 wool, remove 1 wool, rest is empty
+      "b1, b1, e0", // 1 brick, remove 1 brick, rest is empty
+      "o1, o1, e0", // 1 ore, remove 1 ore, rest is empty
+      "b1, b1, e0", // 1 grain, remove 1 grain, rest is empty
+      "w1, w1o1, o1", // have 1 wool and 1 ore, remove 1 wool, leaves 1 ore
+      "w1, w2, w1", // have 2 remove 1, leaves 1
+      "w2, w5, w3", // have 5 remove 2, leaves 3
+      "l1, l2, l1" // have 2 remove 1, leaves 1 but for lumber
 
   })
   public void Remove_Resources_Tests_For_Valid_Cases(String to_remove, String before, String after) {
 
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before), new ArrayList<>());
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before),
+        new ArrayList<>());
 
     // too much effort to write a separate switch case for all of this
     List<ResourceStack> to_remove_as_list = this.listOfResourcesConstruct(to_remove);
     ResourceStack to_remove_as_stack = to_remove_as_list.getFirst();
-
 
     try {
       inv.removeResources(to_remove_as_stack);
@@ -303,7 +300,6 @@ public class PlayerInventoryTests {
       throw new RuntimeException("This test should not have exceptions");
     }
 
-
     List<ResourceStack> actual_resources = inv.getResources();
     List<ResourceStack> expected_resources = this.listOfResourcesConstruct(after);
 
@@ -322,27 +318,28 @@ public class PlayerInventoryTests {
 
   @ParameterizedTest
   @CsvSource({
-    // notation is <resource type><amount>
-    "l1, e0", // withdrawing lumber from empty resources
-    "w1, e0", // withdrawing wood from empty resources
-    "g1, e0", // withdrawing grain from empty resources
-    "o1, e0", // withdrawing ore from empty resources
-    "b1, e0", // withdrawing brick from empty resources
-    "l9, l1", // withdrawing more lumber than available, don't feel like making a more complicated parser, so INT_MAX = 9
-    "w9, w1", // withdrawing more wood than available
-    "o9, o1", // withdrawing more ore than available
-    "g9, g1", // withdrawing more grain than available  
-    "b9, b1", // withdrawing more brick than available
-    "b1, w1o1" // withdrawing from a non-empty list that does not have brick
+      // notation is <resource type><amount>
+      "l1, e0", // withdrawing lumber from empty resources
+      "w1, e0", // withdrawing wood from empty resources
+      "g1, e0", // withdrawing grain from empty resources
+      "o1, e0", // withdrawing ore from empty resources
+      "b1, e0", // withdrawing brick from empty resources
+      "l9, l1", // withdrawing more lumber than available, don't feel like making a more
+                // complicated parser, so INT_MAX = 9
+      "w9, w1", // withdrawing more wood than available
+      "o9, o1", // withdrawing more ore than available
+      "g9, g1", // withdrawing more grain than available
+      "b9, b1", // withdrawing more brick than available
+      "b1, w1o1" // withdrawing from a non-empty list that does not have brick
   })
   public void Remove_Resources_Tests_For_Invalid_Cases(String to_remove, String before) {
 
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before), new ArrayList<>());
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), this.listOfResourcesConstruct(before),
+        new ArrayList<>());
 
     // too much effort to write a separate switch case for all of this
     List<ResourceStack> to_remove_as_list = this.listOfResourcesConstruct(to_remove);
     ResourceStack to_remove_as_stack = to_remove_as_list.getFirst();
-
 
     Exception expected_ex = new NotEnoughInventoryException();
     Exception actual_ex = assertThrows(expected_ex.getClass(), () -> inv.removeResources(to_remove_as_stack));
@@ -352,16 +349,17 @@ public class PlayerInventoryTests {
 
   @ParameterizedTest
   @CsvSource({
-    "v, e, v", // v = victory point
-    "m, e, m", // m = monopoly
-    "y, e, y", // y = year of plenty
-    "y, v, vy", // add to non empty list
-    "y, vm, vmy" // add to non empty list with two elements
+      "v, e, v", // v = victory point
+      "m, e, m", // m = monopoly
+      "y, e, y", // y = year of plenty
+      "y, v, vy", // add to non empty list
+      "y, vm, vmy" // add to non empty list with two elements
   })
   public void Add_DevelopmentType_Tests(String type, String before, String after) {
     DevelopmentType DevelopmentType = this.listOfDevelopmentTypeConstruct(type).getFirst();
 
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), this.listOfDevelopmentTypeConstruct(before));
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(),
+        this.listOfDevelopmentTypeConstruct(before));
 
     inv.addDevelopment(DevelopmentType);
 
@@ -380,20 +378,21 @@ public class PlayerInventoryTests {
 
   @ParameterizedTest
   @CsvSource({
-    "y, e, false", // check if empty inventory has this dev card
-    "v, e, false", // check if empty inventory has this dev card
-    "m, e, false", // check if empty inventory has this dev card
-    "y, y, true", // check that one match exists
-    "v, v, true", // check that one match exists
-    "m, m, true", // check that one match exists
-    "y, v, false", // check that no matches exist in a non empty inventory
-    "y, mv, false", // check that no matches exist in a non empty inventory
-    "y, my, true" // check that one match exists in an inventory with multiple elements
+      "y, e, false", // check if empty inventory has this dev card
+      "v, e, false", // check if empty inventory has this dev card
+      "m, e, false", // check if empty inventory has this dev card
+      "y, y, true", // check that one match exists
+      "v, v, true", // check that one match exists
+      "m, m, true", // check that one match exists
+      "y, v, false", // check that no matches exist in a non empty inventory
+      "y, mv, false", // check that no matches exist in a non empty inventory
+      "y, my, true" // check that one match exists in an inventory with multiple elements
   })
   public void Has_DevelopmentType_Tests(String type, String before, boolean expected_result) {
     DevelopmentType DevelopmentType = this.listOfDevelopmentTypeConstruct(type).getFirst();
 
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), this.listOfDevelopmentTypeConstruct(before));
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(),
+        this.listOfDevelopmentTypeConstruct(before));
     boolean actual_result = inv.hasDevelopment(DevelopmentType);
 
     assertEquals(expected_result, actual_result);
@@ -401,15 +400,17 @@ public class PlayerInventoryTests {
 
   @ParameterizedTest
   @CsvSource({
-    "v, v, e", // remove one VP form inventory with one of that exact thing
-    "y, y, e", // remove one year of plenty form inventory with one of that exact thing
-    "m, m, e", // remove one monopoly form inventory with one of that exact thing
-    "y, ym, m" // remove one year of plenty from inventory with multiple things, still has elements afterwards
+      "v, v, e", // remove one VP form inventory with one of that exact thing
+      "y, y, e", // remove one year of plenty form inventory with one of that exact thing
+      "m, m, e", // remove one monopoly form inventory with one of that exact thing
+      "y, ym, m" // remove one year of plenty from inventory with multiple things, still has
+                 // elements afterwards
   })
   public void Remove_DevelopmentType_Tests_For_Valid_Exchanges(String type, String before, String after) {
     DevelopmentType DevelopmentType = this.listOfDevelopmentTypeConstruct(type).getFirst();
 
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), this.listOfDevelopmentTypeConstruct(before));
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(),
+        this.listOfDevelopmentTypeConstruct(before));
 
     assertDoesNotThrow(() -> inv.removeDevelopment(DevelopmentType));
 
@@ -428,14 +429,15 @@ public class PlayerInventoryTests {
 
   @ParameterizedTest
   @CsvSource({
-    "v, e", // trying to remove   fictory point from empty inventory
-    "v, m", // trying to remove a fictory point that is not in the non-empty inventory
-    "y, mv" // trying to remove a year of plenty that is not in the non-empty inventory
+      "v, e", // trying to remove fictory point from empty inventory
+      "v, m", // trying to remove a fictory point that is not in the non-empty inventory
+      "y, mv" // trying to remove a year of plenty that is not in the non-empty inventory
   })
   public void Remove_DevelopmentType_Tests_Raising_Exceptions(String type, String before) {
     DevelopmentType DevelopmentType = this.listOfDevelopmentTypeConstruct(type).getFirst();
 
-    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), this.listOfDevelopmentTypeConstruct(before));
+    PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(),
+        this.listOfDevelopmentTypeConstruct(before));
 
     Exception expected_ex = new NotEnoughInventoryException();
     Exception actual_ex = assertThrows(expected_ex.getClass(), () -> inv.removeDevelopment(DevelopmentType));
