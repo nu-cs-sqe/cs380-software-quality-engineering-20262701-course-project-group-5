@@ -3,6 +3,7 @@ package catan.game_table.ui.controllers;
 import catan.game_table.domain.Color;
 import catan.game_table.domain.Dice;
 import catan.game_table.domain.GameTableHolder;
+import catan.game_table.domain.board.GameBoard;
 import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.events.*;
 import catan.game_table.domain.match_model.GameSession;
@@ -341,6 +342,32 @@ public class GameTableControllerTests {
 
         assertInstanceOf(ProductionEvent.class, queuedEvents.get(0));
         assertInstanceOf(FreePlayEvent.class, queuedEvents.get(1));
+        assertFalse(gameTableController.getIsEventBeingHandled());
+    }
+
+    //handleProduction(int rolledNum)
+    @Test
+    public void handleProduction_BlueProd1_ProduceAndDisplay_FinishProduction() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+
+        int rolledNum = 1;
+        GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
+        EasyMock.expect(gameTableHolder.getGameBoard()).andStubReturn(gameBoard);
+        gameBoard.produceResourcesForToken(rolledNum);
+        EasyMock.expectLastCall();
+        gameTableView.displayProducedResources();
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder, gameBoard);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+        gameTableController.declareHandlingEvent(new ProductionEvent(rolledNum));
+        gameTableController.handleProduction();
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder, gameBoard);
+
         assertFalse(gameTableController.getIsEventBeingHandled());
     }
 }
