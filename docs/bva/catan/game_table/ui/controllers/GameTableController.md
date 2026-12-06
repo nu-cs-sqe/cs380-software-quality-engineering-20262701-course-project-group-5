@@ -41,8 +41,8 @@ valid event types and their handling starts as such:
 When a player chooses to trade, `GameSession::queueLaterEvent` is called with a `InitiateTradeEvent` to allow the
 view and controller to be switched later on and a `FreePlayEvent` to call back to. The current event is then finished.
 
-### `private void handleDevSelect()`
-When a player chooses to trade, `GameSession::queueLaterEvent` is called with a `DevelopmentEvent` to allow the
+### `private void handleDevSelect(DevelopmentType cardType)`
+When a player chooses to trade, `GameSession::queueLaterEvent` is called with a `DevelopmentPlayEvent` to allow the
 view and controller to be switched and a `FreePlayEvent` to call back to. The current event is then finished.
 
 ### `private void handlePurchaseSelect()`
@@ -183,4 +183,33 @@ Needs:
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | trade open: false, active player color: Blue | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
 | Test Case 2  | trade open: true, active player color: Blue | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
-|
+
+
+### Method under test: `handleDevSelect(DevelopmentType cardType)`
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|---|---|
+| `cardType`, state of: active player color| state of: `GameSession:Deque` |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|---|---|
+| Input: `cardType`  | Cases |
+| Input: active player color  | Cases |
+| Output  | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: `cardType` | the card type is valid |
+| Input: active player color  | the players color is valid ie (Blue) |
+| Output | a `DevelopmentPlayEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | trade open: false, active player color: Blue | an `DevelopmentPlayEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
