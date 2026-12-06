@@ -112,4 +112,28 @@ public class GameTableControllerTests {
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
+
+    // startHandlingEvent()
+    @Test
+    public void startHandlingEvent_FreePlayEventForBlue_SelectsToPlayDevCard() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+
+        gameTableView.show();
+        EasyMock.expectLastCall();
+        gameTableView.displayActionOptions();
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        FreePlayEvent freePlayEvent = new FreePlayEvent(Color.BLUE);
+        gameTableController.declareHandlingEvent(freePlayEvent);
+
+        gameTableController.startHandlingEvent();
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+    }
 }
