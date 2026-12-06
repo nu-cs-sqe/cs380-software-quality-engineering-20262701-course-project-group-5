@@ -1,7 +1,7 @@
-# Class VictoryPOintHelper
+# Class VictoryPointHelper
 Classpath: catan.game_table.domain.development.VictoryPOintHelper
 
-## `public class VictoryPOintHelper`
+## `public class VictoryPointHelper`
 
 Helper class to help deal with development card logic. Inherits from `DevelopmentHelper`
 
