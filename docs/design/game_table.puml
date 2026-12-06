@@ -152,11 +152,10 @@ package development {
        VictoryPointCardEvent --|> Event
 
         +class DevelopmentHelper {
-            ' needs a reference to the player inventories
-            ' alternative is passing this directly to each function, which I think is better
-            ' but not OOP-pilled
-            -playerInventories: Map<Color, PlayerInventory>
-            +DevelopmentHelper(inventories: Map<Color, PlayerInventory>)
+            ' needs a reference to the players so it can get their inventories
+            ' inventory will be interacted with through the GamePlayer object for data encapsulation reasons
+            -players: Map<Color, GamePlayer>
+            +DevelopmentHelper(inventories: Map<Color, GamePlayer>)
             +{abstract}canPlayCards(player: Color, turnState: turnState, amount: int): boolean
             +removeCardFromInventory(player: Color, card: DevelopmentType): void
         }

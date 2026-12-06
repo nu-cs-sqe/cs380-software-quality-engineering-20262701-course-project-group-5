@@ -5,7 +5,7 @@ Classpath: catan.game_table.domain.development.DevelopmentHelper
 
 Helper class to help deal with development card logic
 
-### `public DevelopmentHelper(inventories: Map<Color, PlayerInventory>)`
+### `public DevelopmentHelper(inventories: Map<Color, GamePlayer>)`
 
 Constructor, takes in player inventories to edit later
 
