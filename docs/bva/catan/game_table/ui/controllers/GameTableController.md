@@ -304,4 +304,4 @@ Needs:
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `displayProducedResources` is made | :x: |
+| Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `displayProducedResources` is made | :white_check_mark: |
