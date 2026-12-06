@@ -10,10 +10,13 @@ public class GameTableView extends StackPane {
 
   public void displayActionOptions() {}
 
-    public void displayWinner(Color winnerColor) {
+  public void displayWinner(Color winnerColor) {
 
-    }
+  }
 
-    public void displayDiceRoll(Color playerColor, int rolledNum) {
-    }
+  public void displayDiceRoll(Color playerColor, int rolledNum) {
+  }
+
+  public void displayProducedResources() {
+  }
 }

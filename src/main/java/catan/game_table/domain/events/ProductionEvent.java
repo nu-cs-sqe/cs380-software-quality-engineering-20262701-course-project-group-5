@@ -1,5 +1,12 @@
 package catan.game_table.domain.events;
 
 public class ProductionEvent extends Event {
-  public ProductionEvent(int rolledToken) {}
+  public int rolledToken;
+  public ProductionEvent(int rolledToken) {
+    this.rolledToken = rolledToken;
+  }
+
+    public int getRolledToken() {
+     return rolledToken;
+    }
 }

@@ -4,6 +4,7 @@ import catan.game_table.domain.Color;
 import catan.game_table.domain.Dice;
 import catan.game_table.domain.GameController;
 import catan.game_table.domain.GameTableHolder;
+import catan.game_table.domain.board.GameBoard;
 import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.events.*;
 import catan.game_table.domain.match_model.GameSession;
@@ -89,6 +90,15 @@ public class GameTableController extends GameController {
       FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
       gameSession.queueLaterEvent(freePlayEvent);
     }
+    super.finishHandlingEvent();
+  }
+
+  public void handleProduction() {
+    ProductionEvent productionEvent = (ProductionEvent) handledEvent.get();
+    int rolledToken = productionEvent.getRolledToken();
+    GameBoard gameBoard = gameTableHolder.getGameBoard();
+    gameBoard.produceResourcesForToken(rolledToken);
+    gameTableView.displayProducedResources();
     super.finishHandlingEvent();
   }
 }
