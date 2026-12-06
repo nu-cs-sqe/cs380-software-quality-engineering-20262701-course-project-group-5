@@ -1,7 +1,9 @@
 package catan.game_table.ui.controllers;
 
+import catan.game_table.domain.Color;
 import catan.game_table.domain.GameController;
 import catan.game_table.domain.GameTableHolder;
+import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.events.*;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.ui.views.GameTableView;
@@ -37,19 +39,26 @@ public class GameTableController extends GameController {
 
   @Override
   protected void startHandlingEvent() {
-    if(handledEvent.isPresent()) {
-      Class<? extends Event> handledEventClass = handledEvent.get().getClass();
-      if (handledEventClass == FreePlayEvent.class) {
-        gameTableView.show();
-        gameTableView.displayActionOptions();
-      }
-      else if(handledEventClass == DiceRollEvent.class || handledEventClass == ProductionEvent.class) {
-        gameTableView.show();
-      }
-      else {
-        WinEvent winEvent = (WinEvent) handledEvent.get();
-        gameTableView.displayWinner(winEvent.getColor());
-      }
+    Class<? extends Event> handledEventClass = handledEvent.get().getClass();
+    if (handledEventClass == FreePlayEvent.class) {
+      gameTableView.show();
+      gameTableView.displayActionOptions();
     }
+    else if(handledEventClass == DiceRollEvent.class || handledEventClass == ProductionEvent.class) {
+      gameTableView.show();
+    }
+    else {
+      WinEvent winEvent = (WinEvent) handledEvent.get();
+      gameTableView.displayWinner(winEvent.getColor());
+    }
+  }
+
+  protected void handleDevSelect(DevelopmentType devCardType) {
+    Color playerColor = gameSession.getCurrentPlayer();
+    DevelopmentPlayEvent developmentPlayEvent = new DevelopmentPlayEvent(devCardType, playerColor);
+    gameSession.queueLaterEvent(developmentPlayEvent);
+    FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
+    gameSession.queueLaterEvent(freePlayEvent);
+    super.finishHandlingEvent();
   }
 }
