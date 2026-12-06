@@ -47,3 +47,33 @@ and then `GameSession:queueLaterEvent()`, passing it a `FreePlayEvent` for the f
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | state of: `LobbyView` | `LobbyView::show` is called | :x: |
+
+
+## Method under test: `canHandleEventType(Event event)`
+
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|--------|---------|
+| `event: Event` | a value indicating if the event should be handled by `LobbyController` |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|----------|------|
+| Input   | Cases |
+| Output  | Boolean |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input | `StartGameEvent`, non domain event (for example a `FreePlayEvent`) |
+| Output | True, False |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | `StartGameEvent` | true | :x: |
+| Test Case 2  | `FreePlayEvent` | false | :x: |
