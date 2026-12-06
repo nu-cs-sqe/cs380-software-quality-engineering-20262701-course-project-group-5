@@ -199,8 +199,8 @@ pitest {
             languageVersion.set(JavaLanguageVersion.of(21))
         }.map { it.executablePath }
     )
-    targetClasses = setOf("catan.game_table.domain.*")
-    targetTests = setOf("catan.game_table.domain.*")
+    targetClasses = setOf("catan.game_table.*")
+    targetTests = setOf("catan.game_table.*")
     junit5PluginVersion = "1.2.1"
     pitestVersion = "1.15.0" //not needed when a default PIT version should be used
 
