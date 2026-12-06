@@ -178,13 +178,24 @@ package player {
 
         +GamePlayer(playerData : PlayerData, inventory : PlayerInventory)
         +getPlayerData() : PlayerData
-        +getInventory() : PlayerInventory
         +getVictoryPoints() : int
         +addVictoryPoints(points : int) : void
         +removeVictoryPoints(points : int) : void
         +getAwards() : List<Award>
         +addAward(award : Award) : void
         +removeAward(award : Award) : void
+
+        ' these are all passthrough for data hiding of the inventory and stuff
+        ' so spotbugs doesnt get mad for returning mutable pointers
+        +addPiece(piece : Piece) : void
+        +hasPiece(piece : Piece) : boolean
+        +removePiece(piece : Piece) : void
+        +addResources(stack : ResourceStack) : void
+        +hasResources(stack : ResourceStack) : boolean
+        +removeResources(stack : ResourceStack) : void
+        +addDevelopment(development : DevelopmentType) : void
+        +hasDevelopment(development : DevelopmentType) : boolean
+        +removeDevelopment(development : DevelopmentType) : void
     }
 
     +class PlayerInventory {

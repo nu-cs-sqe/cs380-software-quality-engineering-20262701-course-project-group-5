@@ -14,10 +14,6 @@ Constructor for the game player stores, player data and inventory.
 
 Getter for player data
 
-### `public getInventory()` : PlayerInventory
-
-Getter for inventory
-
 ### `public getVictoryPoints()` : int
 
 Getter for victory points
@@ -41,6 +37,43 @@ Adds award to awards list
 ### `public removeAward(award : Award)` : void
 
 removes award from award list, raises `NoSuchElement` if not found
+
+
+### `public addPiece(piece : Piece)` : void
+
+Adds piece to inventory. Just passes logic through to `PlayerInventory#addPiece`
+
+### `public hasPiece(piece : Piece)` : boolean
+
+Checks if equivalent piece exists in the inventory. Just passes logic through to `PlayerInventory#hasPiece`
+
+### `public removePiece(piece : Piece)` : void
+
+Removes equivalent piece if able, throws `NotEnoughInventoryException` if empty. Just passes logic through to `PlayerInventory#removePiece`
+
+### `public addResources(stack : ResourceStack)` : void
+
+Adds resources to the inventory. Just passes logic through to `PlayerInventory#addResources`
+
+### `public hasResources(stack : ResourceStack)` : boolean
+
+Checks if inventory has a greater than or equal resource stack to the one specified.  Just passes logic through to `PlayerInventory#hasResources`
+
+### `public removeResources(stack : ResourceStack)` : void
+
+Remove resources from inventory if able, throws `NotEnoughResourcesException` if empty. Just passes logic through to `PlayerInventory#removeResources`
+
+### `public addDevelopment(development : DevelopmentType)` : void
+
+Adds a development card. Just passes logic through to `PlayerInventory#addDevelopment`
+
+### `public hasDevelopment(development : DevelopmentType)` : boolean
+
+Checks if equivalent development card exists in the inventory. Just passes logic through to `PlayerInventory#hasDevelopment`
+
+### `public removeDevelopment(development : DevelopmentType)` : void
+
+Removes development card from inventory if able, throws `NotEnoughInventoryException` if empty.  Just passes logic through to `PlayerInventory#removeDevelopment`
 
 
 ## Boundary-Value Analysis
@@ -90,3 +123,85 @@ removes award from award list, raises `NoSuchElement` if not found
 | Test Case 2  | remove 1 award from list with that one award                        | list is empty           | :white_check_mark: |
 | Test Case 3  | remove 1 award from list with that one award and one other award                        | list has one award           | :white_check_mark: |
 | Test Case 3  | remove 1 award from list with a different award                       | NoSuchElementException           | :white_check_mark: |
+
+
+
+### Method under test: `public addPiece(piece : Piece) : void
+
+**Step 4: Each choice** 
+
+|| Inputs| Expected Output | Implemented? |
+|---|---|----|---|
+| Test Case 1 | doesnt matter|  calls `PlayerInventory#addPiece()`| :white_check_mark: |
+
+
+### Method under test: `public hasPiece(piece : Piece) : boolean
+
+**Step 4: Each choice** 
+
+|| Inputs| Expected Output | Implemented? |
+|---|---|----|---|
+| Test Case 1 | doesnt matter | calls `PlayerInventory#hasPiece()`| :white_check_mark: |
+
+
+### Method under test: `public removePiece(piece : Piece) : void
+
+**Step 4: Each choice** 
+
+|| Inputs| Expected Output | Implemented? |
+|---|---|----|---|
+| Test Case 1 | doesnt matter | calls `PlayerInventory#removePiece()`| :white_check_mark: |
+
+
+### Method under test: `public addResources(stack : ResourceStack) : void
+
+**Step 4: Each choice** 
+
+|| Inputs| Expected Output | Implemented? |
+|---|---|----|---|
+| Test Case 1 | doesnt matter | calls `PlayerInventory#addResources()`| :white_check_mark: |
+
+
+### Method under test: `public hasResources(stack : ResourceStack) : boolean
+
+**Step 4: Each choice** 
+
+|| Inputs| Expected Output | Implemented? |
+|---|---|----|---|
+| Test Case 1 | doesnt matter | calls `PlayerInventory#hasResources()`| :white_check_mark: |
+
+
+### Method under test: `public removeResources(stack : ResourceStack) : void
+
+**Step 4: Each choice** 
+
+|| Inputs| Expected Output | Implemented? |
+|---|---|----|---|
+| Test Case 1 | doesnt matter | calls `PlayerInventory#removeResources()`| :white_check_mark: |
+
+
+### Method under test: `public addDevelopment(development : DevelopmentType) : void
+
+**Step 4: Each choice** 
+
+|| Inputs| Expected Output | Implemented? |
+|---|---|----|---|
+| Test Case 1 | doesnt matter| calls `PlayerInventory#addDevelopment()`| :white_check_mark: |
+
+
+### Method under test: `public hasDevelopment(development : DevelopmentType) : boolean
+
+**Step 4: Each choice** 
+
+|| Inputs| Expected Output | Implemented? |
+|---|---|----|---|
+| Test Case 1 | doesnt matter| calls `PlayerInventory#hasDevelopment()`| :white_check_mark: |
+
+
+### Method under test: `public removeDevelopment(development : DevelopmentType) : void
+
+**Step 4: Each choice** 
+
+|| Inputs| Expected Output | Implemented? |
+|---|---|----|---|
+| Test Case 1 | doesnt matter| calls `PlayerInventory#removeDevelopment()`| :white_check_mark: |

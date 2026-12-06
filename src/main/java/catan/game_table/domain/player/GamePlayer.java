@@ -1,6 +1,11 @@
 package catan.game_table.domain.player;
 
 import catan.game_table.domain.award.Award;
+import catan.game_table.domain.development.DevelopmentType;
+import catan.game_table.domain.exception.NotEnoughInventoryException;
+import catan.game_table.domain.piece.Piece;
+import catan.game_table.domain.resource.ResourceStack;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -40,10 +45,6 @@ public class GamePlayer {
         this.victoryPoints -= points;
     }
 
-    public PlayerInventory getInventory() {
-        return this.inventory;
-    }
-
     public PlayerData getPlayerData() {
         return this.playerData;
     }
@@ -63,5 +64,44 @@ public class GamePlayer {
         }
 
         this.awards.remove(award);
+    }
+
+
+    public void addPiece(Piece piece) {
+
+        this.inventory.addPiece(piece);
+    }
+
+    public boolean hasPiece(Piece piece) {
+        return this.inventory.hasPiece(piece);
+    }
+
+
+    public void removePiece(Piece piece) {
+       this.inventory.removePiece(piece);
+    }
+
+    public void addResources(ResourceStack stack) {
+       this.inventory.addResources(stack);
+    }
+
+    public boolean hasResources(ResourceStack stack) {
+        return this.inventory.hasResources(stack);
+    }
+
+    public void removeResources(ResourceStack stack) throws NotEnoughInventoryException {
+        this.inventory.removeResources(stack);
+    }
+
+    public void addDevelopment(DevelopmentType development) {
+        this.inventory.addDevelopment(development);
+    }
+
+    public boolean hasDevelopment(DevelopmentType development) {
+        return this.inventory.hasDevelopment(development);
+    }
+
+    public void removeDevelopment(DevelopmentType development) throws NotEnoughInventoryException {
+        this.inventory.removeDevelopment(development);
     }
 }

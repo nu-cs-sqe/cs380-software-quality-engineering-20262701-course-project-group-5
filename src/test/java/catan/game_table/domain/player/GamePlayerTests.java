@@ -2,6 +2,10 @@ package catan.game_table.domain.player;
 
 import catan.game_table.domain.Color;
 import catan.game_table.domain.award.Award;
+import catan.game_table.domain.development.DevelopmentType;
+import catan.game_table.domain.piece.Piece;
+import catan.game_table.domain.resource.ResourceStack;
+
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -172,16 +176,6 @@ public class GamePlayerTests {
         assertThrows(NoSuchElementException.class, () -> player.removeAward(award1));
     }
 
-    // the following two tests are just so the pitest test coverage gets to 100%
-    // there isn't really a point to testing the logic of the getters since they are just returning the values of the fields
-
-    @Test 
-    public void GamePlayer_getInventory() {
-        PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
-        GamePlayer player = new GamePlayer(playerData, inventory);
-
-        assertEquals(inventory, player.getInventory());
-    }
 
     @Test
     public void GamePlayer_getPlayerData() {
@@ -191,4 +185,175 @@ public class GamePlayerTests {
         assertEquals(playerData.name(), player.getPlayerData().name());
         assertEquals(playerData.color(), player.getPlayerData().color());
     }
+
+    @Test
+    public void GamePlayer_hasResources_Passthrough() {
+        PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
+        GamePlayer player = new GamePlayer(playerData, inventory);
+        
+        ResourceStack stack = EasyMock.createMock(ResourceStack.class);
+
+        EasyMock.expect(inventory.hasResources(stack)).andReturn(true);
+        EasyMock.replay(inventory);
+
+        assertTrue(player.hasResources(stack));
+
+        EasyMock.verify(inventory);
+    }
+
+    @Test 
+    public void GamePlayer_addResources_Passthrough() {
+        PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
+        GamePlayer player = new GamePlayer(playerData, inventory);
+        
+        ResourceStack stack = EasyMock.createMock(ResourceStack.class);
+
+        inventory.addResources(stack);
+        EasyMock.expectLastCall();
+        EasyMock.replay(inventory);
+
+        player.addResources(stack);
+
+        EasyMock.verify(inventory);
+    }
+
+    @Test 
+    public void GamePlayer_removeResources_Passthrough(){
+        PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
+        GamePlayer player = new GamePlayer(playerData, inventory);
+
+        ResourceStack stack = EasyMock.createMock(ResourceStack.class);
+
+        // add it so it doesn't throw an exception
+        player.addResources(stack);
+        // have to clear the add call, otherwise easymock gets confused
+        EasyMock.reset(inventory);
+
+        try {
+
+            inventory.removeResources(stack);
+            EasyMock.expectLastCall();
+            EasyMock.replay(inventory);
+
+            player.removeResources(stack);
+
+            EasyMock.verify(inventory);
+        } catch (Exception e) {
+            throw new RuntimeException("Unexpected exception thrown during test: " + e.getMessage());
+        }
+    }
+
+    @Test 
+    public void GamePlayer_addPiece_Passthrough() {
+        PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
+        GamePlayer player = new GamePlayer(playerData, inventory);
+        
+        Piece piece = EasyMock.createMock(Piece.class);
+
+        inventory.addPiece(piece);
+        EasyMock.expectLastCall();
+        EasyMock.replay(inventory);
+
+        player.addPiece(piece);
+
+        EasyMock.verify(inventory);
+    }
+
+    @Test
+    public void GamePlayer_removePiece_Passthrough() {
+        PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
+        GamePlayer player = new GamePlayer(playerData, inventory);
+        
+        Piece piece = EasyMock.createMock(Piece.class);
+
+        // add it so it doesn't throw an exception
+        player.addPiece(piece);
+        // have to clear the add call, otherwise easymock gets confused
+        EasyMock.reset(inventory);
+
+        try {
+            inventory.removePiece(piece);
+            EasyMock.expectLastCall();
+            EasyMock.replay(inventory);
+
+            player.removePiece(piece);
+
+            EasyMock.verify(inventory);
+        } catch (Exception e) {
+            throw new RuntimeException("Unexpected exception thrown during test: " + e.getMessage());
+        }
+    }
+
+    @Test 
+    public void GamePlayer_hasPiece_Passthrough() {
+        PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
+        GamePlayer player = new GamePlayer(playerData, inventory);
+        
+        Piece piece = EasyMock.createMock(Piece.class);
+
+        EasyMock.expect(inventory.hasPiece(piece)).andReturn(true);
+        EasyMock.replay(inventory);
+
+        assertTrue(player.hasPiece(piece));
+
+        EasyMock.verify(inventory);
+    }
+
+    @Test 
+    public void GamePlayer_addDevelopment_Passthrough() {
+        PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
+        GamePlayer player = new GamePlayer(playerData, inventory);
+        
+        DevelopmentType card = DevelopmentType.MONOPOLY;
+
+        inventory.addDevelopment(card);
+        EasyMock.expectLastCall();
+        EasyMock.replay(inventory);
+
+        player.addDevelopment(card);
+
+        EasyMock.verify(inventory);
+    }
+
+    @Test 
+    public void GamePlayer_hasDevelopment_Passthrough() {
+        PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
+        GamePlayer player = new GamePlayer(playerData, inventory);
+        
+        DevelopmentType card = DevelopmentType.MONOPOLY;
+
+        EasyMock.expect(inventory.hasDevelopment(card)).andReturn(true);
+        EasyMock.replay(inventory);
+
+        assertTrue(player.hasDevelopment(card));
+
+        EasyMock.verify(inventory);
+    }
+
+    @Test 
+    public void GamePlayer_removeDevelopment_Passthrough() {
+        PlayerInventory inventory = EasyMock.createMock(PlayerInventory.class);
+        GamePlayer player = new GamePlayer(playerData, inventory);
+        
+        DevelopmentType card = DevelopmentType.MONOPOLY;
+
+
+        // add it so it doesn't throw an exception
+        player.addDevelopment(card);
+        // have to clear the add call, otherwise easymock gets confused
+        EasyMock.reset(inventory);
+
+        try {
+            inventory.removeDevelopment(card);
+            EasyMock.expectLastCall();
+            EasyMock.replay(inventory);
+
+            player.removeDevelopment(card);
+
+            EasyMock.verify(inventory);
+        } catch (Exception e) {
+            throw new RuntimeException("Unexpected exception thrown during test: " + e.getMessage());
+        }
+    }
+
 }

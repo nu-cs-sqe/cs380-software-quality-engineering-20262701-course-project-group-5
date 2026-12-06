@@ -30,15 +30,15 @@ Checks if inventory has a greater than or equal resource stack to the one specif
 
 Remove resources from inventory if able, throws `NotEnoughResourcesException` if empty.
 
-### `public addDevelopment(development : Development)` : void
+### `public addDevelopment(development : DevelopmentType)` : void
 
 Adds a development card.
 
-### `public hasDevelopment(development : Development)` : boolean
+### `public hasDevelopment(development : DevelopmentType)` : boolean
 
 Checks if equivalent development card exists in the inventory.
 
-### `public removeDevelopment(development : Development)` : void
+### `public removeDevelopment(development : DevelopmentType)` : void
 
 Removes development card from inventory if able, throws `NotEnoughInventoryException` if empty.
 

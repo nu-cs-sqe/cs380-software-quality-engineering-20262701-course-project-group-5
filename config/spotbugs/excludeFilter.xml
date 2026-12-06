@@ -40,16 +40,8 @@
         <Bug pattern="EI_EXPOSE_REP2"/>
     </Match>
 
-
-    <!--These are here because the player class stores its player inventory
-    and I would argue that making the player class have a bunch of pass through methods to the inventory
-    is a waste of time, when the inventory already has its own logic-->
     <Match>
         <Class name="catan.game_table.domain.player.GamePlayer"/>
         <Bug pattern="EI_EXPOSE_REP2"/>
-    </Match>
-    <Match>
-        <Class name="catan.game_table.domain.player.GamePlayer"/>
-        <Bug pattern="EI_EXPOSE_REP"/>
     </Match>
 </FindBugsFilter>
