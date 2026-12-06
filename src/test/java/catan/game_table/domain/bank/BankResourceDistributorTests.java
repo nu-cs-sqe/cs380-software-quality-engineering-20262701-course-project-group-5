@@ -13,7 +13,7 @@ public class BankResourceDistributorTests {
     // ProduceResources tests
     // NOTE: Because these are mocked, there is no way for player to start with 2 wool. Shouldn't we just take that out?
     @Test
-    public void ProduceResources_OneWoolOneGrainOneWoolForRed_AndOneWoolForRed_AndOneWoolForBlue_PaysOutToAllInventories {
+    public void ProduceResources_OneWoolOneGrainOneWoolForRed_AndOneWoolForRed_AndOneWoolForBlue_PaysOutToAllInventories() {
         ResourceInventory mockRedInventory = EasyMock.createMock(ResourceInventory.class);
         ResourceInventory mockBlueInventory = EasyMock.createMock(ResourceInventory.class);
         // Do I need to mock the color enum? I don't think so

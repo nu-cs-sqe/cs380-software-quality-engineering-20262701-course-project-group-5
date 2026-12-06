@@ -13,7 +13,7 @@ import java.util.Map;
 public class Bank extends Observed implements ResourceInventory{
     private final Map<Class<? extends ResourceStack>, ResourceStack> bankSupplies = new HashMap<>();
 
-    public Bank(List<ResourceStack> startingResources, List<Development> startingDevelopments){
+    public Bank(List<ResourceStack> startingResources, List<Development> startingDevelopments) {
         startingResources.forEach(this::storeResources);
     }
 
@@ -32,7 +32,7 @@ public class Bank extends Observed implements ResourceInventory{
         if (!hasResources(stack)) {
             throw new NotEnoughInventoryException();
         }
-        resourcesByType.computeIfPresent(stack.getClass(), (type, stored) -> stored.subtract(stack));
+        bankSupplies.computeIfPresent(stack.getClass(), (type, stored) -> stored.subtract(stack));
     }
 
     public int getResourceCount(Class<? extends ResourceStack> resourceType) {
