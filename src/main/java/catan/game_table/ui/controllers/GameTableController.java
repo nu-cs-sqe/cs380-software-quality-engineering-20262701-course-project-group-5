@@ -61,4 +61,13 @@ public class GameTableController extends GameController {
     gameSession.queueLaterEvent(freePlayEvent);
     super.finishHandlingEvent();
   }
+
+  public void handlePurchaseSelect() {
+    Color playerColor = gameSession.getCurrentPlayer();
+    PurchaseEvent purchaseEvent = new PurchaseEvent(playerColor);
+    gameSession.queueLaterEvent(purchaseEvent);
+    FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
+    gameSession.queueLaterEvent(freePlayEvent);
+    super.finishHandlingEvent();
+  }
 }
