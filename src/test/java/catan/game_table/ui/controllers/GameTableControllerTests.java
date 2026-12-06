@@ -284,6 +284,8 @@ public class GameTableControllerTests {
         int rolledNum = 7;
         EasyMock.expect(dice.roll()).andStubReturn(rolledNum);
         EasyMock.expect(gameSession.getCurrentPlayer()).andStubReturn(playerColor);
+        gameTableView.displayDiceRoll(playerColor, rolledNum);
+        EasyMock.expectLastCall();
 
         EasyMock.expect(gameSession.getCurrentPlayer()).andStubReturn(playerColor);
 
@@ -320,6 +322,8 @@ public class GameTableControllerTests {
         int rolledNum = 5;
         EasyMock.expect(dice.roll()).andStubReturn(rolledNum);
         EasyMock.expect(gameSession.getCurrentPlayer()).andStubReturn(playerColor);
+        gameTableView.displayDiceRoll(playerColor, rolledNum);
+        EasyMock.expectLastCall();
 
         gameSession.queueLaterEvent(EasyMock.anyObject());
         EasyMock.expectLastCall().andAnswer(() -> {
