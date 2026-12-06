@@ -33,6 +33,16 @@ Checkstyle runs on production and test Java sources. A violation fails the Gradl
 | Boolean expressions and returns | Simplify redundant logic                         |                                                                             |
 
 ## Exceptions
+
+### Scope Reduction
+
+The following features will be skipped, for the purpose of reducing project scope:
+
+- Robber feature
+- Knight development card (and therefore largest army award)
+- Road Builder development card
+- GUI
+
 ### Code Coverage
 - Updated BVA and tests to ensure that ResourceStack.hashCode() generates different hash codes when used with two instances of ResourceStack which would not be considered equal, in addition to testing the case where the hash codes are the same. This allows the full method to be justified under TDD, whereas before it could have simply always returned the same code, and all test cases where the hash codes must be the same would have passed.
 - Added test cases for every child of ResourceStack to test their overrides of makeNewStackOfSameType, to justify actually creating those overrides under TDD. Previous production code did not qualify as "bare minimum", so code coverage left gaps. In this instance, test cases were documented and added after production code was written to resolve these gaps, we will be careful to avoid such violations going forward.
@@ -64,6 +74,8 @@ EI_EXPOSE_REP2 — Stores a reference to an externally mutable object
 The filter applies to the `board` and `bank` assignments in the `BankTradeHelper` constructor. The helper shares the live `GameBoard` so harbor access reflects current placements, and it shares the live `Bank` so trades update the game's resource supply. 
 Files: [BankTradeHelper.java](src/main/java/catan/game_table/domain/trade/BankTradeHelper.java) · [SpotBugs filter](config/spotbugs/exclude.xml)
 Making the `board` and `bank` fields public in `BankTradeHelper` would fix this bug, but that would break encapsulation guidelines in Clean Code because callers could directly access the live board and bank.
+It also applies to src/main/java/catan/game_Table/domain/player/GamePlayer.java
+The player stores an externally created inventory for dependency injection reasons
 
 ### Testing
 
