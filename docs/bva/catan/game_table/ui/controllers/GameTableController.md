@@ -142,7 +142,7 @@ Needs:
 | Variable | Values |
 |---|---|
 | Input: `handledEvent` | `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent`, `WinEvent` |
-| Output: `GameTableView` | `show()` is called, `displayActionOptions()` is called, `displayWinner()` is called, no calls to view are made |
+| Output: `GameTableView` | `show()` is called, `displayActionOptions()` is called, `displayWinner()` is called |
 
 **Step 4: Each choice**
 
@@ -150,7 +150,7 @@ Needs:
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` | :white_check_mark: |
 | Test Case 2  | `handledEvent`: `DiceRollEvent` | `GameTableView`: `show()` is called | :x: |
-| Test Case 3  | `handledEvent`: `ProductionEvent` | `show()` is called | :x: |
+| Test Case 3  | `handledEvent`: `ProductionEvent` | `GameTableView` : `show()` is called | :x: |
 | Test Case 4  | `handledEvent`: `WinEvent` | `GameTableView` : `displayWinner()` is called | :x: |
 
 

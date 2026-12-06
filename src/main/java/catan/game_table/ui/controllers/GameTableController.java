@@ -38,9 +38,13 @@ public class GameTableController extends GameController {
   @Override
   protected void startHandlingEvent() {
     if(handledEvent.isPresent()) {
-      if (handledEvent.get().getClass() == FreePlayEvent.class) {
+      Class<? extends Event> handledEventClass = handledEvent.get().getClass();
+      if (handledEventClass == FreePlayEvent.class) {
         gameTableView.show();
         gameTableView.displayActionOptions();
+      }
+      else if(handledEventClass == DiceRollEvent.class) {
+        gameTableView.show();
       }
     }
   }
