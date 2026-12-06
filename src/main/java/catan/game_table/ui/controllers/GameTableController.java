@@ -76,6 +76,7 @@ public class GameTableController extends GameController {
     Dice dice = gameTableHolder.getDice();
     int rolledNum = dice.roll();
     Color playerColor = gameSession.getCurrentPlayer();
+    gameTableView.displayDiceRoll(playerColor, rolledNum);
     if(rolledNum == 7) {
       DiscardEvent discardEvent = new DiscardEvent();
       gameSession.queueLaterEvent(discardEvent);
