@@ -20,9 +20,9 @@ public class PlayerInventoryTests {
 
   @ParameterizedTest
   @CsvSource({
-    "Harbor, player cannot own a harbor", // harbor test and error message
+    "player cannot own a harbor", // harbor test and error message
   })
-  public void Add_Piece_With_Exception(String type, String msg) {
+  public void Add_Piece_With_Exception(String msg) {
     PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
 
     Piece piece = new Harbor();
@@ -30,35 +30,6 @@ public class PlayerInventoryTests {
     Exception expected = new IllegalArgumentException(msg);
     Exception actual = assertThrows(expected.getClass(), () -> inv.addPiece(piece));
     assertEquals(expected.getMessage(), actual.getMessage());
-
-  }
-
-
-  // constructs a list of pieces from a given pattern
-  private List<Piece> listOfPiecesConstruct(String pattern) {
-    List<Piece> pieces = new ArrayList<>();
-
-    PieceData data = EasyMock.createMock(PieceData.class);
-    BankResourceDistributor dist = EasyMock.createMock(BankResourceDistributor.class);
-    ScoreTracker tracker = EasyMock.createMock(ScoreTracker.class);
-
-    for (char i : pattern.toCharArray()) {
-      switch (i) {
-        case 's':
-          pieces.add(new Settlement(data, dist, tracker));
-          break;
-        case 'r':
-          pieces.add(new Road(data));
-          break;
-        case 'c':
-          pieces.add(new City(data, dist, tracker));
-          break;
-        default:
-          break;
-      }
-    }
-
-    return pieces;
 
   }
 
@@ -106,16 +77,15 @@ public class PlayerInventoryTests {
 
   @ParameterizedTest
   @CsvSource({
-    "Harbor, player cannot own a harbor", // harbor test and error message
+    "player cannot own a harbor", // harbor test and error message
   })
-  public void Has_Piece_Illegal_Pieces(String type, String msg) {
+  public void Has_Piece_Illegal_Pieces(String msg) {
     PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
 
     Piece piece = new Harbor();
 
     Exception expected = new IllegalArgumentException(msg);
     Exception actual = assertThrows(IllegalArgumentException.class, () -> inv.hasPiece(piece));
-    ;
     assertEquals(expected.getMessage(), actual.getMessage());
   }
 
@@ -161,8 +131,8 @@ public class PlayerInventoryTests {
   }
 
   @ParameterizedTest
-  @CsvSource({"Harbor, player cannot own a harbor"})
-  public void Remove_Piece_With_Exceptions(String type, String msg) {
+  @CsvSource({"player cannot own a harbor"})
+  public void Remove_Piece_With_Exceptions(String msg) {
     PlayerInventory inv = new PlayerInventory(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
 
     Piece piece = new Harbor();
@@ -214,45 +184,6 @@ public class PlayerInventoryTests {
     for (int i = 0; i < lst_size; i++) {
       assertEquals(expected_pieces.get(i).getClass(), actual_pieces.get(i).getClass());
     }
-  }
-
-
-  // constructs a list of resources from a pattern
-  private List<ResourceStack> listOfResourcesConstruct(String construct) {
-    List<ResourceStack> res = new ArrayList<>();
-
-    if (construct.length() % 2 != 0) {
-      throw new IllegalArgumentException("must have even nuber of characters");
-    }
-
-    int len = construct.length();
-
-    for (int i = 0; i < len; i += 2) {
-      char type = construct.charAt(i);
-      int amount = (int) (construct.charAt(i + 1) - '0');
-
-      switch (type) {
-        case 'l':
-          res.add(new LumberResourceStack(amount));
-          break;
-        case 'o':
-          res.add(new OreResourceStack(amount));
-          break;
-        case 'b':
-          res.add(new BrickResourceStack(amount));
-          break;
-        case 'g':
-          res.add(new GrainResourceStack(amount));
-          break;
-        case 'w':
-          res.add(new WoolResourceStack(amount));
-          break;
-        default:
-          break;
-      }
-    }
-
-    return res;
   }
 
 
@@ -419,29 +350,6 @@ public class PlayerInventoryTests {
 
   }
 
-
-  private List<DevelopmentType> listOfDevelopmentTypeConstruct(String pattern) {
-    List<DevelopmentType> res = new ArrayList<>();
-
-    for (char i : pattern.toCharArray()) {
-      switch (i) {
-        case 'm':
-          res.add(DevelopmentType.MONOPOLY);
-          break;
-        case 'v':
-          res.add(DevelopmentType.VICTORY_POINT);
-          break;
-        case 'y':
-          res.add(DevelopmentType.YEAR_OF_PLENTY);
-          break;
-        default:
-          break;
-      }
-    }
-
-    return res;
-  }
-
   @ParameterizedTest
   @CsvSource({
     "v, e, v", // v = victory point
@@ -469,7 +377,6 @@ public class PlayerInventoryTests {
       assertEquals(expected.getClass(), actual.getClass());
     }
   }
-
 
   @ParameterizedTest
   @CsvSource({
@@ -534,6 +441,93 @@ public class PlayerInventoryTests {
     Exception actual_ex = assertThrows(expected_ex.getClass(), () -> inv.removeDevelopment(DevelopmentType));
     assertEquals(expected_ex.getClass(), actual_ex.getClass());
 
+  }
+
+  // constructs a list of resources from a pattern
+  private List<ResourceStack> listOfResourcesConstruct(String construct) {
+    List<ResourceStack> res = new ArrayList<>();
+
+    if (construct.length() % 2 != 0) {
+      throw new IllegalArgumentException("must have even nuber of characters");
+    }
+
+    int len = construct.length();
+
+    for (int i = 0; i < len; i += 2) {
+      char type = construct.charAt(i);
+      int amount = construct.charAt(i + 1) - '0';
+
+      switch (type) {
+        case 'l':
+          res.add(new LumberResourceStack(amount));
+          break;
+        case 'o':
+          res.add(new OreResourceStack(amount));
+          break;
+        case 'b':
+          res.add(new BrickResourceStack(amount));
+          break;
+        case 'g':
+          res.add(new GrainResourceStack(amount));
+          break;
+        case 'w':
+          res.add(new WoolResourceStack(amount));
+          break;
+        default:
+          break;
+      }
+    }
+
+    return res;
+  }
+
+  // constructs a list of pieces from a given pattern
+  private List<Piece> listOfPiecesConstruct(String pattern) {
+    List<Piece> pieces = new ArrayList<>();
+
+    PieceData data = EasyMock.createMock(PieceData.class);
+    BankResourceDistributor dist = EasyMock.createMock(BankResourceDistributor.class);
+    ScoreTracker tracker = EasyMock.createMock(ScoreTracker.class);
+
+    for (char i : pattern.toCharArray()) {
+      switch (i) {
+        case 's':
+          pieces.add(new Settlement(data, dist, tracker));
+          break;
+        case 'r':
+          pieces.add(new Road(data));
+          break;
+        case 'c':
+          pieces.add(new City(data, dist, tracker));
+          break;
+        default:
+          break;
+      }
+    }
+
+    return pieces;
+
+  }
+
+  private List<DevelopmentType> listOfDevelopmentTypeConstruct(String pattern) {
+    List<DevelopmentType> res = new ArrayList<>();
+
+    for (char i : pattern.toCharArray()) {
+      switch (i) {
+        case 'm':
+          res.add(DevelopmentType.MONOPOLY);
+          break;
+        case 'v':
+          res.add(DevelopmentType.VICTORY_POINT);
+          break;
+        case 'y':
+          res.add(DevelopmentType.YEAR_OF_PLENTY);
+          break;
+        default:
+          break;
+      }
+    }
+    return res;
   }
 
 }

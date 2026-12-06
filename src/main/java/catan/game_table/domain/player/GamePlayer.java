@@ -58,17 +58,14 @@ public class GamePlayer {
     }
 
     public void removeAward(Award award) {
-
         if (this.awards.isEmpty() || !this.awards.contains(award)) {
             throw new NoSuchElementException("Award not found in player's awards");
         }
-
         this.awards.remove(award);
     }
 
 
     public void addPiece(Piece piece) {
-
         this.inventory.addPiece(piece);
     }
 

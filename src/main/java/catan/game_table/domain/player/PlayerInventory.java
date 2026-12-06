@@ -45,19 +45,6 @@ public class PlayerInventory implements ResourceInventory {
     return false;
   }
 
-  // package private so that it is only for testing
-  List<Piece> getPieces() {
-    return this.pieces;
-  }
-
-  List<ResourceStack> getResources() {
-    return this.resources;
-  }
-
-  List<DevelopmentType> getDevelopments() {
-    return this.developments;
-  }
-
   public void removePiece(Piece piece) {
 
     if (piece.getClass() == Harbor.class) {
@@ -173,6 +160,19 @@ public class PlayerInventory implements ResourceInventory {
     } else {
       this.developments.remove(indexToRemove);
     }
+  }
+
+  // package private so that it is only for testing
+  List<Piece> getPieces() {
+    return this.pieces;
+  }
+
+  List<ResourceStack> getResources() {
+    return this.resources;
+  }
+
+  List<DevelopmentType> getDevelopments() {
+    return this.developments;
   }
 
 }
