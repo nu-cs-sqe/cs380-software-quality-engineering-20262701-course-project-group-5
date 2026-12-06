@@ -3,33 +3,46 @@ package catan.game_table.domain.bank;
 import catan.game_table.domain.Color;
 import catan.game_table.domain.development.Development;
 import catan.game_table.domain.resource.*;
+import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.mvc_util.Observed;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Bank extends Observed {
-    private final Map<Class<? extends ResourceStack>, ResourceStack> bankSupplies;
+public class Bank extends Observed implements ResourceInventory{
+    private final Map<Class<? extends ResourceStack>, ResourceStack> bankSupplies = new HashMap<>();
 
     public Bank(List<ResourceStack> startingResources, List<Development> startingDevelopments){
-        bankSupplies = new HashMap<Class<? extends ResourceStack>, ResourceStack>();
-        assignResourceStacksToSupply(startingResources);
+        startingResources.forEach(this::storeResources);
     }
 
-    public void addResources(ResourceStack stack){
-        ResourceStack currentSupply = bankSupplies.get(stack.getClass());
-        ResourceStack combinedSupply = currentSupply.add(stack);
-        bankSupplies.put(stack.getClass(), combinedSupply);
+    @Override
+    public void addResources(ResourceStack stack) {
+        storeResources(stack);
     }
 
-    public int getResourceCount(Class<? extends ResourceStack> resourceType){
+    @Override
+    public boolean hasResources(ResourceStack stack) {
+        return getResourceCount(stack.getClass()) >= stack.getSize();
+    }
+
+    @Override
+    public void removeResources(ResourceStack stack) throws NotEnoughInventoryException {
+        if (!hasResources(stack)) {
+            throw new NotEnoughInventoryException();
+        }
+        resourcesByType.computeIfPresent(stack.getClass(), (type, stored) -> stored.subtract(stack));
+    }
+
+    public int getResourceCount(Class<? extends ResourceStack> resourceType) {
+        if (!bankSupplies.containsKey(resourceType)) {
+            return 0;
+        }
         return bankSupplies.get(resourceType).getSize();
     }
 
-    private void assignResourceStacksToSupply(List<ResourceStack> stackList){
-        for (ResourceStack stack : stackList){
-            bankSupplies.put(stack.getClass(), stack);
-        }
+    private void storeResources(ResourceStack stack) {
+        bankSupplies.merge(stack.getClass(), stack, ResourceStack::add);
     }
 }

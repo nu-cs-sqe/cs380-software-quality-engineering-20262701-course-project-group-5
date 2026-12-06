@@ -6,7 +6,7 @@ Classpath: catan.game_table.domain.board.GameBoard
 Holds the board graph (`Hex`,`Vertex`,`Edge`) and the pieces placed on it. Notifies observers when it changes.
 
 ### `public GameBoard(Set<Hex> hexes, Set<Vertex> vertices, Set<Edge> edges)`
-Initializes the board with the given hexes, vertices and edges, and initializes the four connection lookups from `vertices` and `edges` by calling private `createConnections()`.
+Initializes the board with the supplied hexes, vertices, and edges. Calls `createNeighbors()` to record which vertices are joined by an edge.
 
 ### `public void produceResourcesForToken(int tokenValue)`
 Asks every `Hex` whose token equals `tokenValue` to produce resources. Throws `IllegalArgumentException` if `tokenValue` is outside `[2, 12]`. A value of `7` produces nothing.
@@ -17,8 +17,8 @@ Adds `piece` to `location` and notifies observers. It does not check whether the
 ### `public void removePieceFromLocation(PieceData pieceData, Location location)`
 Removes the piece with matching `pieceData` from `location`. No operation happens if no piece matches.
 
-### `private void createConnections()`
-Initializes the connection lookups during construction. This is an implementation helper, tested indirectly through the constructor and the four public getters below.
+### `private void createNeighbors()`
+For every `Edge`, finds the two `Vertex` objects at its endpoints and records each as a neighbor of the other. Every vertex has an entry.
 
 ### `public Set<Vertex> getAdjacentVertices(Vertex vertex)`
 Returns the board vertices joined to `vertex` by exactly one edge. Excludes `vertex` itself. Used for the building distance rule.
@@ -37,6 +37,43 @@ All getters return unmodifiable, precomputed sets.
 ## Boundary-Value Analysis
 
 `GameBoard` is only called with valid arguments. Null cases and invalid-placement cases are not tested here (see `PlacementHelper`).
+
+### Test: `public GameBoard(Set<Hex> hexes, Set<Vertex> vertices, Set<Edge> edges)`
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| `vertices` and `edges` describing the board. | A board with connections initialized by the constructor's private helpers. The four public getters expose those connections after construction. |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| `vertices` and `edges` | Pair of collections |
+| connections returned by each getter (output) | Set of board vertices or edges |
+| number of connections (output) | Count |
+
+**Operations:**
+Matching edge endpoints to board vertices and finding edges that share an endpoint.
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| `vertices` and `edges` | Both empty, or two six-sided rings sharing one edge (10 vertices, 11 edges) |
+| adjacent vertices or incident edges of a vertex | 2, 3 (whether the vertex is shared or not) |
+| endpoint vertices of an edge | Exactly 2 |
+| other edges adjacent to an edge | 2, 3, 4 |
+
+**Step 4: Each choice**
+
+Cases 2–5 use the rings `A-B-C-D-E-F-A` and `C-D-G-H-I-J-C`, which share edge `CD`. Each letter labels a board vertex at a distinct point. Two letters represent the edge between them. 
+
+|             | Inputs                                                                                                                              | Expected output                                                                                                                                      | Implemented?       |
+|-------------|-------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | Construct with empty sets                                                                                                           | Construction succeeds                                                                                                                                | :white_check_mark: |
+| Test Case 2 | Construct the two rings. Call `getAdjacentVertices(A)` and `getAdjacentVertices(C)`, then call `clear()` on the set returned for A. | The sets contain `{B, F}` and `{B, D, J}`, respectively. The returned set is unmodifiable, so `clear()` throws `UnsupportedOperationException`.      | :white_check_mark: |
+| Test Case 3 | Construct the two rings. Call `getEndpointVertices(AB)` and `getEndpointVertices(CD)`.                                              | `{A, B}` and `{C, D}`, respectively                                                                                                                  | :white_check_mark: |
+| Test Case 4 | Construct the two rings. Call `getIncidentEdges(A)` and `getIncidentEdges(C)`, then call `clear()` on the set returned for A.       | The sets contain `{AB, FA}` and `{BC, CD, CJ}`, respectively. The returned set is unmodifiable, so `clear()` throws `UnsupportedOperationException`. | :white_check_mark: |
+| Test Case 5 | Construct the two rings. Call `getAdjacentEdges(AB)`, `getAdjacentEdges(BC)`, and `getAdjacentEdges(CD)`.                           | `{FA, BC}`, `{AB, CD, CJ}`, and `{BC, CJ, DE, DG}`, respectively                                                                                     | :white_check_mark: |
 
 ### Test: `public void produceResourcesForToken(int tokenValue)`
 
@@ -164,3 +201,45 @@ Deleting elements from any position (from the location's pieces).
 | Test Case 6 | `Vertex` with one piece, a different `PieceData` object with equal `type` and `color` | vertex is told to remove that piece                     | :white_check_mark: |
 | Test Case 7 | `Edge` with exactly one `Road`, its own `pieceData`                                   | edge is told to remove that piece                       | :white_check_mark: |
 | Test Case 8 | `Hex` with the `Robber`, its own `pieceData`                                          | hex is told to remove that piece                        | :white_check_mark: |
+
+### Test: `private void createNeighbors()`
+
+`A` to `J` are vertices at distinct points. The board is only called with valid arguments.
+
+**Step 1: Inputs / outputs**
+| Inputs | Outputs |
+|---|---|
+| state: the board's `vertices` and `edges` | No return value. Each vertex's neighbor set holds the vertices joined to it by one edge. Also how many neighbors each vertex has. |
+
+**Step 2: Data types**
+| Variable | Type |
+|---|---|
+| `vertices` | Collection |
+| `edges` | Collection |
+| `vertices` and `edges` together | Pair of collections |
+| edges and vertices that refer to each other | Collection built with references |
+| edges touching one vertex | Interval `[2, 3]` (every corner is in a hex ring; 3 is the maximum on a hex grid) |
+| neighbors of a vertex (output) | Count |
+
+**Operations:**
+Searching (for the vertex at each edge endpoint)
+Appending a single element (to a vertex's neighbor set)
+
+**Step 3: Concrete values**
+| Variable | Values |
+|---|---|
+| `vertices` | empty, more than one (6, 10), maximum (54: the land vertices of a standard board) |
+| `edges` | empty, more than one (6, 11), maximum (72: the land edges of a standard board) |
+| `vertices` and `edges` together | both empty, both more than one. |
+| edges and vertices that refer to each other | circular (a hex ring) |
+| edges touching one vertex | 2 (minimum), 3 (maximum). |
+| neighbors of a vertex (output) | 2 (minimum), 3 (maximum) |
+
+**Step 4: Each choice**
+
+|             | Inputs                                                                                                                    | Expected output                                            | Implemented?       |
+|-------------|---------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|--------------------|
+| Test Case 1 | Empty `vertices`, empty `edges`                                                                                           | no exception                                               | :white_check_mark: |
+| Test Case 2 | One hex ring `A-B`, `B-C`, `C-D`, `D-E`, `E-F`, `F-A`, vertices given in the order `A`..`F`; query `A`, then `F`          | `A` has `{B, F}` and `F` has `{E, A}`                      | :white_check_mark: |
+| Test Case 3 | The ring above plus a second hex sharing `C-D`: `D-G`, `G-H`, `H-I`, `I-J`, `J-C`; vertices `J`..`A`; query `C`, then `D` | `C` has `{B, D, J}` and `D` has `{C, E, G}`                | :white_check_mark: |
+| Test Case 4 | All 54 land vertices and 72 land edges of a standard board                                                                | 36 vertices have exactly 3 neighbors and 18 have exactly 2 | :white_check_mark: |

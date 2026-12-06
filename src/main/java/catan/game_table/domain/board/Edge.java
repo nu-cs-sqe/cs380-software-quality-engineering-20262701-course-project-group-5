@@ -1,7 +1,5 @@
 package catan.game_table.domain.board;
 
-import catan.game_table.domain.LocationType;
-
 import java.util.Set;
 
 public class Edge extends Location {

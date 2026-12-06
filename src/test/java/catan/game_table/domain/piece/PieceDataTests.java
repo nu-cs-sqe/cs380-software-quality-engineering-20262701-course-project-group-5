@@ -1,7 +1,6 @@
 package catan.game_table.domain.piece;
 
 import catan.game_table.domain.Color;
-import catan.game_table.domain.PieceType;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
