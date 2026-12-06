@@ -39,3 +39,11 @@ will be handled later in the `handleStartGame()` function.
 ### `protected void handleStartGame()`
 Creates a `PlayerTurnQueue` and then uses it as a parameter to construct a `GameSession`. Calls `GameSession:startGame()`
 and then `GameSession:queueLaterEvent()`, passing it a `FreePlayEvent` for the first player.
+
+### Method under test: `updateWithoutEvent()`
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | state of: `LobbyView` | `LobbyView::show` is called | :x: |
