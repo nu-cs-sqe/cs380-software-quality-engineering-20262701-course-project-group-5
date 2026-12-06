@@ -173,7 +173,7 @@ Needs:
 
 | Variable | Values |
 |---|---|
-| Input: state of trade open | true, false |
+| Input: state of trade open | true |
 | Input: active player color  | the players color is valid ie (Blue) |
 | Output | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished |
 
@@ -181,8 +181,7 @@ Needs:
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | trade open: false, active player color: Blue | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
-| Test Case 2  | trade open: true, active player color: Blue | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
+| Test Case 1  | trade open: true, active player color: Blue | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
 
 
 ### Method under test: `handleDevSelect(DevelopmentType cardType)`
