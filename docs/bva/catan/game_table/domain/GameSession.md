@@ -141,7 +141,8 @@ Note: Partial implementation of `startGame` and `stopGame` is necessary.
 
 ### Test: `public void addEventHandler(Observer handler)`
 
-Note: Verifying that `addObserver` is not called is only a sanity check.
+Note: Verifying that `addObserver` is not called is only a sanity check. The implementation of the actual side effect of
+this method is enforced by other tests.
 
 |             | State of the System                  | Expected output                         | Implemented? |
 |-------------|--------------------------------------|-----------------------------------------|--------------|
@@ -150,7 +151,8 @@ Note: Verifying that `addObserver` is not called is only a sanity check.
 
 ### Test: `public void removeEventHandler(Observer handler)`
 
-Note: Verifying that `removeObserver` is not called is only a sanity check.
+Note: Verifying that `removeObserver` is not called is only a sanity check. The implementation of the actual side effect
+of this method is enforced by other tests.
 
 |             | State of the System                  | Expected output                            | Implemented? |
 |-------------|--------------------------------------|--------------------------------------------|--------------|
