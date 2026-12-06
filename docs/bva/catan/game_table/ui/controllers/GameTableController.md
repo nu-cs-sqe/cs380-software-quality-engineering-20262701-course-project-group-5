@@ -248,5 +248,38 @@ Needs:
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | active player color: Blue, dice roll: 7 | `GameTableView`: a call to `displayDiceRoll` is made, `GameSession:Deque`: a `DiscardEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
-| Test Case 2  | active player color: Blue, dice roll: 7 | `GameTableView`: a call to `displayDiceRoll` is made, `GameSession:Deque`: a `ProductionEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
+| Test Case 1  | active player color: Blue, dice roll: 7 | `GameTableView`: a call to `displayDiceRoll` is made, `GameSession:Deque`: a `DiscardEvent` is queued,  a `FreePlayEvent` is queued, a `DiceRollEvent` is finished | :x: |
+| Test Case 2  | active player color: Blue, dice roll: 2 | `GameTableView`: a call to `displayDiceRoll` is made, `GameSession:Deque`: a `ProductionEvent` is queued,  a `FreePlayEvent` is queued, a `DiceRollEvent` is finished | :x: |
+
+
+### Method under test: `handleProduction(int rolledNum)`
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|---|---|
+| `rolledNum` | state of: `GameSession:Deque`, `GameTableView` |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|---|---|
+| Input: `rolledNum`  | Interval |
+| Output: `GameSession:Deque`  | Cases |
+| Output: `GameBoard`  | Cases |
+| Output: `GameTableView`  | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: `rolledNum`  | 1, 12 |
+| Output: `GameSession:Deque`  | `ProductionEvent` is finished |
+| Output: `GameBoard` | A call to `produceResourcesForToken()` is made |
+| Output: `GameTableView`  | a call to `displayProducedResources` is made |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | `rolledNum`: 1 | `GameSession:Deque`:  `ProductionEvent` is finished, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `displayProducedResources` is made | :x: |
+| Test Case 2  | `rolledNum`: 12 | `GameSession:Deque`:  `ProductionEvent` is finished, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `displayProducedResources` is made | :x: |
