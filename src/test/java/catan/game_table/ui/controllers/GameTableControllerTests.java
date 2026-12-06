@@ -2,6 +2,7 @@ package catan.game_table.ui.controllers;
 
 import catan.game_table.domain.Color;
 import catan.game_table.domain.GameTableHolder;
+import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.events.*;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.domain.piece.Road;
@@ -9,8 +10,10 @@ import catan.game_table.ui.views.GameTableView;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class GameTableControllerTests {
     @Test
@@ -200,5 +203,37 @@ public class GameTableControllerTests {
         gameTableController.startHandlingEvent();
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+    }
+
+    // handleDevSelect()
+    @Test
+    public void handleDevSelect_BluePlaysMonopoly_QueueDevAndFree_FinishFree() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+
+        Color playerColor = Color.BLUE;
+        DevelopmentType devCardType = DevelopmentType.MONOPOLY;
+        List<Object> queuedEvents = new ArrayList<>();
+
+        EasyMock.expect(gameSession.getCurrentPlayer()).andStubReturn(playerColor);
+
+        gameSession.queueLaterEvent(EasyMock.anyObject());
+        EasyMock.expectLastCall().andAnswer(() -> {
+                    queuedEvents.add(EasyMock.getCurrentArguments()[0]);
+                    return null;
+                }).times(2);
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+        gameTableController.declareHandlingEvent(new FreePlayEvent(playerColor));
+        gameTableController.handleDevSelect(devCardType);
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+
+        assertInstanceOf(DevelopmentPlayEvent.class, queuedEvents.get(0));
+        assertInstanceOf(FreePlayEvent.class, queuedEvents.get(1));
+        assertFalse(gameTableController.getIsEventBeingHandled());
     }
 }
