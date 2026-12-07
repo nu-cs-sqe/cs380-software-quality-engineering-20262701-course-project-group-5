@@ -76,7 +76,7 @@ and then `GameSession:queueLaterEvent()`, passing it a `FreePlayEvent` for the f
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | `StartGameEvent` | true | :white_check_mark: |
-| Test Case 2  | `FreePlayEvent` | false | :x: |
+| Test Case 2  | `FreePlayEvent` | false | :white_check_mark: |
 
 
 ### Method under test: `startHandlingEvent()`
