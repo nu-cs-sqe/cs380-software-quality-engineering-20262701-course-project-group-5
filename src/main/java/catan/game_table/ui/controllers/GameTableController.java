@@ -10,7 +10,6 @@ import catan.game_table.domain.events.*;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.ui.views.GameTableView;
 import java.util.List;
-import java.util.Optional;
 
 public class GameTableController extends GameController {
   public final GameTableView gameTableView;
