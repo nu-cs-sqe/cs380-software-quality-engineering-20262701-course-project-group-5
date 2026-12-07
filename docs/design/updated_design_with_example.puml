@@ -64,7 +64,10 @@ end note
     +isTradingOpen() : boolean
 }
 
-+class TradeOffer
++class TradeOffer {
+    -{final} offeredResources : List<ResourceStack>
+    -{final} requestedResources : List<ResourceStack>
+}
 
 +class PlacementHelper {
     …
