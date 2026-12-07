@@ -8,8 +8,8 @@ The `LobbyController` links the `LobbyView` and `Main`. When changes to player n
 language are made in `LobbyView`, the `LobbyController` triggers the view to update. Once the players enter 
 all the relevant information and hits start, `LobbyView` prompts `LobbyController` queue an event to begin the game.
 
-### `public LobbyController(LobbyView lobbyView, LobbyModel lobbyModel)`
-The constructor take in a`LobbyView` and `LobbyModel`, and assigns them to local private fields so that
+### `public LobbyController(LobbyView lobbyView )`
+The constructor take in a `LobbyView` and assigns it to local private fields so that
 the event driven methods can access their relevant data as players enter information.
 
 ### `public void update()`
