@@ -40,7 +40,31 @@ public class BankTests {
         int expectedWoolCount = 4;
         int expectedOreCount = 1;
 
-        //assertEquals(4, mockStartingWoolStack.getSize());
+        assertEquals(expectedWoolCount, testBank.getResourceCount(mockStartingWoolStack.getClass()));
+        assertEquals(expectedOreCount, testBank.getResourceCount(mockSumStack.getClass()));
+
+        EasyMock.verify(mockStartingOreStack, mockStartingWoolStack, mockAddendStack, mockSumStack);
+    }
+
+    @Test
+    public void AddResources_TwoWool_WithSeventeenWool_WithFourOre_HasOneOre() {
+        OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(4).createMock();
+        WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(17).addMockedMethod("add", ResourceStack.class).createMock();
+
+        Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
+
+        WoolResourceStack mockAddendStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(2).createMock();
+        WoolResourceStack mockSumStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(19).createMock();
+
+        EasyMock.expect(mockStartingWoolStack.add(mockAddendStack)).andReturn(mockSumStack);
+
+        EasyMock.replay(mockStartingOreStack, mockStartingWoolStack, mockAddendStack, mockSumStack);
+
+        testBank.addResources(mockAddendStack);
+
+        int expectedWoolCount = 19;
+        int expectedOreCount = 4;
+
         assertEquals(expectedWoolCount, testBank.getResourceCount(mockStartingWoolStack.getClass()));
         assertEquals(expectedOreCount, testBank.getResourceCount(mockSumStack.getClass()));
 
