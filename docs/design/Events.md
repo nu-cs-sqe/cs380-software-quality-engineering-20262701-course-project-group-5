@@ -50,8 +50,8 @@ classes will also update their observers during an event, but the event cannot b
   - TradeController STARTS InitiateTradeEvent
   - TradeController INSERTS FinalizePlayerTradeEvent
   - TradeController FINISHES InitiateTradeEvent
-  - TradeController STARTS FinalizePlayerTradeEvent
-  - TradeController FINISHES FinalizePlayerTradeEvent
+  - GameTableController STARTS FinalizePlayerTradeEvent
+  - GameTableController FINISHES FinalizePlayerTradeEvent
 - CASE 3
   - TradeController INSERTS ConsiderPlayerTradeEvent
   - TradeController FINISHES InitiateTradeEvent
@@ -187,21 +187,18 @@ Needs:
 ### InitiateTradeEvent
 
 Needs:
-- color of proposing player
-- optional offered and requested resources
+- color of active player
 
 ### ConsiderPlayerTradeEvent
 
 Needs:
-- color of proposing player
-- offered and requested resources
+- selected `TradeOffer` (the proposer is the active player and the recipient responds)
 
 ### FinalizePlayerTradeEvent
 
 Needs:
-- color of proposing player
-- color of accepting player
-- offered and requested resources
+- color of active player
+- selected `TradeOffer`
 
 ### DevelopmentEvent
 
@@ -214,3 +211,7 @@ Needs:
 Needs:
 
 - color of winning player
+
+## Trade context
+
+`InitiateTradeEvent`, `ConsiderPlayerTradeEvent`, and `FinalizePlayerTradeEvent` implement `TradeTurnContext`. They return the active player's color from `getActivePlayerColor()` and `true` from `isTradingOpen()`. `GameSetup` supplies both trade helpers with a shared context that checks the current event. If the event supplies no trade context, the shared context returns `Color.NONE` and `false`.

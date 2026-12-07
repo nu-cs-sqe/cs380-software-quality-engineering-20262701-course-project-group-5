@@ -21,17 +21,38 @@ package domain {
     +getPiece() : Piece
 }
 
++interface TradeTurnContext {
+    +getActivePlayerColor() : Color
+    +isTradingOpen() : boolean
+}
+
+note right of TradeTurnContext
+The trade events return true from isTradingOpen().
+GameSetup supplies both helpers with a context
+that delegates to the current event.
+If the event supplies no trade context,
+the shared context returns Color.NONE and false.
+end note
+
 +class InitiateTradeEvent {
     -{final} activePlayer : Color
     +InitiateTradeEvent(activePlayer : Color)
-    +getActivePlayer() : Color
+    +getActivePlayerColor() : Color
+    +isTradingOpen() : boolean
 }
 
 +class ConsiderPlayerTradeEvent {
     -{final} offer : TradeOffer
     +ConsiderPlayerTradeEvent(offer : TradeOffer)
     +getOffer() : TradeOffer
+    +getActivePlayerColor() : Color
+    +isTradingOpen() : boolean
 }
+
+note right of ConsiderPlayerTradeEvent
+The proposer is the active player.
+The recipient is the viewer who responds.
+end note
 
 +class FinalizePlayerTradeEvent {
     -{final} actor : Color
@@ -39,6 +60,8 @@ package domain {
     +FinalizePlayerTradeEvent(actor : Color, offer : TradeOffer)
     +getActor() : Color
     +getOffer() : TradeOffer
+    +getActivePlayerColor() : Color
+    +isTradingOpen() : boolean
 }
 
 +class TradeOffer
@@ -344,6 +367,9 @@ PlacementEvent --|> Event
 InitiateTradeEvent --|> Event
 ConsiderPlayerTradeEvent --|> Event
 FinalizePlayerTradeEvent --|> Event
+InitiateTradeEvent ..|> TradeTurnContext
+ConsiderPlayerTradeEvent ..|> TradeTurnContext
+FinalizePlayerTradeEvent ..|> TradeTurnContext
 ConsiderPlayerTradeEvent --> TradeOffer
 FinalizePlayerTradeEvent --> TradeOffer
 
@@ -360,6 +386,8 @@ TradeView ..> TradeScreen
 TradeView ..> TradeAction
 PlayerTradeHelper --|> Observed
 PlayerTradeHelper --> TradeOffer
+PlayerTradeHelper --> TradeTurnContext
+BankTradeHelper --> TradeTurnContext
 
 PlacementHelper --|> Observed
 PlacementHelper -l-> GamePhaseHolder
