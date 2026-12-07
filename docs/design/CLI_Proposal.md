@@ -124,7 +124,7 @@ menu available.
 Orange Player Daniel’s Turn
 Inventory:
 - Resources: 1 Grain, 3 Wood, 4 Wool
-- Development Cards: Victory Point Card
+- Development:
 Actions to Take (type number hit Enter):
 
 1. Build
@@ -349,6 +349,68 @@ Road (As Point Pairs):
 -	Orange: (B5, C6)
 
 Orange Player Daniel place a Road on (B5, C6).
+
+## `DevelopmentView`
+### `DevelopmentView` User Story 1
+Red player has requested to play a Victory Point Card. The `DevelopmentView` should bring up a specified prompt player a 
+Victory Point Card.
+
+Enter the number of VP Cards to play:
+
+Should the number of cards not get them to the correct number of points to win, an error will be displayed. Otherwise:
+
+2
+Anthony played 2 Victory Point Cards.
+
+In this case, the view should route back to GameTableController to display the win.
+
+### `DevelopmentView` User Story 2
+Blue player has requested to play a Monopoly Card. The `DevelopmentView` should bring up a specified prompt player a
+Monopoly Card.
+
+Enter the resource type to take from other players:
+1. Brick
+2. Grain 
+3. Lumber 
+4. Ore 
+5. Wool
+
+1
+
+Breanna has taken all other players Brick.
+Breanna received 10 Brick.
+Resources: 10 Brick, 1 Grain, 5 Wood, 4 Wool
+
+### `DevelopmentView` User Story 3
+Orange player has requested to play a Year of Plenty Card. The `DevelopmentView` should bring up a specified prompt player a
+Year of Plenty Card .
+
+Enter the resource type to take from supply:
+1. Brick
+2. Grain
+3. Lumber
+4. Ore
+5. Wool
+
+3
+
+Daniel received 2 Brick.
+Resources: 3 Brick, 4 Grain, 2 Lumber, 1 Ore
+
+If supply does not have enough to give, an error is displayed and the player is asked to reselect.
+
+2
+
+Not enough Grain resources.
+
+Enter the resource type to take from supply:
+1. Brick
+2. Grain
+3. Lumber
+4. Ore
+5. Wool
+
+
 
 
 
