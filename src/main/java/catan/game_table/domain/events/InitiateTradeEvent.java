@@ -8,7 +8,7 @@ import java.util.Optional;
 import java.util.Set;
 
 public class InitiateTradeEvent extends Event {
-    public InitiateTradeEvent(Color playerColor, Optional<Set<List<ResourceStack>>> offerAndRequest) {
+    public InitiateTradeEvent(Color playerColor) {
 
     }
 }

@@ -57,7 +57,7 @@ public class GameTableController extends GameController {
   }
   protected void handleTradeSelect() {
     Color playerColor = gameSession.getCurrentPlayer();
-    InitiateTradeEvent initiateTradeEvent = new InitiateTradeEvent(playerColor, Optional.empty());
+    InitiateTradeEvent initiateTradeEvent = new InitiateTradeEvent(playerColor);
     gameSession.queueLaterEvent(initiateTradeEvent);
     queueFreePlay(playerColor);
     super.finishHandlingEvent();
