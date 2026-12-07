@@ -8,7 +8,6 @@ import java.util.Optional;
 public abstract class GameController {
   protected final GameSession gameSession;
   protected Optional<Event> handledEvent;
-  private boolean isEventBeingHandled;
 
   protected GameController(GameSession gameSession) {
     this.gameSession = gameSession;
@@ -26,10 +25,10 @@ public abstract class GameController {
   protected abstract void startHandlingEvent();
 
   protected final void finishHandlingEvent() {
-    this.isEventBeingHandled = false;
+    this.handledEvent = Optional.empty();
   }
 
   public boolean getIsEventBeingHandled() {
-    return this.isEventBeingHandled;
+    return this.handledEvent.isPresent();
   }
 }
