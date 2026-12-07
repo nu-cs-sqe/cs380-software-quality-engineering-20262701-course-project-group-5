@@ -1,10 +1,13 @@
 package catan.game_table.ui.controllers;
 
+import catan.game_table.domain.Color;
+import catan.game_table.domain.events.FreePlayEvent;
 import catan.game_table.domain.events.StartGameEvent;
 import catan.game_table.ui.views.LobbyView;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LobbyControllerTests {
@@ -36,6 +39,20 @@ public class LobbyControllerTests {
         LobbyController lobbyController = new LobbyController(lobbyView);
 
         assertTrue(lobbyController.canHandleEventType(event));
+
+        EasyMock.verify(lobbyView);
+    }
+
+    @Test
+    public void canHandleEventType_FreePlayEvent_False() {
+        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
+        FreePlayEvent event = new FreePlayEvent(Color.BLUE);
+
+        EasyMock.replay(lobbyView);
+
+        LobbyController lobbyController = new LobbyController(lobbyView);
+
+        assertFalse(lobbyController.canHandleEventType(event));
 
         EasyMock.verify(lobbyView);
     }
