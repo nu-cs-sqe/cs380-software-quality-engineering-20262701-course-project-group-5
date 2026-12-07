@@ -54,13 +54,19 @@ public class GameTableController extends GameController {
       gameTableView.displayWinner(winEvent.getColor());
     }
   }
+  protected void handleTradeSelect() {
+    Color playerColor = gameSession.getCurrentPlayer();
+    InitiateTradeEvent initiateTradeEvent = new InitiateTradeEvent(playerColor, null);
+    gameSession.queueLaterEvent(initiateTradeEvent);
+    queueFreePlay(playerColor);
+    super.finishHandlingEvent();
+  }
 
   protected void handleDevSelect(DevelopmentType devCardType) {
     Color playerColor = gameSession.getCurrentPlayer();
     DevelopmentPlayEvent developmentPlayEvent = new DevelopmentPlayEvent(devCardType, playerColor);
     gameSession.queueLaterEvent(developmentPlayEvent);
-    FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
-    gameSession.queueLaterEvent(freePlayEvent);
+    queueFreePlay(playerColor);
     super.finishHandlingEvent();
   }
 
@@ -68,8 +74,7 @@ public class GameTableController extends GameController {
     Color playerColor = gameSession.getCurrentPlayer();
     PurchaseEvent purchaseEvent = new PurchaseEvent(playerColor);
     gameSession.queueLaterEvent(purchaseEvent);
-    FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
-    gameSession.queueLaterEvent(freePlayEvent);
+    queueFreePlay(playerColor);
     super.finishHandlingEvent();
   }
 
@@ -81,15 +86,12 @@ public class GameTableController extends GameController {
     if(rolledNum == 7) {
       DiscardEvent discardEvent = new DiscardEvent();
       gameSession.queueLaterEvent(discardEvent);
-      FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
-      gameSession.queueLaterEvent(freePlayEvent);
     }
     else {
       ProductionEvent productionEvent = new ProductionEvent(rolledNum);
       gameSession.queueLaterEvent(productionEvent);
-      FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
-      gameSession.queueLaterEvent(freePlayEvent);
     }
+    queueFreePlay(playerColor);
     super.finishHandlingEvent();
   }
 
@@ -100,5 +102,10 @@ public class GameTableController extends GameController {
     gameBoard.produceResourcesForToken(rolledToken);
     gameTableView.displayProducedResources();
     super.finishHandlingEvent();
+  }
+
+  private void queueFreePlay(Color playerColor) {
+    FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
+    gameSession.queueLaterEvent(freePlayEvent);
   }
 }
