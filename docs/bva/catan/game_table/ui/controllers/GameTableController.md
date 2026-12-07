@@ -159,13 +159,12 @@ Needs:
 
 | Inputs | Outputs |
 |---|---|
-| state of: trade open, active player color | state of: `GameSession:Deque` |
+| state of: active player color | state of: `GameSession:Deque` |
 
 **Step 2: Data types**
 
 | Variable | Type |
 |---|---|
-| Input: state of trade open  | Boolean |
 | Input: active player color  | Cases |
 | Output  | Cases |
 
@@ -173,7 +172,6 @@ Needs:
 
 | Variable | Values |
 |---|---|
-| Input: state of trade open | true |
 | Input: active player color  | the players color is valid ie (Blue) |
 | Output | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished |
 
@@ -181,7 +179,7 @@ Needs:
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | trade open: true, active player color: Blue | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :white_check_mark: |
+| Test Case 1  | active player color: Blue | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :white_check_mark: |
 
 
 ### Method under test: `handleDevSelect(DevelopmentType cardType)`
