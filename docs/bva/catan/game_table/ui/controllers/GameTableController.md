@@ -181,7 +181,7 @@ Needs:
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | trade open: true, active player color: Blue | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :x: |
+| Test Case 1  | trade open: true, active player color: Blue | an `InitiateTradeEvent` is queued,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished | :white_check_mark: |
 
 
 ### Method under test: `handleDevSelect(DevelopmentType cardType)`
