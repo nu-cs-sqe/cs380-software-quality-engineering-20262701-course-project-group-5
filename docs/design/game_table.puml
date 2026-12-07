@@ -311,6 +311,7 @@ package player {
         +hasResources(stack : ResourceStack) : boolean
         +removeResources(stack : ResourceStack) : void
         +addDevelopment(development : DevelopmentType) : void
+        +moveDevelopmentsToReady(): void
         +hasDevelopment(development : DevelopmentType) : boolean
         +removeDevelopment(development : DevelopmentType) : void
     }
@@ -318,14 +319,24 @@ package player {
     +class PlayerInventory {
         -pieces : List<Piece>
         -resourceStacks : List<ResourceStack>
-        -developments : List<DevelopmentType>
+        -readyDevelopments : List<DevelopmentType>
+        -notReadyDevelopments: List<DevelopmentType?
+
         +addPiece(piece : Piece) : void
         +hasPiece(piece : Piece) : boolean
         +removePiece(piece : Piece) : void
         +addResources(stack : ResourceStack) : void
         +hasResources(stack : ResourceStack) : boolean
         +removeResources(stack : ResourceStack) : void
+
+        ' victory point cards get added directly to ready
+        ' all other card types get put in the notReadyBuffer at first
         +addDevelopment(development : DevelopmentType) : void
+
+        ' moves from not ready to ready
+        ' to be called at the beginning of a turn
+        +moveDevelopmentsToReady(): void
+
         +hasDevelopment(development : DevelopmentType) : boolean
         +removeDevelopment(development : DevelopmentType) : void
     }
