@@ -207,6 +207,37 @@ public class GameTableControllerTests {
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
 
+    // handleTradeSelect()
+    @Test
+    public void handleTradeSelect_BlueOpensTrade_QueueInitiateTradeAndFree_FinishFree() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+
+        Color playerColor = Color.BLUE;
+        List<Object> queuedEvents = new ArrayList<>();
+
+        EasyMock.expect(gameSession.getCurrentPlayer()).andStubReturn(playerColor);
+
+        gameSession.queueLaterEvent(EasyMock.anyObject());
+        EasyMock.expectLastCall().andAnswer(() -> {
+            queuedEvents.add(EasyMock.getCurrentArguments()[0]);
+            return null;
+        }).times(2);
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+        gameTableController.declareHandlingEvent(new FreePlayEvent(playerColor));
+        gameTableController.handleTradeSelect();
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+
+        assertInstanceOf(InitiateTradeEvent.class, queuedEvents.get(0));
+        assertInstanceOf(FreePlayEvent.class, queuedEvents.get(1));
+        assertFalse(gameTableController.getIsEventBeingHandled());
+    }
+
     // handleDevSelect()
     @Test
     public void handleDevSelect_BluePlaysMonopoly_QueueDevAndFree_FinishFree() {
