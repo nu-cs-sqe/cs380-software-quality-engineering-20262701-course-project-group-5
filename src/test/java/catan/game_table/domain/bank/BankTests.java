@@ -65,8 +65,8 @@ public class BankTests {
         int expectedWoolCount = 19;
         int expectedOreCount = 4;
 
-        assertEquals(expectedWoolCount, testBank.getResourceCount(mockStartingWoolStack.getClass()));
-        assertEquals(expectedOreCount, testBank.getResourceCount(mockSumStack.getClass()));
+        assertEquals(expectedWoolCount, testBank.getResourceCount(mockSumStack.getClass()));
+        assertEquals(expectedOreCount, testBank.getResourceCount(mockStartingOreStack.getClass()));
 
         EasyMock.verify(mockStartingOreStack, mockStartingWoolStack, mockAddendStack, mockSumStack);
     }
