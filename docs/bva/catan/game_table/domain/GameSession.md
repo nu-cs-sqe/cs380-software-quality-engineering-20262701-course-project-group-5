@@ -14,13 +14,20 @@ instances. By enforcement, the event queue is never empty after an instance of t
 a "current" event. New events can be queued to the back, or inserted right after the current event, but only the current
 event is accessible at any given time. When the current event is done, it is removed, and the queue advances.
 
-### `public GameSession(PlayerTurnQueue sessionPlayers)`
+### `public GameSession(Map<Color, GamePlayer> sessionPlayers, PlayerTurnQueue turnQueue)`
 
-Constructs a new `GameSession` with the given `sessionPlayers`, a dummy event in the event queue and `GamePhase` set to
+Constructs a new `GameSession` with the given `sessionPlayers` and turn order described by `PlayerTurnQueue`, a dummy
+event in the event queue, and `GamePhase` set to
 `SETUP`. The game is not
 started yet upon instance creation.
 
-### `public Color getCurrentPlayer()`
+### `public GamePlayer getPlayerWithColor(Color color)`
+
+Returns the `GamePlayer` in the session corresponding to `color`.
+
+Throws `IllegalArgumentException` if the session does not have a player with the given color.
+
+### `public Color getCurrentPlayerColor()`
 
 Returns the color of the current player whose turn is active in the session. If the game is not yet started, returns the
 color of the player who will go first once the game is started.
@@ -119,15 +126,22 @@ Throws `NoSuchElementException` if the event queue becomes empty.
 General Note: Many cases require checking for `notifyObservers` to be called, but because `notifyObservers` is not
 public in `Observed`, a check for the call to `Observer#update` is the next best option.
 
-### Test: `public Color getCurrentPlayer()`
+### Test: `public GamePlayer getPlayerWithColor(Color color)`
+
+|             | State of the System                                                | Expected output                        | Implemented? |
+|-------------|--------------------------------------------------------------------|----------------------------------------|--------------|
+| Test Case 1 | `GameSession` initialized with a `RED` player, called with `RED`   | Corresponding `GamePlayer` is returned | :x:          |
+| Test Case 2 | `GameSession` initialized with a `RED` player, called with `WHITE` | `IllegalArgumentException`             | :x:          |
+
+### Test: `public Color getCurrentPlayerColor()`
 
 Note: Partial implementation of `startGame` and `stopGame` is necessary.
 
-|             | State of the System                                               | Expected output                                                                                | Implemented? |
-|-------------|-------------------------------------------------------------------|------------------------------------------------------------------------------------------------|--------------|
-| Test Case 1 | `GameSession` just initialized                                    | `PlayerTurnQueue#getCurrentPlayer` called on the injected object, and result returned directly | :x:          |
-| Test Case 2 | `GameSession` initialized and `startGame` called                  | `PlayerTurnQueue#getCurrentPlayer` called on the injected object, and result returned directly | :x:          |
-| Test Case 3 | `GameSession` initialized, `startGame` and then `stopGame` called | `IllegalStateException`                                                                        | :x:          |
+|             | State of the System                                               | Expected output                                                                                     | Implemented? |
+|-------------|-------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|--------------|
+| Test Case 1 | `GameSession` just initialized                                    | `PlayerTurnQueue#getCurrentPlayerColor` called on the injected object, and result returned directly | :x:          |
+| Test Case 2 | `GameSession` initialized and `startGame` called                  | `PlayerTurnQueue#getCurrentPlayerColor` called on the injected object, and result returned directly | :x:          |
+| Test Case 3 | `GameSession` initialized, `startGame` and then `stopGame` called | `IllegalStateException`                                                                             | :x:          |
 
 ### Test: `public Color advanceToNextPlayer()`
 
