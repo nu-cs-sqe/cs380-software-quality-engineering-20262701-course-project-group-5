@@ -1,6 +1,7 @@
 package catan.game_table.domain.bank;
 
 import catan.game_table.domain.development.Development;
+import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.game_table.domain.resource.ResourceStack;
 import catan.game_table.domain.resource.BrickResourceStack;
 import catan.game_table.domain.resource.GrainResourceStack;
@@ -22,7 +23,7 @@ public class BankTests {
     final List<Development> emptyDevelopmentList = new ArrayList<>();
 
     @Test
-    public void AddResources_OneOre_WithFourWool_HasOneOre() {
+    public void AddResources_AddOneOre_StartsWithFourWool_HasOneOre() {
         OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(1).addMockedMethod("add", ResourceStack.class).createMock();
         WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
 
@@ -47,7 +48,7 @@ public class BankTests {
     }
 
     @Test
-    public void AddResources_TwoWool_WithSeventeenWool_WithFourOre_HasOneOre() {
+    public void AddResources_AddTwoWool_StartsWithSeventeenWool_StartsWithFourOre_HasNinteenWool() {
         OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(4).createMock();
         WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(17).addMockedMethod("add", ResourceStack.class).createMock();
 
@@ -74,49 +75,139 @@ public class BankTests {
     //HasResources tests
 
     @Test
-    public void HasResources_TwoOre_AndFourWool_CheckForTwoOre_ReturnsTrue() {
+    public void HasResources_TwoOre_FourWool_CheckForTwoOre_ReturnsTrue() {
         OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
         WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
 
-        OreResourceStack mockCheckStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
-
         Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
 
-        assertTrue(testBank.hasResources(mockCheckStack));
+        OreResourceStack mockCheckOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
+
+        assertTrue(testBank.hasResources(mockCheckOreStack));
     }
 
     @Test
-    public void HasResources_ThreeBrick_AndFourWool_CheckForTwoBrick_ReturnsTrue() {
-        BrickResourceStack mockStartingOreStack = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(3).createMock();
+    public void HasResources_ThreeBrick_FourWool_CheckForTwoBrick_ReturnsTrue() {
+        BrickResourceStack mockStartingBrickStack = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(3).createMock();
         WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
 
-        BrickResourceStack mockCheckStack = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(2).createMock();
+        Bank testBank = new Bank(List.of(mockStartingBrickStack, mockStartingWoolStack), emptyDevelopmentList);
 
-        Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
+        BrickResourceStack mockCheckBrickStack = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(2).createMock();
 
-        assertTrue(testBank.hasResources(mockCheckStack));
+        assertTrue(testBank.hasResources(mockCheckBrickStack));
     }
 
     @Test
-    public void HasResources_OneOre_AndFourWool_CheckForTwoOre_ReturnsFalse() {
+    public void HasResources_OneOre_FourWool_CheckForTwoOre_ReturnsFalse() {
         OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(1).createMock();
         WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
 
-        OreResourceStack mockCheckStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
-
         Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
 
-        assertFalse(testBank.hasResources(mockCheckStack));
+        OreResourceStack mockCheckOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
+
+        assertFalse(testBank.hasResources(mockCheckOreStack));
     }
 
     @Test
     public void HasResources_NoGrain_AndFourWool_CheckForOneGrain_ReturnsFalse() {
         WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
 
-        GrainResourceStack mockCheckStack = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
+        Bank testBank = new Bank(List.of(mockStartingWoolStack), emptyDevelopmentList);
+
+        GrainResourceStack mockCheckGrainStack = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
+
+        assertFalse(testBank.hasResources(mockCheckGrainStack));
+    }
+
+    // RemoveResources tests
+
+    @Test
+    public void RemoveResources_RemoveTwoOre_StartsWithTwoOre_StartsWithFourWool_HasNoOre() {
+        OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).addMockedMethod("subtract", ResourceStack.class).createMock();
+        WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
+
+        Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
+
+        OreResourceStack mockSubtrahendStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
+        OreResourceStack mockDifferenceStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(0).createMock();
+
+        EasyMock.expect(mockStartingOreStack.subtract(mockSubtrahendStack)).andReturn(mockDifferenceStack);
+        EasyMock.replay(mockStartingOreStack);
+
+        removeResourcesAndHandleException(testBank, mockSubtrahendStack);
+
+        int expectedWoolCount = 4;
+        int expectedOreCount = 0;
+
+        assertEquals(expectedOreCount, testBank.getResourceCount(mockDifferenceStack.getClass()));
+        assertEquals(expectedWoolCount, testBank.getResourceCount(mockStartingWoolStack.getClass()));
+
+        EasyMock.verify(mockStartingOreStack);
+    }
+
+    @Test
+    public void RemoveResources_RemoveTwoBrick_StartsWithThreeBrick_StartsWithFourWool_HasOneBrick() {
+        BrickResourceStack mockStartingBrickStack = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(3).addMockedMethod("subtract", ResourceStack.class).createMock();
+        WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
+
+        Bank testBank = new Bank(List.of(mockStartingBrickStack, mockStartingWoolStack), emptyDevelopmentList);
+
+        BrickResourceStack mockSubtrahendStack = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(2).createMock();
+        BrickResourceStack mockDifferenceStack = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(1).createMock();
+
+        EasyMock.expect(mockStartingBrickStack.subtract(mockSubtrahendStack)).andReturn(mockDifferenceStack);
+        EasyMock.replay(mockStartingBrickStack);
+
+        removeResourcesAndHandleException(testBank, mockSubtrahendStack);
+
+        int expectedWoolCount = 4;
+        int expectedBrickCount = 1;
+
+        assertEquals(expectedBrickCount, testBank.getResourceCount(mockDifferenceStack.getClass()));
+        assertEquals(expectedWoolCount, testBank.getResourceCount(mockStartingWoolStack.getClass()));
+
+        EasyMock.verify(mockStartingBrickStack);
+    }
+
+    @Test
+    public void RemoveResources_RemoveTwoOre_StartsWithOneOre_StartsWithFourWool_ThrowsNotEnoughInventoryException() {
+        OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(1).createMock();
+        WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
+
+        Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
+
+        OreResourceStack mockSubtrahendStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
+
+        String expectedErrorMessage = "Attempted to remove " + mockSubtrahendStack.getSize() + " of type " + mockSubtrahendStack.getClass().getSimpleName();
+
+        NotEnoughInventoryException bankException = assertThrows(NotEnoughInventoryException.class, () -> testBank.removeResources(mockSubtrahendStack));
+
+        assertEquals(expectedErrorMessage, bankException.getMessage());
+    }
+
+    @Test
+    public void RemoveResources_RemoveOneGrain_StartsWithFourWool_ThrowsNotEnoughInventoryException() {
+        WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
+
+        GrainResourceStack mockSubtrahendStack = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
 
         Bank testBank = new Bank(List.of(mockStartingWoolStack), emptyDevelopmentList);
 
-        assertFalse(testBank.hasResources(mockCheckStack));
+        String expectedErrorMessage = "Attempted to remove " + mockSubtrahendStack.getSize() + " of type " + mockSubtrahendStack.getClass().getSimpleName();
+
+        NotEnoughInventoryException bankException = assertThrows(NotEnoughInventoryException.class, () -> testBank.removeResources(mockSubtrahendStack));
+
+        assertEquals(expectedErrorMessage, bankException.getMessage());
+    }
+
+    private void removeResourcesAndHandleException(Bank bank, ResourceStack stackToRemove) {
+        try {
+            bank.removeResources(stackToRemove);
+        }
+        catch (NotEnoughInventoryException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

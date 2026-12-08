@@ -109,12 +109,12 @@ Reuse the starting stock, requested stacks, and concrete boundaries from `hasRes
 
 **Step 4: Each choice**
 
-|              | Inputs                                          | Expected output                                                             | Implemented? |
-|--------------|-------------------------------------------------|-----------------------------------------------------------------------------|--------------|
-| Test Case 7  | Same starting stock and request as Test Case 3. | Ore drops to 0 and wool stays at 4.                                         | :x:          |
-| Test Case 8  | Same starting stock and request as Test Case 4. | Brick drops to 1 and wool stays at 4.                                       | :x:          |
-| Test Case 9  | Same starting stock and request as Test Case 5. | Throws `NotEnoughInventoryException`. Ore stays at 1 and wool stays at 4.   | :x:          |
-| Test Case 10 | Same starting stock and request as Test Case 6. | Throws `NotEnoughInventoryException`. Grain stays at 0 and wool stays at 4. | :x:          |
+|              | Inputs                                          | Expected output                                                             | Implemented?       |
+|--------------|-------------------------------------------------|-----------------------------------------------------------------------------|--------------------|
+| Test Case 7  | Same starting stock and request as Test Case 3. | Ore drops to 0 and wool stays at 4.                                         | :white_check_mark: |
+| Test Case 8  | Same starting stock and request as Test Case 4. | Brick drops to 1 and wool stays at 4.                                       | :white_check_mark: |
+| Test Case 9  | Same starting stock and request as Test Case 5. | Throws `NotEnoughInventoryException`. Ore stays at 1 and wool stays at 4.   | :white_check_mark: |
+| Test Case 10 | Same starting stock and request as Test Case 6. | Throws `NotEnoughInventoryException`. Grain stays at 0 and wool stays at 4. | :white_check_mark: |
 
 ### Test: `drawDevelopment()`
 
