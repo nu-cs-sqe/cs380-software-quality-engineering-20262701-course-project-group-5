@@ -4,60 +4,136 @@ Classpath: catan.game_table.ui.controllers.LobbyController
 
 ## `public class LobbyController`
 
-The `LobbyController` links the `LobbyView`, `Main`, and `GameSetup` classes with the help of a `ViewRouter` and `GameScreenFactory`. When changes to player number, color selection, or language are made in `LobbyView`, the `LobbyController` triggers the view to update. Once the players enter all the relevant information and hit start, `LobbyView` prompts `LobbyController` to route it on to `GameSetup` to create a `GameSession` and new set of views that can be routed to with `ViewRouter`.
+The `LobbyController` links the `LobbyView` and `Main`. When changes to player number, color selection, or 
+language are made in `LobbyView`, the `LobbyController` triggers the view to update. Once the players enter 
+all the relevant information and hits start, `LobbyView` prompts `LobbyController` queue an event to begin the game.
 
-### `public LobbyController(LobbyView lobbyView, LobbyModel lobbyModel, ViewRouter viewRouter, GameSetup gameSetup, GameScreenFactory gameScreenFactory)`
+### `public LobbyController(LobbyView lobbyView, LobbyModel lobbyModel)`
+The constructor take in a`LobbyView` and `LobbyModel`, and assigns them to local private fields so that
+the event driven methods can access their relevant data as players enter information.
 
-Constructs a LobbyController to link the `lobbyView` and `lobbyModel` and also to be able to set up the game of Catan and route users on to the next relevant views.
- 
-### `private void onStart(List<PlayerData> players)`
+### `public void update()`
+Update is final in the `GameController` abstract class, but its effects differ based on controller because of the
+implementation of the various abstract methods. In the `LobbyController`, the function calls `updateWithoutEvent()`
+so the `lobbyView` can be updated prior to any event handling occurring. It then peeks at the head event and calls
+`shouldHandleEvent()` on it (which should then call `canHandleEventType()`) to see if this event is within the scope
+of `LobbyController`'s domain, ie if the event is a `StartGameEvent`. If it is, call `declareHandlingEvent()` to 
+assign `eventHandled` and then calls `startHandlingEvent()` to enact the relevant domain logic.
 
-When a player hits the start button in the `LobbyView` after entering the number of players and what colors they chose, this information is routed through `onStart()` so it can be passed to `GameSetup:createGame()` to make a new `GameSession`. If the session is successfully made, `GameScreenFactory:create()` will be called with the new session to build a Scene of the game, which will then be displayed with `ViewRouter:show()`. If the given number of players passed on to `GameSetup:createGame()` is not large enough, an error will be displayed to let the players know.
+### `protected void updateWithoutEvent()`
+Regardless of what event is occurring, this function should always call `LobbyView:show`, to update the view with
+any changes that might have occurred from other actions.
 
-### `private void onPlayerDataEntry()`
+### `protected boolean canHandleEventType(Event event)`
+The method returns true if the passed in `event` should be handled in the domain of the `LobbyController`.
+As this class oversees the starting of the game, its only relevant Event is a `StartGameEvent`. The passed 
+in `event`'s type is checked against a private list of these event types and if it matches one of them, 
+true is returned. If there's no match, false is returned.
 
-When a player enters data such as a new or colors for a player, the information is puller from `LobbyModel` and `LobbyView` is updated for the players to see.
+### `protected void startHandlingEvent()`
+Given the `handledEvent`, updates the view or inserts appropriate events to correspond to players actions. Since
+`LobbyController` handles information gathering, it calls to `LobbyView:getPlayerCount(List<PlayerData> playerList)`, 
+which will handle getting the number of players (subsequent calls to other view functions will gather color/names). The 
+resulting information will be handled later in the `handleStartGame()` function.
 
-### `private void onLanguageToggled()`
+### `protected void handleStartGame()`
+Creates a `PlayerTurnQueue` and then uses it as a parameter to construct a `GameSession`. Calls `GameSession:startGame()`
+and then `GameSession:queueLaterEvent()`, passing it a `FreePlayEvent` for the first player.
 
-When the game language is changed, the updated language bundle is pulled from `LobbyModel` and `LobbyView` is updated for the players.
+### Method under test: `updateWithoutEvent()`
 
-## Boundary-Value Analysis
+**Step 4: Each choice**
 
-### Method under test: `onStart(List<PlayerData> players)`
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | state of: `LobbyView` | `LobbyView::show` is called | :x: |
+
+
+## Method under test: `canHandleEventType(Event event)`
 
 **Step 1: Inputs / outputs**
+
 | Inputs | Outputs |
-|---|---|
-| `players : List<PlayerData>` | `GameSetup:createGame()`->`GameScreenFactory:create()`->`ViewRouter:show()` are called in succession or `GameSetup:createGame()` errors and `LobbyView:showError()` is called  |
+|--------|---------|
+| `event: Event` | a value indicating if the event should be handled by `LobbyController` |
 
 **Step 2: Data types**
+
 | Variable | Type |
-|---|---|
-| Input  | Cases |
-| Output  | Cases |
+|----------|------|
+| Input   | Cases |
+| Output  | Boolean |
 
 **Step 3: Concrete values**
+
 | Variable | Values |
 |---|---|
-| Input | Invalid num of players (< 3), valid num of players (3/4) |
-| Output | `GameSetup:createGame()` errors and `LobbyView:showError()` is called,`GameSetup:createGame()`->`GameScreenFactory:create()`->`ViewRouter:show()` are called |
+| Input | `StartGameEvent`, non domain event (for example a `FreePlayEvent`) |
+| Output | True, False |
 
 **Step 4: Each choice**
+
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `players` list of size 2 | `GameSetup:createGame()` errors and `LobbyView:showError()` is called | :white_check_mark: |
-| Test Case 2  | `players` list of size 4 | `GameSetup:createGame()`->`GameScreenFactory:create()`->`ViewRouter:show()` are called | :white_check_mark: |
+| Test Case 1  | `StartGameEvent` | true | :x: |
+| Test Case 2  | `FreePlayEvent` | false | :x: |
 
 
-### Method under test: `onPlayerDataEntry()`
+### Method under test: `startHandlingEvent()`
+
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|---|---|
+| state of: `handledEvent` | state of: `LobbyView` |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|---|---|
+| Input: `handledEvent`  | Cases |
+| Output: `LobbyView` | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: `handledEvent` | `StartGameEvent` |
+| Output: `LobbyView` | `show()` is called |
+
 **Step 4: Each choice**
-|              | Input | Expected output | Implemented? |
-|--------------|-------|-----------------|--------------|
-| Test Case 1  | Player selects a color and enters their name | The entered data is propagated to `LobbyModel:capturePlayerDataFromInputs()` from `LobbyView:getRawPlayerDataInputs()` to update the player list internally and for players to see | :white_check_mark: |
 
-### Method under test: `onLanguageToggled()`
-**Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | Language is changed from English | `LobbyView:updateDisplay()` is called with the models new ResourceBundle | :white_check_mark: |
+| Test Case 1  | `handledEvent`: `StartGameEvent` | `LobbyView`: `show()` is called | :x: |
+
+
+### Method under test: `handleStartGame()`
+
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|---|---|
+| state of: `playerList` | state of: `PlayerTurnQueue`, `GameSession` |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|---|---|
+| Input: `playerList`  | Cases |
+| Output: `PlayerTurnQueue`  | Cases |
+| Output: `GameSession`  | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: `playerList` | the list is valid |
+| Output: `PlayerTurnQueue`  | the turn queue is created |
+| Output: `GameSession`  | the game session is created, `startGame()` is called, `queueLaterEvent()` is called w `FreePlayEvent`  |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | `playerList` : the list is valid | `PlayerTurnQueue`: the turn queue is created, `GameSession`: the game session is created, `startGame()` is called, `queueLaterEvent()` is called w `FreePlayEvent` | :x: |
