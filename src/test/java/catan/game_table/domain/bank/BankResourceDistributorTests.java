@@ -24,11 +24,11 @@ public class BankResourceDistributorTests {
         Bank mockBank = EasyMock.createMock(Bank.class);
         BankResourceDistributor testResourceDistributor = new BankResourceDistributor(playerInventories, mockBank);
 
-        WoolResourceStack firstReOrderFirstWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
+        WoolResourceStack firstRedOrderFirstWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
         GrainResourceStack firstRedOrderGrain = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
         WoolResourceStack firstRedOrderSecondWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
 
-        List<ResourceStack> firstRedOrder = Arrays.asList(firstReOrderFirstWool, firstRedOrderGrain, firstRedOrderSecondWool);
+        List<ResourceStack> firstRedOrder = Arrays.asList(firstRedOrderFirstWool, firstRedOrderGrain, firstRedOrderSecondWool);
         List<ResourceStack> secondRedOrder = Arrays.asList(EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock());
 
         List<ResourceStack> blueOrder = Arrays.asList(EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock());
