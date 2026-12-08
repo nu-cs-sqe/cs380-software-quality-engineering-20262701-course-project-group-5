@@ -6,7 +6,7 @@ Classpath: `catan.game_table.domain.bank.Bank`
 
 Holds the resource supply and the development deck. Game setup supplies the starting resource stacks and the shuffled deck in draw order, with the top card first.
 
-### `public Bank(List<ResourceStack> startingResources, List<Development> startingDevelopments)`
+### `public Bank(List<ResourceStack> startingResources, List<DevelopmentType> startingDevelopments)`
 
 Initializes the resource supply and deck from the supplied lists.
 
@@ -22,7 +22,7 @@ Returns whether the bank has at least the requested number of cards of that reso
 
 Withdraws the requested quantity of that resource. If stock is insufficient, throws `NotEnoughInventoryException` and leaves the supply as it was.
 
-### `public Development drawDevelopment() throws NotEnoughInventoryException`
+### `public DevelopmentType drawDevelopment() throws NotEnoughInventoryException`
 
 Removes and returns the top development card. Throws `NotEnoughInventoryException` when the deck is empty. **(can we use this exception here?)**
 

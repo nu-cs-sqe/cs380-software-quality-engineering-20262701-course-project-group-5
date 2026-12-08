@@ -216,6 +216,6 @@ public class BankTests {
 
     @Test
     public void DrawDevelopment_HasKnightOnTop_VictoryPointNext_ReturnsKnight_ThenVictoryPoint() {
-        List<Development> startingDevelopments = new ArrayList<>(DevelopmentType.MONOPOLY, DevelopmentType.VICTORY_POINT);
+        List<DevelopmentType> startingDevelopments = new ArrayList<>(DevelopmentType.MONOPOLY, DevelopmentType.VICTORY_POINT);
     }
 }
