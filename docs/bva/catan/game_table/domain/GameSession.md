@@ -14,7 +14,7 @@ instances. By enforcement, the event queue is never empty after an instance of t
 a "current" event. New events can be queued to the back, or inserted right after the current event, but only the current
 event is accessible at any given time. When the current event is done, it is removed, and the queue advances.
 
-### `public GameSession(PlayerEventQueue sessionPlayers)`
+### `public GameSession(PlayerTurnQueue sessionPlayers)`
 
 Constructs a new `GameSession` with the given `sessionPlayers`, a dummy event in the event queue and `GamePhase` set to
 `SETUP`. The game is not
