@@ -3,7 +3,7 @@ package catan.game_table.domain.trade;
 import catan.game_table.domain.Color;
 import catan.game_table.domain.bank.Bank;
 import catan.game_table.domain.board.GameBoard;
-import catan.game_table.domain.development.Development;
+import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.exception.InvalidTradeException;
 import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.game_table.domain.piece.Harbor;
@@ -185,7 +185,7 @@ class BankTradeHelperTests {
         assertStockedTradeRejected(new LumberResourceStack(4), new LumberResourceStack(1), Set.of());
     }
 
-    final List<Development> emptyDevList = new ArrayList<>();
+    final List<DevelopmentType> emptyDevList = new ArrayList<>();
 
     @Test
     void TradeWithBank_WhenPlayerIsOneLumberShort_RejectsTrade() {
