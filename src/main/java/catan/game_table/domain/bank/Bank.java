@@ -30,7 +30,7 @@ public class Bank extends Observed implements ResourceInventory{
     @Override
     public void removeResources(ResourceStack stack) throws NotEnoughInventoryException {
         if (!hasResources(stack)) {
-            throw new NotEnoughInventoryException();
+            throw new NotEnoughInventoryException("Attempted to remove " + stack.getSize() + " of type " + stack.getClass().getSimpleName());
         }
         bankSupplies.computeIfPresent(stack.getClass(), (type, stored) -> stored.subtract(stack));
     }
