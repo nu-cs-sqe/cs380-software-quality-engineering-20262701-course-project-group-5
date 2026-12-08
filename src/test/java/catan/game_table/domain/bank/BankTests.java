@@ -1,6 +1,7 @@
 package catan.game_table.domain.bank;
 
 import catan.game_table.domain.development.Development;
+import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.game_table.domain.resource.ResourceStack;
 import catan.game_table.domain.resource.BrickResourceStack;
@@ -215,6 +216,6 @@ public class BankTests {
 
     @Test
     public void DrawDevelopment_HasKnightOnTop_VictoryPointNext_ReturnsKnight_ThenVictoryPoint() {
-
+        List<Development> startingDevelopments = new ArrayList<>(DevelopmentType.MONOPOLY, DevelopmentType.VICTORY_POINT);
     }
 }
