@@ -172,6 +172,8 @@ Needs: N/A
 
 ### RobberyEvent
 
+> Note: This event will not be used for this Catan implementation.
+
 Needs:
 - color of player doing the stealing
 
