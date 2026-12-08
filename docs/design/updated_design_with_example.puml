@@ -108,6 +108,7 @@ end note
     -lastHandledEvent : Event
     #GameController(gameSession : GameSession)
     +{final} update() : void
+    +{final} isEventBeingHandled() : boolean
     #updateWithoutEvent() : void
     #{abstract} canHandleEventType(event : Event) : boolean
     #{abstract} startHandlingEvent() : void
