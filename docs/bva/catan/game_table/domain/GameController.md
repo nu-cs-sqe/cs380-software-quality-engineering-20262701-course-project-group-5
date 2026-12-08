@@ -35,6 +35,10 @@ Calls methods for immediate update logic and potential event handling. This meth
 Then, if the current event within `gameSession` is able to be immediately handled by this controller, it will notify
 `gameSession` and start handling its current event via the logic defined in `startHandlingEvent`.
 
+### `public final boolean isEventBeingHandled()`
+
+Returns true if `handledEvent` is present. Returns false otherwise.
+
 ### `protected void updateWithoutEvent()`
 
 Does nothing by default. This method is meant to be overridden by subclasses, in order to define update logic that
@@ -73,6 +77,13 @@ Note: partial mocking must be used when writing unit tests in order to expect th
 | Test Case 2 | `handledEvent` is empty, `gameSession` has a current event that this controller CAN handle, and the current event has not yet been handled by this controller | `updateWithoutEvent` is called, then `peekCurrentEvent` is called on `gameSession`, then `canHandleEventOfType` is called with the current event. `beginCurrentEvent` is called on `gameSession`, `handledEvent` is set to the current event, then `startHandlingEvent` is called | :x:          |
 | Test Case 3 | `handledEvent` is NOT empty, `gameSession` has a current event that this controller CAN handle                                                                | `updateWithoutEvent` is called, and `handledEvent` stays the same                                                                                                                                                                                                                 | :x:          |
 | Test Case 4 | `handledEvent` is empty, `gameSession` has a current event that this controller CAN handle, but the current event has already been handled by this controller | `updateWithoutEvent` is called, then `peekCurrentEvent` is called on `gameSession`. `handledEvent` stays empty                                                                                                                                                                    | :x:          |
+
+### Test: `public final boolean isEventBeingHandled()`
+
+|             | Inputs                    | Expected output | Implemented? |
+|-------------|---------------------------|-----------------|--------------|
+| Test Case 1 | `handledEvent` is present | True            | :x:          |
+| Test Case 2 | `handledEvent` is empty   | False           | :x:          |
 
 ### Test: `protected void updateWithoutEvent()`
 
