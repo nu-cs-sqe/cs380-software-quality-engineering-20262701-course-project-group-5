@@ -224,13 +224,13 @@ public class BankTests {
         assertEquals(startingDevelopmentCount, testBank.getDevelopmentCount());
 
         DevelopmentType firstDevelopmentCard = DevelopmentType.MONOPOLY;
-        assertEquals(firstDevelopmentCard, testBank.drawDevelopment());
+        assertEquals(firstDevelopmentCard, drawDevelopmentAndHandleException(testBank));
         int developmentCountAfterOneDraw = 1;
         assertTrue(testBank.hasDevelopmentsRemaining());
         assertEquals(developmentCountAfterOneDraw, testBank.getDevelopmentCount());
 
         DevelopmentType secondDevelopmentCard = DevelopmentType.VICTORY_POINT;
-        assertEquals(secondDevelopmentCard, testBank.drawDevelopment());
+        assertEquals(secondDevelopmentCard, drawDevelopmentAndHandleException(testBank));
         int developmentCountAfterTwoDraws = 0;
         assertFalse(testBank.hasDevelopmentsRemaining());
         assertEquals(developmentCountAfterTwoDraws, testBank.getDevelopmentCount());
@@ -251,5 +251,17 @@ public class BankTests {
         NotEnoughInventoryException bankException = assertThrows(NotEnoughInventoryException.class, () -> testBank.drawDevelopment());
 
         assertEquals(expectedErrorMessage, bankException.getMessage());
+    }
+
+    private DevelopmentType drawDevelopmentAndHandleException(Bank bank) {
+        try{
+            return bank.drawDevelopment();
+        }
+        catch (NotEnoughInventoryException e){
+            System.out.println(e.getMessage());
+        }
+        finally {
+            return DevelopmentType.VICTORY_POINT;
+        }
     }
 }
