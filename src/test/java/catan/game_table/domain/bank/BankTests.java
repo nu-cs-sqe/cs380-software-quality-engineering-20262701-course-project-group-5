@@ -242,9 +242,13 @@ public class BankTests {
 
         Bank testBank = new Bank(List.of(mockStartingWoolStack), emptyDevelopmentList);
 
+        int expectedStartingDevelpomentCount = 0;
+        assertFalse(testBank.hasDevelopmentsRemaining());
+        assertEquals(expectedStartingDevelpomentCount, testBank.getDevelopmentCount());
+
         String expectedErrorMessage = "Attempted to draw development card while bank has no developments in the deck";
 
-        NotEnoughInventoryException bankException = assertThrows(NotEnoughInventoryException.class, () -> testBank.drawDevelopment);
+        NotEnoughInventoryException bankException = assertThrows(NotEnoughInventoryException.class, () -> testBank.drawDevelopment());
 
         assertEquals(expectedErrorMessage, bankException.getMessage());
     }
