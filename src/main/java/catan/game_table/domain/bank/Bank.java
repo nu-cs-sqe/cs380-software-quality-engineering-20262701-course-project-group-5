@@ -45,6 +45,23 @@ public class Bank extends Observed implements ResourceInventory{
         return bankSupplies.get(resourceType).getSize();
     }
 
+    public DevelopmentType drawDevelopment() throws NotEnoughInventoryException {
+        if (developmentSupply.isEmpty()){
+            throw new NotEnoughInventoryException("Attempted to draw development card while bank has no developments in the deck");
+        }
+        DevelopmentType topDevelopment = developmentSupply.getFirst();
+        developmentSupply.removeFirst();
+        return topDevelopment;
+    }
+
+    public boolean hasDevelopmentsRemaining() {
+        return !developmentSupply.isEmpty();
+    }
+
+    public int getDevelopmentCount() {
+        return developmentSupply.size();
+    }
+
     private void storeResources(ResourceStack stack) {
         bankSupplies.merge(stack.getClass(), stack, ResourceStack::add);
     }
