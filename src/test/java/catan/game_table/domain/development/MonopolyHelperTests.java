@@ -14,7 +14,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MonopolyHelperTests {
 
@@ -52,7 +52,7 @@ public class MonopolyHelperTests {
         GamePlayer expected = endingPlayerStates.get(color);
         GamePlayer actual = actualAfter.get(color);
 
-        assertTrue(expected.equals(actual));
+        assertEquals(expected, actual);
       }
     }
   }

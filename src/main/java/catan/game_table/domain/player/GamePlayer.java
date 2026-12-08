@@ -9,7 +9,6 @@ import catan.game_table.domain.resource.ResourceStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
-import java.util.Objects;
 
 public class GamePlayer {
 
