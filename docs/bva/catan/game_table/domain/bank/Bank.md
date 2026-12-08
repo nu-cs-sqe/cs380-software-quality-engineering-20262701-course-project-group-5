@@ -143,7 +143,7 @@ Reuse the starting stock, requested stacks, and concrete boundaries from `hasRes
 
 Check `getDevelopmentCount()` and `hasDevelopmentsRemaining()` as the deck changes.
 
-|              | Inputs                                                            | Expected output                                                                                                                                              | Implemented? |
-|--------------|-------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| Test Case 11 | Start with a Monopoly on top of a Victory Point card. Draw twice. | First draw returns the Knight, leaving 1 card and availability `true`. Second draw returns the Victory Point card, leaving 0 cards and availability `false`. | :x:          |
-| Test Case 12 | Draw from an empty deck while the bank holds 4 wool.              | Throws `NotEnoughInventoryException`. The deck stays empty and wool stays at 4.                                                                              | :x:          |
+|              | Inputs                                                            | Expected output                                                                                                                                              | Implemented?       |
+|--------------|-------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Test Case 11 | Start with a Monopoly on top of a Victory Point card. Draw twice. | First draw returns the Knight, leaving 1 card and availability `true`. Second draw returns the Victory Point card, leaving 0 cards and availability `false`. | :white_check_mark: |
+| Test Case 12 | Draw from an empty deck while the bank holds 4 wool.              | Throws `NotEnoughInventoryException`. The deck stays empty and wool stays at 4.                                                                              | :white_check_mark: |

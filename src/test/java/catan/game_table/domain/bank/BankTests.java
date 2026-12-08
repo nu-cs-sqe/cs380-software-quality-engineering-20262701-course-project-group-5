@@ -1,6 +1,5 @@
 package catan.game_table.domain.bank;
 
-import catan.game_table.domain.development.Development;
 import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.game_table.domain.resource.ResourceStack;
@@ -21,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class BankTests {
     //addResources tests
 
-    final List<Development> emptyDevelopmentList = new ArrayList<>();
+    final List<DevelopmentType> emptyDevelopmentList = new ArrayList<>();
 
     @Test
     public void AddResources_AddOneOre_StartsWithFourWool_HasOneOre() {
@@ -215,7 +214,38 @@ public class BankTests {
     // DrawDevelopment tests
 
     @Test
-    public void DrawDevelopment_HasKnightOnTop_VictoryPointNext_ReturnsKnight_ThenVictoryPoint() {
-        List<DevelopmentType> startingDevelopments = new ArrayList<>(DevelopmentType.MONOPOLY, DevelopmentType.VICTORY_POINT);
+    public void DrawDevelopment_StartsWithKnightOnTop_AndVictoryPointNext_ReturnsKnight_ThenReturnsVictoryPoint() {
+        List<DevelopmentType> startingDevelopments = List.of(DevelopmentType.MONOPOLY, DevelopmentType.VICTORY_POINT);
+
+        Bank testBank = new Bank(new ArrayList<ResourceStack>(), startingDevelopments);
+
+        int startingDevelopmentCount = 2;
+        assertTrue(testBank.hasDevelopmentsRemaining());
+        assertEquals(startingDevelopmentCount, testBank.getDevelopmentCount());
+
+        DevelopmentType firstDevelopmentCard = DevelopmentType.MONOPOLY;
+        assertEquals(firstDevelopmentCard, testBank.drawDevelopment());
+        int developmentCountAfterOneDraw = 1;
+        assertTrue(testBank.hasDevelopmentsRemaining());
+        assertEquals(developmentCountAfterOneDraw, testBank.getDevelopmentCount());
+
+        DevelopmentType secondDevelopmentCard = DevelopmentType.VICTORY_POINT;
+        assertEquals(secondDevelopmentCard, testBank.drawDevelopment());
+        int developmentCountAfterTwoDraws = 0;
+        assertFalse(testBank.hasDevelopmentsRemaining());
+        assertEquals(developmentCountAfterTwoDraws, testBank.getDevelopmentCount());
+    }
+
+    @Test
+    public void DrawDevelopment_StartsWithEmptyDevelopmentDeck_StartsWithFourWool_ThrowsNotEnoughInventoryException() {
+        WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
+
+        Bank testBank = new Bank(List.of(mockStartingWoolStack), emptyDevelopmentList);
+
+        String expectedErrorMessage = "Attempted to draw development card while bank has no developments in the deck";
+
+        NotEnoughInventoryException bankException = assertThrows(NotEnoughInventoryException.class, () -> testBank.drawDevelopment);
+
+        assertEquals(expectedErrorMessage, bankException.getMessage());
     }
 }
