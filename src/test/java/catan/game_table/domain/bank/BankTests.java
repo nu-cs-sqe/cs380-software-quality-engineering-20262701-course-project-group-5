@@ -210,4 +210,11 @@ public class BankTests {
             System.out.println(e.getMessage());
         }
     }
+
+    // DrawDevelopment tests
+
+    @Test
+    public void DrawDevelopment_HasKnightOnTop_VictoryPointNext_ReturnsKnight_ThenVictoryPoint() {
+
+    }
 }
