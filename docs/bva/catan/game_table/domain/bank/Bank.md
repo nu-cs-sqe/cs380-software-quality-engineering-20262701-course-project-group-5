@@ -98,10 +98,10 @@ Returns the number of development cards left in the deck.
 
 |             | Inputs                                               | Expected output  | Implemented?       |
 |-------------|------------------------------------------------------|------------------|--------------------|
-| Test Case 3 | The bank has 2 ore and 4 wool. Check for 2 ore.      | Returns `true`.  | :white_check_mark: |
-| Test Case 4 | The bank has 3 brick and 4 wool. Check for 2 brick.  | Returns `true`.  | :white_check_mark: |
-| Test Case 5 | The bank has 1 ore and 4 wool. Check for 2 ore.      | Returns `false`. | :white_check_mark: |
-| Test Case 6 | The bank has 4 wool and no grain. Check for 1 grain. | Returns `false`. | :white_check_mark: |
+| Test Case 1 | The bank has 2 ore and 4 wool. Check for 2 ore.      | Returns `true`.  | :white_check_mark: |
+| Test Case 2 | The bank has 3 brick and 4 wool. Check for 2 brick.  | Returns `true`.  | :white_check_mark: |
+| Test Case 3 | The bank has 1 ore and 4 wool. Check for 2 ore.      | Returns `false`. | :white_check_mark: |
+| Test Case 4 | The bank has 4 wool and no grain. Check for 1 grain. | Returns `false`. | :white_check_mark: |
 
 ### Test: `removeResources(ResourceStack stack)`
 
@@ -109,12 +109,12 @@ Reuse the starting stock, requested stacks, and concrete boundaries from `hasRes
 
 **Step 4: Each choice**
 
-|              | Inputs                                          | Expected output                                                             | Implemented?       |
-|--------------|-------------------------------------------------|-----------------------------------------------------------------------------|--------------------|
-| Test Case 7  | Same starting stock and request as Test Case 3. | Ore drops to 0 and wool stays at 4.                                         | :white_check_mark: |
-| Test Case 8  | Same starting stock and request as Test Case 4. | Brick drops to 1 and wool stays at 4.                                       | :white_check_mark: |
-| Test Case 9  | Same starting stock and request as Test Case 5. | Throws `NotEnoughInventoryException`. Ore stays at 1 and wool stays at 4.   | :white_check_mark: |
-| Test Case 10 | Same starting stock and request as Test Case 6. | Throws `NotEnoughInventoryException`. Grain stays at 0 and wool stays at 4. | :white_check_mark: |
+|             | Inputs                                                       | Expected output                                                             | Implemented?       |
+|-------------|--------------------------------------------------------------|-----------------------------------------------------------------------------|--------------------|
+| Test Case 1 | Same starting stock and request as hasResources Test Case 1. | Ore drops to 0 and wool stays at 4.                                         | :white_check_mark: |
+| Test Case 2 | Same starting stock and request as hasResources Test Case 2. | Brick drops to 1 and wool stays at 4.                                       | :white_check_mark: |
+| Test Case 3 | Same starting stock and request as hasResources Test Case 3. | Throws `NotEnoughInventoryException`. Ore stays at 1 and wool stays at 4.   | :white_check_mark: |
+| Test Case 4 | Same starting stock and request as hasResources Test Case 4. | Throws `NotEnoughInventoryException`. Grain stays at 0 and wool stays at 4. | :white_check_mark: |
 
 ### Test: `drawDevelopment()`
 
@@ -143,7 +143,7 @@ Reuse the starting stock, requested stacks, and concrete boundaries from `hasRes
 
 Check `getDevelopmentCount()` and `hasDevelopmentsRemaining()` as the deck changes.
 
-|              | Inputs                                                            | Expected output                                                                                                                                              | Implemented?       |
-|--------------|-------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| Test Case 11 | Start with a Monopoly on top of a Victory Point card. Draw twice. | First draw returns the Knight, leaving 1 card and availability `true`. Second draw returns the Victory Point card, leaving 0 cards and availability `false`. | :white_check_mark: |
-| Test Case 12 | Draw from an empty deck while the bank holds 4 wool.              | Throws `NotEnoughInventoryException`. The deck stays empty and wool stays at 4.                                                                              | :white_check_mark: |
+|             | Inputs                                                            | Expected output                                                                                                                                              | Implemented?       |
+|-------------|-------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | Start with a Monopoly on top of a Victory Point card. Draw twice. | First draw returns the Knight, leaving 1 card and availability `true`. Second draw returns the Victory Point card, leaving 0 cards and availability `false`. | :white_check_mark: |
+| Test Case 2 | Draw from an empty deck while the bank holds 4 wool.              | Throws `NotEnoughInventoryException`. The deck stays empty and wool stays at 4.                                                                              | :white_check_mark: |
