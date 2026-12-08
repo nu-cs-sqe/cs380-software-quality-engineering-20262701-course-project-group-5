@@ -96,12 +96,12 @@ Returns the number of development cards left in the deck.
 
 **Step 4: Each choice**
 
-|             | Inputs                                               | Expected output  | Implemented? |
-|-------------|------------------------------------------------------|------------------|--------------|
-| Test Case 3 | The bank has 2 ore and 4 wool. Check for 2 ore.      | Returns `true`.  | :x:          |
-| Test Case 4 | The bank has 3 brick and 4 wool. Check for 2 brick.  | Returns `true`.  | :x:          |
-| Test Case 5 | The bank has 1 ore and 4 wool. Check for 2 ore.      | Returns `false`. | :x:          |
-| Test Case 6 | The bank has 4 wool and no grain. Check for 1 grain. | Returns `false`. | :x:          |
+|             | Inputs                                               | Expected output  | Implemented?       |
+|-------------|------------------------------------------------------|------------------|--------------------|
+| Test Case 3 | The bank has 2 ore and 4 wool. Check for 2 ore.      | Returns `true`.  | :white_check_mark: |
+| Test Case 4 | The bank has 3 brick and 4 wool. Check for 2 brick.  | Returns `true`.  | :white_check_mark: |
+| Test Case 5 | The bank has 1 ore and 4 wool. Check for 2 ore.      | Returns `false`. | :white_check_mark: |
+| Test Case 6 | The bank has 4 wool and no grain. Check for 1 grain. | Returns `false`. | :white_check_mark: |
 
 ### Test: `removeResources(ResourceStack stack)`
 

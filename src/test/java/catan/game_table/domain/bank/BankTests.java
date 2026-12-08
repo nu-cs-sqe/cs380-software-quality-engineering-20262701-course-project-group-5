@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class BankTests {
     //addResources tests
@@ -69,5 +69,54 @@ public class BankTests {
         assertEquals(expectedOreCount, testBank.getResourceCount(mockStartingOreStack.getClass()));
 
         EasyMock.verify(mockStartingOreStack, mockStartingWoolStack, mockAddendStack, mockSumStack);
+    }
+
+    //HasResources tests
+
+    @Test
+    public void HasResources_TwoOre_AndFourWool_CheckForTwoOre_ReturnsTrue() {
+        OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
+        WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
+
+        OreResourceStack mockCheckStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
+
+        Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
+
+        assertTrue(testBank.hasResources(mockCheckStack));
+    }
+
+    @Test
+    public void HasResources_ThreeBrick_AndFourWool_CheckForTwoBrick_ReturnsTrue() {
+        BrickResourceStack mockStartingOreStack = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(3).createMock();
+        WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
+
+        BrickResourceStack mockCheckStack = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(2).createMock();
+
+        Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
+
+        assertTrue(testBank.hasResources(mockCheckStack));
+    }
+
+    @Test
+    public void HasResources_OneOre_AndFourWool_CheckForTwoOre_ReturnsFalse() {
+        OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(1).createMock();
+        WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
+
+        OreResourceStack mockCheckStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
+
+        Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
+
+        assertFalse(testBank.hasResources(mockCheckStack));
+    }
+
+    @Test
+    public void HasResources_NoGrain_AndFourWool_CheckForOneGrain_ReturnsFalse() {
+        WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
+
+        GrainResourceStack mockCheckStack = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
+
+        Bank testBank = new Bank(List.of(mockStartingWoolStack), emptyDevelopmentList);
+
+        assertFalse(testBank.hasResources(mockCheckStack));
     }
 }
