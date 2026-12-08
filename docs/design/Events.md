@@ -80,12 +80,12 @@ classes will also update their observers during an event, but the event cannot b
 - CASE 1
   - Nothing
 - CASE 2
-  - PlacementController INSERTS WinEvent
+  - PlacementController INSERTS WinCheckEvent
 - PlacementController FINISHES PlacementEvent
 - CASE 1
   - GameTableController STARTS FreePlayEvent
 - CASE 2
-  - GameTableController STARTS WinEvent
+  - WinController STARTS WinCheckEvent
 
 ### Buying a Development Card
 
@@ -103,39 +103,34 @@ classes will also update their observers during an event, but the event cannot b
 - CASE 1 (victory point cards)
   - DevelopmentController INSERTS WinEvent
   - DevelopmentController FINISHES DevelopmentEvent
-  - GameTableController STARTS WinEvent
+  - WinController STARTS WinCheckEvent
 - CASE 2 (road building card)
   - DevelopmentController INSERTS PlacementEvent, PlacementEvent
   - DevelopmentController FINISHES DevelopmentEvent
+  - [ Marker 1 ]
   - PlacementController STARTS PlacementEvent
-  - CASE 1
-    - Nothing
-  - CASE 2
-    - PlacementController INSERTS WinEvent
+  - PlacementController INSERTS WinCheckEvent
   - PlacementController FINISHES PlacementEvent
-    - PlacementController STARTS PlacementEvent
+  - WinController STARTS WinCheckEvent
   - CASE 1
-    - Nothing
+    - WinController FINISHES WinCheckEvent
+    - Go to [ Marker 1 ] if first time
   - CASE 2
-    - PlacementController INSERTS WinEvent
-  - PlacementController FINISHES PlacementEvent
-  - CASE 1
-    - GameTableController STARTS FreePlayEvent
-  - CASE 2
-    - GameTableController STARTS WinEvent
+    - WinController stops the game
+  - GameTableController STARTS FreePlayEvent
 - CASE 3 (knight card)
+  - DevelopmentController INSERTS WinCheckEvent, PlacementEvent, RobberyEvent
+  - DevelopmentController FINISHES DevelopmentEvent
+  - WinController STARTS WinCheckEvent
   - CASE 1
-    - DevelopmentController INSERTS PlacementEvent, RobberyEvent
-    - DevelopmentController FINISHES DevelopmentEvent
+    - WinController FINISHES WinCheckEvent
     - PlacementController STARTS PlacementEvent
     - PlacementController FINISHES PlacementEvent
     - RobberyController STARTS RobberyEvent
     - RobberyController FINISHES RobberyEvent
     - GameTableController STARTS FreePlayEvent
   - CASE 2
-    - DevelopmentController INSERTS WinEvent
-    - DevelopmentController FINISHES DevelopmentEvent
-    - GameTableController STARTS WinEvent
+    - WinController stops the game
 - CASE 4 (year of plenty)
   - DevelopmentController FINISHES DevelopmentEvent
   - GameTableController STARTS FreePlayEvent
@@ -216,7 +211,6 @@ Needs:
 - color of player
 - type of development card
 
-### WinEvent
+### WinCheckEvent
 
-Needs:
-- color of winning player
+Needs: N/A
