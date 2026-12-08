@@ -9,7 +9,7 @@ import java.util.Map;
 
 public class DevelopmentHelper {
 
-  private Map<Color, GamePlayer> players;
+  protected Map<Color, GamePlayer> players;
 
   public DevelopmentHelper(Map<Color, GamePlayer> players) {
     this.players = players;

@@ -14,7 +14,6 @@ import catan.game_table.domain.resource.*;
 import org.easymock.EasyMock;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.HashMap;

@@ -173,4 +173,23 @@ public class PlayerInventory implements ResourceInventory {
     return this.developments;
   }
 
+  // only exists so I can test monopoly
+  @Override
+  public boolean equals(Object o) {
+    try {
+      PlayerInventory other = (PlayerInventory) o;
+
+      boolean res = true;
+
+      res &= other.getPieces().equals(this.pieces);
+      res &= other.getDevelopments().equals(this.developments);
+      res &= other.getResources().equals(this.resources);
+
+      return res;
+
+    } catch (Exception e) {
+      return false;
+    }
+  }
+
 }
