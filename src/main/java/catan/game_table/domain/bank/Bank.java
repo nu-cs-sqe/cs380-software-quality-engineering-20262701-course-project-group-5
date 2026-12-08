@@ -6,15 +6,18 @@ import catan.game_table.domain.resource.*;
 import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.mvc_util.Observed;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class Bank extends Observed implements ResourceInventory{
     private final Map<Class<? extends ResourceStack>, ResourceStack> bankSupplies = new HashMap<>();
+    private final List<Development> developmentSupply;
 
     public Bank(List<ResourceStack> startingResources, List<Development> startingDevelopments) {
         startingResources.forEach(this::storeResources);
+        developmentSupply = new ArrayList<>(startingDevelopments);
     }
 
     @Override
