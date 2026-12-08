@@ -259,8 +259,6 @@ public class BankTests {
         }
         catch (NotEnoughInventoryException e){
             System.out.println(e.getMessage());
-        }
-        finally {
             return DevelopmentType.VICTORY_POINT;
         }
     }
