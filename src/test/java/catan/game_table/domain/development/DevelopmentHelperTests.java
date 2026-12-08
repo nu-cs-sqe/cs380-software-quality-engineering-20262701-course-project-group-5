@@ -43,4 +43,31 @@ public class DevelopmentHelperTests {
 
     }
 
+    @ParameterizedTest
+    @CsvSource({"MONOPOLY", "VICTORY_POINT", "YEAR_OF_PLENTY"})
+    public void DevelopmentHelper_removeCards_tests(String card_type) {
+        GamePlayer bluePlayer = EasyMock.createMock(GamePlayer.class);
+        HashMap<Color, GamePlayer> playerMap = new HashMap<>();
+
+        Color playerColor = Color.BLUE;
+
+        playerMap.put(playerColor, bluePlayer);
+        DevelopmentHelper developmentHelper = new DevelopmentHelper(playerMap);
+        DevelopmentType card = DevelopmentType.valueOf(card_type);
+
+        try {
+            bluePlayer.removeDevelopment(card);
+            EasyMock.expectLastCall();
+
+            EasyMock.replay(bluePlayer);
+
+            developmentHelper.removeCardFromInventory(playerColor, card);
+
+        } catch (Exception e) {
+            throw new RuntimeException("This is a checked exception,  it shouldn't happen during the test");
+        }
+
+        EasyMock.verify(bluePlayer);
+    }
+
 }
