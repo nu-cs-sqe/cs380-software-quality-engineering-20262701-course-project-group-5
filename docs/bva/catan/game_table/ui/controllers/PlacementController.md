@@ -64,10 +64,10 @@ See `GameController`.
 
 ### Test: `protected boolean canHandleEventType(Event event)`
 
-|             | Inputs                            | Expected output | Implemented? |
-|-------------|-----------------------------------|-----------------|--------------|
-| Test Case 1 | `Event` is a `PlacementEvent`     | true            | :x:          |
-| Test Case 2 | `Event` is not a `PlacementEvent` | false           | :x:          |
+|             | Inputs                            | Expected output | Implemented?       |
+|-------------|-----------------------------------|-----------------|--------------------|
+| Test Case 1 | `Event` is a `PlacementEvent`     | true            | :white_check_mark: |
+| Test Case 2 | `Event` is not a `PlacementEvent` | false           | :x:                |
 
 ### Test: `protected void startHandlingEvent()`
 

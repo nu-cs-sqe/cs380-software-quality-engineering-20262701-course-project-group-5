@@ -4,9 +4,13 @@ import catan.game_table.domain.GameSession;
 import catan.game_table.domain.award.LongestRoadHelper;
 import catan.game_table.domain.board.LocationMap;
 import catan.game_table.domain.board.PlacementHelper;
+import catan.game_table.domain.events.Event;
+import catan.game_table.domain.events.PlacementEvent;
 import catan.game_table.ui.views.PlacementView;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class PlacementControllerTests {
 
@@ -27,6 +31,29 @@ public class PlacementControllerTests {
         placementController.updateWithoutEvent();
 
         EasyMock.verify(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
+
+    }
+
+    @Test
+    public void CanHandleEventType_GivenValidEvent_ExpectTrue() {
+
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
+        LocationMap locationMap = EasyMock.createMock(LocationMap.class);
+        LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
+
+        EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
+        PlacementController placementController = new PlacementController(
+                gameSession, placementView, placementHelper, locationMap, longestRoadHelper
+        );
+
+        Event placementEvent = EasyMock.createMock(PlacementEvent.class);
+        EasyMock.replay(placementEvent);
+
+        boolean result = placementController.canHandleEventType(placementEvent);
+
+        assertTrue(result);
 
     }
 

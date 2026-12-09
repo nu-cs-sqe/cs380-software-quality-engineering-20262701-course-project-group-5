@@ -5,6 +5,7 @@ import catan.game_table.domain.GameSession;
 import catan.game_table.domain.award.LongestRoadHelper;
 import catan.game_table.domain.board.LocationMap;
 import catan.game_table.domain.board.PlacementHelper;
+import catan.game_table.domain.events.Event;
 import catan.game_table.ui.views.PlacementView;
 
 public class PlacementController extends GameController {
@@ -20,7 +21,12 @@ public class PlacementController extends GameController {
 
     @Override
     protected void updateWithoutEvent() {
-        
+
+    }
+
+    @Override
+    protected boolean canHandleEventType(Event event) {
+        return true;
     }
 
 }
