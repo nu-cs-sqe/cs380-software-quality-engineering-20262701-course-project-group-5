@@ -21,4 +21,7 @@ public class PlacementView implements View {
     public void setPlaceCallback(Consumer<String> callback) {
     }
 
+    public void showInvalidPlacementMessage() {
+
+    }
 }

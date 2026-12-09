@@ -96,7 +96,8 @@ public class PlacementController extends GameController {
         try {
             placementHelper.place(pieceToPlace, locationToPlace);
         } catch (InvalidPlacementException e) {
-            // TODO
+            placementView.showInvalidPlacementMessage();
+            return;
         }
 
         PieceData pieceData = pieceToPlace.getPieceData();
