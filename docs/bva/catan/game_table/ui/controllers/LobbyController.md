@@ -77,7 +77,7 @@ enter a valid value, the number is returned.
 | Test Case 3  | player input: f  | state of function: catch and show NumberFormatException error and reloop, concrete: 4 | :white_check_mark: |
 
 
-## Method under test: `private int validatePlayerNames()`
+## Method under test: `private List<String> validatePlayerNames(List<Color> playerColorList)`
 
 **Step 1: Inputs / outputs**
 

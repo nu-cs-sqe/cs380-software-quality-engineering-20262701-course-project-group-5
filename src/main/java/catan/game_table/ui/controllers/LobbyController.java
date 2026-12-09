@@ -1,5 +1,6 @@
 package catan.game_table.ui.controllers;
 
+import catan.game_table.domain.Color;
 import catan.game_table.domain.player.PlayerData;
 import catan.game_table.ui.views.LobbyView;
 
@@ -32,5 +33,14 @@ public class LobbyController {
           }
           lobbyView.showError("Invalid entry, please enter 3 or 4.");
       }
+    }
+
+    public List<String> validatePlayerName(List<Color> colorList) {
+      List<String> namesList = new java.util.ArrayList<>(List.of());
+      for(Color color : colorList) {
+            String playerName = lobbyView.chooseName(color);
+            namesList.add(playerName);
+      }
+      return namesList;
     }
 }

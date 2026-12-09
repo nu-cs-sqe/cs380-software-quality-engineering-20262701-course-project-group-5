@@ -1,5 +1,7 @@
 package catan.game_table.ui.views;
 
+import catan.game_table.domain.Color;
+
 public class LobbyView {
     public void show () {}
 
@@ -8,5 +10,9 @@ public class LobbyView {
     }
 
     public void showError(String errorMessage) {
+    }
+
+    public String chooseName(Color color) {
+        return "";
     }
 }
