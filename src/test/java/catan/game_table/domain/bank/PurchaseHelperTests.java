@@ -29,16 +29,39 @@ public class PurchaseHelperTests {
 
         PurchaseHelper testPurchaseHelper = new PurchaseHelper(mockBank, mockPlayerInventories, mockPlacementHelper);
 
-        OreResourceStack mockOneOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(1).createMock();
-        GrainResourceStack mockOneGrainStack = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
-        WoolResourceStack mockOneWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
+        // We use real ResourceStacks because none of their methods are used, they're just used as data objects
+        // And we are already assuming that the size related methods are working
+        OreResourceStack oneOreStack = new OreResourceStack(1);
+        GrainResourceStack oneGrainStack = new GrainResourceStack(1);
+        WoolResourceStack oneWoolStack = new WoolResourceStack(1);
 
-        EasyMock.expect(mockRedInventory.removeResources(mockOneOreStack));
-        EasyMock.expect(mockRedInventory.removeResources(mockOneGrainStack));
-        EasyMock.expect(mockRedInventory.removeResources(mockOneWoolStack));
+        EasyMock.expect(mockBank.hasDevelopmentsRemaining()).andReturn(true);
+
+        EasyMock.expect(mockRedInventory.hasResources(oneOreStack)).andReturn(true);
+        EasyMock.expect(mockRedInventory.hasResources(oneGrainStack)).andReturn(true);
+        EasyMock.expect(mockRedInventory.hasResources(oneWoolStack)).andReturn(true);
+
+        try {
+            mockRedInventory.removeResources(oneOreStack);
+            EasyMock.expectLastCall();
+            mockRedInventory.removeResources(oneGrainStack);
+            EasyMock.expectLastCall();
+            mockRedInventory.removeResources(oneWoolStack);
+            EasyMock.expectLastCall();
+            mockBank.addResources(oneOreStack);
+            EasyMock.expectLastCall();
+            mockBank.addResources(oneGrainStack);
+            EasyMock.expectLastCall();
+            mockBank.addResources(oneWoolStack);
+            EasyMock.expectLastCall();
+        }
+        catch (NotEnoughInventoryException e){
+            System.out.println(e.getMessage());
+        }
 
         EasyMock.expect(mockBank.drawDevelopment()).andReturn(DevelopmentType.YEAR_OF_PLENTY);
-        EasyMock.expect(mockRedInventory.addDevelopment(DevelopmentType.YEAR_OF_PLENTY));
+        mockRedInventory.addDevelopment(DevelopmentType.YEAR_OF_PLENTY);
+        EasyMock.expectLastCall();
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
         testPurchaseHelper.buyDevelopment(Color.RED);
