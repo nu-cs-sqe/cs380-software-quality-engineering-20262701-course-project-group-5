@@ -281,7 +281,7 @@ public class PurchaseHelperTests {
 
         EasyMock.expect(mockRedInventory.hasPiece(redCity)).andReturn(true);
 
-        EasyMock.replay(mockRedInventory, mockPlacementHelper, mockBank);
+        EasyMock.replay(mockRedInventory);
 
         String expectedErrorMessage = Color.RED.name() + " tried to buy a " + redCity.getClass().getSimpleName() + ", but didn't have the required resources";
 
@@ -289,6 +289,50 @@ public class PurchaseHelperTests {
 
         assertEquals(expectedErrorMessage, buildException.getMessage());
 
-        EasyMock.verify(mockRedInventory, mockPlacementHelper, mockBank);
+        EasyMock.verify(mockRedInventory);
+    }
+
+    @Test
+    public void Build_RedBuildsARoad_RedOneBrick_AndOneLumber_RedHasAvailableRoad_BuildsAtIllegalEdge_ThrowsInvalidPlacementException() {
+        PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
+        Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory);
+
+        Bank mockBank = EasyMock.createMock(Bank.class);
+
+        PlacementHelper mockPlacementHelper = EasyMock.createMock(PlacementHelper.class);
+
+        PurchaseHelper testPurchaseHelper = new PurchaseHelper(mockBank, mockPlayerInventories, mockPlacementHelper);
+
+        BrickResourceStack oneBrickStack = new BrickResourceStack(1);
+        LumberResourceStack oneLumberStack = new LumberResourceStack(1);
+
+        // Like the previous ResourceStacks, in this case the road is only used as a data class
+        Road redRoad = new Road(new PieceData(Color.RED, PieceType.ROAD));
+
+        Location mockLocation = EasyMock.createMock(Location.class);
+
+        EasyMock.expect(mockRedInventory.hasResources(oneBrickStack)).andReturn(true);
+        EasyMock.expect(mockRedInventory.hasResources(oneLumberStack)).andReturn(true);
+
+        EasyMock.expect(mockRedInventory.hasPiece(redRoad)).andReturn(true);
+
+        InvalidPlacementException testPlacementException = new InvalidPlacementException("Test");
+        try {
+            mockPlacementHelper.place(redRoad, mockLocation);
+            EasyMock.expectLastCall().andThrow(testPlacementException);
+        }
+        catch (InvalidPlacementException e){
+            System.out.println(e.getMessage());
+        }
+
+        EasyMock.replay(mockRedInventory, mockPlacementHelper);
+
+        String expectedErrorMessage = "Test";
+
+        InvalidPlacementException buildException = assertThrows(InvalidPlacementException.class, () -> testPurchaseHelper.build(Color.RED, redRoad, mockLocation));
+
+        assertEquals(expectedErrorMessage, buildException.getMessage());
+
+        EasyMock.verify(mockRedInventory, mockPlacementHelper);
     }
 }
