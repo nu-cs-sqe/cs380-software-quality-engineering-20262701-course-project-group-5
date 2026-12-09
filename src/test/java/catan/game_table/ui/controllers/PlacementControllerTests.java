@@ -173,7 +173,7 @@ public class PlacementControllerTests {
     }
 
     @Test
-    public void OnPlace_GivenPlacementEventWithRoad_ExpectPiecePlaced_AndLongestRoadUpdated_AndWinEventInserted_AndCurrentEventFinished() {
+    public void OnPlace_GivenPlacementEventWithRoad_ExpectPiecePlaced_AndLongestRoadUpdated_AndWinCheckEventInserted_AndCurrentEventFinished() {
 
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         EasyMock.checkOrder(gameSession, true);
@@ -255,7 +255,7 @@ public class PlacementControllerTests {
     }
 
     @Test
-    public void OnPlace_GivenPlacementEventWithSettlement_ExpectPiecePlaced_AndWinEventInserted_AndCurrentEventFinished() {
+    public void OnPlace_GivenPlacementEventWithSettlement_ExpectPiecePlaced_AndWinCheckEventInserted_AndCurrentEventFinished() {
 
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         EasyMock.checkOrder(gameSession, true);
@@ -340,7 +340,7 @@ public class PlacementControllerTests {
     }
 
     @Test
-    public void OnPlace_GivenPlacementEventWithCity_ExpectPiecePlaced_AndWinEventInserted_AndCurrentEventFinished() {
+    public void OnPlace_GivenPlacementEventWithCity_ExpectPiecePlaced_AndWinCheckEventInserted_AndCurrentEventFinished() {
 
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         EasyMock.checkOrder(gameSession, true);
