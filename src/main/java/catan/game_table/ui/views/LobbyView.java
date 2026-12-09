@@ -10,15 +10,13 @@ import javafx.util.Pair;
 
 public class LobbyView {
   private ResourceBundle messages;
-  private static final String BUNDLE_BASE_NAME = "messages";
-  private static final Locale ENGLISH = Locale.ENGLISH;
+  private static final Locale ENGLISH = Locale.forLanguageTag("en");
   private static final Locale SPANISH = Locale.forLanguageTag("es");
 
   public LobbyView() {
-    messages = ResourceBundle.getBundle(BUNDLE_BASE_NAME, ENGLISH);
+    messages = ResourceBundle.getBundle("messages", ENGLISH);
   }
-
-  private void chooseLanguage() {
+  public ResourceBundle chooseLanguage() {
     Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
     final String languageOptions = messages.getString("languageOptions");
     final String languagePrompt = messages.getString("languagePrompt");
@@ -30,15 +28,15 @@ public class LobbyView {
       String userInput = scanner.nextLine();
       switch (userInput) {
         case "1":
-          messages = ResourceBundle.getBundle(BUNDLE_BASE_NAME, ENGLISH);
+          messages = ResourceBundle.getBundle("messages", ENGLISH);
           final String languageSetEnglish = messages.getString("setLanguage");
           System.out.println(languageSetEnglish);
-          return;
+          return messages;
         case "2":
-          messages = ResourceBundle.getBundle(BUNDLE_BASE_NAME, SPANISH);
+          messages = ResourceBundle.getBundle("messages", SPANISH);
           final String languageSetSpanish = messages.getString("setLanguage");
           System.out.println(languageSetSpanish);
-          return;
+          return messages;
         default:
           System.out.println(invalidChoice);
       }
