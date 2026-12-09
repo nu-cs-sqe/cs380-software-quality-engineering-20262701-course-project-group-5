@@ -64,14 +64,14 @@ public class PurchaseHelper {
             throw new NotEnoughInventoryException(buyerColor.name() + " tried to buy a " + piece.getClass().getSimpleName() + ", but didn't have the required resources");
         }
 
+        placementHelper.place(piece, location);
+
         for (ResourceStack cost : pieceCost){
             purchasingPlayerInventory.removeResources(cost);
             bank.addResources(cost);
         }
 
         purchasingPlayerInventory.removePiece(piece);
-
-        placementHelper.place(piece, location);
     }
 
     private boolean canAfford(PlayerInventory purchasingPLayer, List<ResourceStack> cost) {
