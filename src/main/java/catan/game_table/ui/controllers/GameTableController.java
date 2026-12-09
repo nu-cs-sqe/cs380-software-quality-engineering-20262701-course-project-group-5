@@ -50,7 +50,7 @@ public class GameTableController extends GameController {
     }
   }
   protected void handleTradeSelect() {
-    Color playerColor = gameSession.getCurrentPlayer();
+    Color playerColor = gameSession.getCurrentPlayerColor();
     InitiateTradeEvent initiateTradeEvent = new InitiateTradeEvent(playerColor);
     gameSession.queueLaterEvent(initiateTradeEvent);
     queueFreePlay(playerColor);
@@ -58,7 +58,7 @@ public class GameTableController extends GameController {
   }
 
   protected void handleDevSelect(DevelopmentType devCardType) {
-    Color playerColor = gameSession.getCurrentPlayer();
+    Color playerColor = gameSession.getCurrentPlayerColor();
     DevelopmentPlayEvent developmentPlayEvent = new DevelopmentPlayEvent(devCardType, playerColor);
     gameSession.queueLaterEvent(developmentPlayEvent);
     queueFreePlay(playerColor);
@@ -66,7 +66,7 @@ public class GameTableController extends GameController {
   }
 
   public void handlePurchaseSelect() {
-    Color playerColor = gameSession.getCurrentPlayer();
+    Color playerColor = gameSession.getCurrentPlayerColor();
     PurchaseEvent purchaseEvent = new PurchaseEvent(playerColor);
     gameSession.queueLaterEvent(purchaseEvent);
     queueFreePlay(playerColor);
@@ -76,7 +76,7 @@ public class GameTableController extends GameController {
   public void handleDiceRoll() {
     Dice dice = gameTableHolder.getDice();
     int rolledNum = dice.roll();
-    Color playerColor = gameSession.getCurrentPlayer();
+    Color playerColor = gameSession.getCurrentPlayerColor();
     gameTableView.displayDiceRoll(playerColor, rolledNum);
     if(rolledNum == 7) {
       DiscardEvent discardEvent = new DiscardEvent();
