@@ -131,5 +131,31 @@ public class LobbyControllerTests {
         EasyMock.verify(lobbyView, startMatch);
     }
 
+    @Test
+    public void validatePlayerNames_InputColorsRedBlue_Input1ValidName1Invalid_ErrorAndLoop_ReturnListOf2Names() {
+        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
+        Consumer<List<PlayerData>> startMatch = EasyMock.createMock(Consumer.class);
+
+        List<Color> colorList = List.of(Color.RED, Color.BLUE);
+
+        String firstPlayerNameInvalid = "";
+        EasyMock.expect(lobbyView.chooseName(colorList.getFirst())).andReturn(firstPlayerNameInvalid);
+        lobbyView.showError(INVALID_NAME_MESSAGE);
+        EasyMock.expectLastCall();
+        String firstPlayerName = "Hayley";
+        EasyMock.expect(lobbyView.chooseName(colorList.getFirst())).andReturn(firstPlayerName);
+        String secondPlayerName = "Xavier";
+        EasyMock.expect(lobbyView.chooseName(colorList.get(1))).andReturn(secondPlayerName);
+
+        EasyMock.replay(lobbyView, startMatch);
+
+        LobbyController lobbyController = new LobbyController(lobbyView, startMatch);
+        List<String> namesList = List.of(firstPlayerName, secondPlayerName);
+        assertEquals(namesList, lobbyController.validatePlayerName(colorList));
+
+        EasyMock.verify(lobbyView, startMatch);
+    }
+
     private static final String INVALID_PLAYER_NUM_MESSAGE ="Invalid entry, please enter 3 or 4.";
+    private static final String INVALID_NAME_MESSAGE ="Please enter at least 1 character";
 }
