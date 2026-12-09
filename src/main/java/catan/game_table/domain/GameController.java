@@ -28,7 +28,7 @@ public abstract class GameController {
     this.handledEvent = Optional.empty();
   }
 
-  public boolean getIsEventBeingHandled() {
+  public boolean isEventBeingHandled() {
     return this.handledEvent.isPresent();
   }
 }
