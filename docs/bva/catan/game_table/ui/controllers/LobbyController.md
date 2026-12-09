@@ -49,25 +49,97 @@ enter a valid value, the number is returned.
 
 | Inputs | Outputs |
 |--------|---------|
-| state of: player input | either the value 3 or 4 |
+| state of: player input from `LobbyView:choosePlayerCount()` | Concrete: the values 3 or 4 state of: function |
 
 **Step 2: Data types**
 
 | Variable | Type |
 |----------|------|
 | Input   | Cases |
-| Output  | Cases |
+| Output: Concrete  | Cases |
+| Output: state of function  | Cases |
 
 **Step 3: Concrete values**
 
 | Variable | Values |
 |---|---|
 | Input | input a valid number (3 or 4), input an invalid number, input a non-number character |
-| Output | 3, 4 |
+| Output: Concrete  | 3, 4 |
+| Output: state of function  | function ends, show error reloop and ask for another input, catch and show NumberFormatException error and reloop  |
 
 **Step 4: Each choice**
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | player input: 3  | 3 | :x: |
-| Test Case 2  | player input: 2  | user is reprompted with | :x: |
+| Test Case 1  | player input: 3  | state of function: function ends, concrete: 3 | :x: |
+| Test Case 2  | player input: 4  | state of function: function ends, concrete: 4 | :x: |
+| Test Case 3  | player input: 2  | state of function: show error reloop and ask for another input, concrete: 3 | :x: |
+| Test Case 3  | player input: f  | state of function: catch and show NumberFormatException error and reloop, concrete: 4 | :x: |
+
+
+## Method under test: `private int validatePlayerNames()`
+
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|--------|---------|
+| concrete: `playerColorList` state of: player input from `LobbyView:chooseName()` | Concrete: list of string names, state of: function |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|----------|------|
+| Input: Concrete   | Cases |
+| Input: player input  | Cases |
+| Output: Concrete  | Cases |
+| Output: state of function  | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: Concrete   | a valid list of colors |
+| Input: player input  | a valid name of at least 1 character, no name |
+| Output: Concrete  | a valid string list of names |
+| Output: state of function  | function ends, function displays error and reloops |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | `playerColorList`: list of blue and red, player name input: "Hayley", "Xavier"  | state of function: function ends, concrete: string list of "Hayley", "Xavier" | :x: |
+| Test Case 2  | `playerColorList`: list of blue and red, player name input: "", "Xavier"  | state of function: function displays error and reloops, concrete: string list of "Hayley", "Xavier" | :x: |
+
+## Method under test: `private void onPlayerStart()`
+
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|--------|---------|
+| state of: player input for: count, color, names | state of: list of `PlayerData`, state of: Controller callback function |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|----------|------|
+| Input: count   | Cases |
+| Input: colors  | Cases |
+| Input: names  | Cases |
+| Output: state of list of `PlayerData`  | Cases |
+| Output: state of Controller callback  | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: count   | valid count |
+| Input: colors  | valid color list |
+| Input: names  | valid name list |
+| Output: state of list of `PlayerData`  | list of size count, with data from colors and name made |
+| Output: state of Controller callback  | function is called with output list |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | count: 3, colors: blue, orange, red, names: "Anthony", "Breanna", "Daniel"  | list of `PlayerData`: [(Blue, "Anthony"), (Red, "Breanna"), (Orange, "Daniel")], controller callback: startMatch.accept() called with player data list | :x: |
