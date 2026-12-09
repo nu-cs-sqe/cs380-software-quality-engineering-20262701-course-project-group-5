@@ -339,4 +339,89 @@ public class PlacementControllerTests {
 
     }
 
+    @Test
+    public void OnPlace_GivenPlacementEventWithCity_ExpectPiecePlaced_AndWinEventInserted_AndCurrentEventFinished() {
+
+        GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
+        EasyMock.checkOrder(gameSession, true);
+        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
+        LocationMap locationMap = EasyMock.createMock(LocationMap.class);
+        LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
+
+        PlacementEvent placementEvent = EasyMock.createMock(PlacementEvent.class);
+        Piece pieceToPlace = EasyMock.createMock(City.class);
+        Color playerColor = Color.RED;
+        EasyMock.expect(placementEvent.getPiece()).andStubReturn(pieceToPlace);
+        EasyMock.expect(placementEvent.getPlayerColor()).andStubReturn(playerColor);
+
+        PieceData pieceData = EasyMock.createMock(PieceData.class);
+        EasyMock.expect(pieceToPlace.getPieceData()).andStubReturn(pieceData);
+        EasyMock.expect(pieceData.getPieceType()).andStubReturn(PieceType.CITY);
+
+        EasyMock.replay(placementEvent, pieceToPlace, pieceData);
+
+        EasyMock.expect(gameSession.peekCurrentEvent()).andStubReturn(placementEvent);
+
+        Location vertexA = EasyMock.createMock(Vertex.class);
+        Location vertexB = EasyMock.createMock(Vertex.class);
+        Set<Location> validSpots = Set.of(vertexA, vertexB);
+        EasyMock.expect(placementHelper.getAndCacheValidSpots(pieceToPlace)).andStubReturn(validSpots);
+
+        String idA = "A";
+        String idB = "B";
+        EasyMock.expect(locationMap.getIDFromLocation(vertexA)).andStubReturn(idA);
+        EasyMock.expect(locationMap.getIDFromLocation(vertexB)).andStubReturn(idB);
+
+        placementView.show();
+        EasyMock.expectLastCall();
+
+        Set<String> validSpotIDs = Set.of(idA, idB);
+        placementView.showValidSpots(validSpotIDs);
+        EasyMock.expectLastCall();
+
+        EasyMock.expect(locationMap.getLocationFromID(idA)).andReturn(vertexA);
+
+        try {
+            placementHelper.place(pieceToPlace, vertexA);
+        } catch (InvalidPlacementException e) {
+            throw new RuntimeException(e);
+        }
+        EasyMock.expectLastCall();
+
+        GamePlayer player = EasyMock.createMock(GamePlayer.class);
+        EasyMock.expect(gameSession.getPlayerWithColor(playerColor)).andStubReturn(player);
+
+        player.addVictoryPoints(1);
+        EasyMock.expectLastCall();
+
+        List<Event> followupEvents = new ArrayList<>();
+        gameSession.insertFollowupEvents(EasyMock.anyObject());
+        EasyMock.expectLastCall().andAnswer(() -> {
+            followupEvents.addAll((List<Event>) EasyMock.getCurrentArguments()[0]);
+            return null;
+        });
+
+        placementView.hide();
+        EasyMock.expectLastCall();
+
+        gameSession.completeCurrentEvent();
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper, player);
+
+        PlacementController placementController = new PlacementController(
+                gameSession, placementView, placementHelper, locationMap, longestRoadHelper
+        );
+
+        placementController.update();
+        placementController.onPlace(idA);
+
+        EasyMock.verify(gameSession, placementView, placementHelper, locationMap, longestRoadHelper, player);
+        assertEquals(1, followupEvents.size());
+        assertInstanceOf(WinCheckEvent.class, followupEvents.getFirst());
+        assertFalse(placementController.isEventBeingHandled());
+
+    }
+
 }

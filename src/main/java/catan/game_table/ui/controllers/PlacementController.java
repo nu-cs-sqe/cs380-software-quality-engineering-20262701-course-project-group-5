@@ -24,6 +24,7 @@ import java.util.stream.Collectors;
 public class PlacementController extends GameController {
 
     private static final int SETTLEMENT_POINTS = 1;
+    private static final int CITY_UPGRADE_POINTS = 1;
 
     private final PlacementView placementView;
     private final PlacementHelper placementHelper;
@@ -111,6 +112,10 @@ public class PlacementController extends GameController {
             case SETTLEMENT -> {
                 GamePlayer player = gameSession.getPlayerWithColor(playerColor);
                 player.addVictoryPoints(SETTLEMENT_POINTS);
+            }
+            case CITY -> {
+                GamePlayer player = gameSession.getPlayerWithColor(playerColor);
+                player.addVictoryPoints(CITY_UPGRADE_POINTS);
             }
             default -> {
             }
