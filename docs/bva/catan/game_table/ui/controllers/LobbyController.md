@@ -105,7 +105,7 @@ and then `GameSession:queueLaterEvent()`, passing it a `FreePlayEvent` for the f
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `handledEvent`: `StartGameEvent` | `LobbyView`: `show()` is called | :x: |
+| Test Case 1  | `handledEvent`: `StartGameEvent` | `LobbyView`: `show()` is called | :white_check_mark: |
 
 
 ### Method under test: `handleStartGame()`
