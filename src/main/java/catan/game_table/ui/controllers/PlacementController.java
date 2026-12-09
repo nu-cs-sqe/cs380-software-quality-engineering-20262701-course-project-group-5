@@ -59,9 +59,7 @@ public class PlacementController extends GameController {
     @Override
     protected void startHandlingEvent() {
 
-        if (!isEventBeingHandled()) {
-            throw new IllegalStateException();
-        }
+        enforceHandledEventIsPlacementEvent();
 
         Event currentEvent = handledEvent.get();
 
@@ -86,13 +84,7 @@ public class PlacementController extends GameController {
 
     void onPlace(String locationID) {
 
-        try {
-            if (!(handledEvent.orElseThrow() instanceof PlacementEvent)) {
-                throw new IllegalStateException();
-            }
-        } catch (NoSuchElementException e) {
-            throw new IllegalStateException(e);
-        }
+        enforceHandledEventIsPlacementEvent();
 
         PlacementEvent event = (PlacementEvent) handledEvent.get();
 
@@ -135,5 +127,15 @@ public class PlacementController extends GameController {
         finishHandlingEvent();
 
     }
-    
+
+    private void enforceHandledEventIsPlacementEvent() {
+        try {
+            if (!(handledEvent.orElseThrow() instanceof PlacementEvent)) {
+                throw new IllegalStateException("Handled event is not a " + PlacementEvent.class.getSimpleName());
+            }
+        } catch (NoSuchElementException e) {
+            throw new IllegalStateException("Handled event is empty");
+        }
+    }
+
 }
