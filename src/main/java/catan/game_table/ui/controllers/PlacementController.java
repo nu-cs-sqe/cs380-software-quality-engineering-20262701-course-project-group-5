@@ -18,6 +18,7 @@ import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.ui.views.PlacementView;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -85,13 +86,15 @@ public class PlacementController extends GameController {
 
     void onPlace(String locationID) {
 
-        if (!isEventBeingHandled()) {
-            throw new IllegalStateException();
+        try {
+            if (!(handledEvent.orElseThrow() instanceof PlacementEvent)) {
+                throw new IllegalStateException();
+            }
+        } catch (NoSuchElementException e) {
+            throw new IllegalStateException(e);
         }
 
-        if (!(handledEvent.get() instanceof PlacementEvent event)) {
-            throw new IllegalStateException();
-        }
+        PlacementEvent event = (PlacementEvent) handledEvent.get();
 
         Piece pieceToPlace = event.getPiece();
         Location locationToPlace = locationMap.getLocationFromID(locationID);
@@ -132,4 +135,5 @@ public class PlacementController extends GameController {
         finishHandlingEvent();
 
     }
+    
 }
