@@ -108,7 +108,7 @@ enter a valid value, the number is returned.
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | `playerColorList`: list of blue and red, player name input: "Hayley", "Xavier"  | state of function: function ends, concrete: string list of "Hayley", "Xavier" | :white_check_mark: |
-| Test Case 2  | `playerColorList`: list of blue and red, player name input: "", "Xavier"  | state of function: function displays error and reloops, concrete: string list of "Hayley", "Xavier" | :x: |
+| Test Case 2  | `playerColorList`: list of blue and red, player name input: "", "Xavier"  | state of function: function displays error and reloops, concrete: string list of "Hayley", "Xavier" | :white_check_mark: |
 
 ## Method under test: `private void onPlayerStart()`
 
