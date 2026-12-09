@@ -33,8 +33,10 @@ public class PurchaseHelperTests {
 
         PurchaseHelper testPurchaseHelper = new PurchaseHelper(mockBank, mockPlayerInventories, mockPlacementHelper);
 
-        // We use real ResourceStacks because none of their methods are used, they're just used as data objects
-        // And we are already assuming that the size related methods are working
+        // We use real ResourceStacks because cost is fixed and not passed in, so we have to check for these real ResourceStack types specifically.
+        // We can't use the mocked classes because the implementation doesn't use them.
+        // None of their methods are used because our mock inventories don't actually use them. They're just used as data objects
+        // And we are already assuming that the size related methods of ResourceStack are working
         OreResourceStack oneOreStack = new OreResourceStack(1);
         GrainResourceStack oneGrainStack = new GrainResourceStack(1);
         WoolResourceStack oneWoolStack = new WoolResourceStack(1);
@@ -91,8 +93,6 @@ public class PurchaseHelperTests {
 
         PurchaseHelper testPurchaseHelper = new PurchaseHelper(mockBank, mockPlayerInventories, mockPlacementHelper);
 
-        // We use real ResourceStacks because none of their methods are used, they're just used as data objects
-        // And we are already assuming that the size related methods are working
         OreResourceStack oneOreStack = new OreResourceStack(1);
 
         EasyMock.expect(mockBank.hasDevelopmentsRemaining()).andReturn(true);
@@ -134,5 +134,22 @@ public class PurchaseHelperTests {
         assertEquals(expectedPurchaseHelperErrorMessage, buyDevelopmentException.getMessage());
 
         EasyMock.verify(mockRedInventory, mockBlueInventory, mockBank);
+    }
+
+    // Build tests
+
+    @Test
+    public void Build_RedBuildsARoad_RedHasTwoBrick_AndOneLumber_RedHasAvailableRoad_BuildsAtLegalEdge_RoadsIsPlaced_RoadLeavesRedInventory_RedEndsWithOneBrick_BankGainsOneBrickOneLumber() {
+        PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
+        PlayerInventory mockBlueInventory = EasyMock.createMock(PlayerInventory.class);
+        Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory, Color.BLUE, mockBlueInventory);
+
+        Bank mockBank = EasyMock.createMock(Bank.class);
+
+        PlacementHelper mockPlacementHelper = EasyMock.createMock(PlacementHelper.class);
+
+        PurchaseHelper testPurchaseHelper = new PurchaseHelper(mockBank, mockPlayerInventories, mockPlacementHelper);
+
+
     }
 }
