@@ -120,7 +120,8 @@ and then `GameSession:queueLaterEvent()`, passing it a `FreePlayEvent` for the f
 
 | Variable | Type |
 |---|---|
-| Input: `playerList`  | Cases |
+| Input: `playerMap`  | Cases |
+| Input: `colorList`  | Cases |
 | Output: `PlayerTurnQueue`  | Cases |
 | Output: `GameSession`  | Cases |
 
@@ -128,12 +129,13 @@ and then `GameSession:queueLaterEvent()`, passing it a `FreePlayEvent` for the f
 
 | Variable | Values |
 |---|---|
-| Input: `playerList` | the list is valid |
+| Input: `playerMap` | the list is valid |
+| Input: `colorList`  | list is valid |
 | Output: `PlayerTurnQueue`  | the turn queue is created |
-| Output: `GameSession`  | the game session is created, `startGame()` is called, `queueLaterEvent()` is called w `FreePlayEvent`  |
+| Output: `GameSession`  | the game session is created, `startGame()` is called |
 
 **Step 4: Each choice**
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `playerList` : the list is valid | `PlayerTurnQueue`: the turn queue is created, `GameSession`: the game session is created, `startGame()` is called, `queueLaterEvent()` is called w `FreePlayEvent` | :x: |
+| Test Case 1  | `playerList` : the list is valid | `LobbyView`: getters for `playerMap` and `colorList` are called `PlayerTurnQueue`: the turn queue is created, `GameSession`: the game session is created, `startGame()` is called | :x: |
