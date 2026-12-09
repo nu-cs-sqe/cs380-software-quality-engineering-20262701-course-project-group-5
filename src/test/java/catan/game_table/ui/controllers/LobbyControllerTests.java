@@ -6,6 +6,7 @@ import catan.game_table.ui.views.LobbyView;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -156,6 +157,37 @@ public class LobbyControllerTests {
         EasyMock.verify(lobbyView, startMatch);
     }
 
-    private static final String INVALID_PLAYER_NUM_MESSAGE ="Invalid entry, please enter 3 or 4.";
-    private static final String INVALID_NAME_MESSAGE ="Please enter at least 1 character";
+    // onPlayerStart() tests
+    @Test
+    public void onPlayerStart_3ValidPlayersInfo_ReturnsListOf3PlayerData_Callback() {
+        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
+        List<PlayerData> receivedPlayers = new ArrayList<>();
+        Consumer<List<PlayerData>> startMatch = receivedPlayers::addAll;
+
+        String playerNum = "3";
+        EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(playerNum);
+
+        List<Color> colorList = List.of(Color.BLUE, Color.RED, Color.ORANGE);
+        EasyMock.expect(lobbyView.getColorList(Integer.parseInt(playerNum))).andReturn(colorList);
+
+        EasyMock.expect(lobbyView.chooseName(colorList.getFirst())).andReturn("Anthony");
+        EasyMock.expect(lobbyView.chooseName(colorList.get(1))).andReturn("Breanna");
+        EasyMock.expect(lobbyView.chooseName(colorList.get(2))).andReturn("Daniel");
+
+        EasyMock.replay(lobbyView);
+
+        LobbyController lobbyController = new LobbyController(lobbyView, startMatch);
+
+        lobbyController.onPlayerStart();
+
+        EasyMock.verify(lobbyView);
+        assertEquals(
+                List.of(new PlayerData(Color.BLUE, "Anthony"),
+                        new PlayerData(Color.RED, "Breanna"),
+                        new PlayerData(Color.ORANGE, "Daniel")),
+                receivedPlayers);
+    }
+
+    private static final String INVALID_PLAYER_NUM_MESSAGE = "Invalid entry, please enter 3 or 4.";
+    private static final String INVALID_NAME_MESSAGE = "Please enter at least 1 character";
 }
