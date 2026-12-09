@@ -27,48 +27,4 @@ public class LobbyControllerTests {
 
         EasyMock.verify(lobbyView);
     }
-
-    // canHandleEventType(Event event) tests
-    @Test
-    public void canHandleEventType_StartGameEvent_True() {
-        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
-        StartGameEvent event = new StartGameEvent();
-
-        EasyMock.replay(lobbyView);
-
-        LobbyController lobbyController = new LobbyController(lobbyView);
-
-        assertTrue(lobbyController.canHandleEventType(event));
-
-        EasyMock.verify(lobbyView);
-    }
-
-    @Test
-    public void canHandleEventType_FreePlayEvent_False() {
-        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
-        FreePlayEvent event = new FreePlayEvent(Color.BLUE);
-
-        EasyMock.replay(lobbyView);
-
-        LobbyController lobbyController = new LobbyController(lobbyView);
-
-        assertFalse(lobbyController.canHandleEventType(event));
-
-        EasyMock.verify(lobbyView);
-    }
-
-    // startHandlingEvent()
-    @Test
-    public void startHandlingEvent_ShowLobby() {
-        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
-
-        lobbyView.show();
-        EasyMock.replay(lobbyView);
-
-        LobbyController lobbyController = new LobbyController(lobbyView);
-
-        lobbyController.startHandlingEvent();
-
-        EasyMock.verify(lobbyView);
-    }
 }

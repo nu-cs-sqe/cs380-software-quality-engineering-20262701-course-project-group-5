@@ -11,15 +11,7 @@ public class LobbyController {
       this.lobbyView = lobbyView;
   }
 
-  protected void updateWithoutEvent() {
+  protected void start() {
       lobbyView.show();
   }
-
-    public boolean canHandleEventType(Event event) {
-      return event.getClass() == StartGameEvent.class;
-    }
-
-    public void startHandlingEvent() {
-      lobbyView.show();
-    }
 }
