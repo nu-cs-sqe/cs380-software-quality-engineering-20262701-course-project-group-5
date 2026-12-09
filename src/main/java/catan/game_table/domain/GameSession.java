@@ -5,7 +5,7 @@ import catan.game_table.domain.player.GamePlayer;
 
 import java.util.List;
 
-public class GameSession {
+public class GameSession implements GamePlayersHolder {
     public Event peekCurrentEvent() {
         return null;
     }
