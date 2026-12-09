@@ -41,6 +41,10 @@ public class LobbyView {
     return scanner.nextLine();
   }
 
+  public void showError(String errorMessage) {
+    System.out.println(errorMessage);
+  }
+
   public String chooseName(Color playerColor) {
     final String namePrompt = messages.getString("namePrompt");
     final String playerWord = messages.getString("playerWord");
