@@ -67,7 +67,7 @@ See `GameController`.
 |             | Inputs                            | Expected output | Implemented?       |
 |-------------|-----------------------------------|-----------------|--------------------|
 | Test Case 1 | `Event` is a `PlacementEvent`     | true            | :white_check_mark: |
-| Test Case 2 | `Event` is not a `PlacementEvent` | false           | :x:                |
+| Test Case 2 | `Event` is not a `PlacementEvent` | false           | :white_check_mark: |
 
 ### Test: `protected void startHandlingEvent()`
 
