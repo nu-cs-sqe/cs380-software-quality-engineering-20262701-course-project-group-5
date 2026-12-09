@@ -20,4 +20,9 @@ public class LobbyController {
   protected void start() {
       lobbyView.show();
   }
+
+    public int validatePlayerCount() {
+      String playerNum = lobbyView.choosePlayerCount();
+      return Integer.parseInt(playerNum);
+    }
 }
