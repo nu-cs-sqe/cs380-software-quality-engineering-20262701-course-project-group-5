@@ -214,7 +214,7 @@ public class PlacementControllerTests {
     }
 
     @Test
-    public void OnPlace_GivenPlacementEventWithRoad_AndValidID_ExpectPiecePlaced_AndLongestRoadUpdated_AndWinCheckEventInserted_AndCurrentEventFinished() {
+    public void OnPlace_GivenPlacementEventWithRoad_AndValidID_ExpectPiecePlaced_AndAwardUpdated_AndWinCheckEventInserted_AndCurrentEventFinished() {
 
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         EasyMock.checkOrder(gameSession, true);
