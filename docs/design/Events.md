@@ -9,8 +9,9 @@ The following are examples of game logic flow using events and controllers. A gi
 interacting with View and/or domain-level classes, in between starting the event and finishing an event. Domain-level
 classes will also update their observers during an event, but the event cannot be interrupted.
 
-- QUEUES = [1 2 3] ——> [1 2 3 X]
-- INSERTS = [1 2 3] ——> [X 1 2 3]
+Queuing vs Inserting (where 0 is the current event):
+- QUEUES = [0 1 2 3] ——> [0 1 2 3 X]
+- INSERTS = [0 1 2 3] ——> [0 X 1 2 3]
 
 ### Beginning of a Player's Turn
 
@@ -24,12 +25,12 @@ classes will also update their observers during an event, but the event cannot b
   - GameTableController FINISHES ProductionEvent
 - **CASE 2**
   - GameTableController INSERTS DiscardEvent, PlacementEvent, RobberyEvent
-    - DiscardController STARTS DiscardEvent
-    - DiscardController FINISHES DiscardEvent
-    - PlacementController HANDLES PlacementEvent
-    - PlacementController FINISHES PlacementEvent
-    - RobberyController STARTS RobberyEvent
-    - RobberyController FINISHES RobberyEvent
+  - DiscardController STARTS DiscardEvent
+  - DiscardController FINISHES DiscardEvent
+  - PlacementController HANDLES PlacementEvent
+  - PlacementController FINISHES PlacementEvent
+  - RobberyController STARTS RobberyEvent
+  - RobberyController FINISHES RobberyEvent
 - GameTableController STARTS FreePlayEvent
 
 ### Inter-Player Trading
@@ -42,11 +43,11 @@ classes will also update their observers during an event, but the event cannot b
 - **CASE 1**
   - TradeController FINISHES InitiateTradeEvent
 - **CASE 2**
-    - TradeController INSERTS ConsiderTradeEvent
+  - TradeController INSERTS ConsiderTradeEvent
   - TradeController FINISHES InitiateTradeEvent
-    - TradeController STARTS ConsiderTradeEvent
+  - TradeController STARTS ConsiderTradeEvent
   - TradeController INSERTS InitiateTradeEvent
-    - TradeController FINISHES ConsiderTradeEvent
+  - TradeController FINISHES ConsiderTradeEvent
   - TradeController STARTS InitiateTradeEvent
   - TradeController INSERTS FinalizePlayerTradeEvent
   - TradeController FINISHES InitiateTradeEvent
@@ -124,14 +125,14 @@ classes will also update their observers during an event, but the event cannot b
   - DevelopmentController INSERTS WinCheckEvent, PlacementEvent, RobberyEvent
   - DevelopmentController FINISHES DevelopmentEvent
   - WinController STARTS WinCheckEvent
-- **CASE 1**
+  - **CASE 1**
     - WinController FINISHES WinCheckEvent
     - PlacementController STARTS PlacementEvent
     - PlacementController FINISHES PlacementEvent
     - RobberyController STARTS RobberyEvent
     - RobberyController FINISHES RobberyEvent
     - GameTableController STARTS FreePlayEvent
-- **CASE 2**
+  - **CASE 2**
     - WinController stops the game
 - **CASE 4** (year of plenty)
   - DevelopmentController FINISHES DevelopmentEvent
