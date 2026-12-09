@@ -63,4 +63,27 @@ public class LobbyControllerTests {
 
         EasyMock.verify(lobbyView, startMatch);
     }
+
+    @Test
+    public void validatePlayerCount_Enter2_ShowErrorReLoop_Enter3_Return3() {
+        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
+        Consumer<List<PlayerData>> startMatch = EasyMock.createMock(Consumer.class);
+
+        String invalidPlayerNum = "2";
+        EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(invalidPlayerNum);
+        lobbyView.showError(invalidPlayerNumError);
+        EasyMock.expectLastCall();
+        String playerNum = "3";
+        EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(playerNum);
+
+        EasyMock.replay(lobbyView, startMatch);
+
+        LobbyController lobbyController = new LobbyController(lobbyView, startMatch);
+
+        assertEquals(Integer.parseInt(playerNum), lobbyController.validatePlayerCount());
+
+        EasyMock.verify(lobbyView, startMatch);
+    }
+
+    private final String invalidPlayerNumError ="Invalid entry, please enter 3 or 4.";
 }
