@@ -108,21 +108,24 @@ public class PlacementController extends GameController {
         switch (pieceType) {
             case ROAD -> {
                 longestRoadHelper.updateLongestRoad();
+                WinCheckEvent winCheckEvent = new WinCheckEvent();
+                gameSession.insertFollowupEvents(List.of(winCheckEvent));
             }
             case SETTLEMENT -> {
                 GamePlayer player = gameSession.getPlayerWithColor(playerColor);
                 player.addVictoryPoints(SETTLEMENT_POINTS);
+                WinCheckEvent winCheckEvent = new WinCheckEvent();
+                gameSession.insertFollowupEvents(List.of(winCheckEvent));
             }
             case CITY -> {
                 GamePlayer player = gameSession.getPlayerWithColor(playerColor);
                 player.addVictoryPoints(CITY_UPGRADE_POINTS);
+                WinCheckEvent winCheckEvent = new WinCheckEvent();
+                gameSession.insertFollowupEvents(List.of(winCheckEvent));
             }
             default -> {
             }
         }
-
-        WinCheckEvent winCheckEvent = new WinCheckEvent();
-        gameSession.insertFollowupEvents(List.of(winCheckEvent));
 
         placementView.hide();
 

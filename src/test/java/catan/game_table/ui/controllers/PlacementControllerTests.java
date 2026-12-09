@@ -14,6 +14,7 @@ import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.ui.views.PlacementView;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
+import org.opentest4j.AssertionFailedError;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -420,6 +421,79 @@ public class PlacementControllerTests {
         EasyMock.verify(gameSession, placementView, placementHelper, locationMap, longestRoadHelper, player);
         assertEquals(1, followupEvents.size());
         assertInstanceOf(WinCheckEvent.class, followupEvents.getFirst());
+        assertFalse(placementController.isEventBeingHandled());
+
+    }
+
+    @Test
+    public void OnPlace_GivenPlacementEventWithRobber_ExpectPiecePlaced_AndCurrentEventFinished() {
+
+        GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
+        EasyMock.checkOrder(gameSession, true);
+        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
+        LocationMap locationMap = EasyMock.createMock(LocationMap.class);
+        LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
+
+        PlacementEvent placementEvent = EasyMock.createMock(PlacementEvent.class);
+        Piece pieceToPlace = EasyMock.createMock(Robber.class);
+        Color playerColor = Color.RED;
+        EasyMock.expect(placementEvent.getPiece()).andStubReturn(pieceToPlace);
+        EasyMock.expect(placementEvent.getPlayerColor()).andStubReturn(playerColor);
+
+        PieceData pieceData = EasyMock.createMock(PieceData.class);
+        EasyMock.expect(pieceToPlace.getPieceData()).andStubReturn(pieceData);
+        EasyMock.expect(pieceData.getPieceType()).andStubReturn(PieceType.ROBBER);
+
+        EasyMock.replay(placementEvent, pieceToPlace, pieceData);
+
+        EasyMock.expect(gameSession.peekCurrentEvent()).andStubReturn(placementEvent);
+
+        Location hexA = EasyMock.createMock(Hex.class);
+        Location hexB = EasyMock.createMock(Hex.class);
+        Set<Location> validSpots = Set.of(hexA, hexB);
+        EasyMock.expect(placementHelper.getAndCacheValidSpots(pieceToPlace)).andStubReturn(validSpots);
+
+        String idA = "A";
+        String idB = "B";
+        EasyMock.expect(locationMap.getIDFromLocation(hexA)).andStubReturn(idA);
+        EasyMock.expect(locationMap.getIDFromLocation(hexB)).andStubReturn(idB);
+
+        placementView.show();
+        EasyMock.expectLastCall();
+
+        Set<String> validSpotIDs = Set.of(idA, idB);
+        placementView.showValidSpots(validSpotIDs);
+        EasyMock.expectLastCall();
+
+        EasyMock.expect(locationMap.getLocationFromID(idA)).andReturn(hexA);
+
+        try {
+            placementHelper.place(pieceToPlace, hexA);
+        } catch (InvalidPlacementException e) {
+            throw new RuntimeException(e);
+        }
+        EasyMock.expectLastCall();
+
+        gameSession.insertFollowupEvents(EasyMock.anyObject());
+        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected method call")).anyTimes();
+
+        placementView.hide();
+        EasyMock.expectLastCall();
+
+        gameSession.completeCurrentEvent();
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
+
+        PlacementController placementController = new PlacementController(
+                gameSession, placementView, placementHelper, locationMap, longestRoadHelper
+        );
+
+        placementController.update();
+        placementController.onPlace(idA);
+
+        EasyMock.verify(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
         assertFalse(placementController.isEventBeingHandled());
 
     }
