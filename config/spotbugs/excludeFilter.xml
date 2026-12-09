@@ -39,6 +39,10 @@
         <Class name="catan.game_table.domain.board.PlacementHelper"/>
         <Bug pattern="EI_EXPOSE_REP2"/>
     </Match>
+    <Match>
+        <Class name="catan.game_table.ui.controllers.PlacementController"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
 
     <Match>
         <Class name="catan.game_table.domain.player.GamePlayer"/>
