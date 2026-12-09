@@ -114,7 +114,7 @@ and then `GameSession:queueLaterEvent()`, passing it a `FreePlayEvent` for the f
 
 | Inputs | Outputs |
 |---|---|
-| state of: `playerList` | state of: `PlayerTurnQueue`, `GameSession` |
+| state of: `playerMap`, `colorList` | state of: `PlayerTurnQueue`, `GameSession` |
 
 **Step 2: Data types**
 
