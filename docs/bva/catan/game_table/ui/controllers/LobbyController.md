@@ -40,7 +40,7 @@ resulting information will be handled later in the `handleStartGame()` function.
 Creates a `PlayerTurnQueue` and then uses it as a parameter to construct a `GameSession`. Calls `GameSession:startGame()`
 and then `GameSession:queueLaterEvent()`, passing it a `FreePlayEvent` for the first player.
 
-### Method under test: `updateWithoutEvent()`
+### Method under test: `start()`
 
 **Step 4: Each choice**
 

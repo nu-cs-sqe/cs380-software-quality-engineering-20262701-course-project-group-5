@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class LobbyController {
-  private final LobbyView lobbyView;
+  public final LobbyView lobbyView;
   private final Consumer<List<PlayerData>> startMatch;
 
   public LobbyController(
