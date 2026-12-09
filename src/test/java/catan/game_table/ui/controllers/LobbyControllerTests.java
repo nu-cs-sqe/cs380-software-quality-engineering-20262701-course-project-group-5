@@ -71,7 +71,7 @@ public class LobbyControllerTests {
 
         String invalidPlayerNum = "2";
         EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(invalidPlayerNum);
-        lobbyView.showError(invalidPlayerNumError);
+        lobbyView.showError(INVALID_PLAYER_NUM_MESSAGE);
         EasyMock.expectLastCall();
         String playerNum = "3";
         EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(playerNum);
@@ -94,7 +94,7 @@ public class LobbyControllerTests {
         EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(invalidPlayerNum);
         NumberFormatException inputException = new NumberFormatException("For input string: \"f\"");
         lobbyView.showError(inputException.getMessage());
-        lobbyView.showError(invalidPlayerNumError);
+        lobbyView.showError(INVALID_PLAYER_NUM_MESSAGE);
         EasyMock.expectLastCall();
         String playerNum = "4";
         EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(playerNum);
@@ -108,5 +108,5 @@ public class LobbyControllerTests {
         EasyMock.verify(lobbyView, startMatch);
     }
 
-    private final String invalidPlayerNumError ="Invalid entry, please enter 3 or 4.";
+    private static final String INVALID_PLAYER_NUM_MESSAGE ="Invalid entry, please enter 3 or 4.";
 }

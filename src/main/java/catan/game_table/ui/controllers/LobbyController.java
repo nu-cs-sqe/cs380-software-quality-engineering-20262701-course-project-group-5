@@ -32,6 +32,5 @@ public class LobbyController {
           }
           lobbyView.showError("Invalid entry, please enter 3 or 4.");
       }
-
     }
 }
