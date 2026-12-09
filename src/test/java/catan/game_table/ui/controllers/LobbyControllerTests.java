@@ -56,4 +56,19 @@ public class LobbyControllerTests {
 
         EasyMock.verify(lobbyView);
     }
+
+    // startHandlingEvent()
+    @Test
+    public void startHandlingEvent_ShowLobby() {
+        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
+
+        lobbyView.show();
+        EasyMock.replay(lobbyView);
+
+        LobbyController lobbyController = new LobbyController(lobbyView);
+
+        lobbyController.startHandlingEvent();
+
+        EasyMock.verify(lobbyView);
+    }
 }
