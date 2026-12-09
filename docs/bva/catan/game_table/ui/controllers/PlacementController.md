@@ -59,9 +59,9 @@ See `GameController`.
 ### Test:
 `public PlacementController(GameSession gameSession, PlacementView placementView, PlacementHelper placementHelper, LocationMap locationMap, LongestRoadHelper longestRoadHelper)`
 
-|             | Inputs                     | Expected output                                                            | Implemented? |
-|-------------|----------------------------|----------------------------------------------------------------------------|--------------|
-| Test Case 1 | This constructor is called | `onPlace` is passed as a callback to `setPlaceCallback` on `placementView` | :x:          |
+|             | Inputs                     | Expected output                                                            | Implemented?       |
+|-------------|----------------------------|----------------------------------------------------------------------------|--------------------|
+| Test Case 1 | This constructor is called | `onPlace` is passed as a callback to `setPlaceCallback` on `placementView` | :white_check_mark: |
 
 ### Test: `protected void updateWithoutEvent()`
 

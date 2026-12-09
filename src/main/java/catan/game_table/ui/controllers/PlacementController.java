@@ -44,6 +44,8 @@ public class PlacementController extends GameController {
         this.placementHelper = placementHelper;
         this.locationMap = locationMap;
         this.longestRoadHelper = longestRoadHelper;
+
+        placementView.setPlaceCallback(this::onPlace);
     }
 
     @Override

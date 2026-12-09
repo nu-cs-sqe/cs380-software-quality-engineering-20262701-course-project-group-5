@@ -1,6 +1,7 @@
 package catan.game_table.ui.views;
 
 import java.util.Set;
+import java.util.function.Consumer;
 
 public class PlacementView implements View {
     @Override
@@ -16,4 +17,8 @@ public class PlacementView implements View {
     public void showValidSpots(Set<String> validSpotIDs) {
 
     }
+
+    public void setPlaceCallback(Consumer<String> callback) {
+    }
+
 }

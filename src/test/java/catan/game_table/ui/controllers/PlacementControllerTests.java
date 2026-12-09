@@ -13,22 +13,62 @@ import catan.game_table.domain.piece.*;
 import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.ui.views.PlacementView;
 import org.easymock.EasyMock;
+import org.easymock.IMockBuilder;
 import org.junit.jupiter.api.Test;
 import org.opentest4j.AssertionFailedError;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PlacementControllerTests {
 
     @Test
-    public void UpdateWithoutEvent_ExpectNothingHappens() {
+    public void Constructor_ExpectCallbacksWired() {
 
         GameSession gameSession = EasyMock.createMock(GameSession.class);
-        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementView placementView = EasyMock.createNiceMock(PlacementView.class);
+        PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
+        LocationMap locationMap = EasyMock.createMock(LocationMap.class);
+        LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
+
+        List<Object> actualArgs = new ArrayList<>();
+        placementView.setPlaceCallback(EasyMock.anyObject());
+        EasyMock.expectLastCall().andAnswer(() -> {
+            actualArgs.addAll(Arrays.asList(EasyMock.getCurrentArguments()));
+            return null;
+        });
+
+        EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
+
+        IMockBuilder<PlacementController> builder = EasyMock.partialMockBuilder(PlacementController.class);
+        builder.withConstructor(
+                GameSession.class, PlacementView.class, PlacementHelper.class, LocationMap.class, LongestRoadHelper.class
+        );
+        builder.withArgs(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
+        builder.addMockedMethod("onPlace");
+        PlacementController placementController = builder.createMock();
+
+        placementController.onPlace("");
+        EasyMock.expectLastCall();
+        EasyMock.replay(placementController);
+
+        ((Consumer<String>) actualArgs.get(0)).accept("");
+
+        EasyMock.verify(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
+        EasyMock.verify(placementController);
+
+    }
+
+    @Test
+    public void UpdateWithoutEvent_ExpectNothingHappens() {
+
+        GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
+        PlacementView placementView = EasyMock.createNiceMock(PlacementView.class);
         PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
         LocationMap locationMap = EasyMock.createMock(LocationMap.class);
         LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
@@ -48,7 +88,7 @@ public class PlacementControllerTests {
     public void CanHandleEventType_GivenValidEvent_ExpectTrue() {
 
         GameSession gameSession = EasyMock.createMock(GameSession.class);
-        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementView placementView = EasyMock.createNiceMock(PlacementView.class);
         PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
         LocationMap locationMap = EasyMock.createMock(LocationMap.class);
         LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
@@ -71,7 +111,7 @@ public class PlacementControllerTests {
     public void CanHandleEventType_GivenInvalidEvent_ExpectFalse() {
 
         GameSession gameSession = EasyMock.createMock(GameSession.class);
-        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementView placementView = EasyMock.createNiceMock(PlacementView.class);
         PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
         LocationMap locationMap = EasyMock.createMock(LocationMap.class);
         LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
@@ -94,7 +134,7 @@ public class PlacementControllerTests {
     public void StartHandlingEvent_GivenEmptyHandledEvent_ExpectIllegalStateException() {
 
         GameSession gameSession = EasyMock.createMock(GameSession.class);
-        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementView placementView = EasyMock.createNiceMock(PlacementView.class);
         PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
         LocationMap locationMap = EasyMock.createMock(LocationMap.class);
         LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
@@ -113,7 +153,7 @@ public class PlacementControllerTests {
     public void StartHandlingEvent_GivenPlacementEvent_ExpectProperCallSequence() {
 
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
-        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementView placementView = EasyMock.createNiceMock(PlacementView.class);
         PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
         LocationMap locationMap = EasyMock.createMock(LocationMap.class);
         LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
@@ -158,7 +198,7 @@ public class PlacementControllerTests {
     public void OnPlace_GivenEmptyHandledEvent_ExpectIllegalStateException() {
 
         GameSession gameSession = EasyMock.createMock(GameSession.class);
-        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementView placementView = EasyMock.createNiceMock(PlacementView.class);
         PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
         LocationMap locationMap = EasyMock.createMock(LocationMap.class);
         LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
@@ -178,7 +218,7 @@ public class PlacementControllerTests {
 
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         EasyMock.checkOrder(gameSession, true);
-        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementView placementView = EasyMock.createNiceMock(PlacementView.class);
         PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
         LocationMap locationMap = EasyMock.createMock(LocationMap.class);
         LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
@@ -260,7 +300,7 @@ public class PlacementControllerTests {
 
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         EasyMock.checkOrder(gameSession, true);
-        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementView placementView = EasyMock.createNiceMock(PlacementView.class);
         PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
         LocationMap locationMap = EasyMock.createMock(LocationMap.class);
         LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
@@ -345,7 +385,7 @@ public class PlacementControllerTests {
 
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         EasyMock.checkOrder(gameSession, true);
-        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementView placementView = EasyMock.createNiceMock(PlacementView.class);
         PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
         LocationMap locationMap = EasyMock.createMock(LocationMap.class);
         LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
@@ -430,7 +470,7 @@ public class PlacementControllerTests {
 
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         EasyMock.checkOrder(gameSession, true);
-        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementView placementView = EasyMock.createNiceMock(PlacementView.class);
         PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
         LocationMap locationMap = EasyMock.createMock(LocationMap.class);
         LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
