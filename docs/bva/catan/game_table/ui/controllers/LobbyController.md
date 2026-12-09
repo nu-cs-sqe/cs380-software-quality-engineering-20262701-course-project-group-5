@@ -74,7 +74,7 @@ enter a valid value, the number is returned.
 | Test Case 1  | player input: 3  | state of function: function ends, concrete: 3 | :white_check_mark: |
 | Test Case 2  | player input: 4  | state of function: function ends, concrete: 4 | :white_check_mark: |
 | Test Case 3  | player input: 2  | state of function: show error reloop and ask for another input, concrete: 3 | :white_check_mark: |
-| Test Case 3  | player input: f  | state of function: catch and show NumberFormatException error and reloop, concrete: 4 | :x: |
+| Test Case 3  | player input: f  | state of function: catch and show NumberFormatException error and reloop, concrete: 4 | :white_check_mark: |
 
 
 ## Method under test: `private int validatePlayerNames()`
