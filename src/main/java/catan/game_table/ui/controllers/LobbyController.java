@@ -1,52 +1,69 @@
 package catan.game_table.ui.controllers;
 
-import catan.game_table.domain.match_model.GameSession;
-import catan.game_table.domain.match_model.GameSetup;
-import catan.game_table.domain.models.LobbyModel;
+import catan.game_table.domain.Color;
 import catan.game_table.domain.player.PlayerData;
-import catan.game_table.ui.GameScreenFactory;
-import catan.game_table.ui.ViewRouter;
 import catan.game_table.ui.views.LobbyView;
+
+import java.util.ArrayList;
 import java.util.List;
-import java.util.ResourceBundle;
-import javafx.scene.Scene;
-import javafx.util.Pair;
+import java.util.function.Consumer;
 
 public class LobbyController {
-  public LobbyView lobbyView;
-  public LobbyModel lobbyModel;
-  private ViewRouter viewRouter;
-  private GameSetup gameSetup;
-  private GameScreenFactory gameScreenFactory;
+  private final LobbyView lobbyView;
+  private final Consumer<List<PlayerData>> startMatch;
 
-  public LobbyController(LobbyView lobbyView, LobbyModel lobbyModel, ViewRouter viewRouter,
-                         GameSetup gameSetup, GameScreenFactory gameScreenFactory) {
+  public LobbyController(
+          LobbyView lobbyView,
+          Consumer<List<PlayerData>> startMatch
+  ) {
     this.lobbyView = lobbyView;
-    this.lobbyModel = lobbyModel;
-    this.viewRouter = viewRouter;
-    this.gameSetup = gameSetup;
-    this.gameScreenFactory = gameScreenFactory;
+    this.startMatch = startMatch;
+
+    this.lobbyView.setOnStart(this::onPlayerStart);
   }
 
-  void onStart(List<PlayerData> players) {
-    GameSession session;
-    try {
-      session = gameSetup.createGame(players);
-    } catch (IllegalArgumentException error) {
-      lobbyView.showError(error.getMessage());
-      return;
+  public void start() {
+    lobbyView.show();
+  }
+
+  private void onPlayerStart() {
+    int playerCount = validatePlayerCount();
+    List<Color> playerColorList = lobbyView.getColorList(playerCount);
+    List<String> playerNameList = validatePlayerNames(playerColorList);
+    List<PlayerData> playerDataList = new ArrayList<>(List.of());
+    for(int i = 0; i < playerNameList.size(); i++) {
+      PlayerData playerData = new PlayerData(playerColorList.get(i), playerNameList.get(i));
+      playerDataList.add(playerData);
     }
-    Scene gameScene = gameScreenFactory.create(session);
-    viewRouter.show(gameScene);
+    startMatch.accept(playerDataList);
   }
 
-  void onPlayerDataEntry() {
-    List<Pair<String, String>> rawPlayerData = lobbyView.getRawPlayerDataInputs();
-    lobbyModel.capturePlayerDataFromInputs(rawPlayerData);
+  private List<String> validatePlayerNames(List<Color> playerColorList) {
+    List<String> namesList = new ArrayList<>(List.of());
+    for (Color color : playerColorList) {
+      String playerName = lobbyView.chooseName(color);
+      while (playerName.isBlank()) {
+          lobbyView.showError("Please enter at least 1 character");
+          playerName = lobbyView.chooseName(color);
+      }
+      namesList.add(playerName);
+    }
+    return namesList;
   }
 
-  void onLanguageToggled() {
-    ResourceBundle resourceBundle = lobbyModel.getResourceBundle();
-    lobbyView.updateDisplay(resourceBundle);
+  private int validatePlayerCount () {
+    while(true) {
+      String playerNum = lobbyView.choosePlayerCount();
+      try {
+        int playerCount = Integer.parseInt(playerNum);
+        if (playerCount == 4 || playerCount == 3) {
+          return playerCount;
+        }
+      }
+      catch (NumberFormatException e) {
+        lobbyView.showError(e.getMessage());
+      }
+      lobbyView.showError("Please enter the number 3 or 4.");
+    }
   }
 }
