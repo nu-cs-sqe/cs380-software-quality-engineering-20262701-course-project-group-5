@@ -1,7 +1,5 @@
 package catan.game_table.ui.controllers;
 
-import catan.game_table.domain.events.Event;
-import catan.game_table.domain.events.StartGameEvent;
 import catan.game_table.domain.player.PlayerData;
 import catan.game_table.ui.views.LobbyView;
 
@@ -22,7 +20,14 @@ public class LobbyController {
   }
 
     public int validatePlayerCount() {
-      String playerNum = lobbyView.choosePlayerCount();
-      return Integer.parseInt(playerNum);
+      while(true) {
+          String playerNum = lobbyView.choosePlayerCount();
+          int playerCount = Integer.parseInt(playerNum);
+          if(playerCount == 3 || playerCount == 4) {
+              return playerCount;
+          }
+          lobbyView.showError("Invalid entry, please enter 3 or 4.");
+      }
+
     }
 }

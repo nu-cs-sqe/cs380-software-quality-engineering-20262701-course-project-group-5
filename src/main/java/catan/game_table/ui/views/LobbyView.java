@@ -6,4 +6,7 @@ public class LobbyView {
     public String choosePlayerCount() {
         return "";
     }
+
+    public void showError(String errorMessage) {
+    }
 }
