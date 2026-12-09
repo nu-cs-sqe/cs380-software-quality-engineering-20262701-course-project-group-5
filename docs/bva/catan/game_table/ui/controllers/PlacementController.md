@@ -71,10 +71,10 @@ See `GameController`.
 
 ### Test: `protected void startHandlingEvent()`
 
-|             | Inputs                                           | Expected output                                                                                                                                                                                                                                                      | Implemented? |
-|-------------|--------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| Test Case 1 | `handledEvent` does not have a  `PlacementEvent` | `IllegalStateException`                                                                                                                                                                                                                                              | :x:          |
-| Test Case 2 | `handledEvent` has a `PlacementEvent`            | `getAndCacheValidSpots` is called on the stored `PlacementHelper`. `getIDFromLocation` is called on the stored `LocationMap` for each location. `show` is called on the `PlacementView`, then `showValidSpots` is called on the stored `PlacementView` with the IDs. | :x:          |
+|             | Inputs                                           | Expected output                                                                                                                                                                                                                                                      | Implemented?       |
+|-------------|--------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | `handledEvent` does not have a  `PlacementEvent` | `IllegalStateException`                                                                                                                                                                                                                                              | :white_check_mark: |
+| Test Case 2 | `handledEvent` has a `PlacementEvent`            | `getAndCacheValidSpots` is called on the stored `PlacementHelper`. `getIDFromLocation` is called on the stored `LocationMap` for each location. `show` is called on the `PlacementView`, then `showValidSpots` is called on the stored `PlacementView` with the IDs. | :x:                |
 
 ### Test: `void onPlace(String locationID)`
 

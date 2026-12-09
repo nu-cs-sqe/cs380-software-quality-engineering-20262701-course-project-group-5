@@ -30,4 +30,9 @@ public class PlacementController extends GameController {
         return event instanceof PlacementEvent;
     }
 
+    @Override
+    protected void startHandlingEvent() {
+        throw new IllegalStateException();
+    }
+
 }

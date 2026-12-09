@@ -11,8 +11,7 @@ import catan.game_table.ui.views.PlacementView;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PlacementControllerTests {
 
@@ -79,6 +78,30 @@ public class PlacementControllerTests {
         boolean result = placementController.canHandleEventType(productionEvent);
 
         assertFalse(result);
+
+    }
+
+    @Test
+    public void StartHandlingEvent_GivenEmptyHandledEvent_ExpectIllegalStateException() {
+
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        PlacementView placementView = EasyMock.createMock(PlacementView.class);
+        PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
+        LocationMap locationMap = EasyMock.createMock(LocationMap.class);
+        LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
+
+        Event productionEvent = EasyMock.createMock(ProductionEvent.class);
+        EasyMock.replay(productionEvent);
+
+        EasyMock.expect(gameSession.peekCurrentEvent()).andStubReturn(productionEvent);
+
+        EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
+
+        PlacementController placementController = new PlacementController(
+                gameSession, placementView, placementHelper, locationMap, longestRoadHelper
+        );
+
+        assertThrows(IllegalStateException.class, placementController::startHandlingEvent);
 
     }
 
