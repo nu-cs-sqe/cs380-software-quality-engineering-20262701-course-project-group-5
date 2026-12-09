@@ -1,5 +1,6 @@
 package catan.game_table.ui.controllers;
 
+import catan.game_table.domain.Color;
 import catan.game_table.domain.GameController;
 import catan.game_table.domain.GameSession;
 import catan.game_table.domain.award.LongestRoadHelper;
@@ -11,6 +12,9 @@ import catan.game_table.domain.events.PlacementEvent;
 import catan.game_table.domain.events.WinCheckEvent;
 import catan.game_table.domain.exception.InvalidPlacementException;
 import catan.game_table.domain.piece.Piece;
+import catan.game_table.domain.piece.PieceData;
+import catan.game_table.domain.piece.PieceType;
+import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.ui.views.PlacementView;
 
 import java.util.List;
@@ -18,6 +22,8 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public class PlacementController extends GameController {
+
+    private static final int SETTLEMENT_POINTS = 1;
 
     private final PlacementView placementView;
     private final PlacementHelper placementHelper;
@@ -95,7 +101,20 @@ public class PlacementController extends GameController {
             // TODO
         }
 
-        longestRoadHelper.updateLongestRoad();
+        PieceData pieceData = pieceToPlace.getPieceData();
+        PieceType pieceType = pieceData.getPieceType();
+        Color playerColor = event.getPlayerColor();
+        switch (pieceType) {
+            case ROAD -> {
+                longestRoadHelper.updateLongestRoad();
+            }
+            case SETTLEMENT -> {
+                GamePlayer player = gameSession.getPlayerWithColor(playerColor);
+                player.addVictoryPoints(SETTLEMENT_POINTS);
+            }
+            default -> {
+            }
+        }
 
         WinCheckEvent winCheckEvent = new WinCheckEvent();
         gameSession.insertFollowupEvents(List.of(winCheckEvent));
