@@ -16,7 +16,6 @@ public class LobbyView {
   private final Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
   private Runnable onPlayerStart;
 
-
   public LobbyView() {
     messages = ResourceBundle.getBundle(BUNDLE_NAME, ENGLISH);
   }
@@ -34,5 +33,18 @@ public class LobbyView {
 
   public void setOnStart(Runnable onPlayerStart) {
     this.onPlayerStart = onPlayerStart;
+  }
+
+  public String choosePlayerCount() {
+    final String playerNumPrompt = messages.getString("playerNumPrompt");
+    System.out.println(playerNumPrompt);
+    return scanner.nextLine();
+  }
+
+  public String chooseName(Color playerColor) {
+    final String namePrompt = messages.getString("namePrompt");
+    final String playerWord = messages.getString("playerWord");
+    System.out.println(namePrompt + playerColor.toString() + playerWord);
+    return scanner.nextLine();
   }
 }
