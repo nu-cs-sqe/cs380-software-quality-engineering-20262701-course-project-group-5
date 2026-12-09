@@ -31,4 +31,8 @@ public class LobbyView {
       onPlayerStart.run();
     }
   }
+
+  public void setOnStart(Runnable onPlayerStart) {
+    this.onPlayerStart = onPlayerStart;
+  }
 }
