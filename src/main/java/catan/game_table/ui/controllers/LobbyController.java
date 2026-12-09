@@ -4,6 +4,7 @@ import catan.game_table.domain.Color;
 import catan.game_table.domain.player.PlayerData;
 import catan.game_table.ui.views.LobbyView;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -19,6 +20,19 @@ public class LobbyController {
   protected void start() {
       lobbyView.show();
   }
+
+    void onPlayerStart() {
+        int playerCount = validatePlayerCount();
+        List<Color> playerColorList = lobbyView.getColorList(playerCount);
+        List<String> playerNameList = validatePlayerName(playerColorList);
+        List<PlayerData> playerDataList = new ArrayList<>(List.of());
+        for(int i = 0; i < playerNameList.size(); i++) {
+            PlayerData playerData = new PlayerData(playerColorList.get(i), playerNameList.get(i));
+            playerDataList.add(playerData);
+        }
+        startMatch.accept(playerDataList);
+    }
+
 
     public int validatePlayerCount() {
       while(true) {
