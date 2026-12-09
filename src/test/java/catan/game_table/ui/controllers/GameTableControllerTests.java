@@ -216,7 +216,7 @@ public class GameTableControllerTests {
 
         assertInstanceOf(InitiateTradeEvent.class, queuedEvents.get(0));
         assertInstanceOf(FreePlayEvent.class, queuedEvents.get(1));
-        assertFalse(gameTableController.getIsEventBeingHandled());
+        assertFalse(gameTableController.isEventBeingHandled());
     }
 
     // handleDevSelect()
@@ -248,7 +248,7 @@ public class GameTableControllerTests {
 
         assertInstanceOf(DevelopmentPlayEvent.class, queuedEvents.get(0));
         assertInstanceOf(FreePlayEvent.class, queuedEvents.get(1));
-        assertFalse(gameTableController.getIsEventBeingHandled());
+        assertFalse(gameTableController.isEventBeingHandled());
     }
 
     // handlePurchaseSelect()
@@ -279,7 +279,7 @@ public class GameTableControllerTests {
 
         assertInstanceOf(PurchaseEvent.class, queuedEvents.get(0));
         assertInstanceOf(FreePlayEvent.class, queuedEvents.get(1));
-        assertFalse(gameTableController.getIsEventBeingHandled());
+        assertFalse(gameTableController.isEventBeingHandled());
     }
 
     // handleDiceRoll()
@@ -318,7 +318,7 @@ public class GameTableControllerTests {
 
         assertInstanceOf(DiscardEvent.class, queuedEvents.get(0));
         assertInstanceOf(FreePlayEvent.class, queuedEvents.get(1));
-        assertFalse(gameTableController.getIsEventBeingHandled());
+        assertFalse(gameTableController.isEventBeingHandled());
     }
 
     @Test
@@ -354,7 +354,7 @@ public class GameTableControllerTests {
 
         assertInstanceOf(ProductionEvent.class, queuedEvents.get(0));
         assertInstanceOf(FreePlayEvent.class, queuedEvents.get(1));
-        assertFalse(gameTableController.getIsEventBeingHandled());
+        assertFalse(gameTableController.isEventBeingHandled());
     }
 
     //handleProduction(int rolledNum)
@@ -380,6 +380,6 @@ public class GameTableControllerTests {
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder, gameBoard);
 
-        assertFalse(gameTableController.getIsEventBeingHandled());
+        assertFalse(gameTableController.isEventBeingHandled());
     }
 }
