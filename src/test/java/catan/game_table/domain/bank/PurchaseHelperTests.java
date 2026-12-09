@@ -1,11 +1,13 @@
 package catan.game_table.domain.bank;
 
 import catan.game_table.domain.Color;
+import catan.game_table.domain.ScoreTracker;
 import catan.game_table.domain.board.Location;
 import catan.game_table.domain.board.PlacementHelper;
 import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.exception.InvalidPlacementException;
 import catan.game_table.domain.exception.NotEnoughInventoryException;
+import catan.game_table.domain.piece.City;
 import catan.game_table.domain.piece.PieceData;
 import catan.game_table.domain.piece.PieceType;
 import catan.game_table.domain.piece.Road;
@@ -105,7 +107,7 @@ public class PurchaseHelperTests {
 
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
-        String expectedPurchaseHelperErrorMessage = Color.RED.name() + "player attempted to buy a development card, but doesn't have the necessary resources";
+        String expectedPurchaseHelperErrorMessage = Color.RED.name() + " player attempted to buy a development card, but doesn't have the necessary resources";
 
         NotEnoughInventoryException buyDevelopmentException = assertThrows(NotEnoughInventoryException.class, () -> testPurchaseHelper.buyDevelopment(Color.RED));
 
@@ -130,7 +132,7 @@ public class PurchaseHelperTests {
 
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
-        String expectedPurchaseHelperErrorMessage = Color.RED.name() + "player attempted to buy a development card, but bank has no developments remaining";
+        String expectedPurchaseHelperErrorMessage = Color.RED.name() + " player attempted to buy a development card, but bank has no developments remaining";
 
         NotEnoughInventoryException buyDevelopmentException = assertThrows(NotEnoughInventoryException.class, () -> testPurchaseHelper.buyDevelopment(Color.RED));
 
@@ -187,7 +189,69 @@ public class PurchaseHelperTests {
 
         EasyMock.replay(mockRedInventory, mockPlacementHelper, mockBank);
 
-        testPurchaseHelper.build<Road>(Color.RED, redRoad, mockLocation);
+        try {
+            testPurchaseHelper.build(Color.RED, redRoad, mockLocation);
+        }
+        catch (NotEnoughInventoryException | InvalidPlacementException e){
+            System.out.println("Test purchase failed with exception" + e.getClass().getSimpleName());
+        }
+
+        EasyMock.verify(mockRedInventory, mockPlacementHelper, mockBank);
+    }
+
+    @Test
+    public void Build_RedBuildsACity_RedHasThreeOre_AndTwoGrain_RedHasAvailableCity_BuildsAtLegalLocation_RoadsIsPlaced_CityLeavesRedInventory_RedEndsWithNoResources_BankGainsToGrainThreeOre() {
+        PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
+        Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory);
+
+        Bank mockBank = EasyMock.createMock(Bank.class);
+
+        PlacementHelper mockPlacementHelper = EasyMock.createMock(PlacementHelper.class);
+
+        PurchaseHelper testPurchaseHelper = new PurchaseHelper(mockBank, mockPlayerInventories, mockPlacementHelper);
+
+        GrainResourceStack twoGrainStack = new GrainResourceStack(2);
+        OreResourceStack threeOreStack = new OreResourceStack(3);
+
+        BankResourceDistributor mockBankResourceDistributor = EasyMock.createMock(BankResourceDistributor.class);
+        ScoreTracker mockScoreTracker = EasyMock.createMock(ScoreTracker.class);
+        City redCity = new City(new PieceData(Color.RED, PieceType.CITY), mockBankResourceDistributor, mockScoreTracker);
+
+        Location mockLocation = EasyMock.createMock(Location.class);
+
+        EasyMock.expect(mockRedInventory.hasResources(twoGrainStack)).andReturn(true);
+        EasyMock.expect(mockRedInventory.hasResources(threeOreStack)).andReturn(true);
+
+        EasyMock.expect(mockRedInventory.hasPiece(redCity)).andReturn(true);
+
+        try {
+            mockPlacementHelper.place(redCity, mockLocation);
+            EasyMock.expectLastCall();
+
+            mockRedInventory.removeResources(twoGrainStack);
+            EasyMock.expectLastCall();
+            mockRedInventory.removeResources(threeOreStack);
+            EasyMock.expectLastCall();
+            mockBank.addResources(twoGrainStack);
+            EasyMock.expectLastCall();
+            mockBank.addResources(threeOreStack);
+            EasyMock.expectLastCall();
+        }
+        catch (NotEnoughInventoryException | InvalidPlacementException e){
+            System.out.println(e.getMessage());
+        }
+
+        mockRedInventory.removePiece(redCity);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(mockRedInventory, mockPlacementHelper, mockBank);
+
+        try {
+            testPurchaseHelper.build(Color.RED, redCity, mockLocation);
+        }
+        catch (NotEnoughInventoryException | InvalidPlacementException e){
+            System.out.println("Test purchase failed with exception" + e.getClass().getSimpleName());
+        }
 
         EasyMock.verify(mockRedInventory, mockPlacementHelper, mockBank);
     }
