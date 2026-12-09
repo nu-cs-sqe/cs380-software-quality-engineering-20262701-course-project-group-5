@@ -22,9 +22,13 @@ public class LobbyController {
     public int validatePlayerCount() {
       while(true) {
           String playerNum = lobbyView.choosePlayerCount();
-          int playerCount = Integer.parseInt(playerNum);
-          if(playerCount == 3 || playerCount == 4) {
-              return playerCount;
+          try {
+              int playerCount = Integer.parseInt(playerNum);
+              if (playerCount == 3 || playerCount == 4) {
+                  return playerCount;
+              }
+          } catch (NumberFormatException e) {
+              lobbyView.showError(e.getMessage());
           }
           lobbyView.showError("Invalid entry, please enter 3 or 4.");
       }
