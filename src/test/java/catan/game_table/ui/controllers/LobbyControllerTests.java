@@ -1,5 +1,6 @@
 package catan.game_table.ui.controllers;
 
+import catan.game_table.domain.Color;
 import catan.game_table.domain.player.PlayerData;
 import catan.game_table.ui.views.LobbyView;
 import org.easymock.EasyMock;
@@ -104,6 +105,28 @@ public class LobbyControllerTests {
         LobbyController lobbyController = new LobbyController(lobbyView, startMatch);
 
         assertEquals(Integer.parseInt(playerNum), lobbyController.validatePlayerCount());
+
+        EasyMock.verify(lobbyView, startMatch);
+    }
+
+    // validatePlayerNames() tests
+    @Test
+    public void validatePlayerNames_InputColorsRedBlue_Input2ValidNames_ReturnsListOf2Names() {
+        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
+        Consumer<List<PlayerData>> startMatch = EasyMock.createMock(Consumer.class);
+
+        List<Color> colorList = List.of(Color.RED, Color.BLUE);
+
+        String firstPlayerName = "Hayley";
+        EasyMock.expect(lobbyView.chooseName(colorList.get(0))).andReturn(firstPlayerName);
+        String secondPlayerName = "Xavier";
+        EasyMock.expect(lobbyView.chooseName(colorList.get(1))).andReturn(secondPlayerName);
+
+        EasyMock.replay(lobbyView, startMatch);
+
+        LobbyController lobbyController = new LobbyController(lobbyView, startMatch);
+        List<String> namesList = List.of(firstPlayerName, secondPlayerName);
+        assertEquals(namesList, lobbyController.validatePlayerName(colorList));
 
         EasyMock.verify(lobbyView, startMatch);
     }
