@@ -7,7 +7,7 @@ public class GameSession {
   public GameSession() {
   }
 
-  public Color getCurrentPlayer() {
+  public Color getCurrentPlayerColor() {
     return Color.NONE;
   }
 
