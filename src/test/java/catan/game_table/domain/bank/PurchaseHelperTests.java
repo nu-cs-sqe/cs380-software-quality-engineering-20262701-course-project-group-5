@@ -335,4 +335,36 @@ public class PurchaseHelperTests {
 
         EasyMock.verify(mockRedInventory, mockPlacementHelper);
     }
+
+    @Test
+    public void Build_RedBuildsABlueRoad_RedOneBrick_AndOneLumber_BuildsAtLegalEdge_ThrowsInvalidPlacementException() {
+        PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
+        Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory);
+
+        Bank mockBank = EasyMock.createMock(Bank.class);
+
+        PlacementHelper mockPlacementHelper = EasyMock.createMock(PlacementHelper.class);
+
+        PurchaseHelper testPurchaseHelper = new PurchaseHelper(mockBank, mockPlayerInventories, mockPlacementHelper);
+
+        BrickResourceStack oneBrickStack = new BrickResourceStack(1);
+        LumberResourceStack oneLumberStack = new LumberResourceStack(1);
+
+        // Like the previous ResourceStacks, in this case the road is only used as a data class
+        Road blueRoad = new Road(new PieceData(Color.BLUE, PieceType.ROAD));
+
+        Location mockLocation = EasyMock.createMock(Location.class);
+
+        EasyMock.expect(mockRedInventory.hasPiece(blueRoad)).andReturn(false);
+
+        EasyMock.replay(mockRedInventory, mockPlacementHelper);
+
+        String expectedErrorMessage = Color.RED.name() + " tried to buy a " + blueRoad.getClass().getSimpleName() + ", but doesn't have a matching piece";
+
+        NotEnoughInventoryException buildException = assertThrows(NotEnoughInventoryException.class, () -> testPurchaseHelper.build(Color.RED, blueRoad, mockLocation));
+
+        assertEquals(expectedErrorMessage, buildException.getMessage());
+
+        EasyMock.verify(mockRedInventory);
+    }
 }
