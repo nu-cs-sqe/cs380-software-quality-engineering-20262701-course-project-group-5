@@ -255,4 +255,40 @@ public class PurchaseHelperTests {
 
         EasyMock.verify(mockRedInventory, mockPlacementHelper, mockBank);
     }
+
+    @Test
+    public void Build_RedBuildsACity_RedHasTwoOre_AndTwoGrain_RedHasAvailableCity_BuildsAtLegalLocation_ThrowsNotEnoughInventoryException() {
+        PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
+        Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory);
+
+        Bank mockBank = EasyMock.createMock(Bank.class);
+
+        PlacementHelper mockPlacementHelper = EasyMock.createMock(PlacementHelper.class);
+
+        PurchaseHelper testPurchaseHelper = new PurchaseHelper(mockBank, mockPlayerInventories, mockPlacementHelper);
+
+        GrainResourceStack twoGrainStack = new GrainResourceStack(2);
+        OreResourceStack threeOreStack = new OreResourceStack(3);
+
+        BankResourceDistributor mockBankResourceDistributor = EasyMock.createMock(BankResourceDistributor.class);
+        ScoreTracker mockScoreTracker = EasyMock.createMock(ScoreTracker.class);
+        City redCity = new City(new PieceData(Color.RED, PieceType.CITY), mockBankResourceDistributor, mockScoreTracker);
+
+        Location mockLocation = EasyMock.createMock(Location.class);
+
+        EasyMock.expect(mockRedInventory.hasResources(twoGrainStack)).andReturn(true);
+        EasyMock.expect(mockRedInventory.hasResources(threeOreStack)).andReturn(false);
+
+        EasyMock.expect(mockRedInventory.hasPiece(redCity)).andReturn(true);
+
+        EasyMock.replay(mockRedInventory, mockPlacementHelper, mockBank);
+
+        String expectedErrorMessage = Color.RED.name() + " tried to buy a " + redCity.getClass().getSimpleName() + ", but didn't have the required resources";
+
+        NotEnoughInventoryException buildException = assertThrows(NotEnoughInventoryException.class, () -> testPurchaseHelper.build(Color.RED, redCity, mockLocation));
+
+        assertEquals(expectedErrorMessage, buildException.getMessage());
+
+        EasyMock.verify(mockRedInventory, mockPlacementHelper, mockBank);
+    }
 }
