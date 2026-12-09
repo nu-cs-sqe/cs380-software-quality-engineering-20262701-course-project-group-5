@@ -25,8 +25,7 @@ public class GameTableController extends GameController {
     this.validEventTypes =  List.of(
             FreePlayEvent.class,
             DiceRollEvent.class,
-            ProductionEvent.class,
-            WinEvent.class);
+            ProductionEvent.class);
   }
 
   @Override
@@ -48,10 +47,6 @@ public class GameTableController extends GameController {
     }
     else if(handledEventClass == DiceRollEvent.class || handledEventClass == ProductionEvent.class) {
       gameTableView.show();
-    }
-    else {
-      WinEvent winEvent = (WinEvent) handledEvent.get();
-      gameTableView.displayWinner(winEvent.getColor());
     }
   }
   protected void handleTradeSelect() {

@@ -102,22 +102,6 @@ public class GameTableControllerTests {
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
 
-    @Test
-    public void canHandleEventType_WinEvent_ForBluePlayer_True() {
-        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
-        GameSession gameSession = EasyMock.createMock(GameSession.class);
-        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
-        WinEvent event = new WinEvent(Color.BLUE);
-
-        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
-
-        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
-
-        assertTrue(gameTableController.canHandleEventType(event));
-
-        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
-    }
-
     // startHandlingEvent()
     @Test
     public void startHandlingEvent_FreePlayEventForBlue_ShowsTableDisplayActionsOptions() {
@@ -186,15 +170,12 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void startHandlingEvent_WinEventForBlue_DisplayBlueWin() {
+    public void startHandlingEvent_WinEventForBlue_DoNothing() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
 
         WinEvent winEvent = new WinEvent(Color.BLUE);
-
-        gameTableView.displayWinner(winEvent.getColor());
-        EasyMock.expectLastCall();
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
 

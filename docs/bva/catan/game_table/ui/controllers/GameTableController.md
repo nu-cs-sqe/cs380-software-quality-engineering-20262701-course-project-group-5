@@ -13,7 +13,7 @@ Update is final in the `GameController` abstract class, but its effects differ b
 implementation of the various abstract methods. In the `GameTableController`, the function calls `updateWithoutEvent()` 
 so the `gameTableView` can be updated prior to any event handling occurring. It then peeks at the head event and calls
 `shouldHandleEvent()` on it (which should then call `canHandleEventType()`) to see if this event is within the scope 
-of `GameTableController`'s domain, ie if the event is a `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent` or `WinEvent`. 
+of `GameTableController`'s domain, ie if the event is a `FreePlayEvent`, `DiceRollEvent`, or `ProductionEvent`. 
 If it is, call `declareHandlingEvent()` to assign `eventHandled` and then calls `startHandlingEvent()` to enact the 
 relevant domain logic for the given event.
 
@@ -24,7 +24,7 @@ any changes that might have occurred from other actions.
 ### `protected boolean canHandleEventType(Event event)`
 The method returns true if the passed in `event` should be handled in the domain of the `GameTableController`. 
 As this class oversees the general state of the board during non-action specific play (ie trade or development/building), 
-the events it handles are `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent` or `WinEvent`. The passed in `event`'s type
+the events it handles are `FreePlayEvent`, `DiceRollEvent`, or `ProductionEvent`. The passed in `event`'s type
 is checked against a private list of these event types and if it matches one of them, true is returned. If there's no
 match, false is returned.
 
@@ -35,7 +35,6 @@ valid event types and their handling starts as such:
 - `FreePlayEvent`: The view of the GameTable should be updated with `GameTableView::displayActionOptions` to show the player valid action they can take during their turn.
 - `DiceRollEvent`: The controller calls `Dice:roll()` and displays the outcome to the player via `GameTableView::displayDiceRoll(active player color, int rolledNum)`. If the rolled number is a 7, the events necessary for a Discard are inserted. For any other number a `ProductionEvent` is inserted.
 - `ProductionEvent`: With an integer from a `DiceRollEvent`, `GameBoard::produceResourcesForToken` is called to produce resources. `GameTableView:refresh()` is then called to update players view of resources.
-- `WinEvent`: The win event carries the color of the player who has won and calls `GameTableView::displayWinner()` to display a message indicating the player is victorious.
 
 ### `protected void handleTradeSelect()`
 When a player chooses to trade, `GameSession::queueLaterEvent` is called with a `InitiateTradeEvent` to allow the
@@ -74,10 +73,6 @@ Needs:
 ### ProductionEvent
 Needs:
 - number of token to produce resources
-
-### WinEvent
-Needs:
-- color of winning player
 
 ## Boundary-Value Analysis
 
@@ -120,7 +115,6 @@ Needs:
 | Test Case 2  | `PlacementEvent` | false | :white_check_mark: |
 | Test Case 3  | `DiceRollEvent` | true | :white_check_mark: |
 | Test Case 4  | `ProductionEvent` | true | :white_check_mark: |
-| Test Case 5  | `WinEvent` | true | :white_check_mark: |
 
 ### Method under test: `startHandlingEvent()`
 
@@ -141,8 +135,8 @@ Needs:
 
 | Variable | Values |
 |---|---|
-| Input: `handledEvent` | `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent`, `WinEvent` |
-| Output: `GameTableView` | `show()` is called, `displayActionOptions()` is called, `displayWinner()` is called |
+| Input: `handledEvent` | `FreePlayEvent`, `DiceRollEvent`, `ProductionEvent` |
+| Output: `GameTableView` | `show()` is called, `displayActionOptions()` is called |
 
 **Step 4: Each choice**
 
@@ -153,6 +147,7 @@ Needs:
 | Test Case 3  | `handledEvent`: `ProductionEvent` | `GameTableView` : `show()` is called | :white_check_mark: |
 | Test Case 4  | `handledEvent`: `WinEvent` | `GameTableView` : `displayWinner()` is called | :white_check_mark: |
 
+Note: Test case 4 is now for complexity coverage following refactor that removed WinEvent out of this Controller's domain
 
 ### Method under test: `handleTradeSelect()`
 **Step 1: Inputs / outputs**
