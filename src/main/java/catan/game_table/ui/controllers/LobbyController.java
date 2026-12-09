@@ -38,8 +38,12 @@ public class LobbyController {
     public List<String> validatePlayerName(List<Color> colorList) {
       List<String> namesList = new java.util.ArrayList<>(List.of());
       for(Color color : colorList) {
-            String playerName = lobbyView.chooseName(color);
-            namesList.add(playerName);
+          String playerName = lobbyView.chooseName(color);
+          while (playerName.isBlank()) {
+            lobbyView.showError("Please enter at least 1 character");
+            playerName = lobbyView.chooseName(color);
+          }
+          namesList.add(playerName);
       }
       return namesList;
     }
