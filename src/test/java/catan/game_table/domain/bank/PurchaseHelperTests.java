@@ -9,16 +9,20 @@ import catan.game_table.domain.resource.GrainResourceStack;
 import catan.game_table.domain.resource.OreResourceStack;
 import catan.game_table.domain.resource.WoolResourceStack;
 import org.easymock.EasyMock;
+import org.easymock.internal.matchers.Not;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 public class PurchaseHelperTests {
     // BuyDevelopment tests
 
     @Test
-    public void BuyDevelopment_RedBuysDevelopment_RedHasRequiredResources_AndBlueHasRequiredResources_RedGetsDevelopmentCard() throws NotEnoughInventoryException{
+    public void BuyDevelopment_RedBuysDevelopment_RedHasRequiredResources_AndBlueHasRequiredResources_RedGetsDevelopmentCard() {
         PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
         PlayerInventory mockBlueInventory = EasyMock.createMock(PlayerInventory.class);
         Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory, Color.BLUE, mockBlueInventory);
@@ -54,17 +58,80 @@ public class PurchaseHelperTests {
             EasyMock.expectLastCall();
             mockBank.addResources(oneWoolStack);
             EasyMock.expectLastCall();
+
+            EasyMock.expect(mockBank.drawDevelopment()).andReturn(DevelopmentType.YEAR_OF_PLENTY);
         }
         catch (NotEnoughInventoryException e){
             System.out.println(e.getMessage());
         }
 
-        EasyMock.expect(mockBank.drawDevelopment()).andReturn(DevelopmentType.YEAR_OF_PLENTY);
         mockRedInventory.addDevelopment(DevelopmentType.YEAR_OF_PLENTY);
         EasyMock.expectLastCall();
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
-        testPurchaseHelper.buyDevelopment(Color.RED);
+        try {
+            testPurchaseHelper.buyDevelopment(Color.RED);
+        }
+        catch (NotEnoughInventoryException e) {
+            System.out.println("Test purchase failed with NotEnoughInventoryException");
+        }
+
+        EasyMock.verify(mockRedInventory, mockBlueInventory, mockBank);
+    }
+
+    @Test
+    public void BuyDevelopment_RedBuysDevelopment_RedHasOneGrainOneWoolOneBrick_RedHasNotEnoughOre_ThrowsNotEnoughInventoryException() {
+        PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
+        PlayerInventory mockBlueInventory = EasyMock.createMock(PlayerInventory.class);
+        Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory, Color.BLUE, mockBlueInventory);
+
+        Bank mockBank = EasyMock.createMock(Bank.class);
+
+        PlacementHelper mockPlacementHelper = EasyMock.createMock(PlacementHelper.class);
+
+        PurchaseHelper testPurchaseHelper = new PurchaseHelper(mockBank, mockPlayerInventories, mockPlacementHelper);
+
+        // We use real ResourceStacks because none of their methods are used, they're just used as data objects
+        // And we are already assuming that the size related methods are working
+        OreResourceStack oneOreStack = new OreResourceStack(1);
+
+        EasyMock.expect(mockBank.hasDevelopmentsRemaining()).andReturn(true);
+
+        EasyMock.expect(mockRedInventory.hasResources(oneOreStack)).andReturn(false);
+        //Ore is checked first, so when it fails the other two don't get checked
+
+        EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
+
+        String expectedPurchaseHelperErrorMessage = Color.RED.name() + "player attempted to buy a development card, but doesn't have the necessary resources";
+
+        NotEnoughInventoryException buyDevelopmentException = assertThrows(NotEnoughInventoryException.class, () -> testPurchaseHelper.buyDevelopment(Color.RED));
+
+        assertEquals(expectedPurchaseHelperErrorMessage, buyDevelopmentException.getMessage());
+
+        EasyMock.verify(mockRedInventory, mockBlueInventory, mockBank);
+    }
+
+    @Test
+    public void BuyDevelopment_RedBuysDevelopment_BankHasNoDevelopments_ThrowsNotEnoughInventoryException() {
+        PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
+        PlayerInventory mockBlueInventory = EasyMock.createMock(PlayerInventory.class);
+        Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory, Color.BLUE, mockBlueInventory);
+
+        Bank mockBank = EasyMock.createMock(Bank.class);
+
+        PlacementHelper mockPlacementHelper = EasyMock.createMock(PlacementHelper.class);
+
+        PurchaseHelper testPurchaseHelper = new PurchaseHelper(mockBank, mockPlayerInventories, mockPlacementHelper);
+
+        EasyMock.expect(mockBank.hasDevelopmentsRemaining()).andReturn(false);
+
+        EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
+
+        String expectedPurchaseHelperErrorMessage = Color.RED.name() + "player attempted to buy a development card, but bank has no developments remaining";
+
+        NotEnoughInventoryException buyDevelopmentException = assertThrows(NotEnoughInventoryException.class, () -> testPurchaseHelper.buyDevelopment(Color.RED));
+
+        assertEquals(expectedPurchaseHelperErrorMessage, buyDevelopmentException.getMessage());
 
         EasyMock.verify(mockRedInventory, mockBlueInventory, mockBank);
     }
