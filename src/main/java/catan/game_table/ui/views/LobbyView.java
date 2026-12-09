@@ -12,9 +12,10 @@ public class LobbyView {
   private ResourceBundle messages;
   private static final Locale ENGLISH = Locale.forLanguageTag("en");
   private static final Locale SPANISH = Locale.forLanguageTag("es");
+  private static final String BUNDLE_NAME = "messages";
 
   public LobbyView() {
-    messages = ResourceBundle.getBundle("messages", ENGLISH);
+    messages = ResourceBundle.getBundle(BUNDLE_NAME, ENGLISH);
   }
   public ResourceBundle chooseLanguage() {
     Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
@@ -28,17 +29,40 @@ public class LobbyView {
       String userInput = scanner.nextLine();
       switch (userInput) {
         case "1":
-          messages = ResourceBundle.getBundle("messages", ENGLISH);
+          messages = ResourceBundle.getBundle(BUNDLE_NAME, ENGLISH);
           final String languageSetEnglish = messages.getString("setLanguage");
           System.out.println(languageSetEnglish);
           return messages;
         case "2":
-          messages = ResourceBundle.getBundle("messages", SPANISH);
+          messages = ResourceBundle.getBundle(BUNDLE_NAME, SPANISH);
           final String languageSetSpanish = messages.getString("setLanguage");
           System.out.println(languageSetSpanish);
           return messages;
         default:
           System.out.println(invalidChoice);
+      }
+    }
+  }
+
+  public int choosePlayerCount() {
+    Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
+    final String playerNumPrompt = messages.getString("playerNumPrompt");
+    final String invalidNum = messages.getString("invalidNum");
+    System.out.println(playerNumPrompt);
+
+    while (true) {
+      String userInput = scanner.nextLine();
+      switch (userInput) {
+        case "3":
+          final String languageSetEnglish = messages.getString("select3Players");
+          System.out.println(languageSetEnglish);
+          return 3;
+        case "4":
+          final String languageSetSpanish = messages.getString("select4Players");
+          System.out.println(languageSetSpanish);
+          return 4;
+        default:
+          System.out.println(invalidNum);
       }
     }
   }

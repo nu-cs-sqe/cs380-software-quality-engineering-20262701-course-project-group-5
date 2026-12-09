@@ -6,5 +6,6 @@ public class Main  {
   public static void main(String[] args) {
     LobbyView lobbyView = new LobbyView();
     lobbyView.chooseLanguage();
+    lobbyView.choosePlayerCount();
   }
 }
