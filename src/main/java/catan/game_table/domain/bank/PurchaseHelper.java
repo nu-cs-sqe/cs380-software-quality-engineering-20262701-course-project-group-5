@@ -6,8 +6,10 @@ import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.domain.resource.GrainResourceStack;
 import catan.game_table.domain.resource.OreResourceStack;
+import catan.game_table.domain.resource.ResourceStack;
 import catan.game_table.domain.resource.WoolResourceStack;
 
+import java.util.List;
 import java.util.Map;
 
 public class PurchaseHelper {
@@ -26,12 +28,12 @@ public class PurchaseHelper {
             throw new NotEnoughInventoryException(color.name() + "player attempted to buy a development card, but bank has no developments remaining");
         }
         PlayerInventory purchasingPlayer = playerInventories.get(color);
+
         OreResourceStack oreCost = new OreResourceStack(1);
         GrainResourceStack grainCost = new GrainResourceStack(1);
         WoolResourceStack woolCost = new WoolResourceStack(1);
-        if (!purchasingPlayer.hasResources(oreCost) ||
-            !purchasingPlayer.hasResources(grainCost) ||
-            !purchasingPlayer.hasResources(woolCost)){
+
+        if (! canAfford(purchasingPlayer, List.of(oreCost, grainCost, woolCost))){
             throw new NotEnoughInventoryException(color.name() + "player attempted to buy a development card, but doesn't have the necessary resources");
         }
         purchasingPlayer.removeResources(oreCost);
@@ -41,5 +43,14 @@ public class PurchaseHelper {
         bank.addResources(grainCost);
         bank.addResources(woolCost);
         purchasingPlayer.addDevelopment(bank.drawDevelopment());
+    }
+
+    private boolean canAfford(PlayerInventory purchasingPLayer, List<ResourceStack> cost) {
+        for (ResourceStack priceStack : cost){
+            if (! purchasingPLayer.hasResources(priceStack)){
+                return false;
+            }
+        }
+        return true;
     }
 }
