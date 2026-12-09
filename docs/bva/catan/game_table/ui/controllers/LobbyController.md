@@ -43,3 +43,31 @@ enter a valid value, the number is returned.
 | Test Case 1  | state of: `LobbyView` | `LobbyView::show` is called | :white_check_mark: |
 
 
+## Method under test: `private int validatePlayerCount()`
+
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|--------|---------|
+| state of: player input | either the value 3 or 4 |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|----------|------|
+| Input   | Cases |
+| Output  | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input | input a valid number (3 or 4), input an invalid number, input a non-number character |
+| Output | 3, 4 |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | player input: 3  | 3 | :x: |
+| Test Case 2  | player input: 2  | user is reprompted with | :x: |
