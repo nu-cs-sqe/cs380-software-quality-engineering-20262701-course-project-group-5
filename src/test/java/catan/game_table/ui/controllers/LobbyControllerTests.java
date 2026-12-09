@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class LobbyControllerTests {
 
     @Test
-    public void updateWithoutEvent_LobbyViewIsShown() {
+    public void start_LobbyViewIsShown() {
         LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
 
         lobbyView.show();
@@ -23,7 +23,7 @@ public class LobbyControllerTests {
 
         LobbyController lobbyController = new LobbyController(lobbyView);
 
-        lobbyController.updateWithoutEvent();
+        lobbyController.start();
 
         EasyMock.verify(lobbyView);
     }
