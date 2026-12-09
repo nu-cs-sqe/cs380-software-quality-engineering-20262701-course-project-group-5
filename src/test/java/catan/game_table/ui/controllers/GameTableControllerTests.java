@@ -198,7 +198,7 @@ public class GameTableControllerTests {
         Color playerColor = Color.BLUE;
         List<Object> queuedEvents = new ArrayList<>();
 
-        EasyMock.expect(gameSession.getCurrentPlayer()).andStubReturn(playerColor);
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andStubReturn(playerColor);
 
         gameSession.queueLaterEvent(EasyMock.anyObject());
         EasyMock.expectLastCall().andAnswer(() -> {
@@ -230,7 +230,7 @@ public class GameTableControllerTests {
         DevelopmentType devCardType = DevelopmentType.MONOPOLY;
         List<Object> queuedEvents = new ArrayList<>();
 
-        EasyMock.expect(gameSession.getCurrentPlayer()).andStubReturn(playerColor);
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andStubReturn(playerColor);
 
         gameSession.queueLaterEvent(EasyMock.anyObject());
         EasyMock.expectLastCall().andAnswer(() -> {
@@ -261,7 +261,7 @@ public class GameTableControllerTests {
         Color playerColor = Color.BLUE;
         List<Object> queuedEvents = new ArrayList<>();
 
-        EasyMock.expect(gameSession.getCurrentPlayer()).andStubReturn(playerColor);
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andStubReturn(playerColor);
 
         gameSession.queueLaterEvent(EasyMock.anyObject());
         EasyMock.expectLastCall().andAnswer(() -> {
@@ -296,11 +296,11 @@ public class GameTableControllerTests {
         EasyMock.expect(gameTableHolder.getDice()).andStubReturn(dice);
         int rolledNum = 7;
         EasyMock.expect(dice.roll()).andStubReturn(rolledNum);
-        EasyMock.expect(gameSession.getCurrentPlayer()).andStubReturn(playerColor);
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andStubReturn(playerColor);
         gameTableView.displayDiceRoll(playerColor, rolledNum);
         EasyMock.expectLastCall();
 
-        EasyMock.expect(gameSession.getCurrentPlayer()).andStubReturn(playerColor);
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andStubReturn(playerColor);
 
         gameSession.queueLaterEvent(EasyMock.anyObject());
         EasyMock.expectLastCall().andAnswer(() -> {
@@ -334,7 +334,7 @@ public class GameTableControllerTests {
         EasyMock.expect(gameTableHolder.getDice()).andStubReturn(dice);
         int rolledNum = 5;
         EasyMock.expect(dice.roll()).andStubReturn(rolledNum);
-        EasyMock.expect(gameSession.getCurrentPlayer()).andStubReturn(playerColor);
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andStubReturn(playerColor);
         gameTableView.displayDiceRoll(playerColor, rolledNum);
         EasyMock.expectLastCall();
 
