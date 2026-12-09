@@ -1,8 +1,5 @@
 package catan.game_table.ui.controllers;
 
-import catan.game_table.domain.Color;
-import catan.game_table.domain.events.FreePlayEvent;
-import catan.game_table.domain.events.StartGameEvent;
 import catan.game_table.domain.player.PlayerData;
 import catan.game_table.ui.views.LobbyView;
 import org.easymock.EasyMock;
@@ -11,8 +8,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.function.Consumer;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class LobbyControllerTests {
 
@@ -31,5 +27,23 @@ public class LobbyControllerTests {
         lobbyController.start();
 
         EasyMock.verify(lobbyView);
+    }
+
+    // onPlayerStart() tests
+    @Test
+    public void validatePlayerCount_3Players_NoLoop_Return3() {
+        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
+        Consumer<List<PlayerData>> startMatch = EasyMock.createMock(Consumer.class);
+
+        String playerNum = "3";
+        EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(playerNum);
+
+        EasyMock.replay(lobbyView, startMatch);
+
+        LobbyController lobbyController = new LobbyController(lobbyView, startMatch);
+
+        assertEquals(Integer.parseInt(playerNum), lobbyController.validatePlayerCount());
+
+        EasyMock.verify(lobbyView, startMatch);
     }
 }
