@@ -11,13 +11,14 @@ import catan.game_table.domain.Color;
 public class LobbyView {
   private ResourceBundle messages;
   private static final Locale ENGLISH = Locale.forLanguageTag("en");
-  private static final Locale SPANISH = Locale.forLanguageTag("es");
   private static final String BUNDLE_NAME = "messages";
   private final Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
   private Runnable onPlayerStart;
+  private final List<Color> colorList;
 
   public LobbyView() {
     messages = ResourceBundle.getBundle(BUNDLE_NAME, ENGLISH);
+    this.colorList = List.of(Color.BLUE, Color.ORANGE, Color.RED, Color.WHITE);
   }
 
   public void show() {
@@ -48,7 +49,12 @@ public class LobbyView {
   public String chooseName(Color playerColor) {
     final String namePrompt = messages.getString("namePrompt");
     final String playerWord = messages.getString("playerWord");
-    System.out.println(namePrompt + playerColor.toString() + playerWord);
+    final String playerColorText = playerColor.toString();
+    System.out.println(namePrompt + " " + playerColorText.toLowerCase() +  " " + playerWord);
     return scanner.nextLine();
+  }
+
+  public List<Color> getColorList(int playerCount) {
+    return colorList.subList(0, playerCount);
   }
 }
