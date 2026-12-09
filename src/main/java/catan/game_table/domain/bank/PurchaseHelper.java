@@ -4,10 +4,7 @@ import catan.game_table.domain.Color;
 import catan.game_table.domain.board.PlacementHelper;
 import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.game_table.domain.player.PlayerInventory;
-import catan.game_table.domain.resource.GrainResourceStack;
-import catan.game_table.domain.resource.OreResourceStack;
-import catan.game_table.domain.resource.ResourceStack;
-import catan.game_table.domain.resource.WoolResourceStack;
+import catan.game_table.domain.resource.*;
 
 import java.util.List;
 import java.util.Map;
@@ -33,7 +30,7 @@ public class PurchaseHelper {
         GrainResourceStack grainCost = new GrainResourceStack(1);
         WoolResourceStack woolCost = new WoolResourceStack(1);
 
-        if (! canAfford(purchasingPlayer, List.of(oreCost, grainCost, woolCost))){
+        if (! canAfford(purchasingPlayer, PieceCosts.DEVELOPMENT.getCost())){
             throw new NotEnoughInventoryException(color.name() + "player attempted to buy a development card, but doesn't have the necessary resources");
         }
         purchasingPlayer.removeResources(oreCost);
@@ -52,5 +49,22 @@ public class PurchaseHelper {
             }
         }
         return true;
+    }
+
+    private enum PieceCosts{
+        DEVELOPMENT (List.of(new OreResourceStack(1), new GrainResourceStack(1), new WoolResourceStack(1))),
+        ROAD (List.of(new BrickResourceStack(1), new LumberResourceStack(1))),
+        SETTLEMENT (List.of(new BrickResourceStack(1), new LumberResourceStack(1), new GrainResourceStack(1), new WoolResourceStack(1))),
+        CITY (List.of(new GrainResourceStack(2), new OreResourceStack(3)));
+
+        private final List<ResourceStack> cost;
+
+        PieceCosts(List<ResourceStack> cost){
+            this.cost = cost;
+        }
+
+        public List<ResourceStack> getCost(){
+            return cost;
+        }
     }
 }
