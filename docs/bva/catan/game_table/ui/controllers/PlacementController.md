@@ -58,9 +58,9 @@ See `GameController`.
 
 ### Test: `protected void updateWithoutEvent()`
 
-|             | Inputs                | Expected output        | Implemented? |
-|-------------|-----------------------|------------------------|--------------|
-| Test Case 1 | This method is called | Nothing happens at all | :x:          |
+|             | Inputs                | Expected output        | Implemented?       |
+|-------------|-----------------------|------------------------|--------------------|
+| Test Case 1 | This method is called | Nothing happens at all | :white_check_mark: |
 
 ### Test: `protected boolean canHandleEventType(Event event)`
 
