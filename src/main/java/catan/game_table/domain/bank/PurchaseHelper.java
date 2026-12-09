@@ -1,8 +1,14 @@
 package catan.game_table.domain.bank;
 
 import catan.game_table.domain.Color;
+import catan.game_table.domain.board.Location;
 import catan.game_table.domain.board.PlacementHelper;
+import catan.game_table.domain.exception.InvalidPlacementException;
 import catan.game_table.domain.exception.NotEnoughInventoryException;
+import catan.game_table.domain.piece.City;
+import catan.game_table.domain.piece.Piece;
+import catan.game_table.domain.piece.Road;
+import catan.game_table.domain.piece.Settlement;
 import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.domain.resource.*;
 
@@ -22,24 +28,50 @@ public class PurchaseHelper {
 
     public void buyDevelopment(Color color) throws NotEnoughInventoryException {
         if (! bank.hasDevelopmentsRemaining()){
-            throw new NotEnoughInventoryException(color.name() + "player attempted to buy a development card, but bank has no developments remaining");
+            throw new NotEnoughInventoryException(color.name() + " player attempted to buy a development card, but bank has no developments remaining");
         }
-        PlayerInventory purchasingPlayer = playerInventories.get(color);
 
-        OreResourceStack oreCost = new OreResourceStack(1);
-        GrainResourceStack grainCost = new GrainResourceStack(1);
-        WoolResourceStack woolCost = new WoolResourceStack(1);
+        PlayerInventory purchasingPlayerInventory = playerInventories.get(color);
 
-        if (! canAfford(purchasingPlayer, PieceCosts.DEVELOPMENT.getCost())){
-            throw new NotEnoughInventoryException(color.name() + "player attempted to buy a development card, but doesn't have the necessary resources");
+        if (! canAfford(purchasingPlayerInventory, PieceCosts.DEVELOPMENT.getCost())){
+            throw new NotEnoughInventoryException(color.name() + " player attempted to buy a development card, but doesn't have the necessary resources");
         }
-        purchasingPlayer.removeResources(oreCost);
-        purchasingPlayer.removeResources(grainCost);
-        purchasingPlayer.removeResources(woolCost);
-        bank.addResources(oreCost);
-        bank.addResources(grainCost);
-        bank.addResources(woolCost);
-        purchasingPlayer.addDevelopment(bank.drawDevelopment());
+
+        for (ResourceStack cost : PieceCosts.DEVELOPMENT.getCost()){
+            purchasingPlayerInventory.removeResources(cost);
+            bank.addResources(cost);
+        }
+
+        purchasingPlayerInventory.addDevelopment(bank.drawDevelopment());
+    }
+
+    public <T extends Piece> void build(Color buyerColor, T piece, Location location) throws NotEnoughInventoryException, InvalidPlacementException {
+        PlayerInventory purchasingPlayerInventory = playerInventories.get(buyerColor);
+
+        if (! purchasingPlayerInventory.hasPiece(piece)){
+            throw new NotEnoughInventoryException(buyerColor.name() + " tried to buy a " + piece.getClass().getSimpleName() + ", but doesn't have a matching piece");
+        }
+
+        List<ResourceStack> pieceCost;
+        switch (piece){
+            case Road r -> pieceCost = PieceCosts.ROAD.cost;
+            case Settlement s -> pieceCost = PieceCosts.SETTLEMENT.cost;
+            case City c -> pieceCost = PieceCosts.CITY.cost;
+            default -> throw new IllegalArgumentException("Cannot build a " + Piece.class.getSimpleName());
+        }
+
+        if (! canAfford(purchasingPlayerInventory, pieceCost)){
+            throw new NotEnoughInventoryException(buyerColor.name() + " tried to buy a " + piece.getClass().getSimpleName() + ", but didn't have the required resources");
+        }
+
+        for (ResourceStack cost : pieceCost){
+            purchasingPlayerInventory.removeResources(cost);
+            bank.addResources(cost);
+        }
+
+        purchasingPlayerInventory.removePiece(piece);
+
+        placementHelper.place(piece, location);
     }
 
     private boolean canAfford(PlayerInventory purchasingPLayer, List<ResourceStack> cost) {
