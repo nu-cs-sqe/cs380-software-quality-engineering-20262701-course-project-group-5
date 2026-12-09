@@ -33,11 +33,11 @@ public class PurchaseHelper {
 
         PlayerInventory purchasingPlayerInventory = playerInventories.get(color);
 
-        if (! canAfford(purchasingPlayerInventory, PieceCosts.DEVELOPMENT.getCost())){
+        if (! canAfford(purchasingPlayerInventory, PieceCosts.DEVELOPMENT.cost)){
             throw new NotEnoughInventoryException(color.name() + " player attempted to buy a development card, but doesn't have the necessary resources");
         }
 
-        for (ResourceStack cost : PieceCosts.DEVELOPMENT.getCost()){
+        for (ResourceStack cost : PieceCosts.DEVELOPMENT.cost){
             purchasingPlayerInventory.removeResources(cost);
             bank.addResources(cost);
         }
