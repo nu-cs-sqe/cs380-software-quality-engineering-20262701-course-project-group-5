@@ -93,37 +93,12 @@ public class PlacementController extends GameController {
         Piece pieceToPlace = event.getPiece();
         Location locationToPlace = locationMap.getLocationFromID(locationID);
 
-        try {
-            placementHelper.place(pieceToPlace, locationToPlace);
-        } catch (InvalidPlacementException e) {
+        if (!tryPlace(pieceToPlace, locationToPlace)) {
             placementView.showInvalidPlacementMessage();
             return;
         }
 
-        PieceData pieceData = pieceToPlace.getPieceData();
-        PieceType pieceType = pieceData.getPieceType();
-        Color playerColor = event.getPlayerColor();
-        switch (pieceType) {
-            case ROAD -> {
-                longestRoadHelper.updateLongestRoad();
-                WinCheckEvent winCheckEvent = new WinCheckEvent();
-                gameSession.insertFollowupEvents(List.of(winCheckEvent));
-            }
-            case SETTLEMENT -> {
-                GamePlayer player = gameSession.getPlayerWithColor(playerColor);
-                player.addVictoryPoints(SETTLEMENT_POINTS);
-                WinCheckEvent winCheckEvent = new WinCheckEvent();
-                gameSession.insertFollowupEvents(List.of(winCheckEvent));
-            }
-            case CITY -> {
-                GamePlayer player = gameSession.getPlayerWithColor(playerColor);
-                player.addVictoryPoints(CITY_UPGRADE_POINTS);
-                WinCheckEvent winCheckEvent = new WinCheckEvent();
-                gameSession.insertFollowupEvents(List.of(winCheckEvent));
-            }
-            default -> {
-            }
-        }
+        handlePlacementAfterEffect(event);
 
         placementView.hide();
 
@@ -139,6 +114,48 @@ public class PlacementController extends GameController {
         } catch (NoSuchElementException e) {
             throw new IllegalStateException("Handled event is empty");
         }
+    }
+
+    private boolean tryPlace(Piece pieceToPlace, Location locationToPlace) {
+        try {
+            placementHelper.place(pieceToPlace, locationToPlace);
+        } catch (InvalidPlacementException e) {
+            return false;
+        }
+        return true;
+    }
+
+    private void handlePlacementAfterEffect(PlacementEvent event) {
+        Piece placedPiece = event.getPiece();
+        PieceData pieceData = placedPiece.getPieceData();
+        PieceType pieceType = pieceData.getPieceType();
+        Color playerColor = event.getPlayerColor();
+        switch (pieceType) {
+            case ROAD -> {
+                longestRoadHelper.updateLongestRoad();
+                insertWinCheckEvent();
+            }
+            case SETTLEMENT -> {
+                addVictoryPointsToPlayerWithColor(playerColor, SETTLEMENT_POINTS);
+                insertWinCheckEvent();
+            }
+            case CITY -> {
+                addVictoryPointsToPlayerWithColor(playerColor, CITY_UPGRADE_POINTS);
+                insertWinCheckEvent();
+            }
+            default -> {
+            }
+        }
+    }
+
+    private void insertWinCheckEvent() {
+        WinCheckEvent winCheckEvent = new WinCheckEvent();
+        gameSession.insertFollowupEvents(List.of(winCheckEvent));
+    }
+
+    private void addVictoryPointsToPlayerWithColor(Color playerColor, int points) {
+        GamePlayer player = gameSession.getPlayerWithColor(playerColor);
+        player.addVictoryPoints(points);
     }
 
 }

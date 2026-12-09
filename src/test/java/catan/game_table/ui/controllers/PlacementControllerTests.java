@@ -57,7 +57,7 @@ public class PlacementControllerTests {
         EasyMock.expectLastCall();
         EasyMock.replay(placementController);
 
-        ((Consumer<String>) actualArgs.get(0)).accept("");
+        ((Consumer<String>) actualArgs.getFirst()).accept("");
 
         EasyMock.verify(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
         EasyMock.verify(placementController);
