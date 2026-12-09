@@ -142,4 +142,4 @@ enter a valid value, the number is returned.
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | count: 3, colors: blue, orange, red, names: "Anthony", "Breanna", "Daniel"  | list of `PlayerData`: [(Blue, "Anthony"), (Red, "Breanna"), (Orange, "Daniel")], controller callback: startMatch.accept() called with player data list | :x: |
+| Test Case 1  | count: 3, colors: blue, orange, red, names: "Anthony", "Breanna", "Daniel"  | list of `PlayerData`: [(Blue, "Anthony"), (Red, "Breanna"), (Orange, "Daniel")], controller callback: startMatch.accept() called with player data list | :white_check_mark: |
