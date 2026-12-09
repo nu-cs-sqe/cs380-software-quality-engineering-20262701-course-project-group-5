@@ -6,7 +6,7 @@ Classpath: `catan.game_table.domain.award.LongestRoadHelper`
 
 Handles calculation of the Longest Road award according to Catan rules.
 
-### `public LongestRoadHelper(GameBoard gameBoard, Map<Color, GamePlayer> players)`
+### `public LongestRoadHelper(GameBoard gameBoard, GamePlayersHolder players)`
 
 Constructs a `LongestRoadHelper` object.
 
