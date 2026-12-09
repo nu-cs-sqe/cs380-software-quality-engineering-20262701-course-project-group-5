@@ -28,21 +28,39 @@ public class BankResourceDistributorTests {
         GrainResourceStack firstRedOrderGrain = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
         WoolResourceStack firstRedOrderSecondWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
 
-        List<ResourceStack> firstRedOrder = Arrays.asList(firstRedOrderFirstWool, firstRedOrderGrain, firstRedOrderSecondWool);
-        List<ResourceStack> secondRedOrder = Arrays.asList(EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock());
+        WoolResourceStack secondRedOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
 
-        List<ResourceStack> blueOrder = Arrays.asList(EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock());
+        WoolResourceStack firstBlueOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
+
+        List<ResourceStack> firstRedOrder = List.of(firstRedOrderFirstWool, firstRedOrderGrain, firstRedOrderSecondWool);
+        List<ResourceStack> secondRedOrder = List.of(secondRedOrderWool);
+
+        List<ResourceStack> blueOrder = List.of(firstBlueOrderWool);
 
         testResourceDistributor.produceResources(Color.RED, firstRedOrder);
         testResourceDistributor.produceResources(Color.RED, secondRedOrder);
         testResourceDistributor.produceResources(Color.BLUE, blueOrder);
 
-        // As long as addResources and removeResources haven't been called on either of the mock inventories yet, they won't be changed
+        WoolResourceStack finalRedWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(3).createMock();
+        GrainResourceStack finalRedGrainStack = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
 
-        // Expect a call to
+        WoolResourceStack finalBlueWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
+
+
+        EasyMock.expect(mockBank.getResourceCount(firstRedOrderFirstWool.getClass())).andReturn(4);
+        EasyMock.expect(mockBank.getResourceCount(firstRedOrderGrain.getClass())).andReturn(3);
+
+        mockRedInventory.addResources(finalRedWoolStack);
+        EasyMock.expectLastCall();
+        mockRedInventory.addResources(finalRedGrainStack);
+        EasyMock.expectLastCall();
+        mockRedInventory.addResources(finalBlueWoolStack);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
         testResourceDistributor.finalizeProduction();
 
-
+        EasyMock.verify(mockRedInventory, mockBlueInventory, mockBank);
     }
 }

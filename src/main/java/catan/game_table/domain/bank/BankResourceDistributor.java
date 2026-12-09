@@ -11,7 +11,6 @@ public class BankResourceDistributor extends Observed {
     private final Bank bank;
     private final Map<Color, ResourceInventory> playerInventories;
 
-    // Nested maps... Have I become a monster?
     private final Map<Class<? extends ResourceStack>, Map<Color, ResourceStack>> payoutQueue;
 
     public BankResourceDistributor(Map<Color, ResourceInventory> playerInventories, Bank bank) {
