@@ -8,9 +8,12 @@ import catan.game_table.domain.board.LocationMap;
 import catan.game_table.domain.board.PlacementHelper;
 import catan.game_table.domain.events.Event;
 import catan.game_table.domain.events.PlacementEvent;
+import catan.game_table.domain.events.WinCheckEvent;
+import catan.game_table.domain.exception.InvalidPlacementException;
 import catan.game_table.domain.piece.Piece;
 import catan.game_table.ui.views.PlacementView;
 
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -19,6 +22,7 @@ public class PlacementController extends GameController {
     private final PlacementView placementView;
     private final PlacementHelper placementHelper;
     private final LocationMap locationMap;
+    private final LongestRoadHelper longestRoadHelper;
 
     public PlacementController(
             GameSession gameSession,
@@ -31,6 +35,7 @@ public class PlacementController extends GameController {
         this.placementView = placementView;
         this.placementHelper = placementHelper;
         this.locationMap = locationMap;
+        this.longestRoadHelper = longestRoadHelper;
     }
 
     @Override
@@ -71,4 +76,33 @@ public class PlacementController extends GameController {
 
     }
 
+    void onPlace(String locationID) {
+
+        if (!isEventBeingHandled()) {
+            throw new IllegalStateException();
+        }
+
+        if (!(handledEvent.get() instanceof PlacementEvent event)) {
+            throw new IllegalStateException();
+        }
+
+        Piece pieceToPlace = event.getPiece();
+        Location locationToPlace = locationMap.getLocationFromID(locationID);
+
+        try {
+            placementHelper.place(pieceToPlace, locationToPlace);
+        } catch (InvalidPlacementException e) {
+            // TODO
+        }
+
+        longestRoadHelper.updateLongestRoad();
+
+        WinCheckEvent winCheckEvent = new WinCheckEvent();
+        gameSession.insertFollowupEvents(List.of(winCheckEvent));
+
+        placementView.hide();
+
+        finishHandlingEvent();
+
+    }
 }

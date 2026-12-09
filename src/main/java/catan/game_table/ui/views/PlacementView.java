@@ -8,6 +8,11 @@ public class PlacementView implements View {
 
     }
 
+    @Override
+    public void hide() {
+
+    }
+
     public void showValidSpots(Set<String> validSpotIDs) {
 
     }

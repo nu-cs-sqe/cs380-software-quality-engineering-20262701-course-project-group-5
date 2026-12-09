@@ -29,4 +29,9 @@ public abstract class GameController {
     protected abstract boolean canHandleEventType(Event event);
 
     protected abstract void startHandlingEvent();
+
+    protected final void finishHandlingEvent() {
+        gameSession.completeCurrentEvent();
+        handledEvent = Optional.empty();
+    }
 }
