@@ -85,5 +85,28 @@ public class LobbyControllerTests {
         EasyMock.verify(lobbyView, startMatch);
     }
 
+    @Test
+    public void validatePlayerCount_EnterLetter_CatchAndShowErrorsReLoop_Enter4_Return4() {
+        LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
+        Consumer<List<PlayerData>> startMatch = EasyMock.createMock(Consumer.class);
+
+        String invalidPlayerNum = "f";
+        EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(invalidPlayerNum);
+        NumberFormatException inputException = new NumberFormatException("For input string: \"f\"");
+        lobbyView.showError(inputException.getMessage());
+        lobbyView.showError(invalidPlayerNumError);
+        EasyMock.expectLastCall();
+        String playerNum = "4";
+        EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(playerNum);
+
+        EasyMock.replay(lobbyView, startMatch);
+
+        LobbyController lobbyController = new LobbyController(lobbyView, startMatch);
+
+        assertEquals(Integer.parseInt(playerNum), lobbyController.validatePlayerCount());
+
+        EasyMock.verify(lobbyView, startMatch);
+    }
+
     private final String invalidPlayerNumError ="Invalid entry, please enter 3 or 4.";
 }
