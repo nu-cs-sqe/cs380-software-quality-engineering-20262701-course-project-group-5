@@ -3,13 +3,22 @@ package catan.game_table.ui.controllers;
 import catan.game_table.domain.GameController;
 import catan.game_table.domain.GameSession;
 import catan.game_table.domain.award.LongestRoadHelper;
+import catan.game_table.domain.board.Location;
 import catan.game_table.domain.board.LocationMap;
 import catan.game_table.domain.board.PlacementHelper;
 import catan.game_table.domain.events.Event;
 import catan.game_table.domain.events.PlacementEvent;
+import catan.game_table.domain.piece.Piece;
 import catan.game_table.ui.views.PlacementView;
 
+import java.util.Set;
+import java.util.stream.Collectors;
+
 public class PlacementController extends GameController {
+
+    private final PlacementView placementView;
+    private final PlacementHelper placementHelper;
+    private final LocationMap locationMap;
 
     public PlacementController(
             GameSession gameSession,
@@ -18,6 +27,10 @@ public class PlacementController extends GameController {
             LocationMap locationMap,
             LongestRoadHelper longestRoadHelper
     ) {
+        super(gameSession);
+        this.placementView = placementView;
+        this.placementHelper = placementHelper;
+        this.locationMap = locationMap;
     }
 
     @Override
@@ -32,7 +45,30 @@ public class PlacementController extends GameController {
 
     @Override
     protected void startHandlingEvent() {
-        throw new IllegalStateException();
+
+        if (!isEventBeingHandled()) {
+            throw new IllegalStateException();
+        }
+
+        Event currentEvent = handledEvent.get();
+
+        if (currentEvent instanceof PlacementEvent placementEvent) {
+            handlePlacementEvent(placementEvent);
+        } else {
+            throw new IllegalStateException("Unexpected value: " + currentEvent);
+        }
+
+    }
+
+    private void handlePlacementEvent(PlacementEvent event) {
+
+        Piece pieceToPlace = event.getPiece();
+        Set<Location> validSpots = placementHelper.getAndCacheValidSpots(pieceToPlace);
+        Set<String> validSpotIDs = validSpots.stream().map(locationMap::getIDFromLocation).collect(Collectors.toSet());
+
+        placementView.show();
+        placementView.showValidSpots(validSpotIDs);
+
     }
 
 }
