@@ -1,13 +1,16 @@
 package catan.game_table.domain.bank;
 
 import catan.game_table.domain.Color;
+import catan.game_table.domain.board.Location;
 import catan.game_table.domain.board.PlacementHelper;
 import catan.game_table.domain.development.DevelopmentType;
+import catan.game_table.domain.exception.InvalidPlacementException;
 import catan.game_table.domain.exception.NotEnoughInventoryException;
+import catan.game_table.domain.piece.PieceData;
+import catan.game_table.domain.piece.PieceType;
+import catan.game_table.domain.piece.Road;
 import catan.game_table.domain.player.PlayerInventory;
-import catan.game_table.domain.resource.GrainResourceStack;
-import catan.game_table.domain.resource.OreResourceStack;
-import catan.game_table.domain.resource.WoolResourceStack;
+import catan.game_table.domain.resource.*;
 import org.easymock.EasyMock;
 import org.easymock.internal.matchers.Not;
 import org.junit.jupiter.api.Test;
@@ -141,8 +144,7 @@ public class PurchaseHelperTests {
     @Test
     public void Build_RedBuildsARoad_RedHasTwoBrick_AndOneLumber_RedHasAvailableRoad_BuildsAtLegalEdge_RoadsIsPlaced_RoadLeavesRedInventory_RedEndsWithOneBrick_BankGainsOneBrickOneLumber() {
         PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
-        PlayerInventory mockBlueInventory = EasyMock.createMock(PlayerInventory.class);
-        Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory, Color.BLUE, mockBlueInventory);
+        Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory);
 
         Bank mockBank = EasyMock.createMock(Bank.class);
 
@@ -150,6 +152,43 @@ public class PurchaseHelperTests {
 
         PurchaseHelper testPurchaseHelper = new PurchaseHelper(mockBank, mockPlayerInventories, mockPlacementHelper);
 
+        BrickResourceStack oneBrickStack = new BrickResourceStack(1);
+        LumberResourceStack oneLumberStack = new LumberResourceStack(1);
 
+        // Like the previous ResourceStacks, in this case the road is only used as a data class
+        Road redRoad = new Road(new PieceData(Color.RED, PieceType.ROAD));
+
+        Location mockLocation = EasyMock.createMock(Location.class);
+
+        EasyMock.expect(mockRedInventory.hasResources(oneBrickStack)).andReturn(true);
+        EasyMock.expect(mockRedInventory.hasResources(oneLumberStack)).andReturn(true);
+
+        EasyMock.expect(mockRedInventory.hasPiece(redRoad)).andReturn(true);
+
+        try {
+            mockPlacementHelper.place(redRoad, mockLocation);
+            EasyMock.expectLastCall();
+
+            mockRedInventory.removeResources(oneBrickStack);
+            EasyMock.expectLastCall();
+            mockRedInventory.removeResources(oneLumberStack);
+            EasyMock.expectLastCall();
+            mockBank.addResources(oneBrickStack);
+            EasyMock.expectLastCall();
+            mockBank.addResources(oneLumberStack);
+            EasyMock.expectLastCall();
+        }
+        catch (NotEnoughInventoryException | InvalidPlacementException e){
+            System.out.println(e.getMessage());
+        }
+
+        mockRedInventory.removePiece(redRoad);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(mockRedInventory, mockPlacementHelper, mockBank);
+
+        testPurchaseHelper.build<Road>(Color.RED, redRoad, mockLocation);
+
+        EasyMock.verify(mockRedInventory, mockPlacementHelper, mockBank);
     }
 }
