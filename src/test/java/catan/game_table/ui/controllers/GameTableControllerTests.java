@@ -517,7 +517,7 @@ public class GameTableControllerTests {
 
     // onDevTypeSelect(String selectedAction, List<DevelopmentType> devCards)
     @Test
-    public void onDevTypeSelect_Select1_ListSize3_ReturnIndex0() {
+    public void onDevTypeSelect_Select1_ListSize3_HandleCallWithIndex0() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
@@ -549,5 +549,27 @@ public class GameTableControllerTests {
         assertFalse(gameTableController.isEventBeingHandled());
     }
 
+    @Test
+    public void onDevTypeSelect_Select2_ListSize1_ShowError_RePrompt() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+
+        String playerAction = "2";
+        List<DevelopmentType> devCards = List.of(DevelopmentType.MONOPOLY);
+
+        gameTableView.showError(INVALID_DEV_SELECT);
+        gameTableView.displayDevCardOptions(devCards);
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        gameTableController.onDevTypeSelect(playerAction, devCards);
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+    }
+
     private static final String INVALID_ACTION_CHOICE = "Please input one of the displayed numbers to take an action.";
+    private static final String INVALID_DEV_SELECT = "Enter a valid number.";
 }
