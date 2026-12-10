@@ -153,9 +153,9 @@ Note: Partial implementation of `startGame` and `stopGame` is necessary.
 
 |             | State of the System                                               | Expected output                                                      | Implemented? |
 |-------------|-------------------------------------------------------------------|----------------------------------------------------------------------|--------------|
-| Test Case 1 | `GameSession` just initialized                                    | `IllegalStateException`                                              | :x:          |
-| Test Case 2 | `GameSession` initialized, `startGame` called                     | `PlayerTurnQueue#advanceCurrentPlayer` called on the injected object | :x:          |
-| Test Case 3 | `GameSession` initialized, `startGame` and then `stopGame` called | `IllegalStateException`                                              | :x:          |
+| Test Case 1 | `GameSession` just initialized                                    | `IllegalStateException`                                              | :white_check_mark:          |
+| Test Case 2 | `GameSession` initialized, `startGame` called                     | `PlayerTurnQueue#advanceCurrentPlayer` called on the injected object | :white_check_mark:          |
+| Test Case 3 | `GameSession` initialized, `startGame` and then `stopGame` called | `IllegalStateException`                                              | :white_check_mark:          |
 
 ### Test: `public void addEventHandler(Observer handler)`
 

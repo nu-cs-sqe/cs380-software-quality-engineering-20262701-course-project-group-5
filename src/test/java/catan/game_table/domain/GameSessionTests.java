@@ -78,7 +78,7 @@ public class GameSessionTests {
   }
 
   @Test
-  public void getCurrentPlayerColor_GameSessionJustEnded() {
+  public void getCurrentPlayerColor_GameSessionJustEnded_And_Throw_Exception() {
     PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
     Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
     GameSession gameSession = new GameSession(players, queue);
@@ -87,5 +87,42 @@ public class GameSessionTests {
     gameSession.startGame();
     gameSession.stopGame();
     assertThrows(IllegalStateException.class, gameSession::getCurrentPlayerColor);
+  }
+
+  @Test
+  public void advanceToNextPlayer_GameSessionJustInitialized_And_Throw_exception() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    assertThrows(IllegalStateException.class, gameSession::advanceToNextPlayer);
+  }
+
+  @Test
+  public void advanceToNextPlayer_GameSessionJustStarted() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    queue.advanceToNextPlayer();
+    EasyMock.expectLastCall();
+    EasyMock.replay(queue);
+
+    gameSession.startGame();
+    assertDoesNotThrow(gameSession::advanceToNextPlayer);
+
+    EasyMock.verify(queue);
+  }
+
+  @Test
+  public void advanceToNextPlayer_GameSessionJustEnded_And_Throw_Exception() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+
+    gameSession.startGame();
+    gameSession.stopGame();
+    assertThrows(IllegalStateException.class, gameSession::advanceToNextPlayer);
   }
 }

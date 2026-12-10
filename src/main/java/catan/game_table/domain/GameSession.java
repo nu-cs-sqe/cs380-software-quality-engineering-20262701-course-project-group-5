@@ -17,7 +17,7 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
     public GameSession(Map<Color, GamePlayer> sessionPlayers, PlayerTurnQueue turnQueue) {
         this.players = sessionPlayers;
         this.playerTurnQueue = turnQueue;
-        this.gameStarted = true;
+        this.gameStarted = false;
         this.gamePhase = GamePhase.SETUP;
     }
 
@@ -35,6 +35,12 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
     private void crashOnGameOver() {
         if (this.gamePhase == GamePhase.GAME_OVER) {
             throw new IllegalStateException("Game is over");
+        }
+    }
+
+    private void crashIfBeforeGameStart() {
+        if (!this.gameStarted) {
+            throw new IllegalStateException("Game has not started");
         }
     }
 
@@ -60,6 +66,12 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
     public Color getCurrentPlayerColor() {
         this.crashOnGameOver();
         return this.playerTurnQueue.getCurrentPlayer();
+    }
+
+    public void advanceToNextPlayer() {
+        this.crashOnGameOver();
+        this.crashIfBeforeGameStart();
+        this.playerTurnQueue.advanceToNextPlayer();
     }
 
     @Override
