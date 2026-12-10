@@ -409,7 +409,7 @@ public class GameTableControllerTests {
 
     // onActionSelect()
     @Test
-    public void onActionSelect_Input2_CallHandleDevSelect() {
+    public void onActionSelect_Input2_CallHandleDiceRoll() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
