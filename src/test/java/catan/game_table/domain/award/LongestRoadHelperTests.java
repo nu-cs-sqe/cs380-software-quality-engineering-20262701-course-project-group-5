@@ -16,6 +16,7 @@ import org.opentest4j.AssertionFailedError;
 import java.util.*;
 
 import static catan.game_table.domain.board.BoardMockUtil.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
 public class LongestRoadHelperTests {
@@ -320,6 +321,31 @@ public class LongestRoadHelperTests {
 
         EasyMock.verify(player1, player2);
         assertInstanceOf(LongestRoadAward.class, actualArgs.getFirst());
+
+    }
+
+    @Test
+    public void LongestRoadChanged_GivenNoUpdateYet_ExpectFalse() {
+
+        Color playerColor1 = Color.RED;
+        Color playerColor2 = Color.BLUE;
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+        GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.replay(gameBoard, gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+
+        boolean changed = longestRoadHelper.longestRoadChanged();
+
+        assertFalse(changed);
 
     }
 
