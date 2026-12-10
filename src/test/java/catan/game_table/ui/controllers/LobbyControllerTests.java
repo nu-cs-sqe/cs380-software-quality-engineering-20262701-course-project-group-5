@@ -55,6 +55,7 @@ public class LobbyControllerTests {
         EasyMock.verify(lobbyView, startMatch);
     }
 
+    // onPlayerStart() tests
     @Test
     public void validatePlayerCount_4Players_NoLoop_Return4() {
         LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
@@ -133,6 +134,10 @@ public class LobbyControllerTests {
 
         lobbyView.setOnStart(EasyMock.anyObject(Runnable.class));
         EasyMock.expectLastCall();
+        String playerNum = "4";
+        EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(playerNum);
+
+        EasyMock.replay(lobbyView, startMatch);
 
         List<Color> colorList = List.of(Color.RED, Color.BLUE);
 
