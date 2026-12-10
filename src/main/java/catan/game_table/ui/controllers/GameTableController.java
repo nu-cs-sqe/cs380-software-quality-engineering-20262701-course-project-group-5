@@ -97,13 +97,17 @@ public class GameTableController extends GameController {
     super.finishHandlingEvent();
   }
 
-  private void queueFreePlay(Color playerColor) {
-    FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
-    gameSession.queueLaterEvent(freePlayEvent);
-  }
-
   public void handleViewSelect() {
     GameBoard board = gameTableHolder.getGameBoard();
     gameTableView.displayBoard(board);
+  }
+
+  public void onActionSelect(String playerInput) {
+    handleDiceRoll();
+  }
+
+  private void queueFreePlay(Color playerColor) {
+    FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
+    gameSession.queueLaterEvent(freePlayEvent);
   }
 }

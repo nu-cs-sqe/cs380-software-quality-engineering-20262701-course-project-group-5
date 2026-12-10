@@ -20,4 +20,7 @@ public class GameTableView extends StackPane {
 
   public void displayBoard(GameBoard gameBoard) {
   }
+
+  public void showError(String errorMessage) {
+  }
 }
