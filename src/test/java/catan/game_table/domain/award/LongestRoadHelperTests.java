@@ -295,6 +295,42 @@ public class LongestRoadHelperTests {
 
     }
 
+    @Test
+    public void LongestRoadChanged_GivenTwoUpdates_AndAwardChange_ExpectTrue() {
+
+        Color playerColor1 = Color.RED;
+        Color playerColor2 = Color.BLUE;
+
+        GameBoardVerticesAndEdges maps1 = getMapsForNoLongestRoadYet(playerColor1, playerColor2);
+        GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
+        makeGameBoardMock(gameBoard, maps1.vertexMap, maps1.edgeMap);
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.replay(gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+
+        longestRoadHelper.updateLongestRoad();
+
+        GameBoardVerticesAndEdges maps2 = getMapsForFirstTimeLongestRoad(playerColor1, playerColor2);
+        EasyMock.reset(gameBoard);
+        makeGameBoardMock(gameBoard, maps2.vertexMap, maps2.edgeMap);
+
+        longestRoadHelper.updateLongestRoad();
+        boolean changed = longestRoadHelper.longestRoadChanged();
+
+        assertTrue(changed);
+
+    }
+
     private GameBoardVerticesAndEdges getMapsForNoLongestRoadYet(Color playerColor1, Color playerColor2) {
 
         List<Piece> player1Roads = new ArrayList<>();

@@ -39,4 +39,4 @@ was called, including the first time. Returns false otherwise, or if `updateLong
 | Test Case 2 | `updateLongestRoad` has been called once, player recorded for the first time   | true            | :white_check_mark: |
 | Test Case 3 | `updateLongestRoad` has been called once, player not recorded yet              | false           | :white_check_mark: |
 | Test Case 4 | `updateLongestRoad` has been called twice, player did not change between calls | false           | :white_check_mark: |
-| Test Case 5 | `updateLongestRoad` has been called twice, player changed between calls        | true            | :x:                |
+| Test Case 5 | `updateLongestRoad` has been called twice, player changed between calls        | true            | :white_check_mark: |
