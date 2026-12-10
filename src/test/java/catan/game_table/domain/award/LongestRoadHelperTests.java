@@ -229,6 +229,36 @@ public class LongestRoadHelperTests {
 
     }
 
+    @Test
+    public void LongestRoadChanged_GivenOneUpdate_AndNoChange_ExpectFalse() {
+
+        Color playerColor1 = Color.RED;
+        Color playerColor2 = Color.BLUE;
+
+        GameBoardVerticesAndEdges maps = getMapsForNoLongestRoadYet(playerColor1, playerColor2);
+
+        GameBoard gameBoard = makeGameBoardMock(maps.vertexMap, maps.edgeMap);
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.replay(gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+
+        longestRoadHelper.updateLongestRoad();
+        boolean changed = longestRoadHelper.longestRoadChanged();
+
+        assertFalse(changed);
+
+    }
+
     private GameBoardVerticesAndEdges getMapsForNoLongestRoadYet(Color playerColor1, Color playerColor2) {
 
         List<Piece> player1Roads = new ArrayList<>();
