@@ -9,6 +9,7 @@ import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.events.*;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.domain.player.GamePlayer;
+import catan.game_table.domain.player.PlayerData;
 import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.ui.views.GameTableView;
 import java.util.List;
@@ -32,7 +33,10 @@ public class GameTableController extends GameController {
 
   @Override
   protected void updateWithoutEvent() {
-    gameTableView.show();
+    Color playerColor =gameSession.getCurrentPlayerColor();
+    GamePlayer gamePlayer = gameSession.getPlayerWithColor(playerColor);
+    PlayerData playerData = gamePlayer.getPlayerData();
+    gameTableView.show(playerData);
   }
 
   @Override
@@ -44,11 +48,15 @@ public class GameTableController extends GameController {
   protected void startHandlingEvent() {
     Class<? extends Event> handledEventClass = handledEvent.get().getClass();
     if (handledEventClass == FreePlayEvent.class) {
-      gameTableView.show();
+      GamePlayer gamePlayer = gameSession.getPlayerWithColor(gameSession.getCurrentPlayerColor());
+      PlayerData playerData = gamePlayer.getPlayerData();
+      gameTableView.show(playerData);
       gameTableView.displayActionOptions(gameSession.getGamePhase());
     }
     else if(handledEventClass == DiceRollEvent.class || handledEventClass == ProductionEvent.class) {
-      gameTableView.show();
+      GamePlayer gamePlayer = gameSession.getPlayerWithColor(gameSession.getCurrentPlayerColor());
+      PlayerData playerData = gamePlayer.getPlayerData();
+      gameTableView.show(playerData);
     }
     else {
       throw new IllegalStateException("Unexpected value: " + handledEvent.get());

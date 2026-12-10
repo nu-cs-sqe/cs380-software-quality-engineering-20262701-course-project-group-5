@@ -5,6 +5,7 @@ import catan.game_table.domain.GamePhase;
 import catan.game_table.domain.board.GameBoard;
 import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.player.GamePlayer;
+import catan.game_table.domain.player.PlayerData;
 import javafx.scene.layout.StackPane;
 
 import java.util.List;
@@ -12,7 +13,7 @@ import java.util.List;
 public class GameTableView extends StackPane {
   public GameTableView() {}
 
-  public void show () {}
+  public void show (PlayerData playerData) {}
 
   public void displayActionOptions(GamePhase gamePhase) {}
 
