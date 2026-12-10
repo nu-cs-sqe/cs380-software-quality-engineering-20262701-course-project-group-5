@@ -37,10 +37,10 @@ Takes all the cards across each opponents' hands of a specific resource type, an
 **Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|----------------------------------------|----------------------------|--------------|
-| Test Case 1  | player: blue, resource: grain, internal player map: no one has resources | internal player map stays the same | :x: |
-| Test Case 2  | player: blue, resource: lumber, internal player map: each player has 1 lumber | internal player map: blue has 4 lumber, every one else 0 | :x: |
-| Test Case 3  | player: red, resource: brick, internal player map: orange has 2 brick | internal player map: red has 2 brick, every one else 0 | :x: |
-| Test Case 4  | player: blue, resource: ore, internal player map: each player has 1 ore | internal player map: blue has 4 ore, every one else 0 | :x: |
-| Test Case 5  | player: red, resource: wool, internal player map: each player has 1 wool | internal player map: red has 4 wool, every one else 0 | :x: |
-| Test Case 6  | player: red, resource: grain, internal player map: each player has 1 wool | internal player map: each player has 1 wool | :x: |
+| Test Case 1  | player: blue, resource: grain, internal player map: no one has resources | internal player map stays the same | :white_check_mark: |
+| Test Case 2  | player: blue, resource: lumber, internal player map: each player has 1 lumber | internal player map: blue has 4 lumber, every one else 0 | :white_check_mark: |
+| Test Case 3  | player: red, resource: brick, internal player map: orange has 2 brick | internal player map: red has 2 brick, every one else 0 | :white_check_mark: |
+| Test Case 4  | player: blue, resource: ore, internal player map: each player has 1 ore | internal player map: blue has 4 ore, every one else 0 | :white_check_mark: |
+| Test Case 5  | player: red, resource: wool, internal player map: each player has 1 wool | internal player map: red has 4 wool, every one else 0 | :white_check_mark: |
+| Test Case 6  | player: red, resource: grain, internal player map: each player has 1 wool | internal player map: each player has 1 wool | :white_check_mark: |
 

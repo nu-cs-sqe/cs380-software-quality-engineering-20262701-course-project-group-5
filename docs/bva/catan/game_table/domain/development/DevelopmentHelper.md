@@ -76,6 +76,6 @@ Removes a card from the player inventory after it is played. Only to be called a
 **Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|----------------------------------------|----------------------------|--------------|
-| Test Case 1  | player: blue, development card: monopoly | call to `GamePlayer#removeDevelopment` on the blue game player | :x: |
-| Test Case 2  | player: blue, development card: year of plenty | call to `GamePlayer#removeDevelopment` on the blue game player | :x: |
-| Test Case 3  | player: blue, development card: victory points | call to `GamePlayer#removeDevelopment` on the blue game player | :x: |
+| Test Case 1  | player: blue, development card: monopoly | call to `GamePlayer#removeDevelopment` on the blue game player | :white_check_mark: |
+| Test Case 2  | player: blue, development card: year of plenty | call to `GamePlayer#removeDevelopment` on the blue game player | :white_check_mark: |
+| Test Case 3  | player: blue, development card: victory points | call to `GamePlayer#removeDevelopment` on the blue game player | :white_check_mark: |
