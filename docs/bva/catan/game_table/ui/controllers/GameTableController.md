@@ -326,7 +326,7 @@ Note: Test case 4 is now for complexity coverage following refactor that removed
 
 |             | Input                | Expected output                                                                                                                               | Implemented?       |
 |-------------|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| Test Case 1 | `selectedAction`: 1  | `GamePlayer`'s inventory is accessed to get a list of dev cards and passed through to `displayDevCardOptions(List<DevelopmentType> devCards)` | :x:                |
+| Test Case 1 | `selectedAction`: 1  | `GamePlayer`'s inventory is accessed to get a list of dev cards and passed through to `displayDevCardOptions(List<DevelopmentType> devCards)` | :white_check_mark:                |
 | Test Case 2 | `selectedAction`: 2  | `handleDiceRoll` called                                                                                                                       | :white_check_mark: |
 | Test Case 3 | `selectedAction`: 3  | `handlePurchaseSelect` called                                                                                                                 | :white_check_mark: |
 | Test Case 4 | `selectedAction`: 4  | `handleTradeSelect`                                                                                                                           | :white_check_mark: |
