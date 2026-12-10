@@ -7,9 +7,9 @@ import org.junit.jupiter.api.Test;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class LocationMapTests {
 
@@ -112,6 +112,31 @@ public class LocationMapTests {
         String actualID = locationMap.getIDFromLocation(location1);
 
         assertEquals(expectedID, actualID);
+
+    }
+
+    @Test
+    public void GetAllIDs_ExpectMutableSetCopy() {
+
+        Location location1 = EasyMock.createMock(Location.class);
+        Location location2 = EasyMock.createMock(Location.class);
+        String ID1 = "MyLocation";
+        String ID2 = "YourLocation";
+
+        Map<String, Location> locations = new HashMap<>();
+        locations.put(ID1, location1);
+        locations.put(ID2, location2);
+
+        LocationMap locationMap = LocationMap.createLocationMap(locations);
+
+        Set<String> originalIDSet = locations.keySet();
+        Set<String> resultIDSet = locationMap.getAllIDs();
+
+        assertEquals(originalIDSet, resultIDSet);
+        assertDoesNotThrow(() -> resultIDSet.add(""));
+
+        Set<String> resultIDSet2 = locationMap.getAllIDs();
+        assertNotSame(resultIDSet, resultIDSet2);
 
     }
 

@@ -2,9 +2,7 @@ package catan.game_table.ui.util;
 
 import catan.game_table.domain.board.Location;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.NoSuchElementException;
+import java.util.*;
 
 public class LocationMap {
 
@@ -34,6 +32,10 @@ public class LocationMap {
             throw new NoSuchElementException();
         }
         return IDsToLocations.get(ID);
+    }
+
+    public Set<String> getAllIDs() {
+        return new HashSet<>(IDsToLocations.keySet());
     }
 
 }

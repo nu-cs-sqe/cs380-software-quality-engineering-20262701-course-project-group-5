@@ -61,9 +61,9 @@ Returns a mutable copy of the full set of locations stored in this instance.
 
 ### Test: `public Set<String> getAllIDs()`
 
-|             | Input                                                    | Expected output                                                                   | Implemented? |
-|-------------|----------------------------------------------------------|-----------------------------------------------------------------------------------|--------------|
-| Test Case 1 | This `LocationMap` is initialized with some set of IDs X | A mutable `Set `copy of X is returned; adding an element is a supported operation | :x:          |
+|             | Input                                                    | Expected output                                                                   | Implemented?       |
+|-------------|----------------------------------------------------------|-----------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | This `LocationMap` is initialized with some set of IDs X | A mutable `Set `copy of X is returned; adding an element is a supported operation | :white_check_mark: |
 
 ### Test: `public Set<Location> getAllLocations()`
 
