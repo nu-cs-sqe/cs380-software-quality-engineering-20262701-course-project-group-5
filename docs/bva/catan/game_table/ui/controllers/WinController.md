@@ -25,3 +25,13 @@ Return `true` for `WinCheckEvent` and `false` for other events.
 1. During regular play, read the active player with `GameSession.getCurrentPlayerColor()` and `getPlayerWithColor(...)`. Add their recorded victory points to the number of Victory Point cards they still hold, including cards bought this turn. Count each point once. This check needs a read-only count of the player's Victory Point cards.
 2. During setup or when the active player's total is below `Constants.VICTORY_POINT_THRESHOLD` (10), call `finishHandlingEvent()` so the session advances. Keep the cards hidden.
 3. At 10 or more, capture the winner's color and their card count, clear `handledEvent`, call `GameSession.stopGame()`, and show the result once. Stopping the session ends the current check and prevents pending events from starting. This path skips `finishHandlingEvent()`, which would advance the queue.
+
+## Boundary-Value Analysis
+
+| ID  | Methods under test     | State and action                                                                                                  | Expected output                                                                                  | Implemented? |
+|-----|------------------------|-------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|--------------|
+| TC1 | `canHandleEventType()` | Check a `WinCheckEvent` and a `FreePlayEvent`.                                                                    | Returns `true` for `WinCheckEvent` and `false` for `FreePlayEvent`.                              | :x:          |
+| TC2 | `startHandlingEvent()` | Red is active with 9 total points. Blue has 10. A `FreePlayEvent` is queued next.                                 | Completes the check and resumes free play. No winner is shown and cards stay hidden.             | :x:          |
+| TC3 | `startHandlingEvent()` | Red is active with 9 recorded points and 1 Victory Point card bought this turn. A `FreePlayEvent` is queued next. | Stops the session, shows Red as the winner with 1 revealed card, and leaves free play unstarted. | :x:          |
+| TC4 | `startHandlingEvent()` | Red is active with 11 points after an award update. A placement event is queued next.                             | Stops the session and shows Red as the winner once. The placement event never starts.            | :x:          |
+| TC5 | `startHandlingEvent()` | A `WinCheckEvent` becomes current during setup.                                                                   | Completes the check and continues setup without showing a winner.                                | :x:          |
