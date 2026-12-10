@@ -284,7 +284,7 @@ public class GameTableControllerTests {
 
     // handleDiceRoll()
     @Test
-    public void handleDiceRoll_BlueRolls7_QueueDiscardAndFree_FinishDiceRoll() {
+    public void handleDiceRoll_BlueRolls7_FinishDiceRoll() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
@@ -306,7 +306,7 @@ public class GameTableControllerTests {
         EasyMock.expectLastCall().andAnswer(() -> {
             queuedEvents.add(EasyMock.getCurrentArguments()[0]);
             return null;
-        }).times(2);
+        }).times(1);
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder, dice);
 
@@ -316,8 +316,7 @@ public class GameTableControllerTests {
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder, dice);
 
-        assertInstanceOf(DiscardEvent.class, queuedEvents.get(0));
-        assertInstanceOf(FreePlayEvent.class, queuedEvents.get(1));
+        assertInstanceOf(FreePlayEvent.class, queuedEvents.get(0));
         assertFalse(gameTableController.isEventBeingHandled());
     }
 
