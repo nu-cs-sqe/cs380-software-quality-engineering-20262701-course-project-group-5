@@ -68,7 +68,7 @@ A switch case that routes users through to method that handles the event type th
 selection or entry, an error is shown and they are reprompted to enter another action choice. This is a callback passed
 into the `GameControllerView`.
 
-### `protected void onDevTypeSelect(String selectedAction, int numCards)`
+### `protected void onDevTypeSelect(Pair<String,List<DevelopmentType>>)`
 Checks if input is a valid number given the number of cards a player has. Errors and reprompts player if not, otherwise
 returns the type from the selected index.
 
@@ -332,7 +332,7 @@ Needs:
 | Test Case 5 | `selectedAction`: 5  | `handleViewSelect`                                                                                                                            | :white_check_mark: |
 | Test Case 6 | `selectedAction`: "" | `GameTableView::showError()` called and then `GameTableView::displayActionOptions()` recalled                                                 | :white_check_mark: |
 
-### Method under test: `onDevTypeSelect(String selectedAction, List<DevelopmentType> devCards)`
+### Method under test: `onDevTypeSelect(Pair<String,List<DevelopmentType>>)`
 
 |             | Input                | Expected output                                                                               | Implemented?       |
 |-------------|----------------------|-----------------------------------------------------------------------------------------------|--------------------|
