@@ -18,8 +18,6 @@ public class LobbyController {
   ) {
     this.lobbyView = lobbyView;
     this.startMatch = startMatch;
-
-    this.lobbyView.setOnStart(this::onPlayerStart);
   }
 
   public void start() {

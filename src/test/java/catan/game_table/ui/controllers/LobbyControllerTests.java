@@ -19,6 +19,9 @@ public class LobbyControllerTests {
         LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
         Consumer<List<PlayerData>> startMatch = EasyMock.createMock(Consumer.class);
 
+        lobbyView.setOnStart(EasyMock.anyObject(Runnable.class));
+        EasyMock.expectLastCall();
+
         lobbyView.show();
         EasyMock.expectLastCall();
 
@@ -37,6 +40,9 @@ public class LobbyControllerTests {
         LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
         Consumer<List<PlayerData>> startMatch = EasyMock.createMock(Consumer.class);
 
+        lobbyView.setOnStart(EasyMock.anyObject(Runnable.class));
+        EasyMock.expectLastCall();
+
         String playerNum = "3";
         EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(playerNum);
 
@@ -54,6 +60,9 @@ public class LobbyControllerTests {
         LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
         Consumer<List<PlayerData>> startMatch = EasyMock.createMock(Consumer.class);
 
+        lobbyView.setOnStart(EasyMock.anyObject(Runnable.class));
+        EasyMock.expectLastCall();
+
         String playerNum = "4";
         EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(playerNum);
 
@@ -70,6 +79,9 @@ public class LobbyControllerTests {
     public void validatePlayerCount_Enter2_ShowErrorReLoop_Enter3_Return3() {
         LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
         Consumer<List<PlayerData>> startMatch = EasyMock.createMock(Consumer.class);
+
+        lobbyView.setOnStart(EasyMock.anyObject(Runnable.class));
+        EasyMock.expectLastCall();
 
         String invalidPlayerNum = "2";
         EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(invalidPlayerNum);
@@ -91,6 +103,9 @@ public class LobbyControllerTests {
     public void validatePlayerCount_EnterLetter_CatchAndShowErrorsReLoop_Enter4_Return4() {
         LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
         Consumer<List<PlayerData>> startMatch = EasyMock.createMock(Consumer.class);
+
+        lobbyView.setOnStart(EasyMock.anyObject(Runnable.class));
+        EasyMock.expectLastCall();
 
         String invalidPlayerNum = "f";
         EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(invalidPlayerNum);
@@ -116,6 +131,9 @@ public class LobbyControllerTests {
         LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
         Consumer<List<PlayerData>> startMatch = EasyMock.createMock(Consumer.class);
 
+        lobbyView.setOnStart(EasyMock.anyObject(Runnable.class));
+        EasyMock.expectLastCall();
+
         List<Color> colorList = List.of(Color.RED, Color.BLUE);
 
         String firstPlayerName = "Hayley";
@@ -136,6 +154,9 @@ public class LobbyControllerTests {
     public void validatePlayerNames_InputColorsRedBlue_Input1ValidName1Invalid_ErrorAndLoop_ReturnListOf2Names() {
         LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
         Consumer<List<PlayerData>> startMatch = EasyMock.createMock(Consumer.class);
+
+        lobbyView.setOnStart(EasyMock.anyObject(Runnable.class));
+        EasyMock.expectLastCall();
 
         List<Color> colorList = List.of(Color.RED, Color.BLUE);
 
@@ -163,6 +184,9 @@ public class LobbyControllerTests {
         LobbyView lobbyView = EasyMock.createMock(LobbyView.class);
         List<PlayerData> receivedPlayers = new ArrayList<>();
         Consumer<List<PlayerData>> startMatch = receivedPlayers::addAll;
+
+        lobbyView.setOnStart(EasyMock.anyObject(Runnable.class));
+        EasyMock.expectLastCall();
 
         String playerNum = "3";
         EasyMock.expect(lobbyView.choosePlayerCount()).andReturn(playerNum);
