@@ -3,6 +3,7 @@ package catan.game_table.domain;
 import catan.game_table.domain.events.Event;
 import catan.game_table.domain.events.StartGameEvent;
 import catan.game_table.domain.player.GamePlayer;
+import catan.mvc_util.Observer;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
@@ -185,6 +186,52 @@ public class GameSessionTests {
     gameSession.stopGame();
 
     assertThrows(IllegalStateException.class, gameSession::peekCurrentEvent);
+  }
+
+  @Test
+  public void addEventHandler_one_call() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    Observer handler = EasyMock.createMock(Observer.class);
+
+    GameSession gameSession = new GameSession(players, queue);
+
+    assertDoesNotThrow(() -> gameSession.addEventHandler(handler));
+  }
+
+  @Test
+  public void addEventHandler_two_calls() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    Observer handler = EasyMock.createMock(Observer.class);
+
+    GameSession gameSession = new GameSession(players, queue);
+
+    assertDoesNotThrow(() -> gameSession.addEventHandler(handler));
+    assertDoesNotThrow(() -> gameSession.addEventHandler(handler));
+  }
+
+  @Test
+  public void removeEventHandler_one_call() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    Observer handler = EasyMock.createMock(Observer.class);
+
+    GameSession gameSession = new GameSession(players, queue);
+
+    assertDoesNotThrow(() -> gameSession.removeEventHandler(handler));
+  }
+
+  @Test
+  public void removeEventHandler_two_calls() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    Observer handler = EasyMock.createMock(Observer.class);
+
+    GameSession gameSession = new GameSession(players, queue);
+
+    assertDoesNotThrow(() -> gameSession.removeEventHandler(handler));
+    assertDoesNotThrow(() -> gameSession.removeEventHandler(handler));
   }
 
 

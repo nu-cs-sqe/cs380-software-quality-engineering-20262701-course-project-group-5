@@ -3,17 +3,17 @@ package catan.game_table.domain;
 import catan.game_table.domain.events.Event;
 import catan.game_table.domain.events.StartGameEvent;
 import catan.game_table.domain.player.GamePlayer;
+import catan.mvc_util.Observed;
+import catan.mvc_util.Observer;
 
-import java.util.Deque;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
+public class GameSession extends Observed implements GamePlayersHolder, CurrentPlayerHolder {
 
     private final Map<Color, GamePlayer> players;
     private final PlayerTurnQueue playerTurnQueue;
     private final Deque<Event> eventQueue;
+    private final Set<Observer> viableHandlers;
 
     private boolean gameStarted;
     private GamePhase gamePhase;
@@ -25,6 +25,7 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
         this.gamePhase = GamePhase.SETUP;
         this.eventQueue = new LinkedList<>();
         this.eventQueue.addFirst(new StartGameEvent());
+        this.viableHandlers = new HashSet<>();
     }
 
     public void startGame() {
@@ -50,6 +51,15 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
         if (!this.gameStarted) {
             throw new IllegalStateException("Game has not started");
         }
+    }
+
+    public void addEventHandler(Observer handler) {
+        // it is implemented as a set so I don't need to check for duplicates
+        this.viableHandlers.add(handler);
+    }
+
+    public void removeEventHandler(Observer handler) {
+        this.removeObserver(handler);
     }
 
     public Event peekCurrentEvent() {
@@ -87,4 +97,5 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
     public Map<Color, GamePlayer> getPlayers() {
         return null;
     }
+
 }

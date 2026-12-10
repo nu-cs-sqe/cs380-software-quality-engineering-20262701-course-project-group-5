@@ -164,8 +164,8 @@ this method is enforced by other tests.
 
 |             | State of the System                  | Expected output                         | Implemented? |
 |-------------|--------------------------------------|-----------------------------------------|--------------|
-| Test Case 1 | Just called with `handler`           | Nothing fails. `addObserver` not called | :x:          |
-| Test Case 2 | Called with `handler` twice in a row | Nothing fails                           | :x:          |
+| Test Case 1 | Just called with `handler`           | Nothing fails. `addObserver` not called | :white_check_mark:          |
+| Test Case 2 | Called with `handler` twice in a row | Nothing fails                           | :white_check_mark:          |
 
 ### Test: `public void removeEventHandler(Observer handler)`
 
@@ -174,8 +174,8 @@ of this method is enforced by other tests.
 
 |             | State of the System                  | Expected output                            | Implemented? |
 |-------------|--------------------------------------|--------------------------------------------|--------------|
-| Test Case 1 | Just called with `handler`           | Nothing fails. `removeObserver` not called | :x:          |
-| Test Case 2 | Called with `handler` twice in a row | Nothing fails                              | :x:          |
+| Test Case 1 | Just called with `handler`           | Nothing fails. `removeObserver` not called | :white_check_mark:          |
+| Test Case 2 | Called with `handler` twice in a row | Nothing fails                              | :white_check_mark:          |
 
 ### Test: `public void startGame()`
 
@@ -247,7 +247,7 @@ Note: Case 2 requires partial implementations of `startGame` and `stopGame`.
 |             | State of the System                     | Expected output                          | Implemented? |
 |-------------|-----------------------------------------|------------------------------------------|--------------|
 | Test Case 1 | Called before game is started           | The initial `StartGameEvent` is returned | :white_check_mark:          |
-| Test Case 2 | Called after `startGame` and `stopGame` | `IllegalStateException`                  | :x:          |
+| Test Case 2 | Called after `startGame` and `stopGame` | `IllegalStateException`                  | :white_check_mark:          |
 
 ### Test: `public void beginCurrentEvent(Observer handler)`
 
