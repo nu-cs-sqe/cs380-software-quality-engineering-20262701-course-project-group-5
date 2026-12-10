@@ -26,7 +26,7 @@ public class LobbyController {
     lobbyView.show();
   }
 
-  private void onPlayerStart() {
+  void onPlayerStart() {
     int playerCount = validatePlayerCount();
     List<Color> playerColorList = lobbyView.getColorList(playerCount);
     List<String> playerNameList = validatePlayerNames(playerColorList);
@@ -38,7 +38,7 @@ public class LobbyController {
     startMatch.accept(playerDataList);
   }
 
-  private List<String> validatePlayerNames(List<Color> playerColorList) {
+  List<String> validatePlayerNames(List<Color> playerColorList) {
     List<String> namesList = new ArrayList<>(List.of());
     for (Color color : playerColorList) {
       String playerName = lobbyView.chooseName(color);
@@ -51,7 +51,7 @@ public class LobbyController {
     return namesList;
   }
 
-  private int validatePlayerCount () {
+  int validatePlayerCount() {
     while(true) {
       String playerNum = lobbyView.choosePlayerCount();
       try {
