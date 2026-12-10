@@ -31,7 +31,7 @@ public class LongestRoadHelper {
         calculateLongestRoadForPlayers();
 
         List<Color> longestRoadColors = getPlayersColorsWithCurrentLongestRoad();
-        longestRoadColors.removeIf(color -> currentLongestRoad.getOrDefault(color, 0) < MINIMUM_LONGEST_ROAD_LENGTH);
+        longestRoadColors.removeIf(color -> !playerMeetsMinimumForLongestRoad(color));
 
         if (longestRoadColors.size() == 1) {
             transferLongestRoadToPlayer(longestRoadColors.getFirst());
@@ -63,6 +63,10 @@ public class LongestRoadHelper {
 
     }
 
+    private boolean playerMeetsMinimumForLongestRoad(Color playerColor) {
+        return currentLongestRoad.getOrDefault(playerColor, 0) >= MINIMUM_LONGEST_ROAD_LENGTH;
+    }
+
     private void transferLongestRoadToPlayer(Color playerColor) {
         gamePlayersHolder.getPlayers().forEach((color, player) -> {
             if (color == playerColor) {
@@ -92,7 +96,9 @@ public class LongestRoadHelper {
                 visitedEdges.add(edge);
             }
 
-            currentLongestRoad.computeIfPresent(playerColor, (key, currentLength) -> Math.max(currentLength, tempLongestRoad));
+            currentLongestRoad.computeIfPresent(playerColor, (key, currentLength) -> {
+                return Math.max(currentLength, tempLongestRoad);
+            });
 
         }
 
