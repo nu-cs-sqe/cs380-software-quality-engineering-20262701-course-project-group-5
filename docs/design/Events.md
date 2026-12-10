@@ -56,9 +56,9 @@ Queuing vs Inserting (where 0 is the current event):
 - **CASE 3**
   - TradeController INSERTS ConsiderTradeEvent
   - TradeController FINISHES InitiateTradeEvent
-  - TradeController STARTS ConsiderTradeEvent
+  - TradeController STARTS ConsiderPlayerTradeEvent
   - TradeController INSERTS InitiateTradeEvent
-  - TradeController FINISHES ConsiderTradeEvent
+  - TradeController FINISHES ConsiderPlayerTradeEvent
   - Go to [ Marker 1 ]
 - GameTableController STARTS FreePlayEvent
 
@@ -198,7 +198,7 @@ Needs:
 Needs:
 - whether trading is open or not
 - color of proposing player
-- offered and requested resources
+- offered and requested resources / selected `TradeOffer` (the proposer is the active player and the recipient responds)
 
 ### FinalizePlayerTradeEvent
 
@@ -206,7 +206,7 @@ Needs:
 - whether trading is open or not
 - color of proposing player
 - color of accepting player
-- offered and requested resources
+- offered and requested resources / selected `TradeOffer`
 
 ### DevelopmentEvent
 
