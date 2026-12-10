@@ -386,4 +386,24 @@ public class GameTableControllerTests {
 
         assertFalse(gameTableController.isEventBeingHandled());
     }
+
+    // handleViewSelect()
+    @Test
+    public void handleViewSelect_DisplayBoard() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+
+        GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
+        EasyMock.expect(gameTableHolder.getGameBoard()).andReturn(gameBoard);
+        gameTableView.displayBoard(gameBoard);
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        gameTableController.handleViewSelect();
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+    }
 }
