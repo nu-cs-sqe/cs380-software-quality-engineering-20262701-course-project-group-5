@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 public class LongestRoadHelperTests {
 
     @Test
-    public void GivenNoExistingLongestRoad_AndNewRoadMakesLength4_ExpectNothingChanges() {
+    public void UpdateLongestRoad_GivenNoExistingLongestRoad_AndNewRoadMakesLength4_ExpectNothingChanges() {
 
         Color playerColor1 = Color.RED;
         Color playerColor2 = Color.BLUE;
@@ -96,7 +96,7 @@ public class LongestRoadHelperTests {
     }
 
     @Test
-    public void GivenNoExistingLongestRoad_AndNewRoadMakesLength5_ExpectAwardGiven() {
+    public void UpdateLongestRoad_GivenNoExistingLongestRoad_AndNewRoadMakesLength5_ExpectAwardGiven() {
 
         Color playerColor1 = Color.RED;
         Color playerColor2 = Color.BLUE;
@@ -176,7 +176,7 @@ public class LongestRoadHelperTests {
     }
 
     @Test
-    public void GivenExistingLongestRoadOfLength5_AndNewRoadMakesLength5_ExpectNoChange() {
+    public void UpdateLongestRoad_GivenExistingLongestRoadOfLength5_AndNewRoadMakesLength5_ExpectNoChange() {
 
         Color playerColor1 = Color.RED;
         Color playerColor2 = Color.BLUE;
@@ -252,7 +252,7 @@ public class LongestRoadHelperTests {
     }
 
     @Test
-    public void GivenExistingLongestRoadOfLength5_AndNewRoadMakesLength6_ExpectAwardGiven() {
+    public void UpdateLongestRoad_GivenExistingLongestRoadOfLength5_AndNewRoadMakesLength6_ExpectAwardGiven() {
 
         Color playerColor1 = Color.RED;
         Color playerColor2 = Color.BLUE;
