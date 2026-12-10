@@ -253,7 +253,7 @@ public class LongestRoadHelperTests {
     }
 
     @Test
-    public void UpdateLongestRoad_GivenExistingLongestRoadOfLength5_AndNewRoadMakesLength6_ExpectAwardGiven() {
+    public void UpdateLongestRoad_GivenExistingLongestRoadOfLength5_AndNewRoadMakesLength6_ExpectNoChange() {
 
         Color playerColor1 = Color.RED;
         Color playerColor2 = Color.BLUE;
