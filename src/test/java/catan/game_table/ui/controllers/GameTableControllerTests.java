@@ -498,11 +498,12 @@ public class GameTableControllerTests {
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
 
-        String playerInput = "5";
+        String playerInput = "";
 
-        GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
-        EasyMock.expect(gameTableHolder.getGameBoard()).andReturn(gameBoard);
-        gameTableView.displayBoard(gameBoard);
+        gameTableView.showError(INVALID_ACTION_CHOICE);
+        EasyMock.expectLastCall();
+        gameTableView.displayActionOptions();
+        EasyMock.expectLastCall();
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
 
@@ -513,4 +514,6 @@ public class GameTableControllerTests {
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
 
     }
+
+    private static final String INVALID_ACTION_CHOICE = "Please input one of the displayed numbers to take an action.";
 }
