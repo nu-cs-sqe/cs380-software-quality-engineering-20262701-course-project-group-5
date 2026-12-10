@@ -170,7 +170,7 @@ public class PlayerInventory implements ResourceInventory {
     return this.resources;
   }
 
-  List<DevelopmentType> getDevelopments() {
+  public List<DevelopmentType> getDevelopments() {
     return this.developments;
   }
 

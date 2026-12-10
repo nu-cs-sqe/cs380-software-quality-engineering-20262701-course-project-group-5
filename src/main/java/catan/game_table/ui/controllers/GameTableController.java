@@ -9,6 +9,7 @@ import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.events.*;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.domain.player.GamePlayer;
+import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.ui.views.GameTableView;
 import java.util.List;
 
@@ -104,6 +105,12 @@ public class GameTableController extends GameController {
 
   public void onActionSelect(String playerInput) {
     switch(playerInput) {
+      case "1":
+        GamePlayer activePlayer = gameSession.getPlayerWithColor(gameSession.getCurrentPlayerColor());
+        PlayerInventory playerInventory = activePlayer.getInventory();
+        List<DevelopmentType> devCards = playerInventory.getDevelopments();
+        gameTableView.displayDevCardOptions(devCards);
+        break;
       case "2":
         handleDiceRoll();
         break;
