@@ -16,6 +16,7 @@ public abstract class GameController {
   public final void update() {
     Event currentEvent = gameSession.peekCurrentEvent();
     handledEvent = Optional.of(currentEvent);
+    startHandlingEvent();
   }
 
   protected void updateWithoutEvent() {
