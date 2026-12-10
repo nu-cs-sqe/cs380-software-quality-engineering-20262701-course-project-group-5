@@ -67,6 +67,6 @@ Returns a mutable copy of the full set of locations stored in this instance.
 
 ### Test: `public Set<Location> getAllLocations()`
 
-|             | Input                                                          | Expected output                                                                   | Implemented? |
-|-------------|----------------------------------------------------------------|-----------------------------------------------------------------------------------|--------------|
-| Test Case 1 | This `LocationMap` is initialized with some set of locations Y | A mutable `Set `copy of Y is returned; adding an element is a supported operation | :x:          |
+|             | Input                                                          | Expected output                                                                   | Implemented?       |
+|-------------|----------------------------------------------------------------|-----------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | This `LocationMap` is initialized with some set of locations Y | A mutable `Set `copy of Y is returned; adding an element is a supported operation | :white_check_mark: |

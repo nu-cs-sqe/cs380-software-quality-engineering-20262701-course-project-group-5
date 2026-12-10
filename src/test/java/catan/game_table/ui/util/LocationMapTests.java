@@ -4,10 +4,7 @@ import catan.game_table.domain.board.Location;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.NoSuchElementException;
-import java.util.Set;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -137,6 +134,32 @@ public class LocationMapTests {
 
         Set<String> resultIDSet2 = locationMap.getAllIDs();
         assertNotSame(resultIDSet, resultIDSet2);
+
+    }
+
+    @Test
+    public void GetAllLocations_ExpectMutableSetCopy() {
+
+        Location location1 = EasyMock.createMock(Location.class);
+        Location location2 = EasyMock.createMock(Location.class);
+        String ID1 = "MyLocation";
+        String ID2 = "YourLocation";
+        Location fakeLocation = EasyMock.createMock(Location.class);
+
+        Map<String, Location> locations = new HashMap<>();
+        locations.put(ID1, location1);
+        locations.put(ID2, location2);
+
+        LocationMap locationMap = LocationMap.createLocationMap(locations);
+
+        Set<Location> originalLocationSet = new HashSet<>(locations.values());
+        Set<Location> resultLocationSet = locationMap.getAllLocations();
+
+        assertEquals(originalLocationSet, resultLocationSet);
+        assertDoesNotThrow(() -> resultLocationSet.add(fakeLocation));
+
+        Set<Location> resultLocationSet2 = locationMap.getAllLocations();
+        assertNotSame(resultLocationSet, resultLocationSet2);
 
     }
 

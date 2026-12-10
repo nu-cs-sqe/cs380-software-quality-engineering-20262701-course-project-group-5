@@ -38,4 +38,8 @@ public class LocationMap {
         return new HashSet<>(IDsToLocations.keySet());
     }
 
+    public Set<Location> getAllLocations() {
+        return new HashSet<>(locationsToIDs.keySet());
+    }
+
 }
