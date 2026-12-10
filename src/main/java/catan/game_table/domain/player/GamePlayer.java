@@ -9,6 +9,7 @@ import catan.game_table.domain.resource.ResourceStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 
 public class GamePlayer {
 
@@ -98,5 +99,43 @@ public class GamePlayer {
 
   public void removeDevelopment(DevelopmentType development) throws NotEnoughInventoryException {
     this.inventory.removeDevelopment(development);
+  }
+
+  // this exists so I can test the monopoly dev card
+  PlayerInventory getInventory() {
+    return this.inventory;
+  }
+
+  // this exists so I can test the monopoly dev card
+  @Override
+  public boolean equals(Object o) {
+    try {
+      GamePlayer other = (GamePlayer) o;
+
+      boolean res = true;
+
+      PlayerData otherData = other.getPlayerData();
+      PlayerData mine = this.playerData;
+
+      res &= otherData.name().equals(mine.name());
+      res &= otherData.color().equals(mine.color());
+
+      res &= other.getAwards().equals(this.getAwards());
+
+      res &= other.getVictoryPoints() == this.victoryPoints;
+
+      res &= other.getInventory().equals(this.inventory);
+
+
+      return res;
+
+    } catch (Exception e) {
+      return false;
+    }
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(this.getClass(), this.playerData, this.awards, this.inventory, this.victoryPoints);
   }
 }
