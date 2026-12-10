@@ -196,9 +196,9 @@ implementation of `beginCurrentEvent`.
 
 |             | State of the System                            | Expected output         | Implemented? |
 |-------------|------------------------------------------------|-------------------------|--------------|
-| Test Case 1 | Called just after `GameSession` is initialized | `IllegalStateException` | :x:          |
-| Test Case 2 | Called after `startGame` is called             | Nothing fails           | :x:          |
-| Test Case 3 | Called twice after `startGame` is called       | `IllegalStateException` | :x:          |
+| Test Case 1 | Called just after `GameSession` is initialized | `IllegalStateException` | :white_check_mark:          |
+| Test Case 2 | Called after `startGame` is called             | Nothing fails           | :white_check_mark:          |
+| Test Case 3 | Called twice after `startGame` is called       | `IllegalStateException` | :white_check_mark:          |
 
 ### Test: `public GamePhase getGamePhase()`
 

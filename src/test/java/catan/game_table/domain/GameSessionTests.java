@@ -125,4 +125,36 @@ public class GameSessionTests {
     gameSession.stopGame();
     assertThrows(IllegalStateException.class, gameSession::advanceToNextPlayer);
   }
+
+  @Test
+  public void stopGame_called_before_startGame_fails() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    assertThrows(IllegalStateException.class, gameSession::stopGame);
+  }
+
+  @Test
+  public void stopGame_called_after_game_start_succeeds() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+
+    gameSession.startGame();
+    assertDoesNotThrow(gameSession::stopGame);
+  }
+
+  @Test
+  public void stopGame_called_twice_throws() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    gameSession.startGame();
+    gameSession.stopGame();
+    assertThrows(IllegalStateException.class, gameSession::stopGame);
+  }
+
 }

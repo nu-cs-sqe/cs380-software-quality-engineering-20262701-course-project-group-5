@@ -27,12 +27,14 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
     }
 
     public void stopGame() {
+        this.crashIfGameOver();
+        this.crashIfBeforeGameStart();
         this.gamePhase = GamePhase.GAME_OVER;
     }
 
     // I do not want to keep retyping this every time
     // so make it a function
-    private void crashOnGameOver() {
+    private void crashIfGameOver() {
         if (this.gamePhase == GamePhase.GAME_OVER) {
             throw new IllegalStateException("Game is over");
         }
@@ -64,12 +66,12 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
 
     @Override
     public Color getCurrentPlayerColor() {
-        this.crashOnGameOver();
+        this.crashIfGameOver();
         return this.playerTurnQueue.getCurrentPlayer();
     }
 
     public void advanceToNextPlayer() {
-        this.crashOnGameOver();
+        this.crashIfGameOver();
         this.crashIfBeforeGameStart();
         this.playerTurnQueue.advanceToNextPlayer();
     }
