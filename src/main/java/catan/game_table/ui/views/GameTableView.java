@@ -6,6 +6,8 @@ import catan.game_table.domain.board.GameBoard;
 import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.domain.player.PlayerData;
+import catan.game_table.domain.player.PlayerInventory;
+import catan.game_table.domain.resource.ResourceStack;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -66,9 +68,30 @@ public class GameTableView {
   }
 
   public void refresh(GamePlayer activePlayer) {
+    PlayerInventory playerInventory = activePlayer.getInventory();
+    List<ResourceStack> resources = playerInventory.getResources();
+    List<DevelopmentType> devCards = playerInventory.getDevelopments();
+    System.out.println("Resources:");
+    for(int i = 0; i < resources.size(); i++) {
+      String resourceType = resources.get(i).getClass().toString();
+      int size = resources.get(i).getSize();
+      System.out.println(size + " " + resourceType + ", ");
+      if(i == devCards.size() - 1) {
+        System.out.println(resourceType + ": " + size + "\n");
+      }
+    }
+    for(int i = 0; i < devCards.size(); i++) {
+      String devCardType = devCards.get(i).toString();
+      System.out.println(devCardType + ", ");
+      if(i == devCards.size() - 1) {
+        System.out.println(devCardType + "\n");
+      }
+    }
   }
 
   public void displayBoard(GameBoard gameBoard) {
+    BoardTranslation boardTranslation = new BoardTranslation(gameBoard);
+    boardTranslation.printBoard();
   }
 
   public void showError(String errorMessage) {
