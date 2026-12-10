@@ -39,11 +39,11 @@ Returns a mutable copy of the full set of locations stored in this instance.
 
 Note: Requires implementations of `getAllIDs` and `getAllLocations`.
 
-|             | Input                                  | Expected output                                                                                                  | Implemented?       |
-|-------------|----------------------------------------|------------------------------------------------------------------------------------------------------------------|--------------------|
-| Test Case 1 | `locations` is empty                   | A `LocationMap` is returned. `getAllIDs` and `getAllLocations` return copies of empty sets.                      | :white_check_mark: |
-| Test Case 2 | `locations` is a proper one-to-one map | A `LocationMap` is returned. `getAllIDs` and `getAllLocations` return copies of the original key and value sets. | :x:                |
-| Test Case 3 | `locations` has a duplicate value      | `IllegalArgumentException`                                                                                       | :x:                |
+|             | Input                                            | Expected output                                                                                                  | Implemented?       |
+|-------------|--------------------------------------------------|------------------------------------------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | `locations` is empty                             | A `LocationMap` is returned. `getAllIDs` and `getAllLocations` return copies of empty sets.                      | :white_check_mark: |
+| Test Case 2 | `locations` is a proper one-to-one map of size 1 | A `LocationMap` is returned. `getAllIDs` and `getAllLocations` return copies of the original key and value sets. | :x:                |
+| Test Case 3 | `locations` has a duplicate value                | `IllegalArgumentException`                                                                                       | :x:                |
 
 ### Test: `public Location getLocationFromID(String ID)`
 
