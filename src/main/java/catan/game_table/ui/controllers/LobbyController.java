@@ -62,7 +62,7 @@ public class LobbyController {
       catch (NumberFormatException e) {
         lobbyView.showError(e.getMessage());
       }
-      lobbyView.showError("Please enter the number 3 or 4.");
+      lobbyView.showError("Invalid entry, please enter 3 or 4.");
     }
   }
 }
