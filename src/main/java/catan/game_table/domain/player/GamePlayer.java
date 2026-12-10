@@ -9,6 +9,7 @@ import catan.game_table.domain.resource.ResourceStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 
 public class GamePlayer {
 
@@ -131,6 +132,10 @@ public class GamePlayer {
     } catch (Exception e) {
       return false;
     }
+  }
 
+  @Override
+  public int hashCode() {
+    return Objects.hash(this.getClass(), this.playerData, this.awards, this.inventory, this.victoryPoints);
   }
 }

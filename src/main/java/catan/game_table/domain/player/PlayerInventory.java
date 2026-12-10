@@ -9,6 +9,7 @@ import catan.game_table.domain.resource.ResourceStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class PlayerInventory implements ResourceInventory {
 
@@ -190,6 +191,11 @@ public class PlayerInventory implements ResourceInventory {
     } catch (Exception e) {
       return false;
     }
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(this.getClass(), this.pieces, this.developments, this.resources);
   }
 
 }
