@@ -26,11 +26,88 @@ package domain {
     +getPiece() : Piece
 }
 
++interface TradeTurnContext {
+    +getActivePlayerColor() : Color
+    +isTradingOpen() : boolean
+}
+
+note right of TradeTurnContext
+The trade events return true from isTradingOpen().
+GameSetup supplies both helpers with a context
+that delegates to the current event.
+If the event supplies no trade context,
+the shared context returns Color.NONE and false.
+end note
+
++class InitiateTradeEvent {
+    -{final} activePlayer : Color
+    +InitiateTradeEvent(activePlayer : Color)
+    +getActivePlayerColor() : Color
+    +isTradingOpen() : boolean
+}
+
++class ConsiderPlayerTradeEvent {
+    -{final} offer : TradeOffer
+    +ConsiderPlayerTradeEvent(offer : TradeOffer)
+    +getOffer() : TradeOffer
+    +getActivePlayerColor() : Color
+    +isTradingOpen() : boolean
+}
+
+note right of ConsiderPlayerTradeEvent
+The proposer is the active player.
+The recipient is the viewer who responds.
+end note
+
++class FinalizePlayerTradeEvent {
+    -{final} actor : Color
+    -{final} offer : TradeOffer
+    +FinalizePlayerTradeEvent(actor : Color, offer : TradeOffer)
+    +getActor() : Color
+    +getOffer() : TradeOffer
+    +getActivePlayerColor() : Color
+    +isTradingOpen() : boolean
+}
+
++class TradeOffer {
+    -{final} offeredResources : List<ResourceStack>
+    -{final} requestedResources : List<ResourceStack>
+}
+
 +class PlacementHelper {
     …
     …()
 }
 
++class PlayerTradeHelper {
+    …
+    …()
+    +canProposeTrade(actor : Color, offer : TradeOffer) : boolean
+    +canCounterTrade(actor : Color, original : TradeOffer, counter : TradeOffer) : boolean
+    +canFinalizeTrade(actor : Color, offer : TradeOffer) : boolean
+}
+
++class BankTradeHelper {
+    …
+    …()
+    +canTradeWithBank(actor : Color, give : ResourceStack, receive : ResourceStack) : boolean
+}
+
+note bottom of PlayerTradeHelper
+canProposeTrade checks the active player,
+recipient, and proposed terms.
+canCounterTrade checks that the original
+offer is pending and the new terms are legal.
+canFinalizeTrade checks the actor, offer
+status, and both players' resources.
+So GUI displays legal options only, these are read-only.
+end note
+
+note bottom of BankTradeHelper
+canTradeWithBank checks the active player,
+trade rate, and both inventories.
+So GUI displays legal options only, read-only.
+end note
 +enum Color {
     …
 }
@@ -167,12 +244,11 @@ of this class.
 end note
 
 note left of GameController::finishHandlingEvent
-Calls GameSession#completeCurrentEvent()
-on the stored GameSession,
-and resets handledEvent to empty.
-If the controller has begun
-handling and event, this
-method MUST eventually be called.
+Clears handledEvent before calling
+GameSession#completeCurrentEvent().
+The notification can start another
+event on the same controller.
+Every begun event must be finished.
 end note
 
 note left of GameController::declareHandlingEvent
@@ -213,6 +289,67 @@ package ui {
     +hide() : void
     …()
 }
+
++class TradeController {
+    -{final} tradeView : TradeView
+    -{final} playerTradeHelper : PlayerTradeHelper
+    -{final} bankTradeHelper : BankTradeHelper
+    +TradeController(gameSession : GameSession, view : TradeView,
+    playerTradeHelper : PlayerTradeHelper, bankTradeHelper : BankTradeHelper)
+    #canHandleEventType(event : Event) : boolean
+    #startHandlingEvent() : void
+    +requiredViewer() : Color
+    -showScreen() : void
+    -handleAction(action : TradeAction) : void
+    -onOpenProposal() : void
+    -onPropose(receiver : Color, give : List<ResourceStack>, receive : List<ResourceStack>) : void
+    -onRequestResponse(offer : TradeOffer) : void
+    -onAccept() : void
+    -onDecline() : void
+    -onCounter(give : List<ResourceStack>, receive : List<ResourceStack>) : void
+    -onFinalize(offer : TradeOffer) : void
+    -onOpenBankTrade() : void
+    -onBankTrade(give : ResourceStack, receive : ResourceStack) : void
+    -onClose() : void
+}
+
+note left of TradeController::startHandlingEvent
+InitiateTradeEvent opens the player's overview.
+ConsiderPlayerTradeEvent prompts the recipient
+to confirm Ready before displaying the offer.
+The controller sends each screen to TradeView.
+end note
+
+note left of TradeController::onRequestResponse
+Request Response schedules ConsiderPlayerTradeEvent.
+Accept records agreement and returns
+to the active player's overview.
+Finalize schedules FinalizePlayerTradeEvent.
+GameTableController handles the finalization event.
+end note
+
+note left of TradeController::onOpenBankTrade
+The bank form runs within InitiateTradeEvent
+and submits through BankTradeHelper.
+end note
+
++interface TradeView {
+    +show(screen : TradeScreen, onAction : Consumer<TradeAction>) : void
+    +hide() : void
+}
+
++class CliTradeView {
+    +show(screen : TradeScreen, onAction : Consumer<TradeAction>) : void
+    +hide() : void
+}
+
+note right of CliTradeView
+Prints the menu and passes player choices
+back through the callback.
+end note
+
++class TradeScreen
++class TradeAction
 
 +class LocationMap {
     …
@@ -275,6 +412,30 @@ PlacementView ..|> View
 PlacementView ..> Color
 
 PlacementEvent --|> Event
+InitiateTradeEvent --|> Event
+ConsiderPlayerTradeEvent --|> Event
+FinalizePlayerTradeEvent --|> Event
+InitiateTradeEvent ..|> TradeTurnContext
+ConsiderPlayerTradeEvent ..|> TradeTurnContext
+FinalizePlayerTradeEvent ..|> TradeTurnContext
+ConsiderPlayerTradeEvent --> TradeOffer
+FinalizePlayerTradeEvent --> TradeOffer
+
+TradeController --d-|> GameController
+TradeController -r-> TradeView
+TradeController -l-> PlayerTradeHelper
+TradeController --> BankTradeHelper
+PlayerTradeHelper -[hidden]r- BankTradeHelper
+TradeController ..> InitiateTradeEvent
+TradeController ..> ConsiderPlayerTradeEvent
+TradeController ..> FinalizePlayerTradeEvent : queues
+CliTradeView ..|> TradeView
+TradeView ..> TradeScreen
+TradeView ..> TradeAction
+PlayerTradeHelper --|> Observed
+PlayerTradeHelper --> TradeOffer
+PlayerTradeHelper --> TradeTurnContext
+BankTradeHelper --> TradeTurnContext
 PlacementEvent --> Color
 
 PlacementHelper --|> Observed
