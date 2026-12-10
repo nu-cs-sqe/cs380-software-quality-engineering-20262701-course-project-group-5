@@ -101,4 +101,9 @@ public class GameTableController extends GameController {
     FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
     gameSession.queueLaterEvent(freePlayEvent);
   }
+
+  public void handleViewSelect() {
+    GameBoard board = gameTableHolder.getGameBoard();
+    gameTableView.displayBoard(board);
+  }
 }
