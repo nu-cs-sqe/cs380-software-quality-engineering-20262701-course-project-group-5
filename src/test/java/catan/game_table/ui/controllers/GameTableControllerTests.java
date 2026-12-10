@@ -2,6 +2,7 @@ package catan.game_table.ui.controllers;
 
 import catan.game_table.domain.Color;
 import catan.game_table.domain.Dice;
+import catan.game_table.domain.GamePhase;
 import catan.game_table.domain.GameTableHolder;
 import catan.game_table.domain.board.GameBoard;
 import catan.game_table.domain.development.DevelopmentType;
@@ -116,7 +117,9 @@ public class GameTableControllerTests {
 
         gameTableView.show();
         EasyMock.expectLastCall();
-        gameTableView.displayActionOptions();
+        GamePhase gamePhase = GamePhase.REGULAR;
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(gamePhase);
+        gameTableView.displayActionOptions(gamePhase);
         EasyMock.expectLastCall();
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
@@ -552,7 +555,9 @@ public class GameTableControllerTests {
 
         gameTableView.showError(INVALID_ACTION_CHOICE);
         EasyMock.expectLastCall();
-        gameTableView.displayActionOptions();
+        GamePhase gamePhase = GamePhase.SETUP;
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(gamePhase);
+        gameTableView.displayActionOptions(gamePhase);
         EasyMock.expectLastCall();
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
