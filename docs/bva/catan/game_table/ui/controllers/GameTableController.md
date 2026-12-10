@@ -60,6 +60,14 @@ Using an integer from a previous dice roll, `GameBoard::produceResourcesForToken
 production rolled Hexes. Once production completes, `GameTableView::displayProducedResources()` is called to show
 players how their inventory has updated. The current event is then finished.
 
+### `protected void handleViewSelect()`
+Calls `GameTableView::displayBoard(GameBoard board)` to show how the current board looks.
+
+### `protected void onActionSelect(String selectedAction)`
+A switch case that routes users through to method that handles the event type they selected. If they made an invalid
+selection or entry, an error is shown and they are reprompted to enter another action choice. This is a callback passed
+into the `GameControllerView`.
+
 ## Relevant Event Definitions
 
 ### FreePlayEvent
@@ -297,3 +305,23 @@ Note: Test case 4 is now for complexity coverage following refactor that removed
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
 | Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `displayProducedResources` is made | :white_check_mark: |
+
+
+### Method under test: `handleViewSelect()`
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | state of: `GameBoard` | `GameTableHolder::getGameBoard()` is called and then passed to `GameTableView::displayBoard()` | :x: |
+
+
+
+### Method under test: `onActionSelect(String selectedAction)`
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | `selectedAction`: 1 | `handleDevSelect` called | :x: |
+| Test Case 2  | `selectedAction`: 2 | `handleDiceRoll` called | :x: |
+| Test Case 3  | `selectedAction`: 3 | `handlePurchaseSelect` called | :x: |
+| Test Case 4  | `selectedAction`: 4 | `handleTradeSelect` | :x: |
+| Test Case 4  | `selectedAction`: 5 | `handleViewSelect` | :x: |
+| Test Case 4  | `selectedAction`: "" | `GameTableView::showError()` called and then `GameTableView::displayActionOptions()` recalled | :x: |
