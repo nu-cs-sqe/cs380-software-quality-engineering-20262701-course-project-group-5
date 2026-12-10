@@ -44,10 +44,10 @@ Returns a mutable copy of the full set of locations stored in this instance.
 
 ### Test: `public Location getLocationFromID(String ID)`
 
-|             | Input                               | Expected output          | Implemented? |
-|-------------|-------------------------------------|--------------------------|--------------|
-| Test Case 1 | `ID` is mapped to some `Location` X | X is returned            | :x:          |
-| Test Case 2 | `ID` is not mapped to anything      | `NoSuchElementException` | :x:          |
+|             | Input                               | Expected output          | Implemented?       |
+|-------------|-------------------------------------|--------------------------|--------------------|
+| Test Case 1 | `ID` is mapped to some `Location` X | X is returned            | :white_check_mark: |
+| Test Case 2 | `ID` is not mapped to anything      | `NoSuchElementException` | :x:                |
 
 ### Test: `public String getIDFromLocation(Location location)`
 
