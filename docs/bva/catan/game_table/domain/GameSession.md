@@ -246,7 +246,7 @@ Note: Case 2 requires partial implementations of `startGame` and `stopGame`.
 
 |             | State of the System                     | Expected output                          | Implemented? |
 |-------------|-----------------------------------------|------------------------------------------|--------------|
-| Test Case 1 | Called before game is started           | The initial `StartGameEvent` is returned | :x:          |
+| Test Case 1 | Called before game is started           | The initial `StartGameEvent` is returned | :white_check_mark:          |
 | Test Case 2 | Called after `startGame` and `stopGame` | `IllegalStateException`                  | :x:          |
 
 ### Test: `public void beginCurrentEvent(Observer handler)`

@@ -1,8 +1,11 @@
 package catan.game_table.domain;
 
 import catan.game_table.domain.events.Event;
+import catan.game_table.domain.events.StartGameEvent;
 import catan.game_table.domain.player.GamePlayer;
 
+import java.util.Deque;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
@@ -10,6 +13,7 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
 
     private final Map<Color, GamePlayer> players;
     private final PlayerTurnQueue playerTurnQueue;
+    private final Deque<Event> eventQueue;
 
     private boolean gameStarted;
     private GamePhase gamePhase;
@@ -19,6 +23,8 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
         this.playerTurnQueue = turnQueue;
         this.gameStarted = false;
         this.gamePhase = GamePhase.SETUP;
+        this.eventQueue = new LinkedList<>();
+        this.eventQueue.addFirst(new StartGameEvent());
     }
 
     public void startGame() {
@@ -47,7 +53,8 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
     }
 
     public Event peekCurrentEvent() {
-        return null;
+        this.crashIfGameOver();
+        return this.eventQueue.getFirst();
     }
 
     public void insertFollowupEvents(List<Event> events) {

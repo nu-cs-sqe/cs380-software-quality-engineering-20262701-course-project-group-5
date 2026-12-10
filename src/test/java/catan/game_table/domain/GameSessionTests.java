@@ -1,5 +1,7 @@
 package catan.game_table.domain;
 
+import catan.game_table.domain.events.Event;
+import catan.game_table.domain.events.StartGameEvent;
 import catan.game_table.domain.player.GamePlayer;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
@@ -156,5 +158,34 @@ public class GameSessionTests {
     gameSession.stopGame();
     assertThrows(IllegalStateException.class, gameSession::stopGame);
   }
+
+  @Test
+  public void peekCurrentEvent_before_game_start() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    Event expected = new StartGameEvent();
+    Event actual = gameSession.peekCurrentEvent();
+
+    // I dont feel like making an actual .equals method for these
+    // if I do it directly it compares pointers so it returns this:
+    // Expected :catan.game_table.domain.events.StartGameEvent@16736040
+    // Actual   :catan.game_table.domain.events.StartGameEvent@7c5d1d25
+    assertEquals(expected.getClass(), actual.getClass());
+  }
+
+  @Test
+  public void peekCurrentEvent_throws_error_after_game_end() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    gameSession.startGame();
+    gameSession.stopGame();
+
+    assertThrows(IllegalStateException.class, gameSession::peekCurrentEvent);
+  }
+
 
 }
