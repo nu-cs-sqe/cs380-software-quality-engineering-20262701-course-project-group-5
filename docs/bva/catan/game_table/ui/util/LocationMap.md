@@ -37,6 +37,8 @@ Returns a mutable copy of the full set of locations stored in this instance.
 
 ### Test: `public static LocationMap createLocationMap(Map<String, Location> locations)`
 
+Note: Requires implementations of `getAllIDs` and `getAllLocations`.
+
 |             | Input                                  | Expected output                                                                                                  | Implemented? |
 |-------------|----------------------------------------|------------------------------------------------------------------------------------------------------------------|--------------|
 | Test Case 1 | `locations` is empty                   | A `LocationMap` is returned. `getAllIDs` and `getAllLocations` return copies of empty sets.                      | :x:          |
