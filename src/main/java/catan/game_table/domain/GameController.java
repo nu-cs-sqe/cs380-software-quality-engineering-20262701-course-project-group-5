@@ -26,6 +26,7 @@ public abstract class GameController {
   protected abstract void startHandlingEvent();
 
   protected final void finishHandlingEvent() {
+    gameSession.completeCurrentEvent();
     this.handledEvent = Optional.empty();
   }
 
