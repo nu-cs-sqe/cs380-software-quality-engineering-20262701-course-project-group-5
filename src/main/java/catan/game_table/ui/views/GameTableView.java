@@ -2,19 +2,25 @@ package catan.game_table.ui.views;
 
 import catan.game_table.domain.Color;
 import catan.game_table.domain.GamePhase;
+import catan.game_table.domain.board.GameBoard;
+import catan.game_table.domain.development.DevelopmentType;
+import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.domain.player.PlayerData;
 
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Scanner;
+import java.util.function.Consumer;
 
 public class GameTableView {
   private ResourceBundle messages;
   private static final Locale ENGLISH = Locale.forLanguageTag("en");
   private static final String BUNDLE_NAME = "messages";
   private final Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
-  private Runnable onActionChoice;
+  private Consumer<String> onActionChoice;
+  private Consumer<String> onDevCardChoice;
 
   public GameTableView() {
     messages = ResourceBundle.getBundle(BUNDLE_NAME, ENGLISH);
@@ -24,12 +30,14 @@ public class GameTableView {
     final String playerTurnMessage = messages.getString("playerTurnMessage");
     Color playerColor = playerData.color();
     String playerName = playerData.name();
-    System.out.println(playerColor.toString() + " " + playerName + playerTurnMessage);
-    refresh();
+    System.out.println(playerColor.toString() + " " + playerName + " "+ playerTurnMessage);
   }
 
-  public void setonActionChoice(Runnable onActionChoice) {
+  public void setOnActionChoice(Consumer<String> onActionChoice) {
     this.onActionChoice = onActionChoice;
+  }
+  public void setOnDevCardChoice(Consumer<String> onDevCardChoice) {
+    this.onDevCardChoice = onDevCardChoice;
   }
 
   public void displayActionOptions(GamePhase gamePhase) {
@@ -42,33 +50,19 @@ public class GameTableView {
       System.out.println(regularActionOptions);
     }
     String userInput = scanner.nextLine();
-    onActionChoice.run();
+    onActionChoice.accept(userInput);
   }
 
   public void displayDiceRoll(Color color, int rolledNum) {
     System.out.println(color.toString() + "Player rolled" + rolledNum);
   }
 
-  public void refresh() {
-
-import catan.game_table.domain.board.GameBoard;
-import catan.game_table.domain.development.DevelopmentType;
-import catan.game_table.domain.player.GamePlayer;
-import catan.game_table.domain.player.PlayerData;
-import javafx.scene.layout.StackPane;
-
-import java.util.List;
-
-public class GameTableView extends StackPane {
-  public GameTableView() {}
-
-  public void show (PlayerData playerData) {}
-
-  public void displayActionOptions(GamePhase gamePhase) {}
-
-  public void displayDevCardOptions(List<DevelopmentType> devCards) {}
-
-  public void displayDiceRoll(Color playerColor, int rolledNum) {
+  public void displayDevCardOptions(List<DevelopmentType> devCards) {
+    for(int i = 0; i < devCards.size(); i++) {
+      System.out.println(i + ". " + devCards.get(i).toString() + " Card");
+    }
+    String userInput = scanner.nextLine();
+    onDevCardChoice.accept(userInput);
   }
 
   public void refresh(GamePlayer activePlayer) {
@@ -78,5 +72,6 @@ public class GameTableView extends StackPane {
   }
 
   public void showError(String errorMessage) {
+    System.out.println(errorMessage);
   }
 }
