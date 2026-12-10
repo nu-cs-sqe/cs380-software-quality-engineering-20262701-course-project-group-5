@@ -1,17 +1,27 @@
 package catan.game_table.ui.views;
 
+import catan.game_table.domain.Color;
+
 import java.util.List;
-import java.util.ResourceBundle;
-import javafx.scene.layout.StackPane;
-import javafx.util.Pair;
 
-public class LobbyView extends StackPane {
-  public void showError(String errorMessage) {}
+public class LobbyView {
+    public void show () {}
 
-  public List<Pair<String, String>> getRawPlayerDataInputs() {
-    return List.of();
-  }
+    public String choosePlayerCount() {
+        return "";
+    }
 
-  public void updateDisplay(ResourceBundle resourceBundle) {
-  }
+    public void showError(String errorMessage) {
+    }
+
+    public String chooseName(Color color) {
+        return "";
+    }
+
+    public List<Color> getColorList(int playerCount) {
+        return List.of();
+    }
+
+    public void onStart(Runnable capture) {
+    }
 }

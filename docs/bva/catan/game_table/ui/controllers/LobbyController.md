@@ -4,60 +4,142 @@ Classpath: catan.game_table.ui.controllers.LobbyController
 
 ## `public class LobbyController`
 
-The `LobbyController` links the `LobbyView`, `Main`, and `GameSetup` classes with the help of a `ViewRouter` and `GameScreenFactory`. When changes to player number, color selection, or language are made in `LobbyView`, the `LobbyController` triggers the view to update. Once the players enter all the relevant information and hit start, `LobbyView` prompts `LobbyController` to route it on to `GameSetup` to create a `GameSession` and new set of views that can be routed to with `ViewRouter`.
+The `LobbyController` links the `LobbyView` and `Main`. The controller is passed a callback to `Main` such that when
+all the relevant information to start the game is gathered in the view and validated by the controller, it can be
+passed back to a function in `Main` to build the `GameSession` and start the game.
 
-### `public LobbyController(LobbyView lobbyView, LobbyModel lobbyModel, ViewRouter viewRouter, GameSetup gameSetup, GameScreenFactory gameScreenFactory)`
+### `public LobbyController(LobbyView lobbyView, Consumer<List<PlayerData>> startMatch)`
+The constructor take in a `LobbyView` and assigns it to local private fields so that
+the event driven methods can access their relevant data as players enter information. It also
+takes in a callback to `Main` so that the game can be set up with the gathered info after
+players enter it. Within the constructor a callback to `LobbyController` is set within `LobbyView`
+to allow the controller to know when a user begins the game.
 
-Constructs a LobbyController to link the `lobbyView` and `lobbyModel` and also to be able to set up the game of Catan and route users on to the next relevant views.
- 
-### `private void onStart(List<PlayerData> players)`
+### `protected void start()`
+Calls `LobbyView:show` to produce a pop-up to communicate to players what the game is and prompt them to
+hit enter to start which will trigger a callback to the controller.
 
-When a player hits the start button in the `LobbyView` after entering the number of players and what colors they chose, this information is routed through `onStart()` so it can be passed to `GameSetup:createGame()` to make a new `GameSession`. If the session is successfully made, `GameScreenFactory:create()` will be called with the new session to build a Scene of the game, which will then be displayed with `ViewRouter:show()`. If the given number of players passed on to `GameSetup:createGame()` is not large enough, an error will be displayed to let the players know.
+### `private void onPlayerStart()`
+A callback method for the corresponding view when users begins the game. Takes input for the number of players
+and their names and colors via validation methods in the controller or directly from the view. Using the input
+information, then builds a list of `PlayerData` to pass into a callback to `Main` to being the game.
 
-### `private void onPlayerDataEntry()`
+### `private List<String> validatePlayerNames(List<Color> playerColorList)`
+Given a list of colors with the size of the count of players, constructs a list of names by calling to
+`LobbyView:chooseName` with a color and then parsing the name or reprompting the user as needed.
 
-When a player enters data such as a new or colors for a player, the information is puller from `LobbyModel` and `LobbyView` is updated for the players to see.
+### `private int validatePlayerCount()`
+Prompts the user to enter the number of players by calling `LobbyView:choosePlayerCount`. Parses the returned string and
+if the value is a letter, displays a NumberFormatException message and reprompts the player. If they return a number
+that's not 3 or 4, they are also reprompted with a message noting the value needs to be one of those numbers. And if they
+enter a valid value, the number is returned.
 
-### `private void onLanguageToggled()`
+### Method under test: `start()`
 
-When the game language is changed, the updated language bundle is pulled from `LobbyModel` and `LobbyView` is updated for the players.
+**Step 4: Each choice**
 
-## Boundary-Value Analysis
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | state of: `LobbyView` | `LobbyView::show` is called | :white_check_mark: |
 
-### Method under test: `onStart(List<PlayerData> players)`
+
+## Method under test: `private int validatePlayerCount()`
 
 **Step 1: Inputs / outputs**
+
 | Inputs | Outputs |
-|---|---|
-| `players : List<PlayerData>` | `GameSetup:createGame()`->`GameScreenFactory:create()`->`ViewRouter:show()` are called in succession or `GameSetup:createGame()` errors and `LobbyView:showError()` is called  |
+|--------|---------|
+| state of: player input from `LobbyView:choosePlayerCount()` | Concrete: the values 3 or 4 state of: function |
 
 **Step 2: Data types**
+
 | Variable | Type |
-|---|---|
-| Input  | Cases |
-| Output  | Cases |
+|----------|------|
+| Input   | Cases |
+| Output: Concrete  | Cases |
+| Output: state of function  | Cases |
 
 **Step 3: Concrete values**
+
 | Variable | Values |
 |---|---|
-| Input | Invalid num of players (< 3), valid num of players (3/4) |
-| Output | `GameSetup:createGame()` errors and `LobbyView:showError()` is called,`GameSetup:createGame()`->`GameScreenFactory:create()`->`ViewRouter:show()` are called |
+| Input | input a valid number (3 or 4), input an invalid number, input a non-number character |
+| Output: Concrete  | 3, 4 |
+| Output: state of function  | function ends, show error reloop and ask for another input, catch and show NumberFormatException error and reloop  |
 
 **Step 4: Each choice**
+
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `players` list of size 2 | `GameSetup:createGame()` errors and `LobbyView:showError()` is called | :white_check_mark: |
-| Test Case 2  | `players` list of size 4 | `GameSetup:createGame()`->`GameScreenFactory:create()`->`ViewRouter:show()` are called | :white_check_mark: |
+| Test Case 1  | player input: 3  | state of function: function ends, concrete: 3 | :white_check_mark: |
+| Test Case 2  | player input: 4  | state of function: function ends, concrete: 4 | :white_check_mark: |
+| Test Case 3  | player input: 2  | state of function: show error reloop and ask for another input, concrete: 3 | :white_check_mark: |
+| Test Case 4  | player input: f  | state of function: catch and show NumberFormatException error and reloop, concrete: 4 | :white_check_mark: |
 
 
-### Method under test: `onPlayerDataEntry()`
+## Method under test: `private List<String> validatePlayerNames(List<Color> playerColorList)`
+
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|--------|---------|
+| concrete: `playerColorList` state of: player input from `LobbyView:chooseName()` | Concrete: list of string names, state of: function |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|----------|------|
+| Input: Concrete   | Cases |
+| Input: player input  | Cases |
+| Output: Concrete  | Cases |
+| Output: state of function  | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: Concrete   | a valid list of colors |
+| Input: player input  | a valid name of at least 1 character, no name |
+| Output: Concrete  | a valid string list of names |
+| Output: state of function  | function ends, function displays error and reloops |
+
 **Step 4: Each choice**
-|              | Input | Expected output | Implemented? |
-|--------------|-------|-----------------|--------------|
-| Test Case 1  | Player selects a color and enters their name | The entered data is propagated to `LobbyModel:capturePlayerDataFromInputs()` from `LobbyView:getRawPlayerDataInputs()` to update the player list internally and for players to see | :white_check_mark: |
 
-### Method under test: `onLanguageToggled()`
-**Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | Language is changed from English | `LobbyView:updateDisplay()` is called with the models new ResourceBundle | :white_check_mark: |
+| Test Case 1  | `playerColorList`: list of blue and red, player name input: "Hayley", "Xavier"  | state of function: function ends, concrete: string list of "Hayley", "Xavier" | :white_check_mark: |
+| Test Case 2  | `playerColorList`: list of blue and red, player name input: "", "Xavier"  | state of function: function displays error and reloops, concrete: string list of "Hayley", "Xavier" | :white_check_mark: |
+
+## Method under test: `private void onPlayerStart()`
+
+**Step 1: Inputs / outputs**
+
+| Inputs | Outputs |
+|--------|---------|
+| state of: player input for: count, color, names | state of: list of `PlayerData`, state of: Controller callback function |
+
+**Step 2: Data types**
+
+| Variable | Type |
+|----------|------|
+| Input: count   | Cases |
+| Input: colors  | Cases |
+| Input: names  | Cases |
+| Output: state of list of `PlayerData`  | Cases |
+| Output: state of Controller callback  | Cases |
+
+**Step 3: Concrete values**
+
+| Variable | Values |
+|---|---|
+| Input: count   | valid count |
+| Input: colors  | valid color list |
+| Input: names  | valid name list |
+| Output: state of list of `PlayerData`  | list of size count, with data from colors and name made |
+| Output: state of Controller callback  | function is called with output list |
+
+**Step 4: Each choice**
+
+|              | Input | Expected output | Implemented? |
+|--------------|-------|-----------------|--------------|
+| Test Case 1  | count: 3, colors: blue, orange, red, names: "Anthony", "Breanna", "Daniel"  | list of `PlayerData`: [(Blue, "Anthony"), (Red, "Breanna"), (Orange, "Daniel")], controller callback: startMatch.accept() called with player data list | :white_check_mark: |
