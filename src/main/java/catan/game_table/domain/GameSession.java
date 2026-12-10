@@ -26,6 +26,9 @@ public class GameSession implements GamePlayersHolder {
 
     @Override
     public GamePlayer getPlayerWithColor(Color playerColor) {
+        if (!this.players.containsKey(playerColor)) {
+            throw new IllegalArgumentException();
+        }
         return this.players.get(playerColor);
     }
 
