@@ -1,6 +1,7 @@
 package catan.game_table.ui.views;
 
 import catan.game_table.domain.Color;
+import catan.game_table.domain.player.GamePlayer;
 import javafx.scene.layout.StackPane;
 
 public class GameTableView extends StackPane {
@@ -13,6 +14,6 @@ public class GameTableView extends StackPane {
   public void displayDiceRoll(Color playerColor, int rolledNum) {
   }
 
-  public void displayProducedResources() {
+  public void refresh(GamePlayer activePlayer) {
   }
 }

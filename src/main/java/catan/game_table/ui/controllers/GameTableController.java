@@ -8,6 +8,7 @@ import catan.game_table.domain.board.GameBoard;
 import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.events.*;
 import catan.game_table.domain.match_model.GameSession;
+import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.ui.views.GameTableView;
 import java.util.List;
 
@@ -91,7 +92,8 @@ public class GameTableController extends GameController {
     int rolledToken = productionEvent.getRolledToken();
     GameBoard gameBoard = gameTableHolder.getGameBoard();
     gameBoard.produceResourcesForToken(rolledToken);
-    gameTableView.displayProducedResources();
+    GamePlayer activePlayer = gameSession.getPlayerWithColor(gameSession.getCurrentPlayerColor());
+    gameTableView.refresh(activePlayer);
     super.finishHandlingEvent();
   }
 
