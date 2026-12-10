@@ -298,7 +298,7 @@ Note: Test case 4 is now for complexity coverage following refactor that removed
 | Variable | Values |
 |---|---|
 | Input: `GameSession:Deque` | Active event is `ProductionEvent` |
-| Output:  active `GamePlayer` | active player is retrieved and inventory is accessed |
+| Output:  active `GamePlayer` | active player is retrieved |
 | Output: `GameSession:Deque`  | `ProductionEvent` is finished  |
 | Output: `GameBoard` | A call to `produceResourcesForToken()` is made |
 | Output: `GameTableView`  | a call to `refresh()` is made |
@@ -307,7 +307,7 @@ Note: Test case 4 is now for complexity coverage following refactor that removed
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GamePlayer`: active player is retrieved and inventory is accessed, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `refresh()` is made with the players inventory | :x: |
+| Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GamePlayer`: active player is retrieved, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `refresh()` is made with the GamePlayer | :x: |
 
 
 ### Method under test: `handleViewSelect()`
