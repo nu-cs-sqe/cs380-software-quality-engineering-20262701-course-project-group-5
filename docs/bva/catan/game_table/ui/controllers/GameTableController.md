@@ -307,7 +307,7 @@ Note: Test case 4 is now for complexity coverage following refactor that removed
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GamePlayer`: active player is retrieved, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `refresh()` is made with the GamePlayer | :x: |
+| Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GamePlayer`: active player is retrieved, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `refresh()` is made with the GamePlayer | :white_check_mark: |
 
 
 ### Method under test: `handleViewSelect()`
