@@ -43,7 +43,8 @@ package domain {
 }
 
 +class GameSession {
-    -{final} sessionPlayers : PlayerTurnQueue
+    -{final} sessionPlayers : Map<Color, GamePlayer>
+    -{final} turnQueue : PlayerTurnQueue
     -{final} eventDeque : Deque<Event>
     -currentEvent : Event
     -gameStarted : boolean
@@ -51,8 +52,9 @@ package domain {
     -currentEventHandlers : Set<Observer>
     -pendingCompletions : Set<Observer>
     -gamePhase : GamePhase
-    +GameSession(sessionPlayers : PlayerTurnQueue)
-    +getCurrentPlayer() : Color
+    +GameSession(sessionPlayers : Map<Color, GamePlayer>, turnQueue : PlayerTurnQueue)
+    +getPlayerWithColor(color : Color) : GamePlayer
+    +getCurrentPlayerColor() : Color
     +advanceToNextPlayer() : void
     +addEventHandler(handler : Observer) : void
     +removeEventHandler(handler : Observer) : void

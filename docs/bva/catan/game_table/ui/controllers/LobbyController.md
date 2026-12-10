@@ -4,136 +4,142 @@ Classpath: catan.game_table.ui.controllers.LobbyController
 
 ## `public class LobbyController`
 
-The `LobbyController` links the `LobbyView` and `Main`. When changes to player number, color selection, or 
-language are made in `LobbyView`, the `LobbyController` triggers the view to update. Once the players enter 
-all the relevant information and hits start, `LobbyView` prompts `LobbyController` queue an event to begin the game.
+The `LobbyController` links the `LobbyView` and `Main`. The controller is passed a callback to `Main` such that when
+all the relevant information to start the game is gathered in the view and validated by the controller, it can be
+passed back to a function in `Main` to build the `GameSession` and start the game.
 
-### `public LobbyController(LobbyView lobbyView, LobbyModel lobbyModel)`
-The constructor take in a`LobbyView` and `LobbyModel`, and assigns them to local private fields so that
-the event driven methods can access their relevant data as players enter information.
+### `public LobbyController(LobbyView lobbyView, Consumer<List<PlayerData>> startMatch)`
+The constructor take in a `LobbyView` and assigns it to local private fields so that
+the event driven methods can access their relevant data as players enter information. It also
+takes in a callback to `Main` so that the game can be set up with the gathered info after
+players enter it. Within the constructor a callback to `LobbyController` is set within `LobbyView`
+to allow the controller to know when a user begins the game.
 
-### `public void update()`
-Update is final in the `GameController` abstract class, but its effects differ based on controller because of the
-implementation of the various abstract methods. In the `LobbyController`, the function calls `updateWithoutEvent()`
-so the `lobbyView` can be updated prior to any event handling occurring. It then peeks at the head event and calls
-`shouldHandleEvent()` on it (which should then call `canHandleEventType()`) to see if this event is within the scope
-of `LobbyController`'s domain, ie if the event is a `StartGameEvent`. If it is, call `declareHandlingEvent()` to 
-assign `eventHandled` and then calls `startHandlingEvent()` to enact the relevant domain logic.
+### `protected void start()`
+Calls `LobbyView:show` to produce a pop-up to communicate to players what the game is and prompt them to
+hit enter to start which will trigger a callback to the controller.
 
-### `protected void updateWithoutEvent()`
-Regardless of what event is occurring, this function should always call `LobbyView:show`, to update the view with
-any changes that might have occurred from other actions.
+### `private void onPlayerStart()`
+A callback method for the corresponding view when users begins the game. Takes input for the number of players
+and their names and colors via validation methods in the controller or directly from the view. Using the input
+information, then builds a list of `PlayerData` to pass into a callback to `Main` to being the game.
 
-### `protected boolean canHandleEventType(Event event)`
-The method returns true if the passed in `event` should be handled in the domain of the `LobbyController`.
-As this class oversees the starting of the game, its only relevant Event is a `StartGameEvent`. The passed 
-in `event`'s type is checked against a private list of these event types and if it matches one of them, 
-true is returned. If there's no match, false is returned.
+### `private List<String> validatePlayerNames(List<Color> playerColorList)`
+Given a list of colors with the size of the count of players, constructs a list of names by calling to
+`LobbyView:chooseName` with a color and then parsing the name or reprompting the user as needed.
 
-### `protected void startHandlingEvent()`
-Given the `handledEvent`, updates the view or inserts appropriate events to correspond to players actions. Since
-`LobbyController` handles information gathering, it calls to `LobbyView:getPlayerCount(List<PlayerData> playerList)`, 
-which will handle getting the number of players (subsequent calls to other view functions will gather color/names). The 
-resulting information will be handled later in the `handleStartGame()` function.
+### `private int validatePlayerCount()`
+Prompts the user to enter the number of players by calling `LobbyView:choosePlayerCount`. Parses the returned string and
+if the value is a letter, displays a NumberFormatException message and reprompts the player. If they return a number
+that's not 3 or 4, they are also reprompted with a message noting the value needs to be one of those numbers. And if they
+enter a valid value, the number is returned.
 
-### `protected void handleStartGame()`
-Creates a `PlayerTurnQueue` and then uses it as a parameter to construct a `GameSession`. Calls `GameSession:startGame()`
-and then `GameSession:queueLaterEvent()`, passing it a `FreePlayEvent` for the first player.
-
-### Method under test: `updateWithoutEvent()`
+### Method under test: `start()`
 
 **Step 4: Each choice**
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | state of: `LobbyView` | `LobbyView::show` is called | :x: |
+| Test Case 1  | state of: `LobbyView` | `LobbyView::show` is called | :white_check_mark: |
 
 
-## Method under test: `canHandleEventType(Event event)`
+## Method under test: `private int validatePlayerCount()`
 
 **Step 1: Inputs / outputs**
 
 | Inputs | Outputs |
 |--------|---------|
-| `event: Event` | a value indicating if the event should be handled by `LobbyController` |
+| state of: player input from `LobbyView:choosePlayerCount()` | Concrete: the values 3 or 4 state of: function |
 
 **Step 2: Data types**
 
 | Variable | Type |
 |----------|------|
 | Input   | Cases |
-| Output  | Boolean |
+| Output: Concrete  | Cases |
+| Output: state of function  | Cases |
 
 **Step 3: Concrete values**
 
 | Variable | Values |
 |---|---|
-| Input | `StartGameEvent`, non domain event (for example a `FreePlayEvent`) |
-| Output | True, False |
+| Input | input a valid number (3 or 4), input an invalid number, input a non-number character |
+| Output: Concrete  | 3, 4 |
+| Output: state of function  | function ends, show error reloop and ask for another input, catch and show NumberFormatException error and reloop  |
 
 **Step 4: Each choice**
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `StartGameEvent` | true | :x: |
-| Test Case 2  | `FreePlayEvent` | false | :x: |
+| Test Case 1  | player input: 3  | state of function: function ends, concrete: 3 | :white_check_mark: |
+| Test Case 2  | player input: 4  | state of function: function ends, concrete: 4 | :white_check_mark: |
+| Test Case 3  | player input: 2  | state of function: show error reloop and ask for another input, concrete: 3 | :white_check_mark: |
+| Test Case 4  | player input: f  | state of function: catch and show NumberFormatException error and reloop, concrete: 4 | :white_check_mark: |
 
 
-### Method under test: `startHandlingEvent()`
+## Method under test: `private List<String> validatePlayerNames(List<Color> playerColorList)`
 
 **Step 1: Inputs / outputs**
 
 | Inputs | Outputs |
-|---|---|
-| state of: `handledEvent` | state of: `LobbyView` |
+|--------|---------|
+| concrete: `playerColorList` state of: player input from `LobbyView:chooseName()` | Concrete: list of string names, state of: function |
 
 **Step 2: Data types**
 
 | Variable | Type |
-|---|---|
-| Input: `handledEvent`  | Cases |
-| Output: `LobbyView` | Cases |
+|----------|------|
+| Input: Concrete   | Cases |
+| Input: player input  | Cases |
+| Output: Concrete  | Cases |
+| Output: state of function  | Cases |
 
 **Step 3: Concrete values**
 
 | Variable | Values |
 |---|---|
-| Input: `handledEvent` | `StartGameEvent` |
-| Output: `LobbyView` | `show()` is called |
+| Input: Concrete   | a valid list of colors |
+| Input: player input  | a valid name of at least 1 character, no name |
+| Output: Concrete  | a valid string list of names |
+| Output: state of function  | function ends, function displays error and reloops |
 
 **Step 4: Each choice**
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `handledEvent`: `StartGameEvent` | `LobbyView`: `show()` is called | :x: |
+| Test Case 1  | `playerColorList`: list of blue and red, player name input: "Hayley", "Xavier"  | state of function: function ends, concrete: string list of "Hayley", "Xavier" | :white_check_mark: |
+| Test Case 2  | `playerColorList`: list of blue and red, player name input: "", "Xavier"  | state of function: function displays error and reloops, concrete: string list of "Hayley", "Xavier" | :white_check_mark: |
 
-
-### Method under test: `handleStartGame()`
+## Method under test: `private void onPlayerStart()`
 
 **Step 1: Inputs / outputs**
 
 | Inputs | Outputs |
-|---|---|
-| state of: `playerList` | state of: `PlayerTurnQueue`, `GameSession` |
+|--------|---------|
+| state of: player input for: count, color, names | state of: list of `PlayerData`, state of: Controller callback function |
 
 **Step 2: Data types**
 
 | Variable | Type |
-|---|---|
-| Input: `playerList`  | Cases |
-| Output: `PlayerTurnQueue`  | Cases |
-| Output: `GameSession`  | Cases |
+|----------|------|
+| Input: count   | Cases |
+| Input: colors  | Cases |
+| Input: names  | Cases |
+| Output: state of list of `PlayerData`  | Cases |
+| Output: state of Controller callback  | Cases |
 
 **Step 3: Concrete values**
 
 | Variable | Values |
 |---|---|
-| Input: `playerList` | the list is valid |
-| Output: `PlayerTurnQueue`  | the turn queue is created |
-| Output: `GameSession`  | the game session is created, `startGame()` is called, `queueLaterEvent()` is called w `FreePlayEvent`  |
+| Input: count   | valid count |
+| Input: colors  | valid color list |
+| Input: names  | valid name list |
+| Output: state of list of `PlayerData`  | list of size count, with data from colors and name made |
+| Output: state of Controller callback  | function is called with output list |
 
 **Step 4: Each choice**
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `playerList` : the list is valid | `PlayerTurnQueue`: the turn queue is created, `GameSession`: the game session is created, `startGame()` is called, `queueLaterEvent()` is called w `FreePlayEvent` | :x: |
+| Test Case 1  | count: 3, colors: blue, orange, red, names: "Anthony", "Breanna", "Daniel"  | list of `PlayerData`: [(Blue, "Anthony"), (Red, "Breanna"), (Orange, "Daniel")], controller callback: startMatch.accept() called with player data list | :white_check_mark: |
