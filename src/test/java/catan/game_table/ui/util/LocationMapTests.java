@@ -63,4 +63,22 @@ public class LocationMapTests {
 
     }
 
+    @Test
+    public void GetIDFromLocation_GivenValidLocation_ExpectMappedID() {
+
+        Location location1 = EasyMock.createMock(Location.class);
+        String ID1 = "MyLocation";
+
+        Map<String, Location> locations = new HashMap<>();
+        locations.put(ID1, location1);
+
+        LocationMap locationMap = LocationMap.createLocationMap(locations);
+
+        String expectedID = ID1;
+        String actualID = locationMap.getIDFromLocation(location1);
+
+        assertEquals(expectedID, actualID);
+
+    }
+
 }

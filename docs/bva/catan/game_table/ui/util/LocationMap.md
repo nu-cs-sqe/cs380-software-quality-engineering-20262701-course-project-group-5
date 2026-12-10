@@ -53,11 +53,11 @@ Returns a mutable copy of the full set of locations stored in this instance.
 
 ### Test: `public String getIDFromLocation(Location location)`
 
-|             | Input                                                            | Expected output          | Implemented? |
-|-------------|------------------------------------------------------------------|--------------------------|--------------|
-| Test Case 1 | `Location` is mapped to some `String` Y                          | Y is returned            | :x:          |
-| Test Case 2 | `Location` is not mapped to anything                             | `NoSuchElementException` | :x:          |
-| Test Case 3 | `Location` is mapped to some `String` Y, other map entries exist | Y is returned            | :x:          |
+|             | Input                                                            | Expected output          | Implemented?       |
+|-------------|------------------------------------------------------------------|--------------------------|--------------------|
+| Test Case 1 | `Location` is mapped to some `String` Y                          | Y is returned            | :white_check_mark: |
+| Test Case 2 | `Location` is not mapped to anything                             | `NoSuchElementException` | :x:                |
+| Test Case 3 | `Location` is mapped to some `String` Y, other map entries exist | Y is returned            | :x:                |
 
 ### Test: `public Set<String> getAllIDs()`
 

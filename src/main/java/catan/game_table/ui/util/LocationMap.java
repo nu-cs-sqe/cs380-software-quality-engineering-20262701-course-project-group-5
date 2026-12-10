@@ -9,10 +9,13 @@ import java.util.NoSuchElementException;
 public class LocationMap {
 
     private final Map<String, Location> IDsToLocations;
+    private final Map<Location, String> locationsToIDs;
 
     private LocationMap(Map<String, Location> locations) {
         this.IDsToLocations = new HashMap<>();
+        this.locationsToIDs = new HashMap<>();
         IDsToLocations.putAll(locations);
+        locations.forEach((ID, location) -> locationsToIDs.put(location, ID));
     }
 
     public static LocationMap createLocationMap(Map<String, Location> locations) {
@@ -20,7 +23,7 @@ public class LocationMap {
     }
 
     public String getIDFromLocation(Location location) {
-        return null;
+        return locationsToIDs.get(location);
     }
 
     public Location getLocationFromID(String ID) {
