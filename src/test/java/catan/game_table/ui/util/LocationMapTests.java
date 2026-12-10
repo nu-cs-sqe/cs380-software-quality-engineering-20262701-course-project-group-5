@@ -17,13 +17,10 @@ public class LocationMapTests {
     public void GetLocationFromID_GivenValidID_ExpectMappedLocation() {
 
         Location location1 = EasyMock.createMock(Location.class);
-        Location location2 = EasyMock.createMock(Location.class);
         String ID1 = "MyLocation";
-        String ID2 = "YourLocation";
 
         Map<String, Location> locations = new HashMap<>();
         locations.put(ID1, location1);
-        locations.put(ID2, location2);
 
         LocationMap locationMap = LocationMap.createLocationMap(locations);
 
@@ -42,6 +39,27 @@ public class LocationMapTests {
         LocationMap locationMap = LocationMap.createLocationMap(locations);
 
         assertThrows(NoSuchElementException.class, () -> locationMap.getLocationFromID("Fake ID"));
+
+    }
+
+    @Test
+    public void GetLocationFromID_GivenValidID_AndBiggerMap_ExpectMappedLocation() {
+
+        Location location1 = EasyMock.createMock(Location.class);
+        Location location2 = EasyMock.createMock(Location.class);
+        String ID1 = "MyLocation";
+        String ID2 = "YourLocation";
+
+        Map<String, Location> locations = new HashMap<>();
+        locations.put(ID1, location1);
+        locations.put(ID2, location2);
+
+        LocationMap locationMap = LocationMap.createLocationMap(locations);
+
+        Location expectedLocation = location1;
+        Location actualLocation = locationMap.getLocationFromID(ID1);
+
+        assertEquals(expectedLocation, actualLocation);
 
     }
 

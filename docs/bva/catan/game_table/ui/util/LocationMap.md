@@ -49,7 +49,7 @@ Returns a mutable copy of the full set of locations stored in this instance.
 |-------------|--------------------------------------------------------------|--------------------------|--------------------|
 | Test Case 1 | `ID` is mapped to some `Location` X                          | X is returned            | :white_check_mark: |
 | Test Case 2 | `ID` is not mapped to anything                               | `NoSuchElementException` | :white_check_mark: |
-| Test Case 3 | `ID` is mapped to some `Location` X, other map entries exist | X is returned            | :x:                |
+| Test Case 3 | `ID` is mapped to some `Location` X, other map entries exist | X is returned            | :white_check_mark: |
 
 ### Test: `public String getIDFromLocation(Location location)`
 
