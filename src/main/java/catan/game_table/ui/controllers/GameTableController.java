@@ -110,6 +110,9 @@ public class GameTableController extends GameController {
       case "3":
         handlePurchaseSelect();
         break;
+      case "4":
+        handleTradeSelect();
+        break;
     }
   }
 
