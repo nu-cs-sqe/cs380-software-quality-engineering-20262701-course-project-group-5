@@ -25,7 +25,7 @@ Advances the turn queue to the next player in the defined order.
 
 |             | State of the System                                                        | Expected output | Implemented? |
 |-------------|----------------------------------------------------------------------------|-----------------|--------------|
-| Test Case 1 | The `PlayerTurnQueue` is constructed with an initial list [`RED`]          | `RED`           | :x:          |
+| Test Case 1 | The `PlayerTurnQueue` is constructed with an initial list [`RED`]          | `RED`           | :white_check_mark:          |
 | Test Case 2 | The `PlayerTurnQueue` is constructed with an initial list [`RED`, `WHITE`] | `RED`           | :x:          |
 
 ### Test: `public void advanceToNextPlayer()`
