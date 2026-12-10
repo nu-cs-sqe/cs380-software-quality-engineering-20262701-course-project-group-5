@@ -4,6 +4,7 @@ import catan.game_table.domain.board.Location;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 public class LocationMap {
 
@@ -23,6 +24,9 @@ public class LocationMap {
     }
 
     public Location getLocationFromID(String ID) {
+        if (!IDsToLocations.containsKey(ID)) {
+            throw new NoSuchElementException();
+        }
         return IDsToLocations.get(ID);
     }
 

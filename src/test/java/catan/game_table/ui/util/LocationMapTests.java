@@ -6,8 +6,10 @@ import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class LocationMapTests {
 
@@ -29,6 +31,17 @@ public class LocationMapTests {
         Location actualLocation = locationMap.getLocationFromID(ID1);
 
         assertEquals(expectedLocation, actualLocation);
+
+    }
+
+    @Test
+    public void GetLocationFromID_GivenInvalidID_ExpectNoSuchElementException() {
+
+        Map<String, Location> locations = new HashMap<>();
+
+        LocationMap locationMap = LocationMap.createLocationMap(locations);
+
+        assertThrows(NoSuchElementException.class, () -> locationMap.getLocationFromID("Fake ID"));
 
     }
 
