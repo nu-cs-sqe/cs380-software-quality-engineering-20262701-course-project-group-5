@@ -9,9 +9,19 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class PlayerTurnQueueTests {
 
     @Test
-    public void getCurrentPlayer_one_time_in_list() {
+    public void getCurrentPlayer_one_item_in_list() {
         Color expectedColor = Color.RED;
         PlayerTurnQueue playerTurnQueue = new PlayerTurnQueue(List.of(expectedColor));
+
+        Color actualColor = playerTurnQueue.getCurrentPlayer();
+
+        assertEquals(expectedColor, actualColor);
+    }
+
+    @Test
+    public void getCurrentPlayer_two_items_in_list() {
+        Color expectedColor = Color.RED;
+        PlayerTurnQueue playerTurnQueue = new PlayerTurnQueue(List.of(expectedColor, Color.WHITE));
 
         Color actualColor = playerTurnQueue.getCurrentPlayer();
 
