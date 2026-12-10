@@ -43,11 +43,11 @@ Gets two of the specified resources from the bank and puts them in the player's 
 **Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|----------------------------------------|----------------------------|--------------|
-| Test Case 1  | resources: {ore:2}, bank: has enough | true, call to `Bank#hasResources` | :x: |
-| Test Case 2  | resources: {ore:1, brick 1}, bank: has enough | true, call to `Bank#hasResources` | :x: |
-| Test Case 3  | resources: {ore:2}, bank: does not have enough | false, call to `Bank#hasResources` | :x: |
-| Test Case 4  | resources: {ore:1}, bank: has enough | false, call to `Bank#hasResources` | :x: |
-| Test Case 5  | resources: {ore:2, lumber 1}, bank: has enough | false, call to `Bank#hasResources` | :x: |
+| Test Case 1  | resources: {ore:2}, bank: has enough | true, call to `Bank#hasResources` | :white_check_mark: |
+| Test Case 2  | resources: {ore:1, brick 1}, bank: has enough | true, call to `Bank#hasResources` | :white_check_mark: |
+| Test Case 3  | resources: {ore:2}, bank: does not have enough | false, call to `Bank#hasResources` | :white_check_mark: |
+| Test Case 4  | resources: {ore:1}, bank: has enough | false, call to `Bank#hasResources` | :white_check_mark: |
+| Test Case 5  | resources: {ore:2, lumber 1}, bank: has enough | false, call to `Bank#hasResources` | :white_check_mark: |
 
 
 
