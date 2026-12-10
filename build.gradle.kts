@@ -55,7 +55,11 @@ tasks.test {
 }
 
 application {
-    mainClass.set("ui.Main") // 👈 Points Gradle to your main class
+    mainClass.set("catan.game_table.ui.Main")
+}
+
+tasks.named<JavaExec>("run") {
+    standardInput = System.`in`
 }
 
 tasks.withType<Checkstyle>().configureEach {
