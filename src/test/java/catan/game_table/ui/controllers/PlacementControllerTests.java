@@ -215,7 +215,7 @@ public class PlacementControllerTests {
     }
 
     @Test
-    public void OnPlace_GivenPlacementEventWithRoad_AndValidID_ExpectPiecePlaced_AndAwardUpdated_AndWinCheckEventInserted_AndCurrentEventFinished() {
+    public void OnPlace_GivenPlacementEventWithRoad_AndValidID_AndNewLongestRoad_ExpectPiecePlaced_AndAwardLogic_AndCurrentEventFinished() {
 
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         EasyMock.checkOrder(gameSession, true);
@@ -265,6 +265,11 @@ public class PlacementControllerTests {
         EasyMock.expectLastCall();
 
         longestRoadHelper.updateLongestRoad();
+        EasyMock.expectLastCall();
+
+        EasyMock.expect(longestRoadHelper.longestRoadChanged()).andReturn(true);
+
+        placementView.showLongestRoadMessage(playerColor);
         EasyMock.expectLastCall();
 
         List<Event> followupEvents = new ArrayList<>();

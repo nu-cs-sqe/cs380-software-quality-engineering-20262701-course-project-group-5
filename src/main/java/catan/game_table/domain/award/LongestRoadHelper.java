@@ -39,6 +39,10 @@ public class LongestRoadHelper {
 
     }
 
+    public boolean longestRoadChanged() {
+        return false;
+    }
+
     private void calculateLongestRoadForPlayers() {
         gamePlayersHolder.getPlayers().forEach((color, player) -> calculateLongestRoadForPlayer(color));
     }

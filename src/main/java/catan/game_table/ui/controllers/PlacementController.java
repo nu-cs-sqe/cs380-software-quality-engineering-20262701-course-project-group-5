@@ -133,7 +133,10 @@ public class PlacementController extends GameController {
         switch (pieceType) {
             case ROAD -> {
                 longestRoadHelper.updateLongestRoad();
-                insertWinCheckEvent();
+                if (longestRoadHelper.longestRoadChanged()) {
+                    insertWinCheckEvent();
+                    placementView.showLongestRoadMessage(playerColor);
+                }
             }
             case SETTLEMENT -> {
                 addVictoryPointsToPlayerWithColor(playerColor, SETTLEMENT_POINTS);
