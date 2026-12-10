@@ -26,6 +26,27 @@ public class LocationMapTests {
     }
 
     @Test
+    public void CreateLocationMap_GivenSize1Map_ExpectSize1LocationMap() {
+
+        Location location1 = EasyMock.createMock(Location.class);
+        String ID1 = "MyLocation";
+
+        Map<String, Location> locations = new HashMap<>();
+        locations.put(ID1, location1);
+
+        LocationMap locationMap = LocationMap.createLocationMap(locations);
+
+        int expectedSize = 1;
+
+        assertEquals(expectedSize, locationMap.getAllIDs().size());
+        assertEquals(expectedSize, locationMap.getAllLocations().size());
+
+        assertNotSame(locationMap.getAllIDs(), locationMap.getAllIDs());
+        assertNotSame(locationMap.getAllLocations(), locationMap.getAllLocations());
+
+    }
+
+    @Test
     public void GetLocationFromID_GivenValidID_ExpectMappedLocation() {
 
         Location location1 = EasyMock.createMock(Location.class);
