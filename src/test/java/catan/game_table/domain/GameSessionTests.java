@@ -76,4 +76,16 @@ public class GameSessionTests {
 
     EasyMock.verify(queue);
   }
+
+  @Test
+  public void getCurrentPlayerColor_GameSessionJustEnded() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+
+    gameSession.startGame();
+    gameSession.stopGame();
+    assertThrows(IllegalStateException.class, gameSession::getCurrentPlayerColor);
+  }
 }

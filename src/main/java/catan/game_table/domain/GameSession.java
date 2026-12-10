@@ -11,13 +11,31 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
     private final Map<Color, GamePlayer> players;
     private final PlayerTurnQueue playerTurnQueue;
 
+    private boolean gameStarted;
+    private GamePhase gamePhase;
+
     public GameSession(Map<Color, GamePlayer> sessionPlayers, PlayerTurnQueue turnQueue) {
         this.players = sessionPlayers;
         this.playerTurnQueue = turnQueue;
+        this.gameStarted = true;
+        this.gamePhase = GamePhase.SETUP;
     }
 
     public void startGame() {
+        this.gamePhase = GamePhase.REGULAR;
+        this.gameStarted = true;
+    }
 
+    public void stopGame() {
+        this.gamePhase = GamePhase.GAME_OVER;
+    }
+
+    // I do not want to keep retyping this every time
+    // so make it a function
+    private void crashOnGameOver() {
+        if (this.gamePhase == GamePhase.GAME_OVER) {
+            throw new IllegalStateException("Game is over");
+        }
     }
 
     public Event peekCurrentEvent() {
@@ -40,6 +58,7 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
 
     @Override
     public Color getCurrentPlayerColor() {
+        this.crashOnGameOver();
         return this.playerTurnQueue.getCurrentPlayer();
     }
 
