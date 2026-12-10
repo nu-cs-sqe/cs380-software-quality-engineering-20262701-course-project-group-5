@@ -178,6 +178,7 @@ package development {
 
         class VictoryPointHelper {
             +{override}canPlayCards(player: Color, turnState: turnState, amount: int): boolean
+            +playVictoryPointCards(player: Color, turnState: turnState, amount: int): void
         }
 
         MonopolyHelper --|> DevelopmentHelper
