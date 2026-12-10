@@ -4,6 +4,7 @@ import catan.game_table.domain.events.Event;
 import catan.game_table.domain.player.GamePlayer;
 
 import java.util.List;
+import java.util.Map;
 
 public class GameSession implements GamePlayersHolder {
     public Event peekCurrentEvent() {
@@ -16,7 +17,13 @@ public class GameSession implements GamePlayersHolder {
     public void completeCurrentEvent() {
     }
 
+    @Override
     public GamePlayer getPlayerWithColor(Color playerColor) {
+        return null;
+    }
+
+    @Override
+    public Map<Color, GamePlayer> getPlayers() {
         return null;
     }
 }
