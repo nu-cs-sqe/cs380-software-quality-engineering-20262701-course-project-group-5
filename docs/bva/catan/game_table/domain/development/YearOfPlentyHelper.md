@@ -51,7 +51,7 @@ Gets two of the specified resources from the bank and puts them in the player's 
 
 
 
-### Method under test: `performYearOfPlenty(player: Color, resources: List<ResourceStack>, bank: Bank): boolean`
+### Method under test: `performYearOfPlenty(player: Color, resources: List<ResourceStack>, bank: Bank): void`
 
 
 **Step 1: Inputs / outputs**
@@ -78,8 +78,8 @@ Gets two of the specified resources from the bank and puts them in the player's 
 **Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|----------------------------------------|----------------------------|--------------|
-| Test Case 1  | player: blue, resources: {ore:2}, bank: has enough | call to `GamePlayer#addResources`, call to `Bank#hasResources` | :x: |
-| Test Case 2  | player: blue, resources: {ore:1, brick 1}, bank: has enough | call to `GamePlayer#addResources`, call to `Bank#hasResources` | :x: |
-| Test Case 3  | player: blue, resources: {ore:2}, bank: does not have enough | `NotEnoughInventoryException` | :x: |
-| Test Case 4  | player: blue, resources: {ore:1}, bank: has enough | `NotEnoughInventoryException` | :x: |
-| Test Case 5  | player: blue, resources: {ore:2, lumber 1}, bank: has enough | `NotEnoughInventoryException` | :x: |
+| Test Case 1  | player: blue, resources: {ore:2}, bank: has enough | call to `GamePlayer#addResources`, call to `Bank#removeResources` | :white_check_mark: |
+| Test Case 2  | player: blue, resources: {ore:1, brick 1}, bank: has enough | call to `GamePlayer#addResources`, call to `Bank#removeResources` | :white_check_mark: |
+| Test Case 3  | player: blue, resources: {ore:2}, bank: does not have enough | `NotEnoughInventoryException` | :white_check_mark: |
+| Test Case 4  | player: blue, resources: {ore:1}, bank: has enough | `NotEnoughInventoryException` | :white_check_mark: |
+| Test Case 5  | player: blue, resources: {ore:2, lumber 1}, bank: has enough | `NotEnoughInventoryException` | :white_check_mark: |

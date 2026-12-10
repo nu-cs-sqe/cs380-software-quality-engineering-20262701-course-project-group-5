@@ -3,6 +3,7 @@ package catan.game_table.domain.development;
 import catan.game_table.domain.Color;
 import catan.game_table.domain.Constants;
 import catan.game_table.domain.bank.Bank;
+import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.domain.resource.ResourceStack;
 
@@ -30,6 +31,20 @@ public class YearOfPlentyHelper extends DevelopmentHelper {
     }
 
     return tally == Constants.YEAR_OF_PLENTY_AMOUNT;
+  }
+
+  public void performYearOfPlenty(Color player, List<ResourceStack> resources, Bank bank) throws NotEnoughInventoryException {
+    if (!this.validateYearOfPlentyRequest(resources, bank)) {
+      throw new NotEnoughInventoryException();
+    }
+
+    GamePlayer playerObject = this.players.get(player);
+
+    for (ResourceStack resource: resources) {
+      playerObject.addResources(resource);
+      bank.removeResources(resource);
+    }
+
   }
 
 }
