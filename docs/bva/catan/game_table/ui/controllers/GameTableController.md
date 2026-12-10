@@ -279,52 +279,52 @@ Note: Test case 4 is now for complexity coverage following refactor that removed
 ### Method under test: `handleProduction(int rolledNum)`
 **Step 1: Inputs / outputs**
 
-| Inputs | Outputs |
-|---|---|
-|  state of: `GameSession:Deque` | state of: `GameSession:Deque`, `GameTableView`,  active `GamePlayer` |
+| Inputs                        | Outputs                                                              |
+|-------------------------------|----------------------------------------------------------------------|
+| state of: `GameSession:Deque` | state of: `GameSession:Deque`, `GameTableView`,  active `GamePlayer` |
 
 **Step 2: Data types**
 
-| Variable | Type |
-|---|---|
-| Input: `GameSession:Deque` | Cases |
+| Variable                     | Type  |
+|------------------------------|-------|
+| Input: `GameSession:Deque`   | Cases |
 | Output:  active `GamePlayer` | Cases |
 | Output: `GameSession:Deque`  | Cases |
-| Output: `GameBoard`  | Cases |
-| Output: `GameTableView`  | Cases |
+| Output: `GameBoard`          | Cases |
+| Output: `GameTableView`      | Cases |
 
 **Step 3: Concrete values**
 
-| Variable | Values |
-|---|---|
-| Input: `GameSession:Deque` | Active event is `ProductionEvent` |
-| Output:  active `GamePlayer` | active player is retrieved |
-| Output: `GameSession:Deque`  | `ProductionEvent` is finished  |
-| Output: `GameBoard` | A call to `produceResourcesForToken()` is made |
-| Output: `GameTableView`  | a call to `refresh()` is made |
+| Variable                     | Values                                         |
+|------------------------------|------------------------------------------------|
+| Input: `GameSession:Deque`   | Active event is `ProductionEvent`              |
+| Output:  active `GamePlayer` | active player is retrieved                     |
+| Output: `GameSession:Deque`  | `ProductionEvent` is finished                  |
+| Output: `GameBoard`          | A call to `produceResourcesForToken()` is made |
+| Output: `GameTableView`      | a call to `refresh()` is made                  |
 
 **Step 4: Each choice**
 
-|              | Input | Expected output | Implemented? |
-|--------------|-------|-----------------|--------------|
-| Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GamePlayer`: active player is retrieved, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `refresh()` is made with the GamePlayer | :white_check_mark: |
+|             | Input                              | Expected output                                                                                                                                                                                                                | Implemented?       |
+|-------------|------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GamePlayer`: active player is retrieved, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `refresh()` is made with the GamePlayer | :white_check_mark: |
 
 
 ### Method under test: `handleViewSelect()`
 
-|              | Input | Expected output | Implemented? |
-|--------------|-------|-----------------|--------------|
-| Test Case 1  | state of: `GameBoard` | `GameTableHolder::getGameBoard()` is called and then passed to `GameTableView::displayBoard()` | :white_check_mark: |
+|             | Input                 | Expected output                                                                                | Implemented?       |
+|-------------|-----------------------|------------------------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | state of: `GameBoard` | `GameTableHolder::getGameBoard()` is called and then passed to `GameTableView::displayBoard()` | :white_check_mark: |
 
 
 
 ### Method under test: `onActionSelect(String selectedAction)`
 
-|              | Input | Expected output | Implemented? |
-|--------------|-------|-----------------|--------------|
-| Test Case 1  | `selectedAction`: 1 | `handleDevSelect` called | :x: |
-| Test Case 2  | `selectedAction`: 2 | `handleDiceRoll` called | :white_check_mark: |
-| Test Case 3  | `selectedAction`: 3 | `handlePurchaseSelect` called | :white_check_mark: |
-| Test Case 4  | `selectedAction`: 4 | `handleTradeSelect` | :white_check_mark: |
-| Test Case 5  | `selectedAction`: 5 | `handleViewSelect` | :white_check_mark: |
-| Test Case 6  | `selectedAction`: "" | `GameTableView::showError()` called and then `GameTableView::displayActionOptions()` recalled | :white_check_mark: |
+|             | Input                | Expected output                                                                               | Implemented?       |
+|-------------|----------------------|-----------------------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | `selectedAction`: 1  | `handleDevSelect` called                                                                      | :x:                |
+| Test Case 2 | `selectedAction`: 2  | `handleDiceRoll` called                                                                       | :white_check_mark: |
+| Test Case 3 | `selectedAction`: 3  | `handlePurchaseSelect` called                                                                 | :white_check_mark: |
+| Test Case 4 | `selectedAction`: 4  | `handleTradeSelect`                                                                           | :white_check_mark: |
+| Test Case 5 | `selectedAction`: 5  | `handleViewSelect`                                                                            | :white_check_mark: |
+| Test Case 6 | `selectedAction`: "" | `GameTableView::showError()` called and then `GameTableView::displayActionOptions()` recalled | :white_check_mark: |
