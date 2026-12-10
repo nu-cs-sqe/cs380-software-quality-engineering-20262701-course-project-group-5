@@ -57,7 +57,7 @@ is called with a `FreePlayEvent` and `ProductionEvent`. The current event is the
 
 ### `protected void handleProduction(int rolledNum)`
 Using an integer from a previous dice roll, `GameBoard::produceResourcesForToken()` is called to prompt the resource
-production rolled Hexes. Once production completes, `GameTableView::displayProducedResources()` is called to show
+production rolled Hexes. Once production completes, `GameTableView::refresh()` is called to show
 players how their inventory has updated. The current event is then finished.
 
 ### `protected void handleViewSelect()`
@@ -301,13 +301,13 @@ Note: Test case 4 is now for complexity coverage following refactor that removed
 | Output:  active `GamePlayer` | active player is retrieved and inventory is accessed |
 | Output: `GameSession:Deque`  | `ProductionEvent` is finished  |
 | Output: `GameBoard` | A call to `produceResourcesForToken()` is made |
-| Output: `GameTableView`  | a call to `displayProducedResources()` is made |
+| Output: `GameTableView`  | a call to `refresh()` is made |
 
 **Step 4: Each choice**
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GamePlayer`: active player is retrieved and inventory is accessed, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `displayProducedResources` is made with the players inventory | :x: |
+| Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GamePlayer`: active player is retrieved and inventory is accessed, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `refresh()` is made with the players inventory | :x: |
 
 
 ### Method under test: `handleViewSelect()`
