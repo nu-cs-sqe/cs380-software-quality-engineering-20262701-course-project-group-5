@@ -1,6 +1,7 @@
 package catan.game_table.domain.match_model;
 
 import catan.game_table.domain.Color;
+import catan.game_table.domain.GamePhase;
 import catan.game_table.domain.events.Event;
 import catan.game_table.domain.events.WinCheckEvent;
 import catan.game_table.domain.player.GamePlayer;
@@ -29,5 +30,9 @@ public class GameSession {
 
     public Event peekCurrentEvent() {
       return new WinCheckEvent();
+    }
+
+    public GamePhase getGamePhase() {
+      return GamePhase.SETUP;
     }
 }

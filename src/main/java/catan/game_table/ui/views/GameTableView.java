@@ -1,6 +1,7 @@
 package catan.game_table.ui.views;
 
 import catan.game_table.domain.Color;
+import catan.game_table.domain.GamePhase;
 import catan.game_table.domain.board.GameBoard;
 import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.player.GamePlayer;
@@ -13,7 +14,7 @@ public class GameTableView extends StackPane {
 
   public void show () {}
 
-  public void displayActionOptions() {}
+  public void displayActionOptions(GamePhase gamePhase) {}
 
   public void displayDevCardOptions(List<DevelopmentType> devCards) {}
 

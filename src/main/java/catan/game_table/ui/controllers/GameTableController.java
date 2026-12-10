@@ -45,7 +45,7 @@ public class GameTableController extends GameController {
     Class<? extends Event> handledEventClass = handledEvent.get().getClass();
     if (handledEventClass == FreePlayEvent.class) {
       gameTableView.show();
-      gameTableView.displayActionOptions();
+      gameTableView.displayActionOptions(gameSession.getGamePhase());
     }
     else if(handledEventClass == DiceRollEvent.class || handledEventClass == ProductionEvent.class) {
       gameTableView.show();
@@ -129,7 +129,7 @@ public class GameTableController extends GameController {
         break;
       default:
         gameTableView.showError("Please input one of the displayed numbers to take an action.");
-        gameTableView.displayActionOptions();
+        gameTableView.displayActionOptions(gameSession.getGamePhase());
     }
   }
 
