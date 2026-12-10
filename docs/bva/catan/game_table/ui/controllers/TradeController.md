@@ -87,6 +87,9 @@ Call `BankTradeHelper.tradeWithBank(actor, give, receive)` using the confirmed a
 
 Clear the controller's screen and selected offer and hide the trade menu. Then call the inherited `finishHandlingEvent()` so the queued `FreePlayEvent` can resume. Outstanding offers remain available if the player reopens trading on the same turn.
 
+### TODO:
+Some functions may need be added later when someone is doing view development for input validation
+
 ## Boundary-Value Analysis
 
 Combine cases and use parameterized tests for repeated setups. Use a test `TradeView` to simulate menu choices and check the displayed choices, handoff state, and error messages.
