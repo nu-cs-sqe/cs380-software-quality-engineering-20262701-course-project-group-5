@@ -167,11 +167,11 @@ public class PlayerInventory implements ResourceInventory {
   }
 
   List<ResourceStack> getResources() {
-    return this.resources;
+    return List.copyOf(this.resources);
   }
 
-  List<DevelopmentType> getDevelopments() {
-    return this.developments;
+  public List<DevelopmentType> getDevelopments() {
+    return List.copyOf(this.developments);
   }
 
   // only exists so I can test monopoly

@@ -102,7 +102,7 @@ public class GamePlayer {
   }
 
   // this exists so I can test the monopoly dev card
-  PlayerInventory getInventory() {
+  public PlayerInventory getInventory() {
     return this.inventory;
   }
 

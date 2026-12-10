@@ -77,6 +77,13 @@ Making the `board` and `bank` fields public in `BankTradeHelper` would fix this 
 It also applies to src/main/java/catan/game_Table/domain/player/GamePlayer.java
 The player stores an externally created inventory for dependency injection reasons
 
+EI_EXPOSE_REP - Exposed internal representation by returning reference to mutable object
+Files:
+catan/game_table/domain/player/GamePlayer.java (class-level)
+
+Why: PlayerInventory is accessed so copies of its can be printed out. The object cannot be copied so it must be directly passed back, although its fields are never modified, only the inventory is accessed to get copies of relevant data.
+
+
 ### Testing
 
 Integration testing in Trade package:
