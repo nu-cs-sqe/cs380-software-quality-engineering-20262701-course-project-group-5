@@ -129,6 +129,12 @@ public class GameTableController extends GameController {
 
   void onDevTypeSelect(String playerAction, List<DevelopmentType> devCards) {
     int cardChoice = Integer.parseInt(playerAction);
-    handleDevSelect(devCards.get(cardChoice));
+    if (cardChoice >= 0 && cardChoice < devCards.size()) {
+      handleDevSelect(devCards.get(cardChoice));
+    }
+    else {
+      gameTableView.showError("Enter a valid number.");
+      gameTableView.displayDevCardOptions(devCards);
+    }
   }
 }
