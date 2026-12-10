@@ -157,7 +157,7 @@ Needs:
 | Test Case 1  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` | :white_check_mark: |
 | Test Case 2  | `handledEvent`: `DiceRollEvent` | `GameTableView`: `show()` is called | :white_check_mark: |
 | Test Case 3  | `handledEvent`: `ProductionEvent` | `GameTableView` : `show()` is called | :white_check_mark: |
-| Test Case 4  | `handledEvent`: `WinEvent` | `IllegalStateException` is thrown | :x: |
+| Test Case 4  | `handledEvent`: `WinEvent` | `IllegalStateException` is thrown | :white_check_mark: |
 
 
 ### Method under test: `handleTradeSelect()`
