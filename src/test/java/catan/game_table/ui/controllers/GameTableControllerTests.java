@@ -204,6 +204,9 @@ public class GameTableControllerTests {
         Color playerColor = Color.BLUE;
         List<Object> queuedEvents = new ArrayList<>();
 
+        FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(freePlayEvent);
+
         EasyMock.expect(gameSession.getCurrentPlayerColor()).andStubReturn(playerColor);
 
         gameSession.queueLaterEvent(EasyMock.anyObject());
@@ -215,7 +218,7 @@ public class GameTableControllerTests {
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
-        gameTableController.declareHandlingEvent(new FreePlayEvent(playerColor));
+        gameTableController.update();
         gameTableController.handleTradeSelect();
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
@@ -236,6 +239,9 @@ public class GameTableControllerTests {
         DevelopmentType devCardType = DevelopmentType.MONOPOLY;
         List<Object> queuedEvents = new ArrayList<>();
 
+        FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(freePlayEvent);
+
         EasyMock.expect(gameSession.getCurrentPlayerColor()).andStubReturn(playerColor);
 
         gameSession.queueLaterEvent(EasyMock.anyObject());
@@ -247,7 +253,7 @@ public class GameTableControllerTests {
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
-        gameTableController.declareHandlingEvent(new FreePlayEvent(playerColor));
+        gameTableController.update();
         gameTableController.handleDevSelect(devCardType);
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
@@ -266,6 +272,8 @@ public class GameTableControllerTests {
 
         Color playerColor = Color.BLUE;
         List<Object> queuedEvents = new ArrayList<>();
+        FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(freePlayEvent);
 
         EasyMock.expect(gameSession.getCurrentPlayerColor()).andStubReturn(playerColor);
 
@@ -278,7 +286,7 @@ public class GameTableControllerTests {
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
-        gameTableController.declareHandlingEvent(new FreePlayEvent(playerColor));
+        gameTableController.update();
         gameTableController.handlePurchaseSelect();
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
@@ -297,6 +305,8 @@ public class GameTableControllerTests {
 
         Color playerColor = Color.BLUE;
         List<Object> queuedEvents = new ArrayList<>();
+        DiceRollEvent diceRollEvent = new DiceRollEvent(playerColor);
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(diceRollEvent);
 
         Dice dice = EasyMock.createMock(Dice.class);
         EasyMock.expect(gameTableHolder.getDice()).andStubReturn(dice);
@@ -317,7 +327,7 @@ public class GameTableControllerTests {
         EasyMock.replay(gameTableView, gameSession, gameTableHolder, dice);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
-        gameTableController.declareHandlingEvent(new DiceRollEvent(playerColor));
+        gameTableController.update();
         gameTableController.handleDiceRoll();
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder, dice);
@@ -334,6 +344,8 @@ public class GameTableControllerTests {
 
         Color playerColor = Color.BLUE;
         List<Object> queuedEvents = new ArrayList<>();
+        DiceRollEvent diceRollEvent = new DiceRollEvent(playerColor);
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(diceRollEvent);
 
         Dice dice = EasyMock.createMock(Dice.class);
         EasyMock.expect(gameTableHolder.getDice()).andStubReturn(dice);
@@ -352,7 +364,7 @@ public class GameTableControllerTests {
         EasyMock.replay(gameTableView, gameSession, gameTableHolder, dice);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
-        gameTableController.declareHandlingEvent(new DiceRollEvent(playerColor));
+        gameTableController.update();
         gameTableController.handleDiceRoll();
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder, dice);
@@ -368,9 +380,12 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
-        Color playerColor = Color.BLUE;
 
+        Color playerColor = Color.BLUE;
         int rolledNum = 1;
+        ProductionEvent productionEvent = new ProductionEvent(rolledNum);
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(productionEvent);
+
         GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
         EasyMock.expect(gameTableHolder.getGameBoard()).andStubReturn(gameBoard);
         gameBoard.produceResourcesForToken(rolledNum);
@@ -384,7 +399,7 @@ public class GameTableControllerTests {
         EasyMock.replay(gameTableView, gameSession, gameTableHolder, gameBoard, gamePlayer);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
-        gameTableController.declareHandlingEvent(new ProductionEvent(rolledNum));
+        gameTableController.update();
         gameTableController.handleProduction();
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder, gameBoard, gamePlayer);
