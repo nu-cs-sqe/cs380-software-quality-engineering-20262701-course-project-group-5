@@ -436,4 +436,28 @@ public class GameTableControllerTests {
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder, dice);
     }
+
+    @Test
+    public void onActionSelect_Input3_CallHandlePurchaseSelect() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+
+        String playerInput = "3";
+
+        Color playerColor = Color.BLUE;
+
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andStubReturn(playerColor);
+
+        gameSession.queueLaterEvent(EasyMock.anyObject());
+        EasyMock.expectLastCall().times(2);
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        gameTableController.onActionSelect(playerInput);
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+    }
 }
