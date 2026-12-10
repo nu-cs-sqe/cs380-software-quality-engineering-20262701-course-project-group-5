@@ -7,7 +7,7 @@ import catan.game_table.domain.GameTableHolder;
 import catan.game_table.domain.board.GameBoard;
 import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.events.*;
-import catan.game_table.domain.match_model.GameSession;
+import catan.game_table.domain.GameSession;
 import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.domain.player.PlayerData;
 import catan.game_table.domain.player.PlayerInventory;

@@ -7,8 +7,7 @@ import catan.game_table.domain.GameTableHolder;
 import catan.game_table.domain.board.GameBoard;
 import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.events.*;
-import catan.game_table.domain.match_model.GameSession;
-import catan.game_table.domain.piece.Road;
+import catan.game_table.domain.GameSession;
 import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.domain.player.PlayerData;
 import catan.game_table.domain.player.PlayerInventory;
@@ -64,11 +63,11 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void canHandleEventType_PlacementEventOfOrangeRoad_False() {
+    public void canHandleEventType_PlacementEvent_False() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
-        PlacementEvent event = new PlacementEvent(new Road(), Color.ORANGE);
+        PlacementEvent event = new PlacementEvent();
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
 
