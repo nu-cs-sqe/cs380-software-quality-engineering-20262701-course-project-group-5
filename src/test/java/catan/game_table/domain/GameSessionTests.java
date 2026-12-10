@@ -60,4 +60,20 @@ public class GameSessionTests {
 
     EasyMock.verify(queue);
   }
+
+  @Test
+  public void getCurrentPlayerColor_GameSessionJustStarted() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    EasyMock.expect(queue.getCurrentPlayer()).andReturn(Color.BLUE);
+    EasyMock.replay(queue);
+
+    gameSession.startGame();
+    Color res = assertDoesNotThrow(gameSession::getCurrentPlayerColor);
+    assertEquals(Color.BLUE, res);
+
+    EasyMock.verify(queue);
+  }
 }

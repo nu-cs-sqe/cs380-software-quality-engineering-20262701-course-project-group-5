@@ -16,6 +16,10 @@ public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
         this.playerTurnQueue = turnQueue;
     }
 
+    public void startGame() {
+
+    }
+
     public Event peekCurrentEvent() {
         return null;
     }
