@@ -25,7 +25,7 @@ Checkstyle runs on production and test Java sources. A violation fails the Gradl
 | Rule                            | Limit                                            | Notes                                                                       |
 |---------------------------------|--------------------------------------------------|-----------------------------------------------------------------------------|
 | Line length                     | 150 characters                                   | Package and import declarations, links, and URLs are exempt.                |
-| Parameters                      | 3 per method, 5 per constructor                  | Group related parameters when appropriate.                                  |
+| Parameters                      | 4 per method, 5 per constructor                  | Group related parameters when appropriate.                                  |
 | Top-level types                 | 1 per file                                       | Nested types are allowed.                                                   |
 | Empty catch blocks              | Disallowed                                       | A comment or an exception variable named `expected` or `ignore` is allowed. |
 | Unused and redundant imports    | Disallowed                                       |                                                                             |
