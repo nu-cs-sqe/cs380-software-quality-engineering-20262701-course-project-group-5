@@ -10,6 +10,7 @@ import catan.game_table.domain.events.*;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.domain.piece.Road;
 import catan.game_table.domain.player.GamePlayer;
+import catan.game_table.domain.player.PlayerData;
 import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.ui.views.GameTableView;
 import org.easymock.EasyMock;
@@ -27,16 +28,22 @@ public class GameTableControllerTests {
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
 
-        gameTableView.show();
+        Color playerColor = Color.BLUE;
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andReturn(playerColor);
+        GamePlayer gamePlayer = EasyMock.createMock(GamePlayer.class);
+        EasyMock.expect(gameSession.getPlayerWithColor(playerColor)).andReturn(gamePlayer);
+        PlayerData playerData = new PlayerData(playerColor, "Hayley");
+        EasyMock.expect(gamePlayer.getPlayerData()).andReturn(playerData);
+        gameTableView.show(playerData);
         EasyMock.expectLastCall();
 
-        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder, gamePlayer);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
         gameTableController.updateWithoutEvent();
 
-        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder, gamePlayer);
     }
 
     // canHandleEventType(Event event) tests
@@ -112,24 +119,32 @@ public class GameTableControllerTests {
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
 
-        FreePlayEvent freePlayEvent = new FreePlayEvent(Color.BLUE);
+        Color playerColor = Color.BLUE;
+
+        FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
         EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(freePlayEvent);
 
-        gameTableView.show();
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andReturn(playerColor);
+        GamePlayer gamePlayer = EasyMock.createMock(GamePlayer.class);
+        EasyMock.expect(gameSession.getPlayerWithColor(playerColor)).andReturn(gamePlayer);
+        PlayerData playerData = new PlayerData(playerColor, "Hayley");
+        EasyMock.expect(gamePlayer.getPlayerData()).andReturn(playerData);
+        gameTableView.show(playerData);
         EasyMock.expectLastCall();
+
         GamePhase gamePhase = GamePhase.REGULAR;
         EasyMock.expect(gameSession.getGamePhase()).andReturn(gamePhase);
         gameTableView.displayActionOptions(gamePhase);
         EasyMock.expectLastCall();
 
-        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder, gamePlayer);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
         gameTableController.update();
         gameTableController.startHandlingEvent();
 
-        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder, gamePlayer);;
     }
 
     @Test
@@ -138,20 +153,26 @@ public class GameTableControllerTests {
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
 
-        DiceRollEvent diceRollEvent = new DiceRollEvent(Color.BLUE);
+        Color playerColor = Color.BLUE;
+        DiceRollEvent diceRollEvent = new DiceRollEvent(playerColor);
         EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(diceRollEvent);
 
-        gameTableView.show();
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andReturn(playerColor);
+        GamePlayer gamePlayer = EasyMock.createMock(GamePlayer.class);
+        EasyMock.expect(gameSession.getPlayerWithColor(playerColor)).andReturn(gamePlayer);
+        PlayerData playerData = new PlayerData(playerColor, "Hayley");
+        EasyMock.expect(gamePlayer.getPlayerData()).andReturn(playerData);
+        gameTableView.show(playerData);
         EasyMock.expectLastCall();
 
-        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder, gamePlayer);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
         gameTableController.update();
         gameTableController.startHandlingEvent();
 
-        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder, gamePlayer);
     }
 
     @Test
@@ -160,21 +181,28 @@ public class GameTableControllerTests {
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
 
+        Color playerColor = Color.BLUE;
+
         int rolledNum = 6;
         ProductionEvent productionEvent = new ProductionEvent(rolledNum);
         EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(productionEvent);
 
-        gameTableView.show();
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andReturn(playerColor);
+        GamePlayer gamePlayer = EasyMock.createMock(GamePlayer.class);
+        EasyMock.expect(gameSession.getPlayerWithColor(playerColor)).andReturn(gamePlayer);
+        PlayerData playerData = new PlayerData(playerColor, "Hayley");
+        EasyMock.expect(gamePlayer.getPlayerData()).andReturn(playerData);
+        gameTableView.show(playerData);
         EasyMock.expectLastCall();
 
-        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder, gamePlayer);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
         gameTableController.update();
         gameTableController.startHandlingEvent();
 
-        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder, gamePlayer);
     }
 
     @Test
