@@ -178,12 +178,13 @@ public class GameTableControllerTests {
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
 
         WinCheckEvent winCheckEvent = new WinCheckEvent();
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(winCheckEvent);
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
-        gameTableController.declareHandlingEvent(winCheckEvent);
+        gameTableController.update();
 
         assertThrows(IllegalStateException.class, gameTableController::startHandlingEvent);
 
