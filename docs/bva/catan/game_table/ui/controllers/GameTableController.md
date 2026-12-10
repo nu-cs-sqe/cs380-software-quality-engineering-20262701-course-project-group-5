@@ -314,7 +314,7 @@ Note: Test case 4 is now for complexity coverage following refactor that removed
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | state of: `GameBoard` | `GameTableHolder::getGameBoard()` is called and then passed to `GameTableView::displayBoard()` | :x: |
+| Test Case 1  | state of: `GameBoard` | `GameTableHolder::getGameBoard()` is called and then passed to `GameTableView::displayBoard()` | :white_check_mark: |
 
 
 
