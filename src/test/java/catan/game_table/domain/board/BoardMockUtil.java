@@ -86,6 +86,10 @@ public class BoardMockUtil {
         return makeGameBoardMock(vertexMap, edgeMap, true);
     }
 
+    public static GameBoard makeGameBoardMock(GameBoard mock, Map<String, Vertex> vertexMap, Map<Set<String>, Edge> edgeMap) {
+        return makeGameBoardMock(mock, vertexMap, edgeMap, true);
+    }
+
     public static GameBoard makeGameBoardMock(Map<String, Vertex> vertexMap, Map<Set<String>, Edge> edgeMap, boolean autoReplay) {
 
         GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
@@ -120,6 +124,41 @@ public class BoardMockUtil {
         }
 
         return gameBoard;
+
+    }
+
+    public static GameBoard makeGameBoardMock(GameBoard mock, Map<String, Vertex> vertexMap, Map<Set<String>, Edge> edgeMap, boolean autoReplay) {
+
+        Set<Vertex> landVertices = new HashSet<>(vertexMap.values());
+        EasyMock.expect(mock.getLandVertices()).andStubReturn(landVertices);
+
+        Set<Edge> landEdges = new HashSet<>(edgeMap.values());
+        EasyMock.expect(mock.getLandEdges()).andStubReturn(landEdges);
+
+        Set<String> vertexNames = vertexMap.keySet();
+        Set<Set<String>> edgeNamePairs = edgeMap.keySet();
+
+        CreateVertexConnectionExpectationsParameters vertexParameters = new CreateVertexConnectionExpectationsParameters(
+                vertexMap,
+                edgeMap,
+                vertexNames,
+                mock
+        );
+        createVertexConnectionExpectations(vertexParameters);
+
+        CreateEdgeConnectionExpectationsParameters edgeParameters = new CreateEdgeConnectionExpectationsParameters(
+                vertexMap,
+                edgeMap,
+                edgeNamePairs,
+                mock
+        );
+        createEdgeConnectionExpectations(edgeParameters);
+
+        if (autoReplay) {
+            EasyMock.replay(mock);
+        }
+
+        return mock;
 
     }
 
