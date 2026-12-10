@@ -44,7 +44,7 @@ Note: Requires implementations of `getAllIDs` and `getAllLocations`.
 | Test Case 1 | `locations` is empty                             | A `LocationMap` is returned. `getAllIDs` and `getAllLocations` return copies of empty sets.                      | :white_check_mark: |
 | Test Case 2 | `locations` is a proper one-to-one map of size 1 | A `LocationMap` is returned. `getAllIDs` and `getAllLocations` return copies of the original key and value sets. | :white_check_mark: |
 | Test Case 3 | `locations` is a proper one-to-one map of size 2 | A `LocationMap` is returned. `getAllIDs` and `getAllLocations` return copies of the original key and value sets. | :white_check_mark: |
-| Test Case 4 | `locations` has a duplicate value                | `IllegalArgumentException`                                                                                       | :x:                |
+| Test Case 4 | `locations` has a duplicate value                | `IllegalArgumentException`                                                                                       | :white_check_mark: |
 
 ### Test: `public Location getLocationFromID(String ID)`
 

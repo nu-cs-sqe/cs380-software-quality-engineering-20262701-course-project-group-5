@@ -17,7 +17,14 @@ public class LocationMap {
     }
 
     public static LocationMap createLocationMap(Map<String, Location> locations) {
+
+        Set<Location> locationSet = new HashSet<>(locations.values());
+        if (locationSet.size() != locations.size()) {
+            throw new IllegalArgumentException();
+        }
+
         return new LocationMap(locations);
+
     }
 
     public String getIDFromLocation(Location location) {

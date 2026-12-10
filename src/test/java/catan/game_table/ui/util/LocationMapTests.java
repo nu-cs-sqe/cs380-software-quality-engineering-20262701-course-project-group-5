@@ -71,6 +71,21 @@ public class LocationMapTests {
     }
 
     @Test
+    public void CreateLocationMap_GivenMapWithDuplicateValues_ExpectIllegalArgumentException() {
+
+        Location location1 = EasyMock.createMock(Location.class);
+        String ID1 = "MyLocation";
+        String ID2 = "YourLocation";
+
+        Map<String, Location> locations = new HashMap<>();
+        locations.put(ID1, location1);
+        locations.put(ID2, location1);
+
+        assertThrows(IllegalArgumentException.class, () -> LocationMap.createLocationMap(locations));
+
+    }
+
+    @Test
     public void GetLocationFromID_GivenValidID_ExpectMappedLocation() {
 
         Location location1 = EasyMock.createMock(Location.class);
