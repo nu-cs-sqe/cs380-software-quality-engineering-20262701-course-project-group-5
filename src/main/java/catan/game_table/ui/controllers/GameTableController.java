@@ -50,6 +50,9 @@ public class GameTableController extends GameController {
     else if(handledEventClass == DiceRollEvent.class || handledEventClass == ProductionEvent.class) {
       gameTableView.show();
     }
+    else {
+      throw new IllegalStateException("Unexpected value: " + handledEvent.get());
+    }
   }
   protected void handleTradeSelect() {
     Color playerColor = gameSession.getCurrentPlayerColor();
