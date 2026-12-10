@@ -6,6 +6,11 @@ package domain {
     +getGamePhase() : GamePhase
 }
 
++interface GamePlayersHolder {
+    +getPlayerWithColor(color : Color) : GamePlayer
+    +getPlayers() : Map<Color, GamePlayer>
+}
+
 +enum GamePhase {
     SETUP,
     REGULAR
@@ -133,6 +138,7 @@ end note
     -gamePhase : GamePhase
     +GameSession(sessionPlayers : Map<Color, GamePlayer>, turnQueue : PlayerTurnQueue)
     +getPlayerWithColor(color : Color) : GamePlayer
+    +getPlayers() : Map<Color, GamePlayer>
     +getCurrentPlayerColor() : Color
     +advanceToNextPlayer() : void
     +addEventHandler(handler : Observer) : void
@@ -401,6 +407,7 @@ Observed --> Observer
 
 GameSession ---|> Observed
 GameSession ...|> GamePhaseHolder
+GameSession ...|> GamePlayersHolder
 GameSession --> GamePhase
 GameSession --> Event
 GameSession ...|> CurrentPlayerHolder
