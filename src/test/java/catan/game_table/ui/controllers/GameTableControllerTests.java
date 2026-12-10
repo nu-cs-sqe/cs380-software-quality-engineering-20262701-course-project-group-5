@@ -124,6 +124,7 @@ public class GameTableControllerTests {
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
         gameTableController.update();
+        gameTableController.startHandlingEvent();
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
@@ -145,6 +146,7 @@ public class GameTableControllerTests {
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
         gameTableController.update();
+        gameTableController.startHandlingEvent();
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
@@ -167,12 +169,13 @@ public class GameTableControllerTests {
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
         gameTableController.update();
+        gameTableController.startHandlingEvent();
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
 
     @Test
-    public void startHandlingEvent_WinEventForBlue_ExpectIllegalArgumentException() {
+    public void startHandlingEvent_WinEvent_ExpectIllegalArgumentException() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
