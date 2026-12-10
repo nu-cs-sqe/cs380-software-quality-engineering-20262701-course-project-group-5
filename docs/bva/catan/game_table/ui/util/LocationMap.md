@@ -39,22 +39,25 @@ Returns a mutable copy of the full set of locations stored in this instance.
 
 |             | Input                                  | Expected output                                                                                                  | Implemented? |
 |-------------|----------------------------------------|------------------------------------------------------------------------------------------------------------------|--------------|
-| Test Case 1 | `locations` is a proper one-to-one map | A `LocationMap` is returned. `getAllIDs` and `getAllLocations` return copies of the original key and value sets. | :x:          |
-| Test Case 2 | `locations` has a duplicate value      | `IllegalArgumentException`                                                                                       | :x:          |
+| Test Case 1 | `locations` is empty                   | A `LocationMap` is returned. `getAllIDs` and `getAllLocations` return copies of empty sets.                      | :x:          |
+| Test Case 2 | `locations` is a proper one-to-one map | A `LocationMap` is returned. `getAllIDs` and `getAllLocations` return copies of the original key and value sets. | :x:          |
+| Test Case 3 | `locations` has a duplicate value      | `IllegalArgumentException`                                                                                       | :x:          |
 
 ### Test: `public Location getLocationFromID(String ID)`
 
-|             | Input                               | Expected output          | Implemented?       |
-|-------------|-------------------------------------|--------------------------|--------------------|
-| Test Case 1 | `ID` is mapped to some `Location` X | X is returned            | :white_check_mark: |
-| Test Case 2 | `ID` is not mapped to anything      | `NoSuchElementException` | :white_check_mark: |
+|             | Input                                                        | Expected output          | Implemented?       |
+|-------------|--------------------------------------------------------------|--------------------------|--------------------|
+| Test Case 1 | `ID` is mapped to some `Location` X                          | X is returned            | :white_check_mark: |
+| Test Case 2 | `ID` is not mapped to anything                               | `NoSuchElementException` | :white_check_mark: |
+| Test Case 3 | `ID` is mapped to some `Location` X, other map entries exist | X is returned            | :x:                |
 
 ### Test: `public String getIDFromLocation(Location location)`
 
-|             | Input                                   | Expected output          | Implemented? |
-|-------------|-----------------------------------------|--------------------------|--------------|
-| Test Case 1 | `Location` is mapped to some `String` Y | Y is returned            | :x:          |
-| Test Case 2 | `Location` is not mapped to anything    | `NoSuchElementException` | :x:          |
+|             | Input                                                            | Expected output          | Implemented? |
+|-------------|------------------------------------------------------------------|--------------------------|--------------|
+| Test Case 1 | `Location` is mapped to some `String` Y                          | Y is returned            | :x:          |
+| Test Case 2 | `Location` is not mapped to anything                             | `NoSuchElementException` | :x:          |
+| Test Case 3 | `Location` is mapped to some `String` Y, other map entries exist | Y is returned            | :x:          |
 
 ### Test: `public Set<String> getAllIDs()`
 
