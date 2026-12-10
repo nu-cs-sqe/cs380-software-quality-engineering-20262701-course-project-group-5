@@ -16,8 +16,7 @@ import org.opentest4j.AssertionFailedError;
 import java.util.*;
 
 import static catan.game_table.domain.board.BoardMockUtil.*;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class LongestRoadHelperTests {
 
@@ -27,48 +26,9 @@ public class LongestRoadHelperTests {
         Color playerColor1 = Color.RED;
         Color playerColor2 = Color.BLUE;
 
-        List<Piece> player1Roads = new ArrayList<>();
-        for (int i = 0; i < 4; i++) {
-            player1Roads.add(makePieceMock(PieceType.ROAD, playerColor1));
-        }
+        GameBoardVerticesAndEdges maps = getMapsForNoLongestRoadYet(playerColor1, playerColor2);
 
-        List<Piece> player2Roads = new ArrayList<>();
-        for (int i = 0; i < 4; i++) {
-            player2Roads.add(makePieceMock(PieceType.ROAD, playerColor2));
-        }
-
-        Piece player1NewRoad = makePieceMock(PieceType.ROAD, playerColor1);
-
-        Set<String> vertexNames = Set.of("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K");
-        Map<String, List<Piece>> vertexPieces = Map.of();
-        Map<String, Vertex> vertexMap = makeVertexMocks(vertexNames, vertexPieces);
-
-        Set<Set<String>> edgeNamePairs = Set.of(
-                Set.of("A", "B"),
-                Set.of("B", "C"),
-                Set.of("C", "D"),
-                Set.of("D", "E"),
-                Set.of("E", "F"),
-                Set.of("F", "G"),
-                Set.of("G", "H"),
-                Set.of("H", "I"),
-                Set.of("I", "J"),
-                Set.of("J", "K")
-        );
-        Map<Set<String>, List<Piece>> edgePieces = new HashMap<>(Map.of(
-                Set.of("A", "B"), List.of(player1Roads.get(0)),
-                Set.of("B", "C"), List.of(player1Roads.get(1)),
-                Set.of("C", "D"), List.of(player1Roads.get(2)),
-                Set.of("D", "E"), List.of(player1Roads.get(3)),
-                Set.of("E", "F"), List.of(player2Roads.get(0)),
-                Set.of("F", "G"), List.of(player2Roads.get(1)),
-                Set.of("G", "H"), List.of(player2Roads.get(2)),
-                Set.of("H", "I"), List.of(player2Roads.get(3)),
-                Set.of("I", "J"), List.of(player1NewRoad)
-        ));
-        Map<Set<String>, Edge> edgeMap = makeEdgeMocks(edgeNamePairs, edgePieces);
-
-        GameBoard gameBoard = makeGameBoardMock(vertexMap, edgeMap);
+        GameBoard gameBoard = makeGameBoardMock(maps.vertexMap, maps.edgeMap);
 
         GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
 
@@ -102,48 +62,9 @@ public class LongestRoadHelperTests {
         Color playerColor1 = Color.RED;
         Color playerColor2 = Color.BLUE;
 
-        List<Piece> player1Roads = new ArrayList<>();
-        for (int i = 0; i < 4; i++) {
-            player1Roads.add(makePieceMock(PieceType.ROAD, playerColor1));
-        }
+        GameBoardVerticesAndEdges maps = getMapsForFirstTimeLongestRoad(playerColor1, playerColor2);
 
-        List<Piece> player2Roads = new ArrayList<>();
-        for (int i = 0; i < 4; i++) {
-            player2Roads.add(makePieceMock(PieceType.ROAD, playerColor2));
-        }
-
-        Piece player2NewRoad = makePieceMock(PieceType.ROAD, playerColor2);
-
-        Set<String> vertexNames = Set.of("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K");
-        Map<String, List<Piece>> vertexPieces = Map.of();
-        Map<String, Vertex> vertexMap = makeVertexMocks(vertexNames, vertexPieces);
-
-        Set<Set<String>> edgeNamePairs = Set.of(
-                Set.of("A", "B"),
-                Set.of("B", "C"),
-                Set.of("C", "D"),
-                Set.of("D", "E"),
-                Set.of("E", "F"),
-                Set.of("F", "G"),
-                Set.of("G", "H"),
-                Set.of("H", "I"),
-                Set.of("I", "J"),
-                Set.of("J", "K")
-        );
-        Map<Set<String>, List<Piece>> edgePieces = new HashMap<>(Map.of(
-                Set.of("A", "B"), List.of(player1Roads.get(0)),
-                Set.of("B", "C"), List.of(player1Roads.get(1)),
-                Set.of("C", "D"), List.of(player1Roads.get(2)),
-                Set.of("D", "E"), List.of(player1Roads.get(3)),
-                Set.of("E", "F"), List.of(player2Roads.get(0)),
-                Set.of("F", "G"), List.of(player2Roads.get(1)),
-                Set.of("G", "H"), List.of(player2Roads.get(2)),
-                Set.of("H", "I"), List.of(player2Roads.get(3)),
-                Set.of("I", "J"), List.of(player2NewRoad)
-        ));
-        Map<Set<String>, Edge> edgeMap = makeEdgeMocks(edgeNamePairs, edgePieces);
-
-        GameBoard gameBoard = makeGameBoardMock(vertexMap, edgeMap);
+        GameBoard gameBoard = makeGameBoardMock(maps.vertexMap(), maps.edgeMap());
 
         GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
 
@@ -182,49 +103,9 @@ public class LongestRoadHelperTests {
         Color playerColor1 = Color.RED;
         Color playerColor2 = Color.BLUE;
 
-        List<Piece> player1Roads = new ArrayList<>();
-        for (int i = 0; i < 5; i++) {
-            player1Roads.add(makePieceMock(PieceType.ROAD, playerColor1));
-        }
+        GameBoardVerticesAndEdges maps = getMapsForNoChangeLongestRoad(playerColor1, playerColor2);
 
-        List<Piece> player2Roads = new ArrayList<>();
-        for (int i = 0; i < 4; i++) {
-            player2Roads.add(makePieceMock(PieceType.ROAD, playerColor2));
-        }
-
-        Piece player2NewRoad = makePieceMock(PieceType.ROAD, playerColor2);
-
-        Set<String> vertexNames = Set.of("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K");
-        Map<String, List<Piece>> vertexPieces = Map.of();
-        Map<String, Vertex> vertexMap = makeVertexMocks(vertexNames, vertexPieces);
-
-        Set<Set<String>> edgeNamePairs = Set.of(
-                Set.of("A", "B"),
-                Set.of("B", "C"),
-                Set.of("C", "D"),
-                Set.of("D", "E"),
-                Set.of("E", "F"),
-                Set.of("F", "G"),
-                Set.of("G", "H"),
-                Set.of("H", "I"),
-                Set.of("I", "J"),
-                Set.of("J", "K")
-        );
-        Map<Set<String>, List<Piece>> edgePieces = new HashMap<>(Map.of(
-                Set.of("A", "B"), List.of(player1Roads.get(0)),
-                Set.of("B", "C"), List.of(player1Roads.get(1)),
-                Set.of("C", "D"), List.of(player1Roads.get(2)),
-                Set.of("D", "E"), List.of(player1Roads.get(3)),
-                Set.of("E", "F"), List.of(player1Roads.get(4)),
-                Set.of("F", "G"), List.of(player2Roads.get(0)),
-                Set.of("G", "H"), List.of(player2Roads.get(1)),
-                Set.of("H", "I"), List.of(player2Roads.get(2)),
-                Set.of("I", "J"), List.of(player2Roads.get(3)),
-                Set.of("J", "K"), List.of(player2NewRoad)
-        ));
-        Map<Set<String>, Edge> edgeMap = makeEdgeMocks(edgeNamePairs, edgePieces);
-
-        GameBoard gameBoard = makeGameBoardMock(vertexMap, edgeMap);
+        GameBoard gameBoard = makeGameBoardMock(maps.vertexMap, maps.edgeMap);
 
         GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
 
@@ -258,40 +139,9 @@ public class LongestRoadHelperTests {
         Color playerColor1 = Color.RED;
         Color playerColor2 = Color.BLUE;
 
-        List<Piece> player1Roads = new ArrayList<>();
-        for (int i = 0; i < 5; i++) {
-            player1Roads.add(makePieceMock(PieceType.ROAD, playerColor1));
-        }
+        GameBoardVerticesAndEdges maps = getMapsForIncreaseSameLongestRoad(playerColor1, playerColor2);
 
-        Piece player1NewRoad = makePieceMock(PieceType.ROAD, playerColor2);
-
-        Set<String> vertexNames = Set.of("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K");
-        Map<String, List<Piece>> vertexPieces = Map.of();
-        Map<String, Vertex> vertexMap = makeVertexMocks(vertexNames, vertexPieces);
-
-        Set<Set<String>> edgeNamePairs = Set.of(
-                Set.of("A", "B"),
-                Set.of("B", "C"),
-                Set.of("C", "D"),
-                Set.of("D", "E"),
-                Set.of("E", "F"),
-                Set.of("F", "G"),
-                Set.of("G", "H"),
-                Set.of("H", "I"),
-                Set.of("I", "J"),
-                Set.of("J", "K")
-        );
-        Map<Set<String>, List<Piece>> edgePieces = new HashMap<>(Map.of(
-                Set.of("A", "B"), List.of(player1Roads.get(0)),
-                Set.of("B", "C"), List.of(player1Roads.get(1)),
-                Set.of("C", "D"), List.of(player1Roads.get(2)),
-                Set.of("D", "E"), List.of(player1Roads.get(3)),
-                Set.of("E", "F"), List.of(player1Roads.get(4)),
-                Set.of("F", "G"), List.of(player1NewRoad)
-        ));
-        Map<Set<String>, Edge> edgeMap = makeEdgeMocks(edgeNamePairs, edgePieces);
-
-        GameBoard gameBoard = makeGameBoardMock(vertexMap, edgeMap);
+        GameBoard gameBoard = makeGameBoardMock(maps.vertexMap, maps.edgeMap);
 
         GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
 
@@ -347,6 +197,222 @@ public class LongestRoadHelperTests {
 
         assertFalse(changed);
 
+    }
+
+    @Test
+    public void LongestRoadChanged_GivenOneUpdate_AndAwardChange_ExpectTrue() {
+
+        Color playerColor1 = Color.RED;
+        Color playerColor2 = Color.BLUE;
+
+        GameBoardVerticesAndEdges maps = getMapsForFirstTimeLongestRoad(playerColor1, playerColor2);
+
+        GameBoard gameBoard = makeGameBoardMock(maps.vertexMap, maps.edgeMap);
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.replay(gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+
+        longestRoadHelper.updateLongestRoad();
+        boolean changed = longestRoadHelper.longestRoadChanged();
+
+        assertTrue(changed);
+
+    }
+
+    private GameBoardVerticesAndEdges getMapsForNoLongestRoadYet(Color playerColor1, Color playerColor2) {
+
+        List<Piece> player1Roads = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            player1Roads.add(makePieceMock(PieceType.ROAD, playerColor1));
+        }
+
+        List<Piece> player2Roads = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            player2Roads.add(makePieceMock(PieceType.ROAD, playerColor2));
+        }
+
+        Piece player1NewRoad = makePieceMock(PieceType.ROAD, playerColor1);
+
+        Set<String> vertexNames = Set.of("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K");
+        Map<String, List<Piece>> vertexPieces = Map.of();
+        Map<String, Vertex> vertexMap = makeVertexMocks(vertexNames, vertexPieces);
+
+        Set<Set<String>> edgeNamePairs = Set.of(
+                Set.of("A", "B"),
+                Set.of("B", "C"),
+                Set.of("C", "D"),
+                Set.of("D", "E"),
+                Set.of("E", "F"),
+                Set.of("F", "G"),
+                Set.of("G", "H"),
+                Set.of("H", "I"),
+                Set.of("I", "J"),
+                Set.of("J", "K")
+        );
+        Map<Set<String>, List<Piece>> edgePieces = new HashMap<>(Map.of(
+                Set.of("A", "B"), List.of(player1Roads.get(0)),
+                Set.of("B", "C"), List.of(player1Roads.get(1)),
+                Set.of("C", "D"), List.of(player1Roads.get(2)),
+                Set.of("D", "E"), List.of(player1Roads.get(3)),
+                Set.of("E", "F"), List.of(player2Roads.get(0)),
+                Set.of("F", "G"), List.of(player2Roads.get(1)),
+                Set.of("G", "H"), List.of(player2Roads.get(2)),
+                Set.of("H", "I"), List.of(player2Roads.get(3)),
+                Set.of("I", "J"), List.of(player1NewRoad)
+        ));
+
+        Map<Set<String>, Edge> edgeMap = makeEdgeMocks(edgeNamePairs, edgePieces);
+        GameBoardVerticesAndEdges maps = new GameBoardVerticesAndEdges(vertexMap, edgeMap);
+        return maps;
+
+    }
+
+    private GameBoardVerticesAndEdges getMapsForFirstTimeLongestRoad(Color playerColor1, Color playerColor2) {
+
+        List<Piece> player1Roads = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            player1Roads.add(makePieceMock(PieceType.ROAD, playerColor1));
+        }
+
+        List<Piece> player2Roads = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            player2Roads.add(makePieceMock(PieceType.ROAD, playerColor2));
+        }
+
+        Piece player2NewRoad = makePieceMock(PieceType.ROAD, playerColor2);
+
+        Set<String> vertexNames = Set.of("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K");
+        Map<String, List<Piece>> vertexPieces = Map.of();
+        Map<String, Vertex> vertexMap = makeVertexMocks(vertexNames, vertexPieces);
+
+        Set<Set<String>> edgeNamePairs = Set.of(
+                Set.of("A", "B"),
+                Set.of("B", "C"),
+                Set.of("C", "D"),
+                Set.of("D", "E"),
+                Set.of("E", "F"),
+                Set.of("F", "G"),
+                Set.of("G", "H"),
+                Set.of("H", "I"),
+                Set.of("I", "J"),
+                Set.of("J", "K")
+        );
+        Map<Set<String>, List<Piece>> edgePieces = new HashMap<>(Map.of(
+                Set.of("A", "B"), List.of(player1Roads.get(0)),
+                Set.of("B", "C"), List.of(player1Roads.get(1)),
+                Set.of("C", "D"), List.of(player1Roads.get(2)),
+                Set.of("D", "E"), List.of(player1Roads.get(3)),
+                Set.of("E", "F"), List.of(player2Roads.get(0)),
+                Set.of("F", "G"), List.of(player2Roads.get(1)),
+                Set.of("G", "H"), List.of(player2Roads.get(2)),
+                Set.of("H", "I"), List.of(player2Roads.get(3)),
+                Set.of("I", "J"), List.of(player2NewRoad)
+        ));
+
+        Map<Set<String>, Edge> edgeMap = makeEdgeMocks(edgeNamePairs, edgePieces);
+        GameBoardVerticesAndEdges maps = new GameBoardVerticesAndEdges(vertexMap, edgeMap);
+        return maps;
+
+    }
+
+    private GameBoardVerticesAndEdges getMapsForNoChangeLongestRoad(Color playerColor1, Color playerColor2) {
+
+        List<Piece> player1Roads = new ArrayList<>();
+        for (int i = 0; i < 5; i++) {
+            player1Roads.add(makePieceMock(PieceType.ROAD, playerColor1));
+        }
+
+        List<Piece> player2Roads = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            player2Roads.add(makePieceMock(PieceType.ROAD, playerColor2));
+        }
+
+        Piece player2NewRoad = makePieceMock(PieceType.ROAD, playerColor2);
+
+        Set<String> vertexNames = Set.of("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K");
+        Map<String, List<Piece>> vertexPieces = Map.of();
+        Map<String, Vertex> vertexMap = makeVertexMocks(vertexNames, vertexPieces);
+
+        Set<Set<String>> edgeNamePairs = Set.of(
+                Set.of("A", "B"),
+                Set.of("B", "C"),
+                Set.of("C", "D"),
+                Set.of("D", "E"),
+                Set.of("E", "F"),
+                Set.of("F", "G"),
+                Set.of("G", "H"),
+                Set.of("H", "I"),
+                Set.of("I", "J"),
+                Set.of("J", "K")
+        );
+        Map<Set<String>, List<Piece>> edgePieces = new HashMap<>(Map.of(
+                Set.of("A", "B"), List.of(player1Roads.get(0)),
+                Set.of("B", "C"), List.of(player1Roads.get(1)),
+                Set.of("C", "D"), List.of(player1Roads.get(2)),
+                Set.of("D", "E"), List.of(player1Roads.get(3)),
+                Set.of("E", "F"), List.of(player1Roads.get(4)),
+                Set.of("F", "G"), List.of(player2Roads.get(0)),
+                Set.of("G", "H"), List.of(player2Roads.get(1)),
+                Set.of("H", "I"), List.of(player2Roads.get(2)),
+                Set.of("I", "J"), List.of(player2Roads.get(3)),
+                Set.of("J", "K"), List.of(player2NewRoad)
+        ));
+        Map<Set<String>, Edge> edgeMap = makeEdgeMocks(edgeNamePairs, edgePieces);
+        GameBoardVerticesAndEdges maps = new GameBoardVerticesAndEdges(vertexMap, edgeMap);
+        return maps;
+
+    }
+
+    private GameBoardVerticesAndEdges getMapsForIncreaseSameLongestRoad(Color playerColor1, Color playerColor2) {
+
+        List<Piece> player1Roads = new ArrayList<>();
+        for (int i = 0; i < 5; i++) {
+            player1Roads.add(makePieceMock(PieceType.ROAD, playerColor1));
+        }
+
+        Piece player1NewRoad = makePieceMock(PieceType.ROAD, playerColor2);
+
+        Set<String> vertexNames = Set.of("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K");
+        Map<String, List<Piece>> vertexPieces = Map.of();
+        Map<String, Vertex> vertexMap = makeVertexMocks(vertexNames, vertexPieces);
+
+        Set<Set<String>> edgeNamePairs = Set.of(
+                Set.of("A", "B"),
+                Set.of("B", "C"),
+                Set.of("C", "D"),
+                Set.of("D", "E"),
+                Set.of("E", "F"),
+                Set.of("F", "G"),
+                Set.of("G", "H"),
+                Set.of("H", "I"),
+                Set.of("I", "J"),
+                Set.of("J", "K")
+        );
+        Map<Set<String>, List<Piece>> edgePieces = new HashMap<>(Map.of(
+                Set.of("A", "B"), List.of(player1Roads.get(0)),
+                Set.of("B", "C"), List.of(player1Roads.get(1)),
+                Set.of("C", "D"), List.of(player1Roads.get(2)),
+                Set.of("D", "E"), List.of(player1Roads.get(3)),
+                Set.of("E", "F"), List.of(player1Roads.get(4)),
+                Set.of("F", "G"), List.of(player1NewRoad)
+        ));
+        Map<Set<String>, Edge> edgeMap = makeEdgeMocks(edgeNamePairs, edgePieces);
+        GameBoardVerticesAndEdges maps = new GameBoardVerticesAndEdges(vertexMap, edgeMap);
+        return maps;
+
+    }
+
+    private record GameBoardVerticesAndEdges(Map<String, Vertex> vertexMap, Map<Set<String>, Edge> edgeMap) {
     }
 
 }
