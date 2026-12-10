@@ -23,10 +23,6 @@ public abstract class GameController {
   }
   protected abstract boolean canHandleEventType(Event event);
 
-  protected void declareHandlingEvent(Event event) {
-    this.handledEvent = Optional.of(event);
-  }
-
   protected abstract void startHandlingEvent();
 
   protected final void finishHandlingEvent() {
