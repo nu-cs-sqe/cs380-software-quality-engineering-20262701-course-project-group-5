@@ -134,7 +134,7 @@ public in `Observed`, a check for the call to `Observer#update` is the next best
 
 |             | State of the System                                                | Expected output                        | Implemented? |
 |-------------|--------------------------------------------------------------------|----------------------------------------|--------------|
-| Test Case 1 | `GameSession` initialized with a `RED` player, called with `RED`   | Corresponding `GamePlayer` is returned | :x:          |
+| Test Case 1 | `GameSession` initialized with a `RED` player, called with `RED`   | Corresponding `GamePlayer` is returned | :white_check_mark:          |
 | Test Case 2 | `GameSession` initialized with a `RED` player, called with `WHITE` | `IllegalArgumentException`             | :x:          |
 
 ### Test: `public Color getCurrentPlayerColor()`

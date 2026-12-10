@@ -1,0 +1,32 @@
+package catan.game_table.domain;
+
+import catan.game_table.domain.player.GamePlayer;
+import org.easymock.EasyMock;
+import org.junit.jupiter.api.Test;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class GameSessionTests {
+
+  @Test
+  public void GetPlayerWithColor_Success() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+
+    GamePlayer redPlayer = EasyMock.createMock(GamePlayer.class);
+    Color red = Color.RED;
+
+    Map<Color, GamePlayer> players = new HashMap<>();
+
+    players.put(red, redPlayer);
+
+    GameSession gameSession = new GameSession(players, queue);
+
+    GamePlayer received = gameSession.getPlayerWithColor(red);
+
+    assertEquals(redPlayer, received);
+  }
+
+}

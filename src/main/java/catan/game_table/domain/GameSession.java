@@ -7,6 +7,13 @@ import java.util.List;
 import java.util.Map;
 
 public class GameSession implements GamePlayersHolder {
+
+    private final Map<Color, GamePlayer> players;
+
+    public GameSession(Map<Color, GamePlayer> sessionPlayers, PlayerTurnQueue turnQueue) {
+        this.players = sessionPlayers;
+    }
+
     public Event peekCurrentEvent() {
         return null;
     }
@@ -19,7 +26,7 @@ public class GameSession implements GamePlayersHolder {
 
     @Override
     public GamePlayer getPlayerWithColor(Color playerColor) {
-        return null;
+        return this.players.get(playerColor);
     }
 
     @Override
