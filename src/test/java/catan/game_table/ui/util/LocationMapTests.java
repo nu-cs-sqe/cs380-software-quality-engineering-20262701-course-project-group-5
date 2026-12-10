@@ -11,6 +11,21 @@ import static org.junit.jupiter.api.Assertions.*;
 public class LocationMapTests {
 
     @Test
+    public void CreateLocationMap_GivenEmptyMap_ExpectEmptyLocationMap() {
+
+        Map<String, Location> locations = new HashMap<>();
+
+        LocationMap locationMap = LocationMap.createLocationMap(locations);
+
+        assertTrue(locationMap.getAllIDs().isEmpty());
+        assertTrue(locationMap.getAllLocations().isEmpty());
+
+        assertNotSame(locationMap.getAllIDs(), locationMap.getAllIDs());
+        assertNotSame(locationMap.getAllLocations(), locationMap.getAllLocations());
+
+    }
+
+    @Test
     public void GetLocationFromID_GivenValidID_ExpectMappedLocation() {
 
         Location location1 = EasyMock.createMock(Location.class);
