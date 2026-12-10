@@ -2,7 +2,7 @@
 
 Classpath: catan.game_table.domain.GameSession
 
-All implemented interfaces: `GamePhaseHolder`, `GamePlayersHolder`
+All implemented interfaces: `GamePhaseHolder`, `GamePlayersHolder`, `CurrentPlayerHolder`
 
 ## `public class GameSession extends Observed`
 
