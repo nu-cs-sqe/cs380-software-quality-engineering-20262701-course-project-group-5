@@ -172,7 +172,7 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void startHandlingEvent_WinEventForBlue_DoNothing() {
+    public void startHandlingEvent_WinEventForBlue_ExpectIllegalArgumentException() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
@@ -185,7 +185,7 @@ public class GameTableControllerTests {
 
         gameTableController.declareHandlingEvent(winEvent);
 
-        gameTableController.startHandlingEvent();
+        assertThrows(IllegalStateException.class, gameTableController::startHandlingEvent);
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
