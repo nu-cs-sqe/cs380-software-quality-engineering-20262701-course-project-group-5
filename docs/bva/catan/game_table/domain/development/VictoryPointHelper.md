@@ -43,11 +43,11 @@ Adds victory points to player, throws an exception if `canPlayCards` would retur
 **Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|----------------------------------------|----------------------------|--------------|
-| Test Case 1  | player: blue, turn state: action, amount 1, game player states: blue has 9 VPs | true | :x: |
-| Test Case 2  | player: blue, turn state: action, amount 1, game player states: blue has 8 VPs | false | :x: |
-| Test Case 3  | player: blue, turn state: roll, amount 2, game player states: blue has 8 VPs | true | :x: |
-| Test Case 4  | player: blue, turn state: action: amount 2, game player states: blue has 9 VPs | true | :x: |
-| Test Case 5  | player: blue, turn state: action: amount 0, game player states: blue has 9 VPs | false | :x: |
+| Test Case 1  | player: blue, turn state: action, amount 1, game player states: blue has 9 VPs | true | :white_check_mark: |
+| Test Case 2  | player: blue, turn state: action, amount 1, game player states: blue has 8 VPs | false | :white_check_mark: |
+| Test Case 3  | player: blue, turn state: roll, amount 2, game player states: blue has 8 VPs | true | :white_check_mark: |
+| Test Case 4  | player: blue, turn state: action: amount 2, game player states: blue has 9 VPs | true | :white_check_mark: |
+| Test Case 5  | player: blue, turn state: action: amount 0, game player states: blue has 9 VPs | false | :white_check_mark: |
 
 ### Method under test: `public playVP(player: Color, turnState: turnState, amount: int): void`
 
