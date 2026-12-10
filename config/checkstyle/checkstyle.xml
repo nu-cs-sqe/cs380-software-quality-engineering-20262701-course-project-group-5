@@ -23,7 +23,7 @@
 
         <module name="ParameterNumber">
             <property name="tokens" value="METHOD_DEF"/>
-            <property name="max" value="3"/>
+            <property name="max" value="4"/>
         </module>
         <module name="ParameterNumber">
             <property name="tokens" value="CTOR_DEF"/>

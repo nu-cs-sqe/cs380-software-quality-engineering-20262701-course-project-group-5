@@ -48,8 +48,9 @@
         <Bug pattern="EI_EXPOSE_REP2"/>
     </Match>
 
+    <!--a lot of classes take in mutable data for dependency injection, so instead of marking them all individually here
+    we do that in the README-->
     <Match>
-        <Class name="catan.game_table.domain.player.GamePlayer"/>
         <Bug pattern="EI_EXPOSE_REP2"/>
     </Match>
 </FindBugsFilter>
