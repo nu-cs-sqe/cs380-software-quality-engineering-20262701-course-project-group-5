@@ -32,10 +32,6 @@
         <Class name="catan.game_table.domain.player.GamePlayer"/>
         <Bug pattern="EI_EXPOSE_REP"/>
     </Match>
-    <Match>
-        <Class name="catan.game_table.domain.player.PlayerInventory"/>
-        <Bug pattern="EI_EXPOSE_REP"/>
-    </Match>
 
     <!--a lot of classes take in mutable data for dependency injection, so instead of marking them all individually here
     we do that in the README-->
