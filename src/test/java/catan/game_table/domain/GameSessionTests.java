@@ -1,6 +1,7 @@
 package catan.game_table.domain;
 
 import catan.game_table.domain.events.Event;
+import catan.game_table.domain.events.FreePlayEvent;
 import catan.game_table.domain.events.StartGameEvent;
 import catan.game_table.domain.player.GamePlayer;
 import catan.mvc_util.Observer;
@@ -234,5 +235,21 @@ public class GameSessionTests {
     assertDoesNotThrow(() -> gameSession.removeEventHandler(handler));
   }
 
+
+  @Test
+  public void queueEventForLater_before_start() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+    Event freePlayEvent = new FreePlayEvent(Color.BLUE);
+
+    gameSession.queueLaterEvent(freePlayEvent);
+
+    Event expected = new StartGameEvent();
+    Event actual = gameSession.peekCurrentEvent();
+
+    assertEquals(expected.getClass(), actual.getClass());
+    assertNotEquals(expected.getClass(), freePlayEvent.getClass());
+  }
 
 }

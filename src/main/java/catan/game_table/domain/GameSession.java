@@ -23,9 +23,13 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
         this.playerTurnQueue = turnQueue;
         this.gameStarted = false;
         this.gamePhase = GamePhase.SETUP;
+        this.viableHandlers = new HashSet<>();
+
+        // we dont have any concurrency
+        // and a liked list would have O(1) removal and stuff
         this.eventQueue = new LinkedList<>();
         this.eventQueue.addFirst(new StartGameEvent());
-        this.viableHandlers = new HashSet<>();
+
     }
 
     public void startGame() {
@@ -65,6 +69,11 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
     public Event peekCurrentEvent() {
         this.crashIfGameOver();
         return this.eventQueue.getFirst();
+    }
+
+    public void queueLaterEvent(Event event) {
+        this.crashIfGameOver();
+        this.eventQueue.addLast(event);
     }
 
     public void insertFollowupEvents(List<Event> events) {
