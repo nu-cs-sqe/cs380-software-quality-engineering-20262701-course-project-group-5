@@ -9,9 +9,9 @@ Helper class to help deal with development card logic. Inherits from `Developmen
 
 Overrides `DevelopmentHelper#canPlayCard`. Checks whether the player's victory point totals + `AMOUNT` is greater than or equal to the victory threshold
 
-### `public playVP(player: Color, turnState: turnState, amount: int)`: void
+### `public playVictoryPointCards(player: Color, turnState: turnState, amount: int)`: void
 
-Adds victory points to player, throws an exception if `canPlayCards` would return false, otherwise queues up a `WinEvent`
+Adds victory points to player, throws an exception if `canPlayCards` would return false
 
 ## Boundary-Value Analysis
 
@@ -49,7 +49,7 @@ Adds victory points to player, throws an exception if `canPlayCards` would retur
 | Test Case 4  | player: blue, turn state: action: amount 2, game player states: blue has 9 VPs | true | :white_check_mark: |
 | Test Case 5  | player: blue, turn state: action: amount 0, game player states: blue has 9 VPs | false | :white_check_mark: |
 
-### Method under test: `public playVP(player: Color, turnState: turnState, amount: int): void`
+### Method under test: `public playVictoryPointCards(player: Color, turnState: turnState, amount: int): void`
 
 
 **Step 1: Inputs / outputs**
@@ -77,8 +77,8 @@ Adds victory points to player, throws an exception if `canPlayCards` would retur
 **Step 4: Each choice**
 |              | Input | Expected output | Implemented? |
 |--------------|----------------------------------------|----------------------------|--------------|
-| Test Case 1  | player: blue, turn state: action, amount 1, game player states: blue has 9 VPs | call to `GamePlayer#addVictoryPoints`, call to `GameSession#insertFollowupEvents` | :x: |
-| Test Case 2  | player: blue, turn state: action, amount 1, game player states: blue has 8 VPs | `RuntimeException(this cant win)` | :x: |
-| Test Case 3  | player: blue, turn state: roll, amount 2, game player states: blue has 8 VPs | call to `GamePlayer#addVictoryPoints`, call to `GameSession#insertFollowupEvents` | :x: |
-| Test Case 4  | player: blue, turn state: action: amount 2, game player states: blue has 9 VPs | call to `GamePlayer#addVictoryPoints`, call to `GameSession#insertFollowupEvents` | :x: |
-| Test Case 5  | player: blue, turn state: action: amount 0, game player states: blue has 9 VPs | `RuntimeException(this cant win)` | :x: |
+| Test Case 1  | player: blue, turn state: action, amount 1, game player states: blue has 9 VPs | call to `GamePlayer#addVictoryPoints` | :white_check_mark: |
+| Test Case 2  | player: blue, turn state: action, amount 1, game player states: blue has 8 VPs | `IllegalStateException(this cant win)` | :white_check_mark: |
+| Test Case 3  | player: blue, turn state: roll, amount 2, game player states: blue has 8 VPs | call to `GamePlayer#addVictoryPoints` | :white_check_mark: |
+| Test Case 4  | player: blue, turn state: action: amount 2, game player states: blue has 9 VPs | call to `GamePlayer#addVictoryPoints`| :white_check_mark: |
+| Test Case 5  | player: blue, turn state: action: amount 0, game player states: blue has 9 VPs | `IllegalStateException(this cant win)` | :white_check_mark: |
