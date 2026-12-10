@@ -515,5 +515,39 @@ public class GameTableControllerTests {
 
     }
 
+    // onDevTypeSelect(String selectedAction, List<DevelopmentType> devCards)
+    @Test
+    public void onDevTypeSelect_Select1_ListSize3_ReturnIndex0() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+
+        String playerAction = "1";
+        List<DevelopmentType> devCards = List.of(DevelopmentType.MONOPOLY, DevelopmentType.VICTORY_POINT, DevelopmentType.YEAR_OF_PLENTY);
+
+        Color playerColor = Color.BLUE;
+        List<Object> queuedEvents = new ArrayList<>();
+
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andStubReturn(playerColor);
+
+        gameSession.queueLaterEvent(EasyMock.anyObject());
+        EasyMock.expectLastCall().andAnswer(() -> {
+            queuedEvents.add(EasyMock.getCurrentArguments()[0]);
+            return null;
+        }).times(2);
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        gameTableController.onDevTypeSelect(playerAction, devCards);
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+
+        assertInstanceOf(DevelopmentPlayEvent.class, queuedEvents.get(0));
+        assertInstanceOf(FreePlayEvent.class, queuedEvents.get(1));
+        assertFalse(gameTableController.isEventBeingHandled());
+    }
+
     private static final String INVALID_ACTION_CHOICE = "Please input one of the displayed numbers to take an action.";
 }
