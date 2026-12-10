@@ -76,11 +76,13 @@ public class PlacementController extends GameController {
     private void handlePlacementEvent(PlacementEvent event) {
 
         Piece pieceToPlace = event.getPiece();
+        PieceData pieceData = pieceToPlace.getPieceData();
+        PieceType pieceType = pieceData.getPieceType();
         Set<Location> validSpots = placementHelper.getAndCacheValidSpots(pieceToPlace);
         Set<String> validSpotIDs = validSpots.stream().map(locationMap::getIDFromLocation).collect(Collectors.toSet());
 
         placementView.show();
-        placementView.showValidSpots(validSpotIDs);
+        placementView.showValidSpots(pieceType.name(), validSpotIDs);
 
     }
 

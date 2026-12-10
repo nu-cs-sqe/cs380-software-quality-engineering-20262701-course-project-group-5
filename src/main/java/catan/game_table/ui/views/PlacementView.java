@@ -16,7 +16,7 @@ public class PlacementView implements View {
 
     }
 
-    public void showValidSpots(Set<String> validSpotIDs) {
+    public void showValidSpots(String pieceTypeName, Set<String> validSpotIDs) {
 
     }
 
