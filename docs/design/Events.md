@@ -13,10 +13,19 @@ Queuing vs Inserting (where 0 is the current event):
 - QUEUES = [0 1 2 3] ——> [0 1 2 3 X]
 - INSERTS = [0 1 2 3] ——> [0 X 1 2 3]
 
+### Checking for a Win
+
+- After a score-affecting action or a request to declare victory, the gameplay controller INSERTS `WinCheckEvent` before finishing its current event.
+- When `WinCheckEvent` becomes current, `WinController` checks the active player's total, including Victory Point cards they hold.
+- Below 10 points, `WinController` FINISHES `WinCheckEvent` so the next queued event can start.
+- At 10 or more points, `WinController` calls `GameSession.stopGame()` and shows the winner. Pending events stay unstarted.
+
 ### Beginning of a Player's Turn
 
 - (GameTableController is handling FreePlayEvent)
-- GameTableController QUEUES DiceRollEvent, FreePlayEvent
+- After changing the active player, GameTableController QUEUES WinCheckEvent, DiceRollEvent, FreePlayEvent
+- GameTableController FINISHES FreePlayEvent
+- WinController handles WinCheckEvent. Continue below if the game is still running.
 - GameTableController BEGINS DiceRollEvent
 - **CASE 1**
   - GameTableController INSERTS ProductionEvent
@@ -78,23 +87,20 @@ Queuing vs Inserting (where 0 is the current event):
 - PurchaseController INSERTS PlacementEvent
 - PurchaseController FINISHES PurchaseEvent
 - PlacementController STARTS PlacementEvent
-- **CASE 1**
-  - Nothing
-- **CASE 2**
-  - PlacementController INSERTS WinCheckEvent
+- After placement and any award updates, PlacementController INSERTS WinCheckEvent if victory points could have changed.
 - PlacementController FINISHES PlacementEvent
-- **CASE 1**
-  - GameTableController STARTS FreePlayEvent
-- **CASE 2**
-  - WinController STARTS WinCheckEvent
+- WinController handles WinCheckEvent if one was inserted.
+- If the game is still running, GameTableController STARTS FreePlayEvent.
 
 ### Buying a Development Card
 
 - (GameTableController is handling FreePlayEvent)
 - GameTableController QUEUES PurchaseEvent, FreePlayEvent
 - PurchaseController STARTS PurchaseEvent
+- After adding a newly drawn Victory Point card to the player's hand, PurchaseController INSERTS WinCheckEvent.
 - PurchaseController FINISHES PurchaseEvent
-- GameTableController STARTS FreePlayEvent
+- WinController handles WinCheckEvent if one was inserted.
+- If the game is still running, GameTableController STARTS FreePlayEvent.
 
 ### Playing a Development Card
 
@@ -102,23 +108,16 @@ Queuing vs Inserting (where 0 is the current event):
 - GameTableController QUEUES DevelopmentEvent, FreePlayEvent
 - DevelopmentController STARTS DevelopmentEvent
 - **CASE 1** (victory point cards)
-  - DevelopmentController INSERTS WinEvent
+  - DevelopmentController INSERTS WinCheckEvent when the player asks to declare victory.
   - DevelopmentController FINISHES DevelopmentEvent
-  - WinController STARTS WinCheckEvent
+  - WinController handles WinCheckEvent.
+  - If the game is still running, GameTableController STARTS FreePlayEvent.
 - **CASE 2** (road building card)
   - DevelopmentController INSERTS PlacementEvent, PlacementEvent
   - DevelopmentController FINISHES DevelopmentEvent
-  - [ Marker 1 ]
-  - PlacementController STARTS PlacementEvent
-  - PlacementController INSERTS WinCheckEvent
-  - PlacementController FINISHES PlacementEvent
-  - WinController STARTS WinCheckEvent
-  - **CASE 1**
-    - WinController FINISHES WinCheckEvent
-    - Go to [ Marker 1 ] if first time
-  - **CASE 2**
-    - WinController stops the game
-  - GameTableController STARTS FreePlayEvent
+  - For each road, PlacementController handles PlacementEvent and updates Longest Road. It INSERTS WinCheckEvent before finishing PlacementEvent.
+  - After each placement, WinController handles WinCheckEvent before the next queued event can start.
+  - If the game is still running after both placements, GameTableController STARTS FreePlayEvent.
 - **CASE 3** (knight card)
 
 > Note: This case will not be used for this Catan implementation.

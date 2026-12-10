@@ -2,7 +2,7 @@
 
 Classpath: catan.game_table.domain.GameSession
 
-All implemented interfaces: `GamePhaseHolder`
+All implemented interfaces: `GamePhaseHolder`, `GamePlayersHolder`, `CurrentPlayerHolder`
 
 ## `public class GameSession extends Observed`
 
@@ -26,6 +26,10 @@ started yet upon instance creation.
 Returns the `GamePlayer` in the session corresponding to `color`.
 
 Throws `IllegalArgumentException` if the session does not have a player with the given color.
+
+### `public Map<Color, GamePlayer> getPlayers()`
+
+Returns a map corresponding to all players in the session.
 
 ### `public Color getCurrentPlayerColor()`
 
