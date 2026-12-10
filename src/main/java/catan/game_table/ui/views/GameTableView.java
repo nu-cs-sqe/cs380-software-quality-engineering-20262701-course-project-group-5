@@ -2,22 +2,41 @@ package catan.game_table.ui.views;
 
 import catan.game_table.domain.Color;
 import catan.game_table.domain.GamePhase;
+import catan.game_table.domain.player.PlayerData;
+
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import java.util.ResourceBundle;
+import java.util.Scanner;
 
 public class GameTableView {
-  public GameTableView() {}
+  private ResourceBundle messages;
+  private static final Locale ENGLISH = Locale.forLanguageTag("en");
+  private static final String BUNDLE_NAME = "messages";
+  private final Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
+  private Runnable onActionChoice;
 
-  public void displayActionOptions(GamePhase gamePhase) {
+  public GameTableView() {
+    messages = ResourceBundle.getBundle(BUNDLE_NAME, ENGLISH);
+  }
+
+  public void show(PlayerData playerData) {
+    final String playerTurnMessage = messages.getString("playerTurnMessage");
+    Color playerColor = playerData.color();
+    String playerName = playerData.name();
+    System.out.println(playerColor.toString() + " " + playerName + playerTurnMessage);
+    refresh();
+  }
+  public String displayActionOptions(GamePhase gamePhase) {
     if(gamePhase == GamePhase.SETUP) {
-      System.out.println("[B]uild");
-      System.out.println("[V]iew Board");
+      final String setupActionOptions = messages.getString("setupActionOptions");
+      System.out.println(setupActionOptions);
     }
     else {
-      System.out.println("[B]uild");
-      System.out.println("[P]lay Development Card");
-      System.out.println("[R]oll Dice");
-      System.out.println("[T]rade");
-      System.out.println("[V]iew Board");
+      final String regularActionOptions = messages.getString("regularActionOptions");
+      System.out.println(regularActionOptions);
     }
+    return scanner.nextLine();
   }
 
   public void displayDiceRoll(Color color, int rolledNum) {
@@ -26,9 +45,5 @@ public class GameTableView {
 
   public void refresh() {
 
-  }
-
-  public void displayWinner(Color color) {
-    System.out.println(color.getClass() + "Player wins");
   }
 }
