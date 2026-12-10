@@ -9,6 +9,7 @@ import catan.game_table.domain.events.*;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.domain.piece.Road;
 import catan.game_table.domain.player.GamePlayer;
+import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.ui.views.GameTableView;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
@@ -408,6 +409,36 @@ public class GameTableControllerTests {
     }
 
     // onActionSelect()
+    @Test
+    public void onActionSelect_Input1_GetPlayerCards_CallDisplayDevCardOptions() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+
+        String playerInput = "1";
+
+        Color playerColor = Color.BLUE;
+
+        GamePlayer gamePlayer = EasyMock.createMock(GamePlayer.class);
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andReturn(playerColor);
+        EasyMock.expect(gameSession.getPlayerWithColor(playerColor)).andReturn(gamePlayer);
+        PlayerInventory playerInventory = EasyMock.createMock(PlayerInventory.class);
+        EasyMock.expect(gamePlayer.getInventory()).andReturn(playerInventory);
+        List<DevelopmentType> devCards = List.of(DevelopmentType.MONOPOLY);
+        EasyMock.expect(playerInventory.getDevelopments()).andReturn(devCards);
+
+        gameTableView.displayDevCardOptions(devCards);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder, gamePlayer, playerInventory);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        gameTableController.onActionSelect(playerInput);
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder, gamePlayer, playerInventory);
+    }
+
     @Test
     public void onActionSelect_Input2_CallHandleDiceRoll() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
