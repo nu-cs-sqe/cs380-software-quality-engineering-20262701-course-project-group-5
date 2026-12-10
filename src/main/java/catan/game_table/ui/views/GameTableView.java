@@ -27,7 +27,12 @@ public class GameTableView {
     System.out.println(playerColor.toString() + " " + playerName + playerTurnMessage);
     refresh();
   }
-  public String displayActionOptions(GamePhase gamePhase) {
+
+  public void setonActionChoice(Runnable onActionChoice) {
+    this.onActionChoice = onActionChoice;
+  }
+
+  public void displayActionOptions(GamePhase gamePhase) {
     if(gamePhase == GamePhase.SETUP) {
       final String setupActionOptions = messages.getString("setupActionOptions");
       System.out.println(setupActionOptions);
@@ -36,11 +41,12 @@ public class GameTableView {
       final String regularActionOptions = messages.getString("regularActionOptions");
       System.out.println(regularActionOptions);
     }
-    return scanner.nextLine();
+    String userInput = scanner.nextLine();
+    onActionChoice.run();
   }
 
   public void displayDiceRoll(Color color, int rolledNum) {
-    System.out.println("Player rolled" + rolledNum);
+    System.out.println(color.toString() + "Player rolled" + rolledNum);
   }
 
   public void refresh() {
