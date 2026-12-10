@@ -7,8 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class GameSessionTests {
 
@@ -45,5 +44,20 @@ public class GameSessionTests {
     GameSession gameSession = new GameSession(players, queue);
 
     assertThrows(IllegalArgumentException.class, () -> gameSession.getPlayerWithColor(Color.WHITE));
+  }
+
+  @Test
+  public void getCurrentPlayerColor_GameSessionJustInitialized() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    EasyMock.expect(queue.getCurrentPlayer()).andReturn(Color.BLUE);
+    EasyMock.replay(queue);
+
+    Color res = assertDoesNotThrow(gameSession::getCurrentPlayerColor);
+    assertEquals(Color.BLUE, res);
+
+    EasyMock.verify(queue);
   }
 }

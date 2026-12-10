@@ -6,12 +6,14 @@ import catan.game_table.domain.player.GamePlayer;
 import java.util.List;
 import java.util.Map;
 
-public class GameSession implements GamePlayersHolder {
+public class GameSession implements GamePlayersHolder, CurrentPlayerHolder {
 
     private final Map<Color, GamePlayer> players;
+    private final PlayerTurnQueue playerTurnQueue;
 
     public GameSession(Map<Color, GamePlayer> sessionPlayers, PlayerTurnQueue turnQueue) {
         this.players = sessionPlayers;
+        this.playerTurnQueue = turnQueue;
     }
 
     public Event peekCurrentEvent() {
@@ -30,6 +32,11 @@ public class GameSession implements GamePlayersHolder {
             throw new IllegalArgumentException();
         }
         return this.players.get(playerColor);
+    }
+
+    @Override
+    public Color getCurrentPlayerColor() {
+        return this.playerTurnQueue.getCurrentPlayer();
     }
 
     @Override
