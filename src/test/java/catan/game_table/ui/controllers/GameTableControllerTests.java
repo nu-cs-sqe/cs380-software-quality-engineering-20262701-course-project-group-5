@@ -8,6 +8,7 @@ import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.events.*;
 import catan.game_table.domain.match_model.GameSession;
 import catan.game_table.domain.piece.Road;
+import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.ui.views.GameTableView;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
@@ -362,22 +363,26 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        Color playerColor = Color.BLUE;
 
         int rolledNum = 1;
         GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
         EasyMock.expect(gameTableHolder.getGameBoard()).andStubReturn(gameBoard);
         gameBoard.produceResourcesForToken(rolledNum);
         EasyMock.expectLastCall();
-        gameTableView.displayProducedResources();
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andStubReturn(playerColor);
+        GamePlayer gamePlayer = EasyMock.createMock(GamePlayer.class);
+        EasyMock.expect(gameSession.getPlayerWithColor(playerColor)).andStubReturn(gamePlayer);
+        gameTableView.refresh(gamePlayer);
         EasyMock.expectLastCall();
 
-        EasyMock.replay(gameTableView, gameSession, gameTableHolder, gameBoard);
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder, gameBoard, gamePlayer);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
         gameTableController.declareHandlingEvent(new ProductionEvent(rolledNum));
         gameTableController.handleProduction();
 
-        EasyMock.verify(gameTableView, gameSession, gameTableHolder, gameBoard);
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder, gameBoard, gamePlayer);
 
         assertFalse(gameTableController.isEventBeingHandled());
     }
