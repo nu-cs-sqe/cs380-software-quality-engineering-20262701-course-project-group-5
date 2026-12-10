@@ -108,8 +108,11 @@ public class GameTableControllerTests {
     @Test
     public void startHandlingEvent_FreePlayEventForBlue_ShowsTableDisplayActionsOptions() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
-        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+
+        FreePlayEvent freePlayEvent = new FreePlayEvent(Color.BLUE);
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(freePlayEvent);
 
         gameTableView.show();
         EasyMock.expectLastCall();
@@ -120,10 +123,7 @@ public class GameTableControllerTests {
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
-        FreePlayEvent freePlayEvent = new FreePlayEvent(Color.BLUE);
-        gameTableController.declareHandlingEvent(freePlayEvent);
-
-        gameTableController.startHandlingEvent();
+        gameTableController.update();
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
@@ -177,13 +177,13 @@ public class GameTableControllerTests {
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
 
-        WinEvent winEvent = new WinEvent(Color.BLUE);
+        WinCheckEvent winCheckEvent = new WinCheckEvent();
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
-        gameTableController.declareHandlingEvent(winEvent);
+        gameTableController.declareHandlingEvent(winCheckEvent);
 
         assertThrows(IllegalStateException.class, gameTableController::startHandlingEvent);
 
