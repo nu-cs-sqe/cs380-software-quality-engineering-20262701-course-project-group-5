@@ -9,27 +9,28 @@ The following are examples of game logic flow using events and controllers. A gi
 interacting with View and/or domain-level classes, in between starting the event and finishing an event. Domain-level
 classes will also update their observers during an event, but the event cannot be interrupted.
 
-- QUEUES = [1 2 3] ——> [1 2 3 X]
-- INSERTS = [1 2 3] ——> [X 1 2 3]
+Queuing vs Inserting (where 0 is the current event):
+- QUEUES = [0 1 2 3] ——> [0 1 2 3 X]
+- INSERTS = [0 1 2 3] ——> [0 X 1 2 3]
 
 ### Beginning of a Player's Turn
 
 - (GameTableController is handling FreePlayEvent)
 - GameTableController QUEUES DiceRollEvent, FreePlayEvent
 - GameTableController BEGINS DiceRollEvent
-- CASE 1
+- **CASE 1**
   - GameTableController INSERTS ProductionEvent
   - GameTableController FINISHES DiceRollEvent
   - GameTableController STARTS ProductionEvent
   - GameTableController FINISHES ProductionEvent
-- CASE 2
+- **CASE 2**
   - GameTableController INSERTS DiscardEvent, PlacementEvent, RobberyEvent
-    - DiscardController STARTS DiscardEvent
-    - DiscardController FINISHES DiscardEvent
-    - PlacementController HANDLES PlacementEvent
-    - PlacementController FINISHES PlacementEvent
-    - RobberyController STARTS RobberyEvent
-    - RobberyController FINISHES RobberyEvent
+  - DiscardController STARTS DiscardEvent
+  - DiscardController FINISHES DiscardEvent
+  - PlacementController HANDLES PlacementEvent
+  - PlacementController FINISHES PlacementEvent
+  - RobberyController STARTS RobberyEvent
+  - RobberyController FINISHES RobberyEvent
 - GameTableController STARTS FreePlayEvent
 
 ### Inter-Player Trading
@@ -39,21 +40,21 @@ classes will also update their observers during an event, but the event cannot b
 - GameTableController FINISHES FreePlayEvent
 - [ Marker 1 ]
 - TradeController STARTS InitiateTradeEvent
-- CASE 1
+- **CASE 1**
   - TradeController FINISHES InitiateTradeEvent
-- CASE 2
-    - TradeController INSERTS ConsiderPlayerTradeEvent
+- **CASE 2**
+  - TradeController INSERTS ConsiderTradeEvent
   - TradeController FINISHES InitiateTradeEvent
-    - TradeController STARTS ConsiderPlayerTradeEvent
+  - TradeController STARTS ConsiderTradeEvent
   - TradeController INSERTS InitiateTradeEvent
-    - TradeController FINISHES ConsiderPlayerTradeEvent
+  - TradeController FINISHES ConsiderTradeEvent
   - TradeController STARTS InitiateTradeEvent
   - TradeController INSERTS FinalizePlayerTradeEvent
   - TradeController FINISHES InitiateTradeEvent
-  - GameTableController STARTS FinalizePlayerTradeEvent
-  - GameTableController FINISHES FinalizePlayerTradeEvent
-- CASE 3
-  - TradeController INSERTS ConsiderPlayerTradeEvent
+  - TradeController STARTS FinalizePlayerTradeEvent
+  - TradeController FINISHES FinalizePlayerTradeEvent
+- **CASE 3**
+  - TradeController INSERTS ConsiderTradeEvent
   - TradeController FINISHES InitiateTradeEvent
   - TradeController STARTS ConsiderPlayerTradeEvent
   - TradeController INSERTS InitiateTradeEvent
@@ -77,15 +78,15 @@ classes will also update their observers during an event, but the event cannot b
 - PurchaseController INSERTS PlacementEvent
 - PurchaseController FINISHES PurchaseEvent
 - PlacementController STARTS PlacementEvent
-- CASE 1
+- **CASE 1**
   - Nothing
-- CASE 2
-  - PlacementController INSERTS WinEvent
+- **CASE 2**
+  - PlacementController INSERTS WinCheckEvent
 - PlacementController FINISHES PlacementEvent
-- CASE 1
+- **CASE 1**
   - GameTableController STARTS FreePlayEvent
-- CASE 2
-  - GameTableController STARTS WinEvent
+- **CASE 2**
+  - WinController STARTS WinCheckEvent
 
 ### Buying a Development Card
 
@@ -100,52 +101,53 @@ classes will also update their observers during an event, but the event cannot b
 - (GameTableController is handling FreePlayEvent)
 - GameTableController QUEUES DevelopmentEvent, FreePlayEvent
 - DevelopmentController STARTS DevelopmentEvent
-- CASE 1 (victory point cards)
+- **CASE 1** (victory point cards)
   - DevelopmentController INSERTS WinEvent
   - DevelopmentController FINISHES DevelopmentEvent
-  - GameTableController STARTS WinEvent
-- CASE 2 (road building card)
+  - WinController STARTS WinCheckEvent
+- **CASE 2** (road building card)
   - DevelopmentController INSERTS PlacementEvent, PlacementEvent
   - DevelopmentController FINISHES DevelopmentEvent
+  - [ Marker 1 ]
   - PlacementController STARTS PlacementEvent
-  - CASE 1
-    - Nothing
-  - CASE 2
-    - PlacementController INSERTS WinEvent
+  - PlacementController INSERTS WinCheckEvent
   - PlacementController FINISHES PlacementEvent
-    - PlacementController STARTS PlacementEvent
-  - CASE 1
-    - Nothing
-  - CASE 2
-    - PlacementController INSERTS WinEvent
-  - PlacementController FINISHES PlacementEvent
-  - CASE 1
-    - GameTableController STARTS FreePlayEvent
-  - CASE 2
-    - GameTableController STARTS WinEvent
-- CASE 3 (knight card)
-  - CASE 1
-    - DevelopmentController INSERTS PlacementEvent, RobberyEvent
-    - DevelopmentController FINISHES DevelopmentEvent
+  - WinController STARTS WinCheckEvent
+  - **CASE 1**
+    - WinController FINISHES WinCheckEvent
+    - Go to [ Marker 1 ] if first time
+  - **CASE 2**
+    - WinController stops the game
+  - GameTableController STARTS FreePlayEvent
+- **CASE 3** (knight card)
+
+> Note: This case will not be used for this Catan implementation.
+  - DevelopmentController INSERTS WinCheckEvent, PlacementEvent, RobberyEvent
+  - DevelopmentController FINISHES DevelopmentEvent
+  - WinController STARTS WinCheckEvent
+  - **CASE 1**
+    - WinController FINISHES WinCheckEvent
     - PlacementController STARTS PlacementEvent
     - PlacementController FINISHES PlacementEvent
     - RobberyController STARTS RobberyEvent
     - RobberyController FINISHES RobberyEvent
     - GameTableController STARTS FreePlayEvent
-  - CASE 2
-    - DevelopmentController INSERTS WinEvent
-    - DevelopmentController FINISHES DevelopmentEvent
-    - GameTableController STARTS WinEvent
-- CASE 4 (year of plenty)
+  - **CASE 2**
+    - WinController stops the game
+- **CASE 4** (year of plenty)
   - DevelopmentController FINISHES DevelopmentEvent
   - GameTableController STARTS FreePlayEvent
-- CASE 5 (monopoly)
+- **CASE 5** (monopoly)
   - DevelopmentController FINISHES DevelopmentEvent
   - GameTableController STARTS FreePlayEvent
 
 ## Event Types
 
 The following is a list of needed event types, namely subclasses of Event.
+
+### StartGameEvent
+
+Needs: N/A
 
 ### FreePlayEvent
 
@@ -168,14 +170,14 @@ Needs: N/A
 
 ### RobberyEvent
 
+> Note: This event will not be used for this Catan implementation.
+
 Needs:
 - color of player doing the stealing
 
 ### PurchaseEvent
 
 Needs:
-- item being purchased
-- resources being spent
 - color of purchasing player
 
 ### PlacementEvent
@@ -187,18 +189,24 @@ Needs:
 ### InitiateTradeEvent
 
 Needs:
-- color of active player
+- whether trading is open or not
+- color of proposing player
+- optional offered and requested resources
 
 ### ConsiderPlayerTradeEvent
 
 Needs:
-- selected `TradeOffer` (the proposer is the active player and the recipient responds)
+- whether trading is open or not
+- color of proposing player
+- offered and requested resources / selected `TradeOffer` (the proposer is the active player and the recipient responds)
 
 ### FinalizePlayerTradeEvent
 
 Needs:
-- color of active player
-- selected `TradeOffer`
+- whether trading is open or not
+- color of proposing player
+- color of accepting player
+- offered and requested resources / selected `TradeOffer`
 
 ### DevelopmentEvent
 
@@ -206,12 +214,6 @@ Needs:
 - color of player
 - type of development card
 
-### WinEvent
+### WinCheckEvent
 
-Needs:
-
-- color of winning player
-
-## Trade context
-
-`InitiateTradeEvent`, `ConsiderPlayerTradeEvent`, and `FinalizePlayerTradeEvent` implement `TradeTurnContext`. They return the active player's color from `getActivePlayerColor()` and `true` from `isTradingOpen()`. `GameSetup` supplies both trade helpers with a shared context that checks the current event. If the event supplies no trade context, the shared context returns `Color.NONE` and `false`.
+Needs: N/A
