@@ -6,7 +6,8 @@ Classpath: catan.game_table.ui.controllers.GameTableController
 The constructor take in a`GameTableView` and `GameSession`, and assigns them to local private fields so that 
 the event driven methods can access their relevant data to modify the Game Table and update its display. The constructor 
 also takes a GameTableHolder object to have access to a GameBoard, Dice and Bank which are assigned 
-to local fields so the game table can manipulate and update this data as needed.
+to local fields so the game table can manipulate and update this data as needed. Within the constructor
+two callbacks to the controller in the view are set to deal with input from players.
 
 ### `public void update()`
 Update is final in the `GameController` abstract class, but its effects differ based on controller because of the
