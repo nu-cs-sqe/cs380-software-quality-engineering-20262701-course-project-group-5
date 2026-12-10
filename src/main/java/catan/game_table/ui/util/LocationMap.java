@@ -23,6 +23,9 @@ public class LocationMap {
     }
 
     public String getIDFromLocation(Location location) {
+        if (!locationsToIDs.containsKey(location)) {
+            throw new NoSuchElementException();
+        }
         return locationsToIDs.get(location);
     }
 

@@ -81,4 +81,17 @@ public class LocationMapTests {
 
     }
 
+    @Test
+    public void GetIDFromLocation_GivenInvalidLocation_ExpectNoSuchElementException() {
+
+        Location fakeLocation = EasyMock.createMock(Location.class);
+
+        Map<String, Location> locations = new HashMap<>();
+
+        LocationMap locationMap = LocationMap.createLocationMap(locations);
+
+        assertThrows(NoSuchElementException.class, () -> locationMap.getIDFromLocation(fakeLocation));
+
+    }
+
 }
