@@ -103,7 +103,14 @@ public class GameTableController extends GameController {
   }
 
   public void onActionSelect(String playerInput) {
-    handleDiceRoll();
+    switch(playerInput) {
+      case "2":
+        handleDiceRoll();
+        break;
+      case "3":
+        handlePurchaseSelect();
+        break;
+    }
   }
 
   private void queueFreePlay(Color playerColor) {
