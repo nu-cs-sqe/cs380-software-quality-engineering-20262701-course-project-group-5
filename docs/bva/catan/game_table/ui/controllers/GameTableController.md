@@ -157,9 +157,8 @@ Needs:
 | Test Case 1  | `handledEvent`: `FreePlayEvent` | `GameTableView`: `show()` is called `displayActionOptions()` | :white_check_mark: |
 | Test Case 2  | `handledEvent`: `DiceRollEvent` | `GameTableView`: `show()` is called | :white_check_mark: |
 | Test Case 3  | `handledEvent`: `ProductionEvent` | `GameTableView` : `show()` is called | :white_check_mark: |
-| Test Case 4  | `handledEvent`: `WinEvent` | `GameTableView` : `displayWinner()` is called | :white_check_mark: |
+| Test Case 4  | `handledEvent`: `WinEvent` | `IllegalStateException` is thrown | :x: |
 
-Note: Test case 4 is now for complexity coverage following refactor that removed WinEvent out of this Controller's domain
 
 ### Method under test: `handleTradeSelect()`
 **Step 1: Inputs / outputs**
