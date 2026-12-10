@@ -11,6 +11,7 @@ import catan.game_table.domain.events.WinCheckEvent;
 import catan.game_table.domain.exception.InvalidPlacementException;
 import catan.game_table.domain.piece.*;
 import catan.game_table.domain.player.GamePlayer;
+import catan.game_table.ui.util.LocationMap;
 import catan.game_table.ui.views.PlacementView;
 import org.easymock.EasyMock;
 import org.easymock.IMockBuilder;

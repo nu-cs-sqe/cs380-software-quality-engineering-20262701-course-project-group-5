@@ -5,7 +5,6 @@ import catan.game_table.domain.GameController;
 import catan.game_table.domain.GameSession;
 import catan.game_table.domain.award.LongestRoadHelper;
 import catan.game_table.domain.board.Location;
-import catan.game_table.domain.board.LocationMap;
 import catan.game_table.domain.board.PlacementHelper;
 import catan.game_table.domain.events.Event;
 import catan.game_table.domain.events.PlacementEvent;
@@ -15,6 +14,7 @@ import catan.game_table.domain.piece.Piece;
 import catan.game_table.domain.piece.PieceData;
 import catan.game_table.domain.piece.PieceType;
 import catan.game_table.domain.player.GamePlayer;
+import catan.game_table.ui.util.LocationMap;
 import catan.game_table.ui.views.PlacementView;
 
 import java.util.List;
