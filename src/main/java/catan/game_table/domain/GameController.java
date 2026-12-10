@@ -6,31 +6,33 @@ import catan.game_table.domain.match_model.GameSession;
 import java.util.Optional;
 
 public abstract class GameController {
-  protected final GameSession gameSession;
-  protected Optional<Event> handledEvent;
+    protected final GameSession gameSession;
+    protected Optional<Event> handledEvent;
 
-  protected GameController(GameSession gameSession) {
-    this.gameSession = gameSession;
-  }
+    protected GameController(GameSession gameSession) {
+        this.gameSession = gameSession;
+        this.handledEvent = Optional.empty();
+    }
 
-  public final void update() {
-    Event currentEvent = gameSession.peekCurrentEvent();
-    handledEvent = Optional.of(currentEvent);
-    startHandlingEvent();
-  }
+    public final void update() {
+        Event currentEvent = gameSession.peekCurrentEvent();
+        handledEvent = Optional.of(currentEvent);
+        startHandlingEvent();
+    }
 
-  protected void updateWithoutEvent() {
-  }
-  protected abstract boolean canHandleEventType(Event event);
+    public boolean isEventBeingHandled() {
+        return handledEvent.isPresent();
+    }
 
-  protected abstract void startHandlingEvent();
+    protected void updateWithoutEvent() {
+    }
 
-  protected final void finishHandlingEvent() {
-    gameSession.completeCurrentEvent();
-    this.handledEvent = Optional.empty();
-  }
+    protected abstract boolean canHandleEventType(Event event);
 
-  public boolean isEventBeingHandled() {
-    return this.handledEvent.isPresent();
-  }
+    protected abstract void startHandlingEvent();
+
+    protected final void finishHandlingEvent() {
+        gameSession.completeCurrentEvent();
+        handledEvent = Optional.empty();
+    }
 }

@@ -1,4 +1,4 @@
 package catan.game_table.domain.award;
 
-public class Award {
+public abstract class Award {
 }

@@ -6,6 +6,11 @@ package domain {
     +getGamePhase() : GamePhase
 }
 
++interface GamePlayersHolder {
+    +getPlayerWithColor(color : Color) : GamePlayer
+    +getPlayers() : Map<Color, GamePlayer>
+}
+
 +enum GamePhase {
     SETUP,
     REGULAR
@@ -13,6 +18,8 @@ package domain {
 
 +abstract class Event {
 }
+
++class WinCheckEvent
 
 +class PlacementEvent {
     -piece : Piece
@@ -131,6 +138,7 @@ end note
     -gamePhase : GamePhase
     +GameSession(sessionPlayers : Map<Color, GamePlayer>, turnQueue : PlayerTurnQueue)
     +getPlayerWithColor(color : Color) : GamePlayer
+    +getPlayers() : Map<Color, GamePlayer>
     +getCurrentPlayerColor() : Color
     +advanceToNextPlayer() : void
     +addEventHandler(handler : Observer) : void
@@ -146,6 +154,11 @@ end note
     +completeCurrentEvent(handler : Observer) : void
     -advanceCurrentEvent() : void
 }
+
+note right of GameSession::stopGame
+Ends the current event and prevents
+pending events from starting.
+end note
 
 note left of GameSession::queueLaterEvent
 Inserts a new event at the BACK
@@ -242,7 +255,7 @@ Clears handledEvent before calling
 GameSession#completeCurrentEvent().
 The notification can start another
 event on the same controller.
-Every begun event must be finished.
+Use this when the session should advance.
 end note
 
 note left of GameController::declareHandlingEvent
@@ -264,6 +277,24 @@ end note
 }
 
 package ui {
+
++class WinController {
+    -{final} view : WinView
+    +WinController(gameSession : GameSession, view : WinView)
+    #canHandleEventType(event : Event) : boolean
+    #startHandlingEvent() : void
+}
+
++interface WinView {
+    +showWinner(winner : Color, victoryPointCards : int) : void
+}
+
+note right of WinController
+Checks the active player's score when
+WinCheckEvent becomes current. At 10 or
+more points, stops the game and shows
+the winner. Otherwise finishes the event.
+end note
 
 +class PlacementController {
     -{final} placementView : PlacementView
@@ -376,6 +407,7 @@ Observed --> Observer
 
 GameSession ---|> Observed
 GameSession ...|> GamePhaseHolder
+GameSession ...|> GamePlayersHolder
 GameSession --> GamePhase
 GameSession --> Event
 GameSession ...|> CurrentPlayerHolder
@@ -397,6 +429,7 @@ PlacementController -l-> PlacementHelper
 PlacementController -d-> GameSession
 PlacementController -d-> Event
 PlacementController .d.> PlacementEvent
+PlacementController ..> WinCheckEvent : inserts
 PlacementController -d-> LocationMap
 PlacementController ..> GamePhase
 PlacementController ..> Color
@@ -405,6 +438,10 @@ PlacementView ..|> View
 PlacementView ..> Color
 
 PlacementEvent --|> Event
+WinCheckEvent --|> Event
+WinController --|> GameController
+WinController ..> WinCheckEvent : handles
+WinController --> WinView
 InitiateTradeEvent --|> Event
 ConsiderPlayerTradeEvent --|> Event
 FinalizePlayerTradeEvent --|> Event

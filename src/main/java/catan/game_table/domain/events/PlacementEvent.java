@@ -5,5 +5,12 @@ import catan.game_table.domain.piece.Piece;
 
 public class PlacementEvent extends Event {
 
-    public PlacementEvent(Piece piece, Color playerColor) {}
+    public Piece getPiece() {
+        return null;
+    }
+
+    public Color getPlayerColor() {
+        return null;
+    }
+
 }

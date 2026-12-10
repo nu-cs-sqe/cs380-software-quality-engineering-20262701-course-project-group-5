@@ -28,7 +28,7 @@ public class PlacementHelper extends Observed {
         this.gamePhaseHolder = gamePhaseHolder;
     }
 
-    public Set<? extends Location> getAndCacheValidSpots(Piece inputPiece) {
+    public Set<Location> getAndCacheValidSpots(Piece inputPiece) {
 
         if (cachedPiece == inputPiece) {
             notifyObservers();
