@@ -126,4 +126,9 @@ public class GameTableController extends GameController {
     FreePlayEvent freePlayEvent = new FreePlayEvent(playerColor);
     gameSession.queueLaterEvent(freePlayEvent);
   }
+
+  void onDevTypeSelect(String playerAction, List<DevelopmentType> devCards) {
+    int cardChoice = Integer.parseInt(playerAction);
+    handleDevSelect(devCards.get(cardChoice));
+  }
 }
