@@ -54,6 +54,7 @@ public class GameTableController extends GameController {
       throw new IllegalStateException("Unexpected value: " + handledEvent.get());
     }
   }
+
   protected void handleTradeSelect() {
     Color playerColor = gameSession.getCurrentPlayerColor();
     InitiateTradeEvent initiateTradeEvent = new InitiateTradeEvent(playerColor);

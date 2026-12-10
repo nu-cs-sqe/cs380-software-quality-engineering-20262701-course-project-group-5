@@ -2,14 +2,8 @@ package catan.game_table.domain.events;
 
 import catan.game_table.domain.Color;
 
-public class WinEvent extends Event {
-    private final Color playerColor;
+public class WinCheckEvent extends Event {
 
-    public WinEvent(Color playerColor) {
-        this.playerColor = playerColor;
-    }
-
-    public Color getColor() {
-        return this.playerColor;
-    }
+    public WinCheckEvent() {
+            }
 }

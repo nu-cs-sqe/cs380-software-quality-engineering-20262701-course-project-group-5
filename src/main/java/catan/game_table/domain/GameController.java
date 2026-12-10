@@ -13,12 +13,17 @@ public abstract class GameController {
     this.gameSession = gameSession;
   }
 
-  protected void updateWithoutEvent() {
+  public final void update() {
+    Event currentEvent = gameSession.peekCurrentEvent();
+    handledEvent = Optional.of(currentEvent);
+    startHandlingEvent();
   }
 
+  protected void updateWithoutEvent() {
+  }
   protected abstract boolean canHandleEventType(Event event);
 
-  public void declareHandlingEvent(Event event) {
+  protected void declareHandlingEvent(Event event) {
     this.handledEvent = Optional.of(event);
   }
 
