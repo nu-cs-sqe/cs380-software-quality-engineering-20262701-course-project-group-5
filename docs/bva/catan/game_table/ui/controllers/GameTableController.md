@@ -281,13 +281,14 @@ Note: Test case 4 is now for complexity coverage following refactor that removed
 
 | Inputs | Outputs |
 |---|---|
-|  state of: `GameSession:Deque` | state of: `GameSession:Deque`, `GameTableView` |
+|  state of: `GameSession:Deque` | state of: `GameSession:Deque`, `GameTableView`,  active `GamePlayer` |
 
 **Step 2: Data types**
 
 | Variable | Type |
 |---|---|
 | Input: `GameSession:Deque` | Cases |
+| Output:  active `GamePlayer` | Cases |
 | Output: `GameSession:Deque`  | Cases |
 | Output: `GameBoard`  | Cases |
 | Output: `GameTableView`  | Cases |
@@ -297,14 +298,16 @@ Note: Test case 4 is now for complexity coverage following refactor that removed
 | Variable | Values |
 |---|---|
 | Input: `GameSession:Deque` | Active event is `ProductionEvent` |
+| Output:  active `GamePlayer` | active player is retrieved and inventory is accessed |
+| Output: `GameSession:Deque`  | `ProductionEvent` is finished  |
 | Output: `GameBoard` | A call to `produceResourcesForToken()` is made |
-| Output: `GameTableView`  | a call to `displayProducedResources` is made |
+| Output: `GameTableView`  | a call to `displayProducedResources()` is made |
 
 **Step 4: Each choice**
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `displayProducedResources` is made | :white_check_mark: |
+| Test Case 1  | `Active event is `ProductionEvent` | `GameSession:Deque`:  `ProductionEvent` is finished, `GamePlayer`: active player is retrieved and inventory is accessed, `GameBoard`: A call to `produceResourcesForToken()` is made, `GameTableView`: a call to `displayProducedResources` is made with the players inventory | :x: |
 
 
 ### Method under test: `handleViewSelect()`
