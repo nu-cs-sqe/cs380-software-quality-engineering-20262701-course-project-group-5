@@ -327,4 +327,4 @@ Note: Test case 4 is now for complexity coverage following refactor that removed
 | Test Case 3  | `selectedAction`: 3 | `handlePurchaseSelect` called | :white_check_mark: |
 | Test Case 4  | `selectedAction`: 4 | `handleTradeSelect` | :white_check_mark: |
 | Test Case 5  | `selectedAction`: 5 | `handleViewSelect` | :white_check_mark: |
-| Test Case 6  | `selectedAction`: "" | `GameTableView::showError()` called and then `GameTableView::displayActionOptions()` recalled | :x: |
+| Test Case 6  | `selectedAction`: "" | `GameTableView::showError()` called and then `GameTableView::displayActionOptions()` recalled | :white_check_mark: |
