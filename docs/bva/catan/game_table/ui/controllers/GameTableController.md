@@ -265,14 +265,15 @@ Note: Test case 4 is now for complexity coverage following refactor that removed
 |---|---|
 | Input: active player color  | the players color is valid ie (Blue) |
 | Input: dice roll  | Rolls a 7, rolls a non-7 value |
-| Output: `GameSession:Deque` | a `ProductionEvent` is queued, a `DiscardEvent` is inserted,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished |
+| Output: `GameSession:Deque` | a `ProductionEvent` is queued, a `DiscardEvent` is inserted,  a `FreePlayEvent` is queued, a `FreePlayEvent` is finished, |
 | Output: `GameTableView`  | a call to `displayDiceRoll` is made |
 
 **Step 4: Each choice**
 
 |              | Input | Expected output | Implemented? |
 |--------------|-------|-----------------|--------------|
-| Test Case 1  | active player color: Blue, dice roll: 2 | `GameTableView`: a call to `displayDiceRoll` is made, `GameSession:Deque`: a `ProductionEvent` is queued,  a `FreePlayEvent` is queued, a `DiceRollEvent` is finished | :white_check_mark: |
+| Test Case 1  | active player color: Blue, dice roll: 7 | `GameTableView`: a call to `displayDiceRoll` is made, `GameSession:Deque`: a `FreePlayEvent` is queued, a `DiceRollEvent` is finished | :white_check_mark:  |
+| Test Case 2  | active player color: Blue, dice roll: 2 | `GameTableView`: a call to `displayDiceRoll` is made, `GameSession:Deque`: a `ProductionEvent` is queued,  a `FreePlayEvent` is queued, a `DiceRollEvent` is finished | :white_check_mark: |
 
 
 ### Method under test: `handleProduction(int rolledNum)`
