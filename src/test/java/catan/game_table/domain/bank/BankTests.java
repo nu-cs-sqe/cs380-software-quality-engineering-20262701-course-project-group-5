@@ -137,13 +137,13 @@ public class BankTests {
 
         Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
 
-        OreResourceStack mockSubtrahendStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
+        OreResourceStack mockStackToRemove = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
         OreResourceStack mockDifferenceStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(0).createMock();
 
-        EasyMock.expect(mockStartingOreStack.subtract(mockSubtrahendStack)).andReturn(mockDifferenceStack);
+        EasyMock.expect(mockStartingOreStack.subtract(mockStackToRemove)).andReturn(mockDifferenceStack);
         EasyMock.replay(mockStartingOreStack);
 
-        removeResourcesAndHandleException(testBank, mockSubtrahendStack);
+        removeResourcesAndHandleException(testBank, mockStackToRemove);
 
         int expectedWoolCount = 4;
         int expectedOreCount = 0;
@@ -164,13 +164,13 @@ public class BankTests {
 
         Bank testBank = new Bank(List.of(mockStartingBrickStack, mockStartingWoolStack), emptyDevelopmentList);
 
-        BrickResourceStack mockSubtrahendStack = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(2).createMock();
+        BrickResourceStack mockStackToRemove = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(2).createMock();
         BrickResourceStack mockDifferenceStack = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(1).createMock();
 
-        EasyMock.expect(mockStartingBrickStack.subtract(mockSubtrahendStack)).andReturn(mockDifferenceStack);
+        EasyMock.expect(mockStartingBrickStack.subtract(mockStackToRemove)).andReturn(mockDifferenceStack);
         EasyMock.replay(mockStartingBrickStack);
 
-        removeResourcesAndHandleException(testBank, mockSubtrahendStack);
+        removeResourcesAndHandleException(testBank, mockStackToRemove);
 
         int expectedWoolCount = 4;
         int expectedBrickCount = 1;
@@ -188,13 +188,13 @@ public class BankTests {
 
         Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
 
-        OreResourceStack mockSubtrahendStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
+        OreResourceStack mockStackToRemove = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
 
-        String expectedErrorMessage = "Attempted to remove " + mockSubtrahendStack.getSize()
-                + " of type " + mockSubtrahendStack.getClass().getSimpleName();
+        String expectedErrorMessage = "Attempted to remove " + mockStackToRemove.getSize()
+                + " of type " + mockStackToRemove.getClass().getSimpleName();
 
         NotEnoughInventoryException bankException = assertThrows(
-                NotEnoughInventoryException.class, () -> testBank.removeResources(mockSubtrahendStack));
+                NotEnoughInventoryException.class, () -> testBank.removeResources(mockStackToRemove));
 
         assertEquals(expectedErrorMessage, bankException.getMessage());
     }
@@ -203,15 +203,15 @@ public class BankTests {
     public void RemoveResources_RemoveOneGrain_StartsWithFourWool_ThrowsNotEnoughInventoryException() {
         WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
 
-        GrainResourceStack mockSubtrahendStack = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
+        GrainResourceStack mockStackToRemove = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
 
         Bank testBank = new Bank(List.of(mockStartingWoolStack), emptyDevelopmentList);
 
-        String expectedErrorMessage = "Attempted to remove " + mockSubtrahendStack.getSize()
-                + " of type " + mockSubtrahendStack.getClass().getSimpleName();
+        String expectedErrorMessage = "Attempted to remove " + mockStackToRemove.getSize()
+                + " of type " + mockStackToRemove.getClass().getSimpleName();
 
         NotEnoughInventoryException bankException = assertThrows(
-                NotEnoughInventoryException.class, () -> testBank.removeResources(mockSubtrahendStack));
+                NotEnoughInventoryException.class, () -> testBank.removeResources(mockStackToRemove));
 
         assertEquals(expectedErrorMessage, bankException.getMessage());
     }
