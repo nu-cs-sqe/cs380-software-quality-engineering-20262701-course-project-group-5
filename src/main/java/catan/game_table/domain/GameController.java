@@ -12,7 +12,6 @@ public abstract class GameController implements Observer {
     protected GameController(GameSession gameSession) {
         this.gameSession = gameSession;
         this.handledEvent = Optional.empty();
-        this.gameSession.addObserver(this);
     }
 
     public final void update() {

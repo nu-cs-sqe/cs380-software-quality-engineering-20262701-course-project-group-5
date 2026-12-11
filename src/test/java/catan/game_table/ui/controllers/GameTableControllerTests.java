@@ -773,16 +773,6 @@ public class GameTableControllerTests {
         EasyMock.expectLastCall();
     }
 
-
-
-    private static void expectConstructorCallbacks(GameTableView gameTableView, GameTableController controller) {
-        gameTableView.setOnActionChoice(controller::onActionSelect);
-        EasyMock.expectLastCall();
-
-        gameTableView.setOnDevCardChoice(controller::onDevTypeSelect);
-        EasyMock.expectLastCall();
-    }
-
     private static void expectConstructorCallbacks(GameTableView gameTableView) {
         gameTableView.setOnActionChoice(EasyMock.anyObject());
         EasyMock.expectLastCall();

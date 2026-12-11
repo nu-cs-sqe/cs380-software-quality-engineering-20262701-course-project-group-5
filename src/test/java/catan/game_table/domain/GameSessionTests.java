@@ -301,6 +301,7 @@ public class GameSessionTests {
     };
 
     gameSession.addEventHandler(handler);
+    gameSession.addObserver(handler);
 
     assertThrows(NoSuchElementException.class, gameSession::startGame);
 
