@@ -150,6 +150,9 @@ public class GameTableController extends GameController {
         case "2":
           handleViewSelect();
           break;
+        default:
+          gameTableView.showError("Please input one of the displayed numbers to take an action.");
+          gameTableView.displayActionOptions(gameSession.getGamePhase());
       }
     }
   }
