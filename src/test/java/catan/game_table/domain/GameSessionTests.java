@@ -3,12 +3,16 @@ package catan.game_table.domain;
 import catan.game_table.domain.events.Event;
 import catan.game_table.domain.events.FreePlayEvent;
 import catan.game_table.domain.events.StartGameEvent;
+import catan.game_table.domain.events.WinCheckEvent;
 import catan.game_table.domain.player.GamePlayer;
+import catan.game_table.ui.controllers.MockController;
+import catan.game_table.ui.controllers.MockEvent;
 import catan.mvc_util.Observer;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -74,6 +78,7 @@ public class GameSessionTests {
     EasyMock.expect(queue.getCurrentPlayer()).andReturn(Color.BLUE);
     EasyMock.replay(queue);
 
+    addMockEventHandlerToGameSession(gameSession);
     gameSession.startGame();
     Color res = assertDoesNotThrow(gameSession::getCurrentPlayerColor);
     assertEquals(Color.BLUE, res);
@@ -87,7 +92,7 @@ public class GameSessionTests {
     Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
     GameSession gameSession = new GameSession(players, queue);
 
-
+    addMockEventHandlerToGameSession(gameSession);
     gameSession.startGame();
     gameSession.stopGame();
     assertThrows(IllegalStateException.class, gameSession::getCurrentPlayerColor);
@@ -112,6 +117,7 @@ public class GameSessionTests {
     EasyMock.expectLastCall();
     EasyMock.replay(queue);
 
+    addMockEventHandlerToGameSession(gameSession);
     gameSession.startGame();
     assertDoesNotThrow(gameSession::advanceToNextPlayer);
 
@@ -124,7 +130,7 @@ public class GameSessionTests {
     Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
     GameSession gameSession = new GameSession(players, queue);
 
-
+    addMockEventHandlerToGameSession(gameSession);
     gameSession.startGame();
     gameSession.stopGame();
     assertThrows(IllegalStateException.class, gameSession::advanceToNextPlayer);
@@ -145,7 +151,7 @@ public class GameSessionTests {
     Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
     GameSession gameSession = new GameSession(players, queue);
 
-
+    addMockEventHandlerToGameSession(gameSession);
     gameSession.startGame();
     assertDoesNotThrow(gameSession::stopGame);
   }
@@ -156,6 +162,7 @@ public class GameSessionTests {
     Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
     GameSession gameSession = new GameSession(players, queue);
 
+    addMockEventHandlerToGameSession(gameSession);
     gameSession.startGame();
     gameSession.stopGame();
     assertThrows(IllegalStateException.class, gameSession::stopGame);
@@ -183,6 +190,7 @@ public class GameSessionTests {
     Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
     GameSession gameSession = new GameSession(players, queue);
 
+    addMockEventHandlerToGameSession(gameSession);
     gameSession.startGame();
     gameSession.stopGame();
 
@@ -250,6 +258,35 @@ public class GameSessionTests {
 
     assertEquals(expected.getClass(), actual.getClass());
     assertNotEquals(expected.getClass(), freePlayEvent.getClass());
+  }
+
+  @Test
+  public void insertFollowUpEventTests_no_dependencies() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    gameSession.insertFollowupEvents(List.of(new MockEvent()));
+    gameSession.insertFollowupEvents(List.of(new WinCheckEvent()));
+
+    List<Event> actualEvents = gameSession.getEvents();
+    List<Event> expectedEvents = List.of(new StartGameEvent(), new WinCheckEvent(), new MockEvent());
+
+    int len = expectedEvents.size();
+    int len2 = actualEvents.size();
+
+    assertEquals(len, len2);
+    for (int i = 0; i < len; i++) {
+      assertEquals(expectedEvents.get(i).getClass(), actualEvents.get(i).getClass());
+    }
+  }
+
+
+  // for some reason startGame depends on every other function while also
+  // every function depending on this one
+  // so do this so I dont have to
+  private static void addMockEventHandlerToGameSession(GameSession gameSession) {
+    gameSession.addEventHandler(new MockController(gameSession));
   }
 
 }

@@ -277,14 +277,15 @@ public class PlacementControllerTests {
         placementView.hide();
         EasyMock.expectLastCall();
 
-        gameSession.completeCurrentEvent();
+        PlacementController placementController = new PlacementController(
+                gameSession, placementView, placementHelper, locationMap, longestRoadHelper
+        );
+
+        gameSession.completeCurrentEvent(placementController);
         EasyMock.expectLastCall();
 
         EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
 
-        PlacementController placementController = new PlacementController(
-                gameSession, placementView, placementHelper, locationMap, longestRoadHelper
-        );
 
         placementController.update();
         placementController.onPlace(idA);
@@ -362,14 +363,16 @@ public class PlacementControllerTests {
         placementView.hide();
         EasyMock.expectLastCall();
 
-        gameSession.completeCurrentEvent();
-        EasyMock.expectLastCall();
-
-        EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper, player);
 
         PlacementController placementController = new PlacementController(
                 gameSession, placementView, placementHelper, locationMap, longestRoadHelper
         );
+
+        gameSession.completeCurrentEvent(placementController);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper, player);
+
 
         placementController.update();
         placementController.onPlace(idA);
@@ -447,14 +450,15 @@ public class PlacementControllerTests {
         placementView.hide();
         EasyMock.expectLastCall();
 
-        gameSession.completeCurrentEvent();
+        PlacementController placementController = new PlacementController(
+                gameSession, placementView, placementHelper, locationMap, longestRoadHelper
+        );
+
+        gameSession.completeCurrentEvent(placementController);
         EasyMock.expectLastCall();
 
         EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper, player);
 
-        PlacementController placementController = new PlacementController(
-                gameSession, placementView, placementHelper, locationMap, longestRoadHelper
-        );
 
         placementController.update();
         placementController.onPlace(idA);
@@ -522,14 +526,14 @@ public class PlacementControllerTests {
         placementView.hide();
         EasyMock.expectLastCall();
 
-        gameSession.completeCurrentEvent();
-        EasyMock.expectLastCall();
-
-        EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
-
         PlacementController placementController = new PlacementController(
                 gameSession, placementView, placementHelper, locationMap, longestRoadHelper
         );
+
+        gameSession.completeCurrentEvent(placementController);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
 
         placementController.update();
         placementController.onPlace(idA);

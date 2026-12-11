@@ -14,6 +14,7 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
     private final PlayerTurnQueue playerTurnQueue;
     private final Deque<Event> eventQueue;
     private final Set<Observer> viableHandlers;
+    private final Set<Observer> currentEventHandlers;
 
     private boolean gameStarted;
     private GamePhase gamePhase;
@@ -24,6 +25,7 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
         this.gameStarted = false;
         this.gamePhase = GamePhase.SETUP;
         this.viableHandlers = new HashSet<>();
+        this.currentEventHandlers = new HashSet<>();
 
         // we dont have any concurrency
         // and a liked list would have O(1) removal and stuff
@@ -33,8 +35,26 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
     }
 
     public void startGame() {
+        this.crashIfGameOver();
         this.gamePhase = GamePhase.REGULAR;
         this.gameStarted = true;
+
+        // from docs:
+        // Starts the game by advancing the event queue and calling notifyObservers until
+        // beginCurrentEvent is called to indicate an event is being handled.
+
+
+        while (this.currentEventHandlers.isEmpty()) {
+            this.notifyObservers();
+        }
+        // which means we check the `currentEventHandlers` for stuff
+        this.eventQueue.removeFirst(); // get rid of StartGameEvent
+
+        // if no follow-up events are queued, something went wrong
+        if (this.eventQueue.isEmpty()) {
+            throw new NoSuchElementException();
+        }
+
     }
 
     public void stopGame() {
@@ -77,20 +97,76 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
     }
 
     public void insertFollowupEvents(List<Event> events) {
+        this.crashIfGameOver();
+
+        // docs:
+        // Inserts all the Events in events directly after the current event in the queue,
+        // in the order that they appear indexed in the list. If events is empty, nothing happens.
+
+        // since a deque only lets you insert at the front and at the back
+        // this function will first pop, the head
+        // walk backwards through the list of eventsadding them at the front
+        // and then add the current event at the front again
+
+        Event currentEvent = this.eventQueue.pollFirst();
+
+        // cant use addAll because that adds at the end of the list
+        for (Event event : events.reversed()) {
+            this.eventQueue.addFirst(event);
+        }
+
+        if (currentEvent != null) {
+            this.eventQueue.addFirst(currentEvent);
+        }
+
     }
 
-    public Color getCurrentPlayerColor() {
-        return Color.NONE;
+    // for testing purposes
+    public List<Event> getEvents() {
+        return List.copyOf(this.eventQueue.stream().toList());
     }
 
-    public void completeCurrentEvent() {
+
+    public void beginCurrentEvent(Observer handler) {
+        this.crashIfGameOver();
+        this.crashIfBeforeGameStart();
+
+        if (!viableHandlers.contains(handler)) {
+            throw new IllegalArgumentException("not registered as a handler");
+        }
+
+        if (this.currentEventHandlers.contains(handler)) {
+            throw new IllegalStateException("Already handling current event");
+        }
+
+        this.currentEventHandlers.add(handler);
     }
 
-    public void queueLaterEvent(Event event) {
-    }
+    // overload that exists just so I dont have to deal with syntax errors in unrelated tests
+    public void completeCurrentEvent(Observer handler) {
+        this.crashIfBeforeGameStart();
+        this.crashIfGameOver();
 
-    public GamePhase getGamePhase() {
-        return GamePhase.SETUP;
+        if (!this.currentEventHandlers.contains(handler) || !this.viableHandlers.contains(handler)) {
+            throw new IllegalArgumentException();
+        }
+
+        this.currentEventHandlers.remove(handler);
+
+        // If there are subsequently no remaining handlers for this event,
+        // the event queue advances and observers are notified via notifyObservers
+        // until beginCurrentEvent is called on a later event.
+        if (this.currentEventHandlers.isEmpty()) {
+            this.eventQueue.removeFirst();
+
+            if (this.eventQueue.isEmpty()) {
+                throw new NoSuchElementException("Event queue is empty somehow");
+            }
+
+            this.viableHandlers.clear();
+
+            this.notifyObservers();
+        }
     }
 
     @Override
@@ -115,7 +191,15 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
 
     @Override
     public Map<Color, GamePlayer> getPlayers() {
-        return null;
+        return Map.copyOf(this.players);
+    }
+
+    public GamePhase getGamePhase() {
+        return this.gamePhase;
+    }
+
+    public void setGamePhase(GamePhase gamePhase) {
+        this.gamePhase = gamePhase;
     }
 
 }
