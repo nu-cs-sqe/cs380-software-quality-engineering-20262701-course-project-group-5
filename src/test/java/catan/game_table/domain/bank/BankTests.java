@@ -128,7 +128,7 @@ public class BankTests {
     // RemoveResources tests
 
     @Test
-    public void RemoveResources_RemoveTwoOre_StartsWithTwoOre_StartsWithFourWool_HasNoOre() {
+    public void RemoveResources_RemoveTwoOre_StartsWithTwoOre_StartsWithFourWool_HasNoOre() throws NotEnoughInventoryException {
         OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class)
                 .withConstructor(2)
                 .addMockedMethod("subtract", ResourceStack.class)
@@ -143,7 +143,7 @@ public class BankTests {
         EasyMock.expect(mockStartingOreStack.subtract(mockStackToRemove)).andReturn(mockDifferenceStack);
         EasyMock.replay(mockStartingOreStack);
 
-        removeResourcesAndHandleException(testBank, mockStackToRemove);
+        testBank.removeResources(mockStackToRemove);
 
         int expectedWoolCount = 4;
         int expectedOreCount = 0;
@@ -155,7 +155,7 @@ public class BankTests {
     }
 
     @Test
-    public void RemoveResources_RemoveTwoBrick_StartsWithThreeBrick_StartsWithFourWool_HasOneBrick() {
+    public void RemoveResources_RemoveTwoBrick_StartsWithThreeBrick_StartsWithFourWool_HasOneBrick() throws NotEnoughInventoryException {
         BrickResourceStack mockStartingBrickStack = EasyMock.createMockBuilder(BrickResourceStack.class)
                 .withConstructor(3)
                 .addMockedMethod("subtract", ResourceStack.class)
@@ -170,7 +170,7 @@ public class BankTests {
         EasyMock.expect(mockStartingBrickStack.subtract(mockStackToRemove)).andReturn(mockDifferenceStack);
         EasyMock.replay(mockStartingBrickStack);
 
-        removeResourcesAndHandleException(testBank, mockStackToRemove);
+        testBank.removeResources(mockStackToRemove);
 
         int expectedWoolCount = 4;
         int expectedBrickCount = 1;
@@ -216,19 +216,11 @@ public class BankTests {
         assertEquals(expectedErrorMessage, bankException.getMessage());
     }
 
-    private void removeResourcesAndHandleException(Bank bank, ResourceStack stackToRemove) {
-        try {
-            bank.removeResources(stackToRemove);
-        }
-        catch (NotEnoughInventoryException e) {
-            System.out.println(e.getMessage());
-        }
-    }
-
     // DrawDevelopment tests
 
     @Test
-    public void DrawDevelopment_StartsWithKnightOnTop_AndVictoryPointNext_ReturnsKnight_ThenReturnsVictoryPoint() {
+    public void DrawDevelopment_StartsWithKnightOnTop_AndVictoryPointNext_ReturnsKnight_ThenReturnsVictoryPoint()
+            throws NotEnoughInventoryException {
         List<DevelopmentType> startingDevelopments = List.of(DevelopmentType.MONOPOLY, DevelopmentType.VICTORY_POINT);
 
         Bank testBank = new Bank(new ArrayList<ResourceStack>(), startingDevelopments);
@@ -238,13 +230,13 @@ public class BankTests {
         assertEquals(startingDevelopmentCount, testBank.getDevelopmentCount());
 
         DevelopmentType firstDevelopmentCard = DevelopmentType.MONOPOLY;
-        assertEquals(firstDevelopmentCard, drawDevelopmentAndHandleException(testBank));
+        assertEquals(firstDevelopmentCard, testBank.drawDevelopment());
         int developmentCountAfterOneDraw = 1;
         assertTrue(testBank.hasDevelopmentsRemaining());
         assertEquals(developmentCountAfterOneDraw, testBank.getDevelopmentCount());
 
         DevelopmentType secondDevelopmentCard = DevelopmentType.VICTORY_POINT;
-        assertEquals(secondDevelopmentCard, drawDevelopmentAndHandleException(testBank));
+        assertEquals(secondDevelopmentCard, testBank.drawDevelopment());
         int developmentCountAfterTwoDraws = 0;
         assertFalse(testBank.hasDevelopmentsRemaining());
         assertEquals(developmentCountAfterTwoDraws, testBank.getDevelopmentCount());
@@ -265,15 +257,5 @@ public class BankTests {
         NotEnoughInventoryException bankException = assertThrows(NotEnoughInventoryException.class, () -> testBank.drawDevelopment());
 
         assertEquals(expectedErrorMessage, bankException.getMessage());
-    }
-
-    private DevelopmentType drawDevelopmentAndHandleException(Bank bank) {
-        try{
-            return bank.drawDevelopment();
-        }
-        catch (NotEnoughInventoryException e){
-            System.out.println(e.getMessage());
-            return DevelopmentType.VICTORY_POINT;
-        }
     }
 }

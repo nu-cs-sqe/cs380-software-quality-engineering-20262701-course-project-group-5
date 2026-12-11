@@ -20,7 +20,8 @@ public class BankResourceDistributorTests {
     // ProduceResources tests
 
     @Test
-    public void ProduceResources_OneWoolOneGrainOneWoolForRed_AndOneWoolForRed_AndOneWoolForBlue_AndBankHasEnoughForAll_PaysOutToAllInventories() {
+    public void ProduceResources_OneWoolOneGrainOneWoolForRed_AndOneWoolForRed_AndOneWoolForBlue_AndBankHasEnoughForAll_PaysOutToAllInventories()
+            throws NotEnoughInventoryException {
         ResourceInventory mockRedInventory = EasyMock.createMock(ResourceInventory.class);
         ResourceInventory mockBlueInventory = EasyMock.createMock(ResourceInventory.class);
         Map<Color, ResourceInventory> playerInventories = Map.of(
@@ -70,14 +71,9 @@ public class BankResourceDistributorTests {
         EasyMock.expectLastCall();
         mockBlueInventory.addResources(firstBlueOrderWool);
         EasyMock.expectLastCall();
-        try {
-            mockBank.removeResources(finalRedWoolStack);
-            mockBank.removeResources(firstRedOrderGrain);
-            mockBank.removeResources(firstBlueOrderWool);
-        }
-        catch (NotEnoughInventoryException e){
-            System.out.println("Test resource removal from bank failed with exception " + e.getClass().getSimpleName());
-        }
+        mockBank.removeResources(finalRedWoolStack);
+        mockBank.removeResources(firstRedOrderGrain);
+        mockBank.removeResources(firstBlueOrderWool);
 
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
@@ -87,7 +83,7 @@ public class BankResourceDistributorTests {
     }
 
     @Test
-    public void FinalizeProduction_WoolShortageAndBlueRequestsZero_GivesRemainingWoolToRed() {
+    public void FinalizeProduction_WoolShortageAndBlueRequestsZero_GivesRemainingWoolToRed() throws NotEnoughInventoryException {
         ResourceInventory mockRedInventory = EasyMock.createMock(ResourceInventory.class);
         ResourceInventory mockBlueInventory = EasyMock.createMock(ResourceInventory.class);
 
@@ -128,13 +124,8 @@ public class BankResourceDistributorTests {
         EasyMock.expectLastCall();
         mockBlueInventory.addResources(blueOrderGrain);
         EasyMock.expectLastCall();
-        try {
-            mockBank.removeResources(producedRedWoolStack);
-            mockBank.removeResources(blueOrderGrain);
-        }
-        catch (NotEnoughInventoryException e){
-            System.out.println("Test resource removal from bank failed with exception " + e.getClass().getSimpleName());
-        }
+        mockBank.removeResources(producedRedWoolStack);
+        mockBank.removeResources(blueOrderGrain);
 
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank, redOrderWool, blueOrderWool);
 
@@ -145,7 +136,8 @@ public class BankResourceDistributorTests {
     }
 
     @Test
-    public void ProduceResources_OneWoolOneGrainForRed_AndOneWoolForBlue_AndBankHasNotEnoughWool_PaysOutToNoWool_PaysOutAllOthers() {
+    public void ProduceResources_OneWoolOneGrainForRed_AndOneWoolForBlue_AndBankHasNotEnoughWool_PaysOutToNoWool_PaysOutAllOthers()
+            throws NotEnoughInventoryException {
         ResourceInventory mockRedInventory = EasyMock.createMock(ResourceInventory.class);
         ResourceInventory mockBlueInventory = EasyMock.createMock(ResourceInventory.class);
 
@@ -173,12 +165,7 @@ public class BankResourceDistributorTests {
 
         mockRedInventory.addResources(redOrderGrain);
         EasyMock.expectLastCall();
-        try {
-            mockBank.removeResources(redOrderGrain);
-        }
-        catch (NotEnoughInventoryException e){
-            System.out.println("Test resource removal from bank failed with exception " + e.getClass().getSimpleName());
-        }
+        mockBank.removeResources(redOrderGrain);
 
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
@@ -218,7 +205,8 @@ public class BankResourceDistributorTests {
     // AbortProduction tests
 
     @Test
-    public void AbortProduction_OneWoolForRed_AnsOneGrainForBlue_Abort_OneOreForBlue_ThenFinalize_BlueGainsOneOre() {
+    public void AbortProduction_OneWoolForRed_AnsOneGrainForBlue_Abort_OneOreForBlue_ThenFinalize_BlueGainsOneOre()
+            throws NotEnoughInventoryException {
         ResourceInventory mockRedInventory = EasyMock.createMock(ResourceInventory.class);
         ResourceInventory mockBlueInventory = EasyMock.createMock(ResourceInventory.class);
 
@@ -254,12 +242,7 @@ public class BankResourceDistributorTests {
 
         mockBlueInventory.addResources(secondBlueOrderOre);
         EasyMock.expectLastCall();
-        try {
-            mockBank.removeResources(secondBlueOrderOre);
-        }
-        catch (NotEnoughInventoryException e){
-            System.out.println("Test resource removal from bank failed with exception " + e.getClass().getSimpleName());
-        }
+        mockBank.removeResources(secondBlueOrderOre);
 
         EasyMock.replay(mockBlueInventory, mockBank);
 
