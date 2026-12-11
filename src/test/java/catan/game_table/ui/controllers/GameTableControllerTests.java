@@ -12,11 +12,13 @@ import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.domain.player.PlayerData;
 import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.ui.views.GameTableView;
+import javafx.util.Pair;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,7 +28,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
-
+        expectConstructorCallbacks(gameTableView);
         Color playerColor = Color.BLUE;
         EasyMock.expect(gameSession.getCurrentPlayerColor()).andReturn(playerColor);
         GamePlayer gamePlayer = EasyMock.createMock(GamePlayer.class);
@@ -51,6 +53,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
         FreePlayEvent event = new FreePlayEvent(Color.BLUE);
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
@@ -67,6 +70,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
         PlacementEvent event = new PlacementEvent();
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
@@ -83,6 +87,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
         DiceRollEvent event = new DiceRollEvent(Color.BLUE);
 
         EasyMock.replay(gameTableView, gameSession, gameTableHolder);
@@ -99,6 +104,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
         int tokenRolled = 5;
         ProductionEvent event = new ProductionEvent(tokenRolled);
 
@@ -117,6 +123,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         Color playerColor = Color.BLUE;
 
@@ -150,6 +157,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         Color playerColor = Color.BLUE;
         DiceRollEvent diceRollEvent = new DiceRollEvent(playerColor);
@@ -177,6 +185,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         Color playerColor = Color.BLUE;
 
@@ -206,6 +215,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         WinCheckEvent winCheckEvent = new WinCheckEvent();
         EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(winCheckEvent);
@@ -225,6 +235,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         Color playerColor = Color.BLUE;
         List<Object> queuedEvents = new ArrayList<>();
@@ -263,6 +274,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         Color playerColor = Color.BLUE;
         DevelopmentType devCardType = DevelopmentType.MONOPOLY;
@@ -302,6 +314,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         Color playerColor = Color.BLUE;
         List<Object> queuedEvents = new ArrayList<>();
@@ -339,6 +352,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         Color playerColor = Color.BLUE;
         DiceRollEvent diceRollEvent = new DiceRollEvent(playerColor);
@@ -382,6 +396,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         Color playerColor = Color.BLUE;
         DiceRollEvent diceRollEvent = new DiceRollEvent(playerColor);
@@ -425,6 +440,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         Color playerColor = Color.BLUE;
         int rolledNum = 1;
@@ -461,6 +477,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
         EasyMock.expect(gameTableHolder.getGameBoard()).andReturn(gameBoard);
@@ -481,6 +498,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         String playerInput = "1";
 
@@ -511,6 +529,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         String playerInput = "2";
 
@@ -543,6 +562,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         String playerInput = "3";
 
@@ -570,6 +590,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         String playerInput = "4";
 
@@ -604,6 +625,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         String playerInput = "";
 
@@ -630,6 +652,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         String playerAction = "1";
         List<DevelopmentType> devCards = List.of(DevelopmentType.MONOPOLY, DevelopmentType.VICTORY_POINT, DevelopmentType.YEAR_OF_PLENTY);
@@ -652,7 +675,7 @@ public class GameTableControllerTests {
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
-        gameTableController.onDevTypeSelect(playerAction, devCards);
+        gameTableController.onDevTypeSelect(new Pair<>(playerAction, devCards));
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
 
@@ -666,6 +689,7 @@ public class GameTableControllerTests {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
 
         String playerAction = "2";
         List<DevelopmentType> devCards = List.of(DevelopmentType.MONOPOLY);
@@ -677,7 +701,7 @@ public class GameTableControllerTests {
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
 
-        gameTableController.onDevTypeSelect(playerAction, devCards);
+        gameTableController.onDevTypeSelect(new Pair<>(playerAction, devCards));
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
     }
@@ -719,6 +743,14 @@ public class GameTableControllerTests {
         EasyMock.expect(gameplayer.getPlayerData()).andReturn(playerData);
 
         gameTableView.show(playerData);
+        EasyMock.expectLastCall();
+    }
+
+    private static void expectConstructorCallbacks(GameTableView gameTableView) {
+        gameTableView.setOnActionChoice(EasyMock.anyObject());
+        EasyMock.expectLastCall();
+
+        gameTableView.setOnDevCardChoice(EasyMock.anyObject());
         EasyMock.expectLastCall();
     }
 }
