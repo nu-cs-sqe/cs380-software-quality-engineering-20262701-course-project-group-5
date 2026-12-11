@@ -41,12 +41,7 @@ public class WinController extends GameController {
             return;
         }
 
-        // player might not be done, so queue up a turn for them
-        this.gameSession.insertFollowupEvents(List.of(new FreePlayEvent(currentPlayerColor)));
-
         // finish handling the current event
         this.finishHandlingEvent();
-
-
     }
 }

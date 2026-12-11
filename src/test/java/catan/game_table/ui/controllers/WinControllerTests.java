@@ -8,12 +8,10 @@ import catan.game_table.domain.events.FreePlayEvent;
 import catan.game_table.domain.events.WinCheckEvent;
 import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.domain.player.PlayerData;
-import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.ui.views.WinView;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -54,9 +52,6 @@ public class WinControllerTests {
         EasyMock.expect(gameSession.getCurrentPlayerColor()).andReturn(Color.RED);
         EasyMock.expect(gameSession.getGamePhase()).andReturn(GamePhase.REGULAR);
         EasyMock.expect(gameSession.getPlayerWithColor(Color.RED)).andReturn(redPlayer);
-
-        gameSession.insertFollowupEvents(List.of(new FreePlayEvent(Color.RED)));
-        EasyMock.expectLastCall();
 
         // called by finalize event
         gameSession.completeCurrentEvent();
