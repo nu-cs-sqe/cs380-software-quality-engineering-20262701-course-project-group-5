@@ -181,6 +181,24 @@ public class BankResourceDistributorTests {
         EasyMock.verify(mockRedInventory, mockBlueInventory, mockBank);
     }
 
+    @Test
+    public void FinalizeProduction_BankWithdrawalFails_PlayerReceivesNothing() throws NotEnoughInventoryException {
+        ResourceInventory mockRedInventory = EasyMock.createMock(ResourceInventory.class);
+        Bank mockBank = EasyMock.createMock(Bank.class);
+        BankResourceDistributor distributor = new BankResourceDistributor(Map.of(Color.RED, mockRedInventory), mockBank);
+        WoolResourceStack wool = new WoolResourceStack(1);
+
+        EasyMock.expect(mockBank.getResourceCount(WoolResourceStack.class)).andReturn(2);
+        mockBank.removeResources(wool);
+        EasyMock.expectLastCall().andThrow(new NotEnoughInventoryException("Bank withdrawal failed"));
+        EasyMock.replay(mockRedInventory, mockBank);
+
+        distributor.produceResources(Color.RED, List.of(wool));
+        distributor.finalizeProduction();
+
+        EasyMock.verify(mockRedInventory, mockBank);
+    }
+
     // AbortProduction tests
 
     @Test
