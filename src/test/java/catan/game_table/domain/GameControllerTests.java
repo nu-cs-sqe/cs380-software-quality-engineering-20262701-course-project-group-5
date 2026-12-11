@@ -6,8 +6,6 @@ import org.easymock.EasyMock;
 import org.easymock.IMockBuilder;
 import org.junit.jupiter.api.Test;
 
-import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class GameControllerTests {
@@ -30,13 +28,44 @@ public class GameControllerTests {
         gameController.updateWithoutEvent();
         EasyMock.expectLastCall();
         EasyMock.expect(gameController.canHandleEventType(event)).andReturn(false);
-        gameController.handledEvent = Optional.empty();
 
         EasyMock.replay(gameController, gameSession, event);
 
         gameController.update();
 
         assertTrue(gameController.handledEvent.isEmpty());
+        EasyMock.verify(gameController, gameSession);
+
+    }
+
+    @Test
+    public void Update_GivenNoEvent_AndSessionHasValidEvent_ExpectUpdateAndStartEvent() {
+
+        Event event = EasyMock.createMock(PlacementEvent.class);
+        GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(event);
+
+        IMockBuilder<GameController> builder = EasyMock.partialMockBuilder(GameController.class);
+        builder.withConstructor(GameSession.class);
+        builder.withArgs(gameSession);
+        builder.addMockedMethod("updateWithoutEvent");
+        builder.addMockedMethod("canHandleEventType");
+        builder.addMockedMethod("startHandlingEvent");
+        GameController gameController = builder.createMock();
+
+        gameController.updateWithoutEvent();
+        EasyMock.expectLastCall();
+        EasyMock.expect(gameController.canHandleEventType(event)).andReturn(true);
+        gameController.startHandlingEvent();
+        EasyMock.expectLastCall();
+        gameSession.beginCurrentEvent(gameController);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameController, gameSession, event);
+
+        gameController.update();
+
+        assertTrue(gameController.handledEvent.isPresent());
         EasyMock.verify(gameController, gameSession);
 
     }

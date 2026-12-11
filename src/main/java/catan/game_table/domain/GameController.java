@@ -1,10 +1,11 @@
 package catan.game_table.domain;
 
 import catan.game_table.domain.events.Event;
+import catan.mvc_util.Observer;
 
 import java.util.Optional;
 
-public abstract class GameController {
+public abstract class GameController implements Observer {
     protected final GameSession gameSession;
     protected Optional<Event> handledEvent;
 
@@ -17,7 +18,7 @@ public abstract class GameController {
         updateWithoutEvent();
         Event currentEvent = gameSession.peekCurrentEvent();
         if (canHandleEventType(currentEvent)) {
-            handledEvent = Optional.of(currentEvent);
+            declareHandlingEvent(currentEvent);
             startHandlingEvent();
         }
     }
@@ -37,4 +38,10 @@ public abstract class GameController {
         gameSession.completeCurrentEvent();
         handledEvent = Optional.empty();
     }
+
+    private void declareHandlingEvent(Event event) {
+        handledEvent = Optional.of(event);
+        gameSession.beginCurrentEvent(this);
+    }
+
 }
