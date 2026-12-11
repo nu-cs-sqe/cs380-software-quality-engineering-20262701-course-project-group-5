@@ -620,7 +620,7 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void onActionSelect_Input5_CallViewSelect() {
+    public void onActionSelect_InputNull_Error() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
