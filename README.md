@@ -93,3 +93,12 @@ Integration testing in Trade package:
 
 - Proposal and counteroffer tests use real `ResourceStack` objects to exercise resource-type and quantity validation.
 - Offer lifecycle tests use real `TradeOffer` objects to verify that identical terms can belong to distinct offers and that acceptance updates only the selected offer.
+
+
+### Unfinished items
+
+some of these were not finished in time, and were merged in the interest of having something to show for the project
+
+Including:
+- GameSession
+- Development controller / view
