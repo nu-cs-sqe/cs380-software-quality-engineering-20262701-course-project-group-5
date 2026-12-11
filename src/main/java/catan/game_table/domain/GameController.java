@@ -39,6 +39,9 @@ public abstract class GameController implements Observer {
     protected abstract void startHandlingEvent();
 
     protected final void finishHandlingEvent() {
+        if (!isEventBeingHandled()) {
+            throw new IllegalStateException();
+        }
         gameSession.completeCurrentEvent();
         handledEvent = Optional.empty();
     }

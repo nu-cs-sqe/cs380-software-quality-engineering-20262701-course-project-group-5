@@ -93,7 +93,7 @@ Note: partial mocking must be used when writing unit tests in order to expect th
 
 ### Test: `protected final void finishHandlingEvent()`
 
-|             | Inputs                      | Expected output                                                                      | Implemented? |
-|-------------|-----------------------------|--------------------------------------------------------------------------------------|--------------|
-| Test Case 1 | `handledEvent` is empty     | `IllegalStateException`                                                              | :x:          |
-| Test Case 2 | `handledEvent` is not empty | `completeCurrentEvent` is called on `gameSession` and `handledEvent` is set to empty | :x:          |
+|             | Inputs                      | Expected output                                                                      | Implemented?       |
+|-------------|-----------------------------|--------------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | `handledEvent` is empty     | `IllegalStateException`                                                              | :white_check_mark: |
+| Test Case 2 | `handledEvent` is not empty | `completeCurrentEvent` is called on `gameSession` and `handledEvent` is set to empty | :x:                |
