@@ -149,10 +149,7 @@ public class BankResourceDistributorTests {
         Bank mockBank = EasyMock.createMock(Bank.class);
         BankResourceDistributor testResourceDistributor = new BankResourceDistributor(playerInventories, mockBank);
 
-        WoolResourceStack redOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class)
-                .withConstructor(1)
-                .addMockedMethod("subtract", int.class)
-                .createMock();
+        WoolResourceStack redOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
         GrainResourceStack redOrderGrain = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
 
         WoolResourceStack blueOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
@@ -164,8 +161,8 @@ public class BankResourceDistributorTests {
         testResourceDistributor.produceResources(Color.RED, redOrder);
         testResourceDistributor.produceResources(Color.BLUE, blueOrder);
 
-        EasyMock.expect(mockBank.getResourceCount(redOrderWool.getClass())).andReturn(1);
-        EasyMock.expect(mockBank.getResourceCount(redOrderGrain.getClass())).andReturn(3);
+        EasyMock.expect(mockBank.getResourceCount(redOrderWool.getClass())).andReturn(1).andStubReturn(2);
+        EasyMock.expect(mockBank.getResourceCount(redOrderGrain.getClass())).andReturn(3).andStubReturn(2);
 
         mockRedInventory.addResources(redOrderGrain);
         EasyMock.expectLastCall();
@@ -178,6 +175,7 @@ public class BankResourceDistributorTests {
 
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
+        testResourceDistributor.finalizeProduction();
         testResourceDistributor.finalizeProduction();
 
         EasyMock.verify(mockRedInventory, mockBlueInventory, mockBank);
