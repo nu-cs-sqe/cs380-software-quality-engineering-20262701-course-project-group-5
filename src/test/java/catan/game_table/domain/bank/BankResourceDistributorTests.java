@@ -16,7 +16,6 @@ public class BankResourceDistributorTests {
     public void ProduceResources_OneWoolOneGrainOneWoolForRed_AndOneWoolForRed_AndOneWoolForBlue_AndBankHasEnoughForAll_PaysOutToAllInventories() {
         ResourceInventory mockRedInventory = EasyMock.createMock(ResourceInventory.class);
         ResourceInventory mockBlueInventory = EasyMock.createMock(ResourceInventory.class);
-        // Do I need to mock the color enum? I don't think so
         Map<Color, ResourceInventory> playerInventories = Map.of(
                 Color.RED, mockRedInventory,
                 Color.BLUE, mockBlueInventory
@@ -81,7 +80,7 @@ public class BankResourceDistributorTests {
     }
 
     @Test
-    public void ProduceResources_TwoWoolOneOreForRed_AndOneGrainForBlue_AndBankHasNotEnoughWool_PaysOutToAllWoolToRed_PaysOutAllOthers() {
+    public void FinalizeProduction_WoolShortageAndBlueRequestsZero_GivesRemainingWoolToRed() {
         ResourceInventory mockRedInventory = EasyMock.createMock(ResourceInventory.class);
         ResourceInventory mockBlueInventory = EasyMock.createMock(ResourceInventory.class);
 
@@ -92,22 +91,17 @@ public class BankResourceDistributorTests {
         Bank mockBank = EasyMock.createMock(Bank.class);
         BankResourceDistributor testResourceDistributor = new BankResourceDistributor(playerInventories, mockBank);
 
-        WoolResourceStack redOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class)
-                .withConstructor(2)
-                .addMockedMethod("subtract", int.class)
-                .createMock();
+        WoolResourceStack redOrderWool = new WoolResourceStack(2);
         OreResourceStack redOrderOre = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(1).createMock();
 
         GrainResourceStack blueOrderGrain = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
+        WoolResourceStack blueOrderWool = new WoolResourceStack(0);
 
         List<ResourceStack> redOrder = List.of(redOrderWool, redOrderOre);
 
-        List<ResourceStack> blueOrder = List.of(blueOrderGrain);
+        List<ResourceStack> blueOrder = List.of(blueOrderGrain, blueOrderWool);
 
-        WoolResourceStack producedRedWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
-        EasyMock.expect(redOrderWool.subtract(1)).andReturn(producedRedWoolStack);
-
-        EasyMock.replay(redOrderWool);
+        WoolResourceStack producedRedWoolStack = new WoolResourceStack(1);
 
         testResourceDistributor.produceResources(Color.RED, redOrder);
         testResourceDistributor.produceResources(Color.BLUE, blueOrder);
@@ -132,7 +126,7 @@ public class BankResourceDistributorTests {
 
         testResourceDistributor.finalizeProduction();
 
-        EasyMock.verify(mockRedInventory, mockBlueInventory, mockBank, redOrderWool);
+        EasyMock.verify(mockRedInventory, mockBlueInventory, mockBank);
     }
 
     @Test
