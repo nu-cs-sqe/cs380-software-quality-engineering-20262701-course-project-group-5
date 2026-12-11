@@ -143,17 +143,21 @@ public class GameTableController extends GameController {
       }
     }
     else {
-      switch (playerInput) {
-        case "1":
-          handleDiceRoll();
-          break;
-        case "2":
-          handleViewSelect();
-          break;
-        default:
-          gameTableView.showError("Please input one of the displayed numbers to take an action.");
-          gameTableView.displayActionOptions(gameSession.getGamePhase());
-      }
+      onActionSelectSetup(playerInput);
+    }
+  }
+
+  private void onActionSelectSetup(String playerInput) {
+    switch (playerInput) {
+      case "1":
+        handleDiceRoll();
+        break;
+      case "2":
+        handleViewSelect();
+        break;
+      default:
+        gameTableView.showError("Please input one of the displayed numbers to take an action.");
+        gameTableView.displayActionOptions(gameSession.getGamePhase());
     }
   }
 

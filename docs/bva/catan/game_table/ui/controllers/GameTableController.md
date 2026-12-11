@@ -342,4 +342,4 @@ Needs:
 |-------------|----------------------|-----------------------------------------------------------------------------------------------|--------------------|
 | Test Case 1 | `selectedAction`: 1, list size: 3 | Call to `handleDevSelect` with the dev card at index 0 of the list                                                                 | :white_check_mark:                |
 | Test Case 2 | `selectedAction`: 2, list size: 1 | `GameTableView::showError()` and then `displayDevCardOptions()` are called         | :white_check_mark:                |
-| Test Case 3 | `selectedAction`: -1, list size: 1 | `GameTableView::showError()` and then `displayDevCardOptions()` are called         | :x:                |
+| Test Case 3 | `selectedAction`: -1, list size: 1 | `GameTableView::showError()` and then `displayDevCardOptions()` are called         | :white_check_mark:                |
