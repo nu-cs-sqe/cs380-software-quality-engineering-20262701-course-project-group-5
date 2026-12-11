@@ -11,6 +11,7 @@ import catan.game_table.domain.piece.City;
 import catan.game_table.domain.piece.PieceData;
 import catan.game_table.domain.piece.PieceType;
 import catan.game_table.domain.piece.Road;
+import catan.game_table.domain.piece.Robber;
 import catan.game_table.domain.piece.Settlement;
 import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.domain.resource.*;
@@ -289,6 +290,23 @@ public class PurchaseHelperTests {
         purchaseHelper.build(Color.RED, settlement, mockLocation);
 
         EasyMock.verify(mockRedInventory, mockBank, mockPlacementHelper);
+    }
+
+    @Test
+    public void Build_UnsupportedPieceInInventory_ThrowsIllegalArgumentException() {
+        PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
+        Bank mockBank = EasyMock.createMock(Bank.class);
+        PlacementHelper mockPlacementHelper = EasyMock.createMock(PlacementHelper.class);
+        PurchaseHelper purchaseHelper = new PurchaseHelper(mockBank, Map.of(Color.RED, mockRedInventory), mockPlacementHelper);
+        Location mockLocation = EasyMock.createMock(Location.class);
+        Robber mockRobber = EasyMock.createMock(Robber.class);
+
+        EasyMock.expect(mockRedInventory.hasPiece(mockRobber)).andReturn(true);
+        EasyMock.replay(mockRedInventory, mockBank, mockPlacementHelper, mockRobber);
+
+        assertThrows(IllegalArgumentException.class, () -> purchaseHelper.build(Color.RED, mockRobber, mockLocation));
+
+        EasyMock.verify(mockRedInventory, mockBank, mockPlacementHelper, mockRobber);
     }
 
     @Test
