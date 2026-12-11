@@ -391,7 +391,7 @@ public class PurchaseHelperTests {
     }
 
     @Test
-    public void Build_RedBuildsABlueRoad_RedHasOneBrick_AndOneLumber_BuildsAtLegalEdge_ThrowsInvalidPlacementException() {
+    public void Build_RedRoadUnavailable_ThrowsNotEnoughInventoryException() {
         PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
         Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory);
 
