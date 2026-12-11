@@ -646,7 +646,6 @@ public class GameTableControllerTests {
         gameTableController.onActionSelect(playerInput);
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
-
     }
 
     @Test
@@ -707,6 +706,31 @@ public class GameTableControllerTests {
         gameTableController.onActionSelect(playerInput);
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder, dice);
+    }
+
+    @Test
+    public void onActionSelect_Input2_Setup_CallOnViewSelect() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
+
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(GamePhase.SETUP);
+        String playerInput = "2";
+
+        GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
+        EasyMock.expect(gameTableHolder.getGameBoard()).andReturn(gameBoard);
+        gameTableView.displayBoard(gameBoard);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        gameTableController.onActionSelect(playerInput);
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+
     }
 
     // onDevTypeSelect(String selectedAction, List<DevelopmentType> devCards)
