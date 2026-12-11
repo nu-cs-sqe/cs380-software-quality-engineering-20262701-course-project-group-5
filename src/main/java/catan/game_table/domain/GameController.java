@@ -14,9 +14,12 @@ public abstract class GameController {
     }
 
     public final void update() {
+        updateWithoutEvent();
         Event currentEvent = gameSession.peekCurrentEvent();
-        handledEvent = Optional.of(currentEvent);
-        startHandlingEvent();
+        if (canHandleEventType(currentEvent)) {
+            handledEvent = Optional.of(currentEvent);
+            startHandlingEvent();
+        }
     }
 
     public boolean isEventBeingHandled() {

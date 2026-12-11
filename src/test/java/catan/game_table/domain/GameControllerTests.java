@@ -1,0 +1,44 @@
+package catan.game_table.domain;
+
+import catan.game_table.domain.events.Event;
+import catan.game_table.domain.events.PlacementEvent;
+import org.easymock.EasyMock;
+import org.easymock.IMockBuilder;
+import org.junit.jupiter.api.Test;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class GameControllerTests {
+
+    @Test
+    public void Update_GivenNoEvent_AndSessionHasInvalidEvent_ExpectUpdateWithoutStartEvent() {
+
+        Event event = EasyMock.createMock(PlacementEvent.class);
+        GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(event);
+
+        IMockBuilder<GameController> builder = EasyMock.partialMockBuilder(GameController.class);
+        builder.withConstructor(GameSession.class);
+        builder.withArgs(gameSession);
+        builder.addMockedMethod("updateWithoutEvent");
+        builder.addMockedMethod("canHandleEventType");
+        builder.addMockedMethod("startHandlingEvent");
+        GameController gameController = builder.createMock();
+
+        gameController.updateWithoutEvent();
+        EasyMock.expectLastCall();
+        EasyMock.expect(gameController.canHandleEventType(event)).andReturn(false);
+        gameController.handledEvent = Optional.empty();
+
+        EasyMock.replay(gameController, gameSession, event);
+
+        gameController.update();
+
+        assertTrue(gameController.handledEvent.isEmpty());
+        EasyMock.verify(gameController, gameSession);
+
+    }
+
+}
