@@ -31,9 +31,10 @@ public class GameTableView {
 
   public void show(PlayerData playerData) {
     final String playerTurnMessage = messages.getString("playerTurnMessage");
+    final String playerWord = messages.getString("playerWord");
     Color playerColor = playerData.color();
     String playerName = playerData.name();
-    System.out.println(playerColor.toString() + " Player " + playerName + playerTurnMessage);
+    System.out.println(playerColor.toString() + " " + playerWord + " " + playerName + playerTurnMessage);
   }
 
   public void setOnActionChoice(Consumer<String> onActionChoice) {
@@ -57,12 +58,14 @@ public class GameTableView {
   }
 
   public void displayDiceRoll(Color color, int rolledNum) {
-    System.out.println(color.toString() + " Player rolled " + rolledNum);
+    final String playerRollMessage = messages.getString("playerRollMessage");
+    System.out.println(color.toString() + " " + playerRollMessage + "  " + rolledNum);
   }
 
   public void displayDevCardOptions(List<DevelopmentType> devCards) {
     for(int i = 0; i < devCards.size(); i++) {
-      System.out.println((i + 1) + ". " + devCards.get(i).toString() + " Card");
+      final String cardMessage = messages.getString("cardMessage");
+      System.out.println((i + 1) + ". " + devCards.get(i).toString() + " " + cardMessage);
     }
     String userInput = scanner.nextLine();
     onDevCardChoice.accept(new Pair<>(userInput, devCards));
@@ -72,9 +75,11 @@ public class GameTableView {
     PlayerInventory playerInventory = activePlayer.getInventory();
     List<ResourceStack> resources = playerInventory.getResources();
     List<DevelopmentType> devCards = playerInventory.getDevelopments();
-    System.out.println("Inventory:");
+    final String inventoryWord = messages.getString("inventoryWord");
+    System.out.println(inventoryWord + " ");
     for(int i = 0; i < resources.size(); i++) {
-      System.out.print("Resources: ");
+      final String resourcesWord = messages.getString("resourcesWord");
+      System.out.print(resourcesWord + " ");
       String resourceType = resources.get(i).toString();
       int size = resources.get(i).getSize();
       System.out.print(size + " " + resourceType + ", ");
@@ -83,7 +88,9 @@ public class GameTableView {
       }
     }
     for(int j = 0; j < devCards.size(); j++) {
-      System.out.print("Development Cards: ");
+      final String devCardsWords = messages.getString("devCardsWords");
+      System.out.println(devCardsWords + " ");
+      System.out.print(" ");
       String devCardType = devCards.get(j).toString();
       System.out.print(devCardType + ", ");
       if(j == devCards.size() - 1) {
