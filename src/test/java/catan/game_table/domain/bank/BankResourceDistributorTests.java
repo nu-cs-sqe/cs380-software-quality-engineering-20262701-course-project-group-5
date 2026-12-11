@@ -59,6 +59,14 @@ public class BankResourceDistributorTests {
         EasyMock.expectLastCall();
         mockBlueInventory.addResources(firstBlueOrderWool);
         EasyMock.expectLastCall();
+        try {
+            mockBank.removeResources(finalRedWoolStack);
+            mockBank.removeResources(firstRedOrderGrain);
+            mockBank.removeResources(firstBlueOrderWool);
+        }
+        catch (NotEnoughInventoryException e){
+            System.out.println("Test resource removal from bank failed with exception " + e.getClass().getSimpleName());
+        }
 
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
@@ -104,6 +112,13 @@ public class BankResourceDistributorTests {
         EasyMock.expectLastCall();
         mockBlueInventory.addResources(blueOrderGrain);
         EasyMock.expectLastCall();
+        try {
+            mockBank.removeResources(producedRedWoolStack);
+            mockBank.removeResources(blueOrderGrain);
+        }
+        catch (NotEnoughInventoryException e){
+            System.out.println("Test resource removal from bank failed with exception " + e.getClass().getSimpleName());
+        }
 
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
@@ -141,6 +156,12 @@ public class BankResourceDistributorTests {
 
         mockRedInventory.addResources(redOrderGrain);
         EasyMock.expectLastCall();
+        try {
+            mockBank.removeResources(redOrderGrain);
+        }
+        catch (NotEnoughInventoryException e){
+            System.out.println("Test resource removal from bank failed with exception " + e.getClass().getSimpleName());
+        }
 
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
