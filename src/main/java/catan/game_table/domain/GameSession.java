@@ -129,9 +129,14 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
     }
 
 
-    public void beginCurrentEvent(Observer handler) {
+    public void beginCurrentEvent(GameController handler) {
         this.crashIfGameOver();
         this.crashIfBeforeGameStart();
+
+        // do not start events it cant finish
+        if (!handler.canHandleEventType(this.currentEvent.orElseThrow())) {
+            return;
+        }
 
         if (!viableHandlers.contains(handler)) {
             throw new IllegalArgumentException("not registered as a handler");

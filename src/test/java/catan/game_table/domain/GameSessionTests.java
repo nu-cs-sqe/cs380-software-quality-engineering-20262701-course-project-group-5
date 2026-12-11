@@ -391,32 +391,32 @@ public class GameSessionTests {
 
   }
 
-//  @Test
-//  public void startGame_no_one_handles_two_free_play_events() {
-//    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
-//    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
-//    GameSession gameSession = new GameSession(players, queue);
-//
-//    gameSession.queueLaterEvent(new FreePlayEvent(Color.RED));
-//    gameSession.queueLaterEvent(new FreePlayEvent(Color.BLUE));
-//
-//    Observer handler = new GameController(gameSession) {
-//      @Override
-//      protected boolean canHandleEventType(Event event) {
-//        return event instanceof StartGameEvent;
-//      }
-//
-//      @Override
-//      protected void startHandlingEvent() {
-//        this.gameSession.beginCurrentEvent(this);
-//      }
-//    };
-//
-//    gameSession.addEventHandler(handler);
-//    gameSession.addObserver(handler);
-//
-//    assertThrows(NoSuchElementException.class, gameSession::startGame);
-//  }
+  @Test
+  public void startGame_no_one_handles_two_free_play_events() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    gameSession.queueLaterEvent(new FreePlayEvent(Color.RED));
+    gameSession.queueLaterEvent(new FreePlayEvent(Color.BLUE));
+
+    Observer handler = new GameController(gameSession) {
+      @Override
+      protected boolean canHandleEventType(Event event) {
+        return event instanceof StartGameEvent;
+      }
+
+      @Override
+      protected void startHandlingEvent() {
+        this.gameSession.beginCurrentEvent(this);
+      }
+    };
+
+    gameSession.addEventHandler(handler);
+    gameSession.addObserver(handler);
+
+    assertThrows(NoSuchElementException.class, gameSession::startGame);
+  }
 
   @Test
   public void startGame_success() {
@@ -442,6 +442,19 @@ public class GameSessionTests {
 
   @Test
   public void completeCurrentEvent_after_game_ends() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+    GameController controller = addMockEventHandlerToGameSession(gameSession);
+
+    gameSession.startGame();
+    gameSession.stopGame();
+    assertThrows(IllegalStateException.class, () -> gameSession.completeCurrentEvent(controller));
+  }
+
+
+  @Test
+  public void completeCurrentEvent_with_different_observer() {
     PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
     Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
     GameSession gameSession = new GameSession(players, queue);
