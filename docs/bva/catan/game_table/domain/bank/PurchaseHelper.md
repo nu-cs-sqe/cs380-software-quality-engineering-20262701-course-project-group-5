@@ -81,24 +81,25 @@ Isolate the two rejection reasons by making the other requirement sufficient.
 
 **Step 3: Concrete values**
 
-| Variable                                                | Values                                                                                                                                |
-|---------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| piece type                                              | Road or city |
-| cost                                                    | Road costs 1 brick and 1 lumber. City costs 2 grain and 3 ore. |
-| whether the piece is available in the buyer's inventory | A matching piece is available, or the inventory has no matching piece |
-| cards held compared with the cost for each type         | Exact city cost, road cost with 1 extra brick, city cost short by 1 ore |
-| whether any valid spot exists                           | At least one valid spot, or an empty set of valid spots |
+| Variable                                                | Values                                                                                                                                 |
+|---------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| piece type                                              | Road, city, or settlement                                                                                                              |
+| cost                                                    | Road: 1 brick and 1 lumber. City: 2 grain and 3 ore. Settlement: 1 brick, 1 lumber, 1 grain, and 1 wool.                               |
+| whether the piece is available in the buyer's inventory | A matching piece is available, or the inventory has no matching piece                                                                  |
+| cards held compared with the cost for each type         | Enough for a settlement, exact city cost, road cost with 1 extra brick, city cost short by 1 ore                                       |
+| whether any valid spot exists                           | At least one valid spot, or an empty set of valid spots                                                                                |
 | build result                                            | Payment and piece removal, rejection for insufficient resources or an unavailable piece, or rejection because there are no valid spots |
 
 **Step 4: Each choice**
 
-Use two different piece costs to verify that payment follows the supplied piece.
+Use the cost of each supported piece to verify that payment follows the supplied piece.
 
-|             | Inputs                                                                                                                                          | Expected output                                                                                                                                | Implemented?       |
-|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| Test Case 1 | Red has 2 brick and 1 lumber and an available Red road. The placement helper returns a valid spot. | The road leaves Red's piece inventory. Red retains 1 brick and 0 lumber. The bank gains 1 brick and 1 lumber. | :white_check_mark: |
-| Test Case 2 | Red has exactly 2 grain and 3 ore and an available Red city. The placement helper returns a valid spot. | The city leaves Red's piece inventory. Red's grain and ore drop to 0, and the bank gains 2 grain and 3 ore. | :white_check_mark: |
-| Test Case 3 | Red has 2 grain and 2 ore and an available Red city. | Throws `NotEnoughInventoryException` before transferring resources or removing the piece. | :white_check_mark: |
-| Test Case 4 | Red has the road cost and an available Red road. The placement helper returns an empty set of valid spots. | Throws `InvalidPlacementException` before transferring resources or removing the piece. | :white_check_mark: |
-| Test Case 5 | Red requests a Blue road. Red's inventory reports no matching piece. | Throws `NotEnoughInventoryException` before transferring resources or removing the piece. | :white_check_mark: |
-| Test Case 6 | Red requests a Red road. Red's inventory reports no matching piece. | Throws `NotEnoughInventoryException` before transferring resources or removing the piece. | :white_check_mark: |
+|             | Inputs                                                                                                                         | Expected output                                                                                                 | Implemented?       |
+|-------------|--------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | Red has 2 brick and 1 lumber and an available Red road. The placement helper returns a valid spot.                             | The road leaves Red's piece inventory. Red retains 1 brick and 0 lumber. The bank gains 1 brick and 1 lumber.   | :white_check_mark: |
+| Test Case 2 | Red has exactly 2 grain and 3 ore and an available Red city. The placement helper returns a valid spot.                        | The city leaves Red's piece inventory. Red's grain and ore drop to 0, and the bank gains 2 grain and 3 ore.     | :white_check_mark: |
+| Test Case 3 | Red has 2 grain and 2 ore and an available Red city.                                                                           | Throws `NotEnoughInventoryException` before transferring resources or removing the piece.                       | :white_check_mark: |
+| Test Case 4 | Red has the road cost and an available Red road. The placement helper returns an empty set of valid spots.                     | Throws `InvalidPlacementException` before transferring resources or removing the piece.                         | :white_check_mark: |
+| Test Case 5 | Red requests a Blue road. Red's inventory reports no matching piece.                                                           | Throws `NotEnoughInventoryException` before transferring resources or removing the piece.                       | :white_check_mark: |
+| Test Case 6 | Red requests a Red road. Red's inventory reports no matching piece.                                                            | Throws `NotEnoughInventoryException` before transferring resources or removing the piece.                       | :white_check_mark: |
+| Test Case 7 | Red has an available settlement and can pay 1 brick, 1 lumber, 1 grain, and 1 wool. The placement helper returns a valid spot. | The settlement leaves Red's piece inventory. Red pays one of each required resource and the bank receives them. | :white_check_mark: |

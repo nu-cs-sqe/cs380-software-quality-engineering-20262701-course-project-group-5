@@ -11,11 +11,13 @@ import catan.game_table.domain.piece.City;
 import catan.game_table.domain.piece.PieceData;
 import catan.game_table.domain.piece.PieceType;
 import catan.game_table.domain.piece.Road;
+import catan.game_table.domain.piece.Settlement;
 import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.domain.resource.*;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -257,6 +259,36 @@ public class PurchaseHelperTests {
         }
 
         EasyMock.verify(mockRedInventory, mockPlacementHelper, mockBank);
+    }
+
+    @Test
+    public void Build_SettlementHasValidSpot_PaysCostAndRemovesSettlementFromInventory()
+            throws NotEnoughInventoryException, InvalidPlacementException {
+        PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
+        Bank mockBank = EasyMock.createMock(Bank.class);
+        PlacementHelper mockPlacementHelper = EasyMock.createMock(PlacementHelper.class);
+        PurchaseHelper purchaseHelper = new PurchaseHelper(mockBank, Map.of(Color.RED, mockRedInventory), mockPlacementHelper);
+        Location mockLocation = EasyMock.createMock(Location.class);
+        BankResourceDistributor mockDistributor = EasyMock.createMock(BankResourceDistributor.class);
+        ScoreTracker mockScoreTracker = EasyMock.createMock(ScoreTracker.class);
+        Settlement settlement = new Settlement(new PieceData(Color.RED, PieceType.SETTLEMENT), mockDistributor, mockScoreTracker);
+        // uses real stacks to match arguments
+        List<ResourceStack> settlementCost = List.of(
+                new BrickResourceStack(1), new LumberResourceStack(1), new GrainResourceStack(1), new WoolResourceStack(1));
+
+        EasyMock.expect(mockRedInventory.hasPiece(settlement)).andReturn(true);
+        EasyMock.expect(mockPlacementHelper.getAndCacheValidSpots(settlement)).andReturn(Set.of(mockLocation));
+        for (ResourceStack cost : settlementCost) {
+            EasyMock.expect(mockRedInventory.hasResources(cost)).andReturn(true);
+            mockRedInventory.removeResources(cost);
+            mockBank.addResources(cost);
+        }
+        mockRedInventory.removePiece(settlement);
+        EasyMock.replay(mockRedInventory, mockBank, mockPlacementHelper);
+
+        purchaseHelper.build(Color.RED, settlement, mockLocation);
+
+        EasyMock.verify(mockRedInventory, mockBank, mockPlacementHelper);
     }
 
     @Test
