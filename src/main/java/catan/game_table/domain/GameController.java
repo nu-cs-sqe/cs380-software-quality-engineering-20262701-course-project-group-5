@@ -17,6 +17,9 @@ public abstract class GameController implements Observer {
     public final void update() {
         updateWithoutEvent();
         Event currentEvent = gameSession.peekCurrentEvent();
+        if (isEventBeingHandled()) {
+            return;
+        }
         if (canHandleEventType(currentEvent)) {
             declareHandlingEvent(currentEvent);
             startHandlingEvent();
