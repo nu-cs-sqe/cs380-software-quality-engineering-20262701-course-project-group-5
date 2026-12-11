@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -279,6 +280,30 @@ public class GameSessionTests {
     for (int i = 0; i < len; i++) {
       assertEquals(expectedEvents.get(i).getClass(), actualEvents.get(i).getClass());
     }
+  }
+
+  @Test
+  public void startGame_no_more_elements_afterwards() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    Observer handler = new GameController(gameSession) {
+      @Override
+      protected boolean canHandleEventType(Event event) {
+        return true;
+      }
+
+      @Override
+      protected void startHandlingEvent() {
+        this.gameSession.beginCurrentEvent(this);
+      }
+    };
+
+    gameSession.addEventHandler(handler);
+
+    assertThrows(NoSuchElementException.class, gameSession::startGame);
+
   }
 
 

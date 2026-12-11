@@ -48,7 +48,7 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
             this.notifyObservers();
         }
         // which means we check the `currentEventHandlers` for stuff
-        this.eventQueue.removeFirst(); // get rid of StartGameEvent
+        this.eventQueue.pollFirst(); // get rid of StartGameEvent
 
         // if no follow-up events are queued, something went wrong
         if (this.eventQueue.isEmpty()) {
