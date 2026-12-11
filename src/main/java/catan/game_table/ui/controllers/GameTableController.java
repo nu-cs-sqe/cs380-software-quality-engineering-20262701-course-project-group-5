@@ -1,13 +1,9 @@
 package catan.game_table.ui.controllers;
 
-import catan.game_table.domain.Color;
-import catan.game_table.domain.Dice;
-import catan.game_table.domain.GameController;
-import catan.game_table.domain.GameTableHolder;
+import catan.game_table.domain.*;
 import catan.game_table.domain.board.GameBoard;
 import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.events.*;
-import catan.game_table.domain.GameSession;
 import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.domain.player.PlayerData;
 import catan.game_table.domain.player.PlayerInventory;
@@ -120,28 +116,31 @@ public class GameTableController extends GameController {
   }
 
   public void onActionSelect(String playerInput) {
-    switch(playerInput) {
-      case "1":
-        GamePlayer activePlayer = gameSession.getPlayerWithColor(gameSession.getCurrentPlayerColor());
-        PlayerInventory playerInventory = activePlayer.getInventory();
-        List<DevelopmentType> devCards = playerInventory.getDevelopments();
-        gameTableView.displayDevCardOptions(devCards);
-        break;
-      case "2":
-        handleDiceRoll();
-        break;
-      case "3":
-        handlePurchaseSelect();
-        break;
-      case "4":
-        handleTradeSelect();
-        break;
-      case "5":
-        handleViewSelect();
-        break;
-      default:
-        gameTableView.showError("Please input one of the displayed numbers to take an action.");
-        gameTableView.displayActionOptions(gameSession.getGamePhase());
+    GamePhase gamePhase = gameSession.getGamePhase();
+    if(gamePhase == GamePhase.REGULAR) {
+      switch (playerInput) {
+        case "1":
+          GamePlayer activePlayer = gameSession.getPlayerWithColor(gameSession.getCurrentPlayerColor());
+          PlayerInventory playerInventory = activePlayer.getInventory();
+          List<DevelopmentType> devCards = playerInventory.getDevelopments();
+          gameTableView.displayDevCardOptions(devCards);
+          break;
+        case "2":
+          handleDiceRoll();
+          break;
+        case "3":
+          handlePurchaseSelect();
+          break;
+        case "4":
+          handleTradeSelect();
+          break;
+        case "5":
+          handleViewSelect();
+          break;
+        default:
+          gameTableView.showError("Please input one of the displayed numbers to take an action.");
+          gameTableView.displayActionOptions(gameSession.getGamePhase());
+      }
     }
   }
 
