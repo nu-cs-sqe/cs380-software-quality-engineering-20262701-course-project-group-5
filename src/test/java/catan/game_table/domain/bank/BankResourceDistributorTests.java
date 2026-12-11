@@ -203,6 +203,8 @@ public class BankResourceDistributorTests {
 
         testResourceDistributor.produceResources(Color.BLUE, secondBlueOrder);
 
+        EasyMock.expect(mockBank.getResourceCount(firstRedOrderWool.getClass())).andReturn(3);
+        EasyMock.expect(mockBank.getResourceCount(firstBlueOrderGrain.getClass())).andReturn(2);
         EasyMock.expect(mockBank.getResourceCount(secondBlueOrderOre.getClass())).andReturn(2);
 
         mockBlueInventory.addResources(secondBlueOrderOre);
