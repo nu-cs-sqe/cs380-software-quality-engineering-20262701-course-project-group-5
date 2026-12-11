@@ -124,9 +124,9 @@ public class BoardTranslation {
             Color.NONE, "\033[0m"
     );
 
-    private final String ansiReset = "\033[0m";
+    private static final String ansiReset = "\033[0m";
 
-    private final String tilingExample =
+    private static final String tilingExample =
             "      \\    / \n" +
             "   3W  *--*  \n" +
             "      /    \\ \n" +
