@@ -66,6 +66,12 @@ public class BankResourceDistributor extends Observed {
         }
     }
 
+    public void abortProduction() {
+        for (Class<? extends ResourceStack> currentPayoutType : payoutQueue.keySet()){
+            payoutQueue.get(currentPayoutType).clear();
+        }
+    }
+
     private void PayoutResourcesOfType(Class<? extends ResourceStack> payoutType, Set<Color> payoutRecipients){
         for (Color playerColor : payoutRecipients) {
             playerInventories.get(playerColor).addResources(payoutQueue.get(payoutType).get(playerColor));
