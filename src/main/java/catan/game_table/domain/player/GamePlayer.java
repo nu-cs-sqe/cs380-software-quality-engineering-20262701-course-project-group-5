@@ -29,6 +29,14 @@ public class GamePlayer {
     return this.victoryPoints;
   }
 
+  public int getAmountOfVictoryPointCards() {
+    return (int)this.inventory
+            .getDevelopments()
+            .stream()
+            .filter((DevelopmentType i) -> i == DevelopmentType.VICTORY_POINT)
+            .count();
+  }
+
   public void addVictoryPoints(int points) {
     if (points < 0) {
       throw new IllegalArgumentException("Points to add must be non-negative");

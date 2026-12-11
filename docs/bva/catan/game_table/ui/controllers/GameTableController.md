@@ -5,8 +5,9 @@ Classpath: catan.game_table.ui.controllers.GameTableController
 ### `public GameTableController(GameTableView gameTableView, GameSession gameSession, GameTableHolder gameTableHolder)`
 The constructor take in a`GameTableView` and `GameSession`, and assigns them to local private fields so that 
 the event driven methods can access their relevant data to modify the Game Table and update its display. The constructor 
-also takes a GameTableHolder object to have access to a GameBoard, Dice and Bank which are assigned 
-to local fields so the game table can manipulate and update this data as needed.
+also takes a GameTableHolder object to have access to a GameBoard, and Dice which are assigned 
+to local fields so the game table can manipulate and update this data as needed. Within the constructor
+two callbacks to the controller in the view are set to deal with input from players.
 
 ### `public void update()`
 Update is final in the `GameController` abstract class, but its effects differ based on controller because of the
@@ -68,7 +69,7 @@ A switch case that routes users through to method that handles the event type th
 selection or entry, an error is shown and they are reprompted to enter another action choice. This is a callback passed
 into the `GameControllerView`.
 
-### `protected void onDevTypeSelect(String selectedAction, int numCards)`
+### `protected void onDevTypeSelect(Pair<String,List<DevelopmentType>>)`
 Checks if input is a valid number given the number of cards a player has. Errors and reprompts player if not, otherwise
 returns the type from the selected index.
 
@@ -332,7 +333,7 @@ Needs:
 | Test Case 5 | `selectedAction`: 5  | `handleViewSelect`                                                                                                                            | :white_check_mark: |
 | Test Case 6 | `selectedAction`: "" | `GameTableView::showError()` called and then `GameTableView::displayActionOptions()` recalled                                                 | :white_check_mark: |
 
-### Method under test: `onDevTypeSelect(String selectedAction, List<DevelopmentType> devCards)`
+### Method under test: `onDevTypeSelect(Pair<String,List<DevelopmentType>>)`
 
 |             | Input                | Expected output                                                                               | Implemented?       |
 |-------------|----------------------|-----------------------------------------------------------------------------------------------|--------------------|
