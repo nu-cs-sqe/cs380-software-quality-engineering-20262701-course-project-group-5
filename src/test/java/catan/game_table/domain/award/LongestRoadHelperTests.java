@@ -16,15 +16,322 @@ import org.opentest4j.AssertionFailedError;
 import java.util.*;
 
 import static catan.game_table.domain.board.BoardMockUtil.*;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class LongestRoadHelperTests {
 
     @Test
-    public void GivenNoExistingLongestRoad_AndNewRoadMakesLength4_ExpectNothingChanges() {
+    public void UpdateLongestRoad_GivenNoExistingLongestRoad_AndNewRoadMakesLength4_ExpectNothingChanges() {
 
         Color playerColor1 = Color.RED;
         Color playerColor2 = Color.BLUE;
+
+        GameBoardVerticesAndEdges maps = getMapsForNoLongestRoadYet(playerColor1, playerColor2);
+
+        GameBoard gameBoard = makeGameBoardMock(maps.vertexMap, maps.edgeMap);
+
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.expect(player1.getAwards()).andStubReturn(new ArrayList<>());
+        EasyMock.expect(player2.getAwards()).andStubReturn(new ArrayList<>());
+
+        player1.addAward(EasyMock.anyObject());
+        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected call")).anyTimes();
+        player2.addAward(EasyMock.anyObject());
+        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected call")).anyTimes();
+
+        EasyMock.replay(gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+        longestRoadHelper.updateLongestRoad();
+
+        EasyMock.verify(player1, player2);
+
+    }
+
+    @Test
+    public void UpdateLongestRoad_GivenNoExistingLongestRoad_AndNewRoadMakesLength5_ExpectAwardGiven() {
+
+        Color playerColor1 = Color.RED;
+        Color playerColor2 = Color.BLUE;
+
+        GameBoardVerticesAndEdges maps = getMapsForFirstTimeLongestRoad(playerColor1, playerColor2);
+
+        GameBoard gameBoard = makeGameBoardMock(maps.vertexMap(), maps.edgeMap());
+
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.expect(player1.getAwards()).andStubReturn(new ArrayList<>());
+        EasyMock.expect(player2.getAwards()).andStubReturn(new ArrayList<>());
+
+        player1.addAward(EasyMock.anyObject());
+        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected call")).anyTimes();
+        player2.addAward(EasyMock.anyObject());
+        List<Object> actualArgs = new ArrayList<>();
+        EasyMock.expectLastCall().andAnswer(() -> {
+            actualArgs.addAll(Arrays.asList(EasyMock.getCurrentArguments()));
+            return null;
+        });
+
+        EasyMock.replay(gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+        longestRoadHelper.updateLongestRoad();
+
+        EasyMock.verify(player1, player2);
+        assertInstanceOf(LongestRoadAward.class, actualArgs.getFirst());
+
+    }
+
+    @Test
+    public void UpdateLongestRoad_GivenExistingLongestRoadOfLength5_AndNewRoadMakesLength5_ExpectNoChange() {
+
+        Color playerColor1 = Color.RED;
+        Color playerColor2 = Color.BLUE;
+
+        GameBoardVerticesAndEdges maps = getMapsForNoChangeLongestRoad(playerColor1, playerColor2);
+
+        GameBoard gameBoard = makeGameBoardMock(maps.vertexMap, maps.edgeMap);
+
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.expect(player1.getAwards()).andStubReturn(new ArrayList<>());
+        EasyMock.expect(player2.getAwards()).andStubReturn(new ArrayList<>());
+
+        player1.addAward(EasyMock.anyObject());
+        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected call")).anyTimes();
+        player2.addAward(EasyMock.anyObject());
+        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected call")).anyTimes();
+
+        EasyMock.replay(gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+        longestRoadHelper.updateLongestRoad();
+
+        EasyMock.verify(player1, player2);
+
+    }
+
+    @Test
+    public void UpdateLongestRoad_GivenExistingLongestRoadOfLength5_AndNewRoadMakesLength6_ExpectNoChange() {
+
+        Color playerColor1 = Color.RED;
+        Color playerColor2 = Color.BLUE;
+
+        GameBoardVerticesAndEdges maps = getMapsForIncreaseSameLongestRoad(playerColor1, playerColor2);
+
+        GameBoard gameBoard = makeGameBoardMock(maps.vertexMap, maps.edgeMap);
+
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.expect(player1.getAwards()).andStubReturn(new ArrayList<>());
+        EasyMock.expect(player2.getAwards()).andStubReturn(new ArrayList<>());
+
+        player1.addAward(EasyMock.anyObject());
+        List<Object> actualArgs = new ArrayList<>();
+        EasyMock.expectLastCall().andAnswer(() -> {
+            actualArgs.addAll(Arrays.asList(EasyMock.getCurrentArguments()));
+            return null;
+        });
+        player2.addAward(EasyMock.anyObject());
+        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected call")).anyTimes();
+
+        EasyMock.replay(gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+        longestRoadHelper.updateLongestRoad();
+
+        EasyMock.verify(player1, player2);
+        assertInstanceOf(LongestRoadAward.class, actualArgs.getFirst());
+
+    }
+
+    @Test
+    public void LongestRoadChanged_GivenNoUpdateYet_ExpectFalse() {
+
+        Color playerColor1 = Color.RED;
+        Color playerColor2 = Color.BLUE;
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+        GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.replay(gameBoard, gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+
+        boolean changed = longestRoadHelper.longestRoadChanged();
+
+        assertFalse(changed);
+
+    }
+
+    @Test
+    public void LongestRoadChanged_GivenOneUpdate_AndAwardChange_ExpectTrue() {
+
+        Color playerColor1 = Color.RED;
+        Color playerColor2 = Color.BLUE;
+
+        GameBoardVerticesAndEdges maps = getMapsForFirstTimeLongestRoad(playerColor1, playerColor2);
+
+        GameBoard gameBoard = makeGameBoardMock(maps.vertexMap, maps.edgeMap);
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.replay(gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+
+        longestRoadHelper.updateLongestRoad();
+        boolean changed = longestRoadHelper.longestRoadChanged();
+
+        assertTrue(changed);
+
+    }
+
+    @Test
+    public void LongestRoadChanged_GivenOneUpdate_AndNoChange_ExpectFalse() {
+
+        Color playerColor1 = Color.RED;
+        Color playerColor2 = Color.BLUE;
+
+        GameBoardVerticesAndEdges maps = getMapsForNoLongestRoadYet(playerColor1, playerColor2);
+
+        GameBoard gameBoard = makeGameBoardMock(maps.vertexMap, maps.edgeMap);
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.replay(gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+
+        longestRoadHelper.updateLongestRoad();
+        boolean changed = longestRoadHelper.longestRoadChanged();
+
+        assertFalse(changed);
+
+    }
+
+    @Test
+    public void LongestRoadChanged_GivenTwoUpdates_AndNoChange_ExpectFalse() {
+
+        Color playerColor1 = Color.RED;
+        Color playerColor2 = Color.BLUE;
+
+        GameBoardVerticesAndEdges maps1 = getMapsForNoLongestRoadYet(playerColor1, playerColor2);
+        GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
+        makeGameBoardMock(gameBoard, maps1.vertexMap, maps1.edgeMap);
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.replay(gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+
+        longestRoadHelper.updateLongestRoad();
+
+        GameBoardVerticesAndEdges maps2 = getMapsForNoLongestRoadYet(playerColor1, playerColor2);
+        EasyMock.reset(gameBoard);
+        makeGameBoardMock(gameBoard, maps2.vertexMap, maps2.edgeMap);
+
+        longestRoadHelper.updateLongestRoad();
+        boolean changed = longestRoadHelper.longestRoadChanged();
+
+        assertFalse(changed);
+
+    }
+
+    @Test
+    public void LongestRoadChanged_GivenTwoUpdates_AndAwardChange_ExpectTrue() {
+
+        Color playerColor1 = Color.RED;
+        Color playerColor2 = Color.BLUE;
+
+        GameBoardVerticesAndEdges maps1 = getMapsForNoLongestRoadYet(playerColor1, playerColor2);
+        GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
+        makeGameBoardMock(gameBoard, maps1.vertexMap, maps1.edgeMap);
+
+        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
+        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
+
+        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
+
+        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
+        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
+
+        EasyMock.replay(gamePlayersHolder, player1, player2);
+
+        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
+
+        longestRoadHelper.updateLongestRoad();
+
+        GameBoardVerticesAndEdges maps2 = getMapsForFirstTimeLongestRoad(playerColor1, playerColor2);
+        EasyMock.reset(gameBoard);
+        makeGameBoardMock(gameBoard, maps2.vertexMap, maps2.edgeMap);
+
+        longestRoadHelper.updateLongestRoad();
+        boolean changed = longestRoadHelper.longestRoadChanged();
+
+        assertTrue(changed);
+
+    }
+
+    private GameBoardVerticesAndEdges getMapsForNoLongestRoadYet(Color playerColor1, Color playerColor2) {
 
         List<Piece> player1Roads = new ArrayList<>();
         for (int i = 0; i < 4; i++) {
@@ -65,41 +372,14 @@ public class LongestRoadHelperTests {
                 Set.of("H", "I"), List.of(player2Roads.get(3)),
                 Set.of("I", "J"), List.of(player1NewRoad)
         ));
+
         Map<Set<String>, Edge> edgeMap = makeEdgeMocks(edgeNamePairs, edgePieces);
-
-        GameBoard gameBoard = makeGameBoardMock(vertexMap, edgeMap);
-
-        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
-
-        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
-        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
-
-        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
-        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
-        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
-
-        EasyMock.expect(player1.getAwards()).andStubReturn(new ArrayList<>());
-        EasyMock.expect(player2.getAwards()).andStubReturn(new ArrayList<>());
-
-        player1.addAward(EasyMock.anyObject());
-        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected call")).anyTimes();
-        player2.addAward(EasyMock.anyObject());
-        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected call")).anyTimes();
-
-        EasyMock.replay(gamePlayersHolder, player1, player2);
-
-        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
-        longestRoadHelper.updateLongestRoad();
-
-        EasyMock.verify(player1, player2);
+        GameBoardVerticesAndEdges maps = new GameBoardVerticesAndEdges(vertexMap, edgeMap);
+        return maps;
 
     }
 
-    @Test
-    public void GivenNoExistingLongestRoad_AndNewRoadMakesLength5_ExpectAwardGiven() {
-
-        Color playerColor1 = Color.RED;
-        Color playerColor2 = Color.BLUE;
+    private GameBoardVerticesAndEdges getMapsForFirstTimeLongestRoad(Color playerColor1, Color playerColor2) {
 
         List<Piece> player1Roads = new ArrayList<>();
         for (int i = 0; i < 4; i++) {
@@ -140,46 +420,14 @@ public class LongestRoadHelperTests {
                 Set.of("H", "I"), List.of(player2Roads.get(3)),
                 Set.of("I", "J"), List.of(player2NewRoad)
         ));
+
         Map<Set<String>, Edge> edgeMap = makeEdgeMocks(edgeNamePairs, edgePieces);
-
-        GameBoard gameBoard = makeGameBoardMock(vertexMap, edgeMap);
-
-        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
-
-        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
-        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
-
-        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
-        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
-        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
-
-        EasyMock.expect(player1.getAwards()).andStubReturn(new ArrayList<>());
-        EasyMock.expect(player2.getAwards()).andStubReturn(new ArrayList<>());
-
-        player1.addAward(EasyMock.anyObject());
-        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected call")).anyTimes();
-        player2.addAward(EasyMock.anyObject());
-        List<Object> actualArgs = new ArrayList<>();
-        EasyMock.expectLastCall().andAnswer(() -> {
-            actualArgs.addAll(Arrays.asList(EasyMock.getCurrentArguments()));
-            return null;
-        });
-
-        EasyMock.replay(gamePlayersHolder, player1, player2);
-
-        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
-        longestRoadHelper.updateLongestRoad();
-
-        EasyMock.verify(player1, player2);
-        assertInstanceOf(LongestRoadAward.class, actualArgs.getFirst());
+        GameBoardVerticesAndEdges maps = new GameBoardVerticesAndEdges(vertexMap, edgeMap);
+        return maps;
 
     }
 
-    @Test
-    public void GivenExistingLongestRoadOfLength5_AndNewRoadMakesLength5_ExpectNoChange() {
-
-        Color playerColor1 = Color.RED;
-        Color playerColor2 = Color.BLUE;
+    private GameBoardVerticesAndEdges getMapsForNoChangeLongestRoad(Color playerColor1, Color playerColor2) {
 
         List<Piece> player1Roads = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
@@ -222,40 +470,12 @@ public class LongestRoadHelperTests {
                 Set.of("J", "K"), List.of(player2NewRoad)
         ));
         Map<Set<String>, Edge> edgeMap = makeEdgeMocks(edgeNamePairs, edgePieces);
-
-        GameBoard gameBoard = makeGameBoardMock(vertexMap, edgeMap);
-
-        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
-
-        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
-        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
-
-        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
-        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
-        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
-
-        EasyMock.expect(player1.getAwards()).andStubReturn(new ArrayList<>());
-        EasyMock.expect(player2.getAwards()).andStubReturn(new ArrayList<>());
-
-        player1.addAward(EasyMock.anyObject());
-        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected call")).anyTimes();
-        player2.addAward(EasyMock.anyObject());
-        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected call")).anyTimes();
-
-        EasyMock.replay(gamePlayersHolder, player1, player2);
-
-        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
-        longestRoadHelper.updateLongestRoad();
-
-        EasyMock.verify(player1, player2);
+        GameBoardVerticesAndEdges maps = new GameBoardVerticesAndEdges(vertexMap, edgeMap);
+        return maps;
 
     }
 
-    @Test
-    public void GivenExistingLongestRoadOfLength5_AndNewRoadMakesLength6_ExpectAwardGiven() {
-
-        Color playerColor1 = Color.RED;
-        Color playerColor2 = Color.BLUE;
+    private GameBoardVerticesAndEdges getMapsForIncreaseSameLongestRoad(Color playerColor1, Color playerColor2) {
 
         List<Piece> player1Roads = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
@@ -289,38 +509,12 @@ public class LongestRoadHelperTests {
                 Set.of("F", "G"), List.of(player1NewRoad)
         ));
         Map<Set<String>, Edge> edgeMap = makeEdgeMocks(edgeNamePairs, edgePieces);
+        GameBoardVerticesAndEdges maps = new GameBoardVerticesAndEdges(vertexMap, edgeMap);
+        return maps;
 
-        GameBoard gameBoard = makeGameBoardMock(vertexMap, edgeMap);
+    }
 
-        GamePlayersHolder gamePlayersHolder = EasyMock.createMock(GameSession.class);
-
-        GamePlayer player1 = EasyMock.createNiceMock(GamePlayer.class);
-        GamePlayer player2 = EasyMock.createNiceMock(GamePlayer.class);
-
-        EasyMock.expect(gamePlayersHolder.getPlayers()).andStubReturn(Map.of(playerColor1, player1, playerColor2, player2));
-        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player1);
-        EasyMock.expect(gamePlayersHolder.getPlayerWithColor(playerColor1)).andStubReturn(player2);
-
-        EasyMock.expect(player1.getAwards()).andStubReturn(new ArrayList<>());
-        EasyMock.expect(player2.getAwards()).andStubReturn(new ArrayList<>());
-
-        player1.addAward(EasyMock.anyObject());
-        List<Object> actualArgs = new ArrayList<>();
-        EasyMock.expectLastCall().andAnswer(() -> {
-            actualArgs.addAll(Arrays.asList(EasyMock.getCurrentArguments()));
-            return null;
-        });
-        player2.addAward(EasyMock.anyObject());
-        EasyMock.expectLastCall().andThrow(new AssertionFailedError("Unexpected call")).anyTimes();
-
-        EasyMock.replay(gamePlayersHolder, player1, player2);
-
-        LongestRoadHelper longestRoadHelper = new LongestRoadHelper(gameBoard, gamePlayersHolder);
-        longestRoadHelper.updateLongestRoad();
-
-        EasyMock.verify(player1, player2);
-        assertInstanceOf(LongestRoadAward.class, actualArgs.getFirst());
-
+    private record GameBoardVerticesAndEdges(Map<String, Vertex> vertexMap, Map<Set<String>, Edge> edgeMap) {
     }
 
 }
