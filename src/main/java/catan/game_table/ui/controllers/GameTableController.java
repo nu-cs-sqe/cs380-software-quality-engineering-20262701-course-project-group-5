@@ -12,6 +12,8 @@ import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.domain.player.PlayerData;
 import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.ui.views.GameTableView;
+import javafx.util.Pair;
+
 import java.util.List;
 
 public class GameTableController extends GameController {
@@ -29,6 +31,8 @@ public class GameTableController extends GameController {
             FreePlayEvent.class,
             DiceRollEvent.class,
             ProductionEvent.class);
+    this.gameTableView.setOnActionChoice(this::onActionSelect);
+    this.gameTableView.setOnDevCardChoice(this::onDevTypeSelect);
   }
 
   @Override
@@ -146,7 +150,9 @@ public class GameTableController extends GameController {
     gameSession.queueLaterEvent(freePlayEvent);
   }
 
-  void onDevTypeSelect(String playerAction, List<DevelopmentType> devCards) {
+  public void onDevTypeSelect(Pair<String, List<DevelopmentType>> devSelection) {
+    String playerAction = devSelection.getKey();
+    List<DevelopmentType> devCards = devSelection.getValue();
     int cardChoice = Integer.parseInt(playerAction);
     if (cardChoice >= 0 && cardChoice < devCards.size()) {
       handleDevSelect(devCards.get(cardChoice));

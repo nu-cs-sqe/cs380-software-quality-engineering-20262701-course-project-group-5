@@ -7,6 +7,9 @@ import java.util.List;
 import java.util.Map;
 
 public class GameSession implements GamePlayersHolder {
+    public GameSession(Map<Color, GamePlayer> playerMap, PlayerTurnQueue playerTurnQueue) {
+    }
+
     public Event peekCurrentEvent() {
         return null;
     }
