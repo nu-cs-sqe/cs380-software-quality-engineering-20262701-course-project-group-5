@@ -19,19 +19,10 @@ public class BankResourceDistributor extends Observed {
 
         payoutQueue = new HashMap<Class<? extends ResourceStack>, Map<Color, ResourceStack>>();
     }
+
     public void produceResources(Color color, List<ResourceStack> products){
         for (ResourceStack producedStack : products){
-            Class<? extends ResourceStack> producedStackType = producedStack.getClass();
-            if (! payoutQueue.containsKey(producedStackType)){
-                payoutQueue.put(producedStackType, new HashMap<Color, ResourceStack>());
-            }
-            if (payoutQueue.get(producedStackType).containsKey(color)){
-                ResourceStack combinedStack = payoutQueue.get(producedStackType).get(color).add(producedStack);
-                ReplaceCurrentStackInPayoutsWith(color, combinedStack);
-            }
-            else{
-                payoutQueue.get(producedStackType).put(color, producedStack);
-            }
+            addToResourcesQueue(color, producedStack);
         }
     }
 
@@ -54,15 +45,18 @@ public class BankResourceDistributor extends Observed {
                     Color recipientColor = payoutRecipients.iterator().next();
                     ResourceStack currentStack = payoutQueue.get(currentPayoutType).get(recipientColor);
                     ResourceStack stackWithCorrectedAmount = currentStack.subtract(currentStack.getSize() - bank.getResourceCount(currentPayoutType));
-                    ReplaceCurrentStackInPayoutsWith(recipientColor, stackWithCorrectedAmount);
+                    payoutQueue.get(currentPayoutType).put(recipientColor, stackWithCorrectedAmount);
                 }
                 else{
+                    payoutQueue.get(currentPayoutType).clear();
                     continue;
                 }
             }
+
             PayoutResourcesOfType(currentPayoutType, payoutRecipients);
+
+            payoutQueue.get(currentPayoutType).clear();
         }
-        // Clear the payout queue here
     }
 
     private void PayoutResourcesOfType(Class<? extends ResourceStack> payoutType, Set<Color> payoutRecipients){
@@ -71,8 +65,13 @@ public class BankResourceDistributor extends Observed {
         }
     }
 
-    private void ReplaceCurrentStackInPayoutsWith(Color playerColor, ResourceStack stack){
-        payoutQueue.get(stack.getClass()).remove(playerColor);
-        payoutQueue.get(stack.getClass()).put(playerColor, stack);
+    private void addToResourcesQueue(Color playerColor, ResourceStack stack){
+        if (payoutQueue.get(stack.getClass()).containsKey(playerColor)) {
+            payoutQueue.get(stack.getClass()).merge(playerColor, stack, ResourceStack::add);
+        }
+        else{
+            payoutQueue.get(stack.getClass()).put(new HashMap<Color, ResourceStack>());
+            payoutQueue.get(stack.getClass()).put(playerColor, stack);
+        }
     }
 }
