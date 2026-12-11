@@ -8,6 +8,7 @@ import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.domain.player.PlayerData;
 import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.domain.resource.ResourceStack;
+import javafx.util.Pair;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -22,7 +23,7 @@ public class GameTableView {
   private static final String BUNDLE_NAME = "messages";
   private final Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
   private Consumer<String> onActionChoice;
-  private Consumer<String> onDevCardChoice;
+  private Consumer<Pair<String, List<DevelopmentType>>> onDevCardChoice;
 
   public GameTableView() {
     messages = ResourceBundle.getBundle(BUNDLE_NAME, ENGLISH);
@@ -38,7 +39,7 @@ public class GameTableView {
   public void setOnActionChoice(Consumer<String> onActionChoice) {
     this.onActionChoice = onActionChoice;
   }
-  public void setOnDevCardChoice(Consumer<String> onDevCardChoice) {
+  public void setOnDevCardChoice(Consumer<Pair<String, List<DevelopmentType>>> onDevCardChoice) {
     this.onDevCardChoice = onDevCardChoice;
   }
 
@@ -64,7 +65,7 @@ public class GameTableView {
       System.out.println(i + ". " + devCards.get(i).toString() + " Card");
     }
     String userInput = scanner.nextLine();
-    onDevCardChoice.accept(userInput);
+    onDevCardChoice.accept(new Pair<>(userInput, devCards));
   }
 
   public void refresh(GamePlayer activePlayer) {

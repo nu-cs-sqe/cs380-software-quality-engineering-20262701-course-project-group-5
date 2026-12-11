@@ -1,21 +1,24 @@
 package catan.game_table.domain;
 
-import catan.game_table.domain.board.Edge;
+import catan.game_table.domain.bank.Bank;
 import catan.game_table.domain.board.GameBoard;
-import catan.game_table.domain.board.Hex;
-import catan.game_table.domain.board.Vertex;
-
-import java.util.Set;
 
 public class GameTableHolder {
+    private GameBoard gameBoard;
+    private Dice dice;
+    private Bank bank;
+
+    public GameTableHolder(GameBoard gameBoard, Dice dice, Bank bank) {
+        this.gameBoard = gameBoard;
+        this.bank = bank;
+        this.dice = dice;
+    }
+
     public Dice getDice() {
-        return new Dice();
+        return dice;
     }
 
     public GameBoard getGameBoard() {
-        Set<Hex> hexes = Set.of();
-        Set<Vertex> vertices = Set.of();
-        Set<Edge> edges = Set.of();
-        return new GameBoard(hexes, vertices, edges);
+        return gameBoard;
     }
 }
