@@ -5,9 +5,16 @@ import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.game_table.domain.resource.*;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.ResourceLock;
+import org.junit.jupiter.api.parallel.Resources;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class BankResourceDistributorTests {
     // ProduceResources tests
@@ -182,7 +189,8 @@ public class BankResourceDistributorTests {
     }
 
     @Test
-    public void FinalizeProduction_BankWithdrawalFails_PlayerReceivesNothing() throws NotEnoughInventoryException {
+    @ResourceLock(Resources.SYSTEM_OUT)
+    public void FinalizeProduction_BankWithdrawalFails_ReportsFailureAndCreditsNothing() throws NotEnoughInventoryException {
         ResourceInventory mockRedInventory = EasyMock.createMock(ResourceInventory.class);
         Bank mockBank = EasyMock.createMock(Bank.class);
         BankResourceDistributor distributor = new BankResourceDistributor(Map.of(Color.RED, mockRedInventory), mockBank);
@@ -194,8 +202,16 @@ public class BankResourceDistributorTests {
         EasyMock.replay(mockRedInventory, mockBank);
 
         distributor.produceResources(Color.RED, List.of(wool));
-        distributor.finalizeProduction();
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOutput = System.out;
+        try (PrintStream capturedOutput = new PrintStream(output, true, StandardCharsets.UTF_8)) {
+            System.setOut(capturedOutput);
+            distributor.finalizeProduction();
+        } finally {
+            System.setOut(originalOutput);
+        }
 
+        assertTrue(output.toString(StandardCharsets.UTF_8).contains("bank has run out of resources while paying out WoolResourceStack"));
         EasyMock.verify(mockRedInventory, mockBank);
     }
 
