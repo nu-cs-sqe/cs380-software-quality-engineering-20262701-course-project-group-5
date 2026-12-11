@@ -147,6 +147,9 @@ public class GameTableController extends GameController {
         case "1":
           handleDiceRoll();
           break;
+        case "2":
+          handleViewSelect();
+          break;
       }
     }
   }
