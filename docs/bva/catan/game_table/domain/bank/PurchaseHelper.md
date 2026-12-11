@@ -52,12 +52,12 @@ Checks whether the buyer can cover all required resource quantities. Covered thr
 
 **Step 4: Each choice**
 
-Isolate the two rejection reasons by making the other requirement sufficient.
+Isolate the two rejection reasons by making the other requirement sufficient. Removed references to Knight due to scope reduction.
 
 |             | Inputs                                                                                                                              | Expected output                                                                                                                                                       | Implemented?       |
 |-------------|-------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
 | Test Case 1 | Red has exactly 1 grain, 1 wool, and 1 ore. Blue also has the required resources. The deck has one Year of Plenty. Red buys a card. | Red loses 1 grain, 1 wool, and 1 ore and gains the Year of Plenty. The bank gains those three resources and its deck becomes empty. Blue's inventory stays as it was. | :white_check_mark: |
-| Test Case 2 | Red has 1 grain, 1 wool, 0 ore, and 1 brick. The deck has one Year of Plenty. Red tries to buy a card.                              | Throws `NotEnoughInventoryException`. Red and the bank retain their resource counts, and the Knight stays in the deck.                                                | :white_check_mark: |
+| Test Case 2 | The bank reports that a development card is available. Red cannot pay the required 1 ore and tries to buy a card.                   | Throws `NotEnoughInventoryException` before drawing a card or transferring resources.                                                                                 | :white_check_mark: |
 | Test Case 3 | Red has 1 grain, 1 wool, and 1 ore, and the deck is empty. Red tries to buy a card.                                                 | Throws `NotEnoughInventoryException`. Red and the bank retain their resource counts, and Red gains no card.                                                           | :white_check_mark: |
 
 ### Test: `build(Color buyerColor, T piece, Location location)`

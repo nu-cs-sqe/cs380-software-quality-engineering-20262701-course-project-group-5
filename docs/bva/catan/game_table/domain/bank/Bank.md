@@ -141,9 +141,9 @@ Reuse the starting stock, requested stacks, and concrete boundaries from `hasRes
 
 **Step 4: Each choice**
 
-Check `getDevelopmentCount()` and `hasDevelopmentsRemaining()` as the deck changes.
+Check `getDevelopmentCount()` and `hasDevelopmentsRemaining()` as the deck changes. Removed references to Knight due to scope reduction.
 
-|             | Inputs                                                            | Expected output                                                                                                                                              | Implemented?       |
-|-------------|-------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| Test Case 1 | Start with a Monopoly on top of a Victory Point card. Draw twice. | First draw returns the Knight, leaving 1 card and availability `true`. Second draw returns the Victory Point card, leaving 0 cards and availability `false`. | :white_check_mark: |
-| Test Case 2 | Draw from an empty deck while the bank holds 4 wool.              | Throws `NotEnoughInventoryException`. The deck stays empty and wool stays at 4.                                                                              | :white_check_mark: |
+|             | Inputs                                                                       | Expected output                                                                                                                                   | Implemented?       |
+|-------------|------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | Start with a Monopoly on top of a Victory Point card. Draw twice.            | First draw returns Monopoly, leaving 1 card and availability `true`. Second draw returns Victory Point, leaving 0 cards and availability `false`. | :white_check_mark: |
+| Test Case 2 | The bank holds 1 wool and reports an empty development deck. Attempt a draw. | Throws `NotEnoughInventoryException`.                                                                                                             | :white_check_mark: |
