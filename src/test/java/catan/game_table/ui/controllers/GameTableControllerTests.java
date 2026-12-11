@@ -722,12 +722,14 @@ public class GameTableControllerTests {
         gameSession.queueLaterEvent(EasyMock.anyObject());
         EasyMock.expectLastCall().times(2);
 
-        gameSession.completeCurrentEvent();
-        EasyMock.expectLastCall();
-
-        EasyMock.replay(gameTableView, gameSession, gameTableHolder, dice);
+        EasyMock.replay(gameTableView);
 
         GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        gameSession.completeCurrentEvent(gameTableController);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameSession, gameTableHolder, dice);
 
         gameTableController.onActionSelect(playerInput);
 
