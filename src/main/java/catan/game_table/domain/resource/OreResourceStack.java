@@ -9,4 +9,9 @@ public class OreResourceStack extends ResourceStack {
     protected ResourceStack makeNewStackOfSameType(int size) {
         return new OreResourceStack(size);
     }
+
+    @Override
+    public String toString() {
+        return "Ore";
+    }
 }

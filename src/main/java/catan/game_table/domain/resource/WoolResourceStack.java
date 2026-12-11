@@ -9,4 +9,9 @@ public class WoolResourceStack extends ResourceStack {
     protected ResourceStack makeNewStackOfSameType(int size) {
         return new WoolResourceStack(size);
     }
+
+    @Override
+    public String toString() {
+        return "Wool";
+    }
 }
