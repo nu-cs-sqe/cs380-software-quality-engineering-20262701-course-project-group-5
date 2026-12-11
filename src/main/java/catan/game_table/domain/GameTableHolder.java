@@ -6,11 +6,9 @@ import catan.game_table.domain.board.GameBoard;
 public class GameTableHolder {
     private GameBoard gameBoard;
     private Dice dice;
-    private Bank bank;
 
-    public GameTableHolder(GameBoard gameBoard, Dice dice, Bank bank) {
+    public GameTableHolder(GameBoard gameBoard, Dice dice) {
         this.gameBoard = gameBoard;
-        this.bank = bank;
         this.dice = dice;
     }
 
