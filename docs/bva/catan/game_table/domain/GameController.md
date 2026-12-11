@@ -96,4 +96,4 @@ Note: partial mocking must be used when writing unit tests in order to expect th
 |             | Inputs                      | Expected output                                                                      | Implemented?       |
 |-------------|-----------------------------|--------------------------------------------------------------------------------------|--------------------|
 | Test Case 1 | `handledEvent` is empty     | `IllegalStateException`                                                              | :white_check_mark: |
-| Test Case 2 | `handledEvent` is not empty | `completeCurrentEvent` is called on `gameSession` and `handledEvent` is set to empty | :x:                |
+| Test Case 2 | `handledEvent` is not empty | `completeCurrentEvent` is called on `gameSession` and `handledEvent` is set to empty | :white_check_mark: |

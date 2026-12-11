@@ -213,4 +213,21 @@ public class GameControllerTests {
 
     }
 
+    @Test
+    public void FinishHandlingEvent_GivenEventPresent_CompletesEventAndClearsHandledEvent() {
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameController gameController = EasyMock.partialMockBuilder(GameController.class)
+                .withConstructor(GameSession.class)
+                .withArgs(gameSession)
+                .createMock();
+        gameController.handledEvent = Optional.of(new PlacementEvent());
+        gameSession.completeCurrentEvent();
+        EasyMock.replay(gameSession);
+
+        gameController.finishHandlingEvent();
+
+        assertTrue(gameController.handledEvent.isEmpty());
+        EasyMock.verify(gameSession);
+    }
+
 }
