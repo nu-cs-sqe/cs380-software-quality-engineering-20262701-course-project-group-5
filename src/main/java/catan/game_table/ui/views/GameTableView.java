@@ -33,7 +33,7 @@ public class GameTableView {
     final String playerTurnMessage = messages.getString("playerTurnMessage");
     Color playerColor = playerData.color();
     String playerName = playerData.name();
-    System.out.println(playerColor.toString() + " " + playerName + " "+ playerTurnMessage);
+    System.out.println(playerColor.toString() + " Player " + playerName + playerTurnMessage);
   }
 
   public void setOnActionChoice(Consumer<String> onActionChoice) {
@@ -57,12 +57,12 @@ public class GameTableView {
   }
 
   public void displayDiceRoll(Color color, int rolledNum) {
-    System.out.println(color.toString() + "Player rolled" + rolledNum);
+    System.out.println(color.toString() + " Player rolled " + rolledNum);
   }
 
   public void displayDevCardOptions(List<DevelopmentType> devCards) {
     for(int i = 0; i < devCards.size(); i++) {
-      System.out.println(i + ". " + devCards.get(i).toString() + " Card");
+      System.out.println((i + 1) + ". " + devCards.get(i).toString() + " Card");
     }
     String userInput = scanner.nextLine();
     onDevCardChoice.accept(new Pair<>(userInput, devCards));
@@ -72,20 +72,22 @@ public class GameTableView {
     PlayerInventory playerInventory = activePlayer.getInventory();
     List<ResourceStack> resources = playerInventory.getResources();
     List<DevelopmentType> devCards = playerInventory.getDevelopments();
-    System.out.println("Resources:");
+    System.out.println("Inventory:");
     for(int i = 0; i < resources.size(); i++) {
-      String resourceType = resources.get(i).getClass().toString();
+      System.out.print("Resources: ");
+      String resourceType = resources.get(i).toString();
       int size = resources.get(i).getSize();
-      System.out.println(size + " " + resourceType + ", ");
-      if(i == devCards.size() - 1) {
-        System.out.println(resourceType + ": " + size + "\n");
+      System.out.print(size + " " + resourceType + ", ");
+      if(i == resources.size() - 1) {
+        System.out.println(resourceType + ": " + size);
       }
     }
-    for(int i = 0; i < devCards.size(); i++) {
-      String devCardType = devCards.get(i).toString();
-      System.out.println(devCardType + ", ");
-      if(i == devCards.size() - 1) {
-        System.out.println(devCardType + "\n");
+    for(int j = 0; j < devCards.size(); j++) {
+      System.out.print("Development Cards: ");
+      String devCardType = devCards.get(j).toString();
+      System.out.print(devCardType + ", ");
+      if(j == devCards.size() - 1) {
+        System.out.println(devCardType);
       }
     }
   }
