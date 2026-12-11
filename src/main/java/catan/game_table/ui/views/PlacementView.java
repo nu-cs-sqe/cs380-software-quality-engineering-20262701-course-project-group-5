@@ -11,13 +11,18 @@ import java.util.function.Consumer;
 
 public class PlacementView implements View {
 
-    private final ResourceBundle messages;
+    private static final String BUNDLE_NAME = "messages";
+
+    private ResourceBundle messages;
+    private Locale locale;
+
     private final GameBoardPrinter gameBoardPrinter;
     private final Scanner scanner;
     private Consumer<String> onPlaceCallback;
 
-    public PlacementView(ResourceBundle messages, GameBoardPrinter gameBoardPrinter) {
-        this.messages = messages;
+    public PlacementView(GameBoardPrinter gameBoardPrinter) {
+        this.locale = Locale.forLanguageTag("en");
+        this.messages = ResourceBundle.getBundle(BUNDLE_NAME, locale);
         this.gameBoardPrinter = gameBoardPrinter;
         this.scanner = new Scanner(System.in, StandardCharsets.UTF_8);
     }
@@ -69,6 +74,11 @@ public class PlacementView implements View {
 
     public void showInvalidPlacementMessage() {
         printMessage(messages.getString("invalidPlacement"));
+    }
+
+    public void setLanguage(Locale locale) {
+        this.locale = locale;
+        this.messages = ResourceBundle.getBundle(BUNDLE_NAME, locale);
     }
 
     public void showLongestRoadMessage(Color playerColor) {
