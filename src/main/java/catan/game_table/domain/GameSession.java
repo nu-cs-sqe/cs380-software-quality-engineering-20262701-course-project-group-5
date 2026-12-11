@@ -160,21 +160,6 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
 
         this.currentEventHandlers.remove(handler);
         this.viableHandlers.remove(handler);
-
-        // If there are subsequently no remaining handlers for this event,
-        // the event queue advances and observers are notified via notifyObservers
-        // until beginCurrentEvent is called on a later event.
-        if (this.currentEventHandlers.isEmpty()) {
-            this.eventQueue.removeFirst();
-
-            if (this.eventQueue.isEmpty()) {
-                throw new NoSuchElementException("Event queue is empty somehow");
-            }
-
-            this.viableHandlers.clear();
-
-            this.notifyObservers();
-        }
     }
 
     @Override

@@ -306,17 +306,6 @@ public class GameSessionTests {
   }
 
   @Test
-  public void beginCurrentEvent_never_ending_free_play() {
-    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
-    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
-    GameSession gameSession = new GameSession(players, queue);
-    addMockEventHandlerToGameSession(gameSession);
-
-    gameSession.startGame();
-    // TODO: implemnt, accidentally commited with other fix
-  }
-
-  @Test
   public void startGame_no_more_elements_afterwards() {
     PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
     Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
@@ -497,7 +486,6 @@ public class GameSessionTests {
     assertDoesNotThrow(() -> gameSession.completeCurrentEvent(handler));
 
   }
-
 
 
   // for some reason startGame depends on every other function while also
