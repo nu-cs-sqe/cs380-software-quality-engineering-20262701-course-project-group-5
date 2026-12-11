@@ -282,6 +282,39 @@ public class GameSessionTests {
     }
   }
 
+
+  @Test
+  public void beginCurrentEvent_before_game_starts() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    assertThrows(IllegalStateException.class, () -> gameSession.beginCurrentEvent(new MockController(gameSession)));
+  }
+
+
+  @Test
+  public void beginCurrentEvent_after_game_ends() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+    GameController controller = addMockEventHandlerToGameSession(gameSession);
+
+    gameSession.startGame();
+    gameSession.stopGame();
+    assertThrows(IllegalStateException.class, () -> gameSession.beginCurrentEvent(controller));
+  }
+
+  @Test
+  public void beginCurrentEvent_never_ending_free_play() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+    addMockEventHandlerToGameSession(gameSession);
+
+    gameSession.startGame();
+  }
+
   @Test
   public void startGame_no_more_elements_afterwards() {
     PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
@@ -309,34 +342,11 @@ public class GameSessionTests {
 
 
   @Test
-  public void beginCurrentEvent_before_game_starts() {
-    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
-    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
-    GameSession gameSession = new GameSession(players, queue);
-
-    assertThrows(IllegalStateException.class, () -> gameSession.beginCurrentEvent(new MockController(gameSession)));
-  }
-
-
-  @Test
-  public void beginCurrentEvent_after_game_ends() {
-    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
-    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
-    GameSession gameSession = new GameSession(players, queue);
-    GameController controller = addMockEventHandlerToGameSession(gameSession);
-
-    gameSession.startGame();
-    gameSession.stopGame();
-    assertThrows(IllegalStateException.class, () -> gameSession.beginCurrentEvent(controller));
-  }
-
-
-  @Test
   public void startGameTwice() {
     PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
     Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
     GameSession gameSession = new GameSession(players, queue);
-    GameController controller = addMockEventHandlerToGameSession(gameSession);
+    addMockEventHandlerToGameSession(gameSession);
 
     gameSession.startGame();
     assertThrows(IllegalStateException.class, gameSession::startGame);
@@ -347,7 +357,7 @@ public class GameSessionTests {
     PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
     Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
     GameSession gameSession = new GameSession(players, queue);
-    GameController controller = addMockEventHandlerToGameSession(gameSession);
+    addMockEventHandlerToGameSession(gameSession);
 
     gameSession.startGame();
     gameSession.stopGame();
@@ -419,6 +429,27 @@ public class GameSessionTests {
     addMockEventHandlerToGameSession(gameSession);
 
     assertDoesNotThrow(gameSession::startGame);
+  }
+
+  @Test
+  public void completeCurrentEvent_before_game_Start() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    assertThrows(IllegalStateException.class, () -> gameSession.completeCurrentEvent(new MockController(gameSession)));
+  }
+
+  @Test
+  public void completeCurrentEvent_after_game_ends() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+    GameController controller = addMockEventHandlerToGameSession(gameSession);
+
+    gameSession.startGame();
+    gameSession.stopGame();
+    assertThrows(IllegalStateException.class, () -> gameSession.completeCurrentEvent(controller));
   }
 
 
