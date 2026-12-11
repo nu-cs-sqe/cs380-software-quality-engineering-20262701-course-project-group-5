@@ -15,6 +15,7 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
     private final Deque<Event> eventQueue;
     private final Set<Observer> viableHandlers;
     private final Set<Observer> currentEventHandlers;
+    private final Set<Observer> pendingCompletions;
 
     private boolean gameStarted;
     private GamePhase gamePhase;
@@ -26,6 +27,7 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
         this.gamePhase = GamePhase.SETUP;
         this.viableHandlers = new HashSet<>();
         this.currentEventHandlers = new HashSet<>();
+        this.pendingCompletions = new HashSet<>();
 
         // we dont have any concurrency
         // and a liked list would have O(1) removal and stuff
@@ -46,12 +48,14 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
 
         while (this.currentEventHandlers.isEmpty()) {
             this.notifyObservers();
+            this.eventQueue.removeFirst();
         }
         // which means we check the `currentEventHandlers` for stuff
         this.eventQueue.pollFirst(); // get rid of StartGameEvent
 
         // if no follow-up events are queued, something went wrong
-        if (this.eventQueue.isEmpty()) {
+        // or no handlers are being put in, something also went wrong
+        if (this.eventQueue.isEmpty() || this.currentEventHandlers.isEmpty()) {
             throw new NoSuchElementException();
         }
 
@@ -152,6 +156,7 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
         }
 
         this.currentEventHandlers.remove(handler);
+        this.viableHandlers.remove(handler);
 
         // If there are subsequently no remaining handlers for this event,
         // the event queue advances and observers are notified via notifyObservers

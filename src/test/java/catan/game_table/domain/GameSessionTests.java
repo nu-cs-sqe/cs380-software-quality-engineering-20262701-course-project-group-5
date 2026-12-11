@@ -308,11 +308,63 @@ public class GameSessionTests {
   }
 
 
+  @Test
+  public void beginCurrentEvent_before_game_starts() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    assertThrows(IllegalStateException.class, () -> gameSession.beginCurrentEvent(new MockController(gameSession)));
+  }
+
+
+  @Test
+  public void beginCurrentEvent_after_game_ends() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+    GameController controller = addMockEventHandlerToGameSession(gameSession);
+
+    gameSession.startGame();
+    gameSession.stopGame();
+    assertThrows(IllegalStateException.class, () -> gameSession.beginCurrentEvent(controller));
+  }
+
+  @Test
+  public void startGame_one_free_play_but_no_handlers() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    gameSession.queueLaterEvent(new FreePlayEvent(Color.RED));
+
+    Observer handler = new GameController(gameSession) {
+      @Override
+      protected boolean canHandleEventType(Event event) {
+        return event instanceof StartGameEvent;
+      }
+
+      @Override
+      protected void startHandlingEvent() {
+        this.gameSession.beginCurrentEvent(this);
+      }
+    };
+
+    gameSession.addEventHandler(handler);
+    gameSession.addObserver(handler);
+
+    assertThrows(NoSuchElementException.class, gameSession::startGame);
+
+  }
+
+
   // for some reason startGame depends on every other function while also
   // every function depending on this one
   // so do this so I dont have to
-  private static void addMockEventHandlerToGameSession(GameSession gameSession) {
-    gameSession.addEventHandler(new MockController(gameSession));
+  private static MockController addMockEventHandlerToGameSession(GameSession gameSession) {
+    MockController controller = new MockController(gameSession);
+    gameSession.addEventHandler(controller);
+    return controller;
   }
 
 }
