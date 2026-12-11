@@ -102,4 +102,33 @@ public class WinControllerTests {
         EasyMock.verify(gameSession, redPlayer, winView);
     }
 
+    @Test
+    public void startHandlingEvent_red_11_score_wins() {
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        WinView winView = EasyMock.createMock(WinView.class);
+
+        GamePlayer redPlayer = EasyMock.createMock(GamePlayer.class);
+
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andReturn(Color.RED);
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(GamePhase.REGULAR);
+        EasyMock.expect(gameSession.getPlayerWithColor(Color.RED)).andReturn(redPlayer);
+
+        gameSession.stopGame();
+        EasyMock.expectLastCall();
+
+        EasyMock.expect(redPlayer.getAmountOfVictoryPointCards()).andReturn(0);
+        EasyMock.expect(redPlayer.getVictoryPoints()).andReturn(11);
+        EasyMock.expect(redPlayer.getPlayerData()).andReturn(new PlayerData(Color.RED, "RED"));
+
+        winView.showWinner(Color.RED, "RED", 0, 11);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameSession, redPlayer, winView);
+
+        WinController controller = new WinController(gameSession, winView);
+        controller.startHandlingEvent();
+
+        EasyMock.verify(gameSession, redPlayer, winView);
+    }
+
 }
