@@ -50,7 +50,6 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
         // Starts the game by advancing the event queue and calling notifyObservers until
         // beginCurrentEvent is called to indicate an event is being handled.
 
-
         while (this.currentEventHandlers.isEmpty()) {
             this.notifyObservers();
             this.eventQueue.removeFirst();
