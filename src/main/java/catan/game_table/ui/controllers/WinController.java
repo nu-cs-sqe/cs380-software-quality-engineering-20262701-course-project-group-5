@@ -2,12 +2,10 @@ package catan.game_table.ui.controllers;
 
 import catan.game_table.domain.*;
 import catan.game_table.domain.events.Event;
-import catan.game_table.domain.events.FreePlayEvent;
 import catan.game_table.domain.events.WinCheckEvent;
 import catan.game_table.domain.player.GamePlayer;
 import catan.game_table.ui.views.WinView;
 
-import java.util.List;
 import java.util.Optional;
 
 public class WinController extends GameController {

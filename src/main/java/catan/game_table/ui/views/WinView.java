@@ -2,10 +2,8 @@ package catan.game_table.ui.views;
 
 import catan.game_table.domain.Color;
 
-import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.ResourceBundle;
-import java.util.Scanner;
 
 public class WinView {
 
