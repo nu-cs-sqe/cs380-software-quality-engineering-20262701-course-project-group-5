@@ -79,7 +79,18 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
     public void insertFollowupEvents(List<Event> events) {
     }
 
+    public Color getCurrentPlayerColor() {
+        return Color.NONE;
+    }
+
     public void completeCurrentEvent() {
+    }
+
+    public void queueLaterEvent(Event event) {
+    }
+
+    public GamePhase getGamePhase() {
+        return GamePhase.SETUP;
     }
 
     @Override
