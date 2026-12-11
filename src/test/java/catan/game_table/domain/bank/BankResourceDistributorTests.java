@@ -172,6 +172,7 @@ public class BankResourceDistributorTests {
 
     // AbortProduction tests
 
+    @Test
     public void AbortProduction_OneWoolForRed_AnsOneGrainForBlue_Abort_OneOreForBlue_ThenFinalize_BlueGainsOneOre() {
         ResourceInventory mockRedInventory = EasyMock.createMock(ResourceInventory.class);
         ResourceInventory mockBlueInventory = EasyMock.createMock(ResourceInventory.class);

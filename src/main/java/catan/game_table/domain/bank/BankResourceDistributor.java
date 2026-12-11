@@ -1,6 +1,7 @@
 package catan.game_table.domain.bank;
 
 import catan.game_table.domain.Color;
+import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.game_table.domain.resource.ResourceInventory;
 import catan.game_table.domain.resource.ResourceStack;
 import catan.mvc_util.Observed;
@@ -60,7 +61,7 @@ public class BankResourceDistributor extends Observed {
                 }
             }
 
-            PayoutResourcesOfType(currentPayoutType, payoutRecipients);
+            PayoutResourcesOfTypeWithGuaranteedBankHasEnoughInventory(currentPayoutType, payoutRecipients);
 
             payoutQueue.get(currentPayoutType).clear();
         }
@@ -72,8 +73,18 @@ public class BankResourceDistributor extends Observed {
         }
     }
 
-    private void PayoutResourcesOfType(Class<? extends ResourceStack> payoutType, Set<Color> payoutRecipients){
+    private void PayoutResourcesOfTypeWithGuaranteedBankHasEnoughInventory(Class<? extends ResourceStack> payoutType, Set<Color> payoutRecipients) {
+        try{
+            PayoutResourcesOfType(payoutType, payoutRecipients);
+        }
+        catch (NotEnoughInventoryException e) {
+            System.out.println("This should never happen, but the bank has run out of resources while paying out " + payoutType.getSimpleName());
+        }
+    }
+
+    private void PayoutResourcesOfType(Class<? extends ResourceStack> payoutType, Set<Color> payoutRecipients) throws NotEnoughInventoryException {
         for (Color playerColor : payoutRecipients) {
+            bank.removeResources(payoutQueue.get(payoutType).get(playerColor));
             playerInventories.get(playerColor).addResources(payoutQueue.get(payoutType).get(playerColor));
         }
     }
