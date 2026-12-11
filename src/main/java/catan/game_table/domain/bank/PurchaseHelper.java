@@ -64,7 +64,9 @@ public class PurchaseHelper {
             throw new NotEnoughInventoryException(buyerColor.name() + " tried to buy a " + piece.getClass().getSimpleName() + ", but didn't have the required resources");
         }
 
-        placementHelper.place(piece, location);
+        if (placementHelper.getAndCacheValidSpots(piece).isEmpty()){
+            throw new InvalidPlacementException(buyerColor.name() + " tried to place a " + piece.getClass().getSimpleName() + " in an invalid location");
+        }
 
         for (ResourceStack cost : pieceCost){
             purchasingPlayerInventory.removeResources(cost);
@@ -93,10 +95,6 @@ public class PurchaseHelper {
 
         PieceCosts(List<ResourceStack> cost){
             this.cost = cost;
-        }
-
-        public List<ResourceStack> getCost(){
-            return cost;
         }
     }
 }
