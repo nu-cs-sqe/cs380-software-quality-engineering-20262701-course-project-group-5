@@ -127,8 +127,8 @@ public class BoardTranslation {
     private final String ansiReset = "\033[0m";
 
     private final String tilingExample =
-            "  *--*  3L  *\n" +
-            "      \\    /\n" +
-            "   3W  *--*\n" +
-            "      /    \\";
+            "      \\    / \n" +
+            "   3W  *--*  \n" +
+            "      /    \\ \n" +
+            "  *--*  3B  *";
 }
