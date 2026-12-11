@@ -313,6 +313,7 @@ public class GameSessionTests {
     addMockEventHandlerToGameSession(gameSession);
 
     gameSession.startGame();
+    // TODO: implemnt, accidentally commited with other fix
   }
 
   @Test
@@ -458,11 +459,43 @@ public class GameSessionTests {
     PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
     Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
     GameSession gameSession = new GameSession(players, queue);
-    GameController controller = addMockEventHandlerToGameSession(gameSession);
+    addMockEventHandlerToGameSession(gameSession);
+
+    Observer other = EasyMock.createMock(Observer.class);
 
     gameSession.startGame();
-    gameSession.stopGame();
-    assertThrows(IllegalStateException.class, () -> gameSession.completeCurrentEvent(controller));
+    assertThrows(IllegalArgumentException.class, () -> gameSession.completeCurrentEvent(other));
+  }
+
+  @Test
+  public void completeCurrentEvent_success() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+
+    gameSession.queueLaterEvent(new FreePlayEvent(Color.RED));
+    gameSession.queueLaterEvent(new FreePlayEvent(Color.BLUE));
+
+    GameController handler = new GameController(gameSession) {
+      @Override
+      protected boolean canHandleEventType(Event event) {
+        return true;
+      }
+
+      @Override
+      protected void startHandlingEvent() {
+        // explicityly do nothing
+      }
+    };
+
+    gameSession.addEventHandler(handler);
+    gameSession.addObserver(handler);
+    addMockEventHandlerToGameSession(gameSession);
+
+    gameSession.startGame();
+    assertDoesNotThrow(() -> gameSession.beginCurrentEvent(handler));
+    assertDoesNotThrow(() -> gameSession.completeCurrentEvent(handler));
+
   }
 
 
