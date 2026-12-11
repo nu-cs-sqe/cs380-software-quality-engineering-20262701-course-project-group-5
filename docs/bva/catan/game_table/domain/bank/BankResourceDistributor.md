@@ -84,6 +84,6 @@ Pair the number of claimants with the shortage. The claimant count changes the p
 
 **Step 4: Each choice**
 
-|             | Inputs                                                                                                                             | Expected output                                                                                                | Implemented? |
-|-------------|------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|--------------|
-| Test Case 4 | The bank has 3 wool, 2 grain, and 2 ore. Queue 1 wool for Red and 1 grain for Blue, then abort. Queue 1 ore for Blue and finalize. | Aborting leaves all inventories as they were. Later, only Blue gains 1 ore and only the bank's ore drops by 1. | :x:          |
+|             | Inputs                                                                                                                             | Expected output                                                                                                | Implemented?       |
+|-------------|------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|--------------------|
+| Test Case 4 | The bank has 3 wool, 2 grain, and 2 ore. Queue 1 wool for Red and 1 grain for Blue, then abort. Queue 1 ore for Blue and finalize. | Aborting leaves all inventories as they were. Later, only Blue gains 1 ore and only the bank's ore drops by 1. | :white_check_mark: |

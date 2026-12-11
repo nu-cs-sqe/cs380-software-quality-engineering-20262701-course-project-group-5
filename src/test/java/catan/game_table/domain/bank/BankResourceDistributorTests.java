@@ -1,6 +1,7 @@
 package catan.game_table.domain.bank;
 
 import catan.game_table.domain.Color;
+import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.game_table.domain.resource.*;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
@@ -10,6 +11,8 @@ import java.util.List;
 import java.util.Map;
 
 public class BankResourceDistributorTests {
+    // ProduceResources tests
+
     @Test
     public void ProduceResources_OneWoolOneGrainOneWoolForRed_AndOneWoolForRed_AndOneWoolForBlue_AndBankHasEnoughForAll_PaysOutToAllInventories() {
         ResourceInventory mockRedInventory = EasyMock.createMock(ResourceInventory.class);
@@ -144,5 +147,55 @@ public class BankResourceDistributorTests {
         testResourceDistributor.finalizeProduction();
 
         EasyMock.verify(mockRedInventory, mockBlueInventory, mockBank);
+    }
+
+    // AbortProduction tests
+
+    public void AbortProduction_OneWoolForRed_AnsOneGrainForBlue_Abort_OneOreForBlue_ThenFinalize_BlueGainsOneOre() {
+        ResourceInventory mockRedInventory = EasyMock.createMock(ResourceInventory.class);
+        ResourceInventory mockBlueInventory = EasyMock.createMock(ResourceInventory.class);
+
+        Map<Color, ResourceInventory> playerInventories = Map.of(
+                Color.RED, mockRedInventory,
+                Color.BLUE, mockBlueInventory
+        );
+        Bank mockBank = EasyMock.createMock(Bank.class);
+        BankResourceDistributor testResourceDistributor = new BankResourceDistributor(playerInventories, mockBank);
+
+        WoolResourceStack firstRedOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
+
+        GrainResourceStack firstBlueOrderGrain = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
+
+        List<ResourceStack> firstRedOrder = List.of(firstRedOrderWool);
+
+        List<ResourceStack> firstBlueOrder = List.of(firstBlueOrderGrain);
+
+        testResourceDistributor.produceResources(Color.RED, firstRedOrder);
+        testResourceDistributor.produceResources(Color.BLUE, firstBlueOrder);
+
+        testResourceDistributor.abortProduction();
+
+        OreResourceStack secondBlueOrderOre = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(1).createMock();
+
+        List<ResourceStack> secondBlueOrder = List.of(secondBlueOrderOre);
+
+        testResourceDistributor.produceResources(Color.BLUE, secondBlueOrder);
+
+        EasyMock.expect(mockBank.getResourceCount(secondBlueOrderOre.getClass())).andReturn(2);
+
+        mockBlueInventory.addResources(secondBlueOrderOre);
+        EasyMock.expectLastCall();
+        try {
+            mockBank.removeResources(secondBlueOrderOre);
+        }
+        catch (NotEnoughInventoryException e){
+            System.out.println("Test resource removal from bank failed with exception " + e.getClass().getSimpleName());
+        }
+
+        EasyMock.replay(mockBlueInventory, mockBank);
+
+        testResourceDistributor.finalizeProduction();
+
+        EasyMock.verify(mockBlueInventory, mockBank);
     }
 }
