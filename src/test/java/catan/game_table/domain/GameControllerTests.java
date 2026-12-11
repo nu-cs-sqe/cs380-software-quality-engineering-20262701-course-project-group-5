@@ -137,4 +137,24 @@ public class GameControllerTests {
 
     }
 
+    @Test
+    public void IsEventBeingHandled_GivenEventPresent_ExpectTrue() {
+
+        Event event = EasyMock.createMock(PlacementEvent.class);
+        GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(event);
+
+        IMockBuilder<GameController> builder = EasyMock.partialMockBuilder(GameController.class);
+        builder.withConstructor(GameSession.class);
+        builder.withArgs(gameSession);
+        GameController gameController = builder.createMock();
+
+        gameController.handledEvent = Optional.of(event);
+
+        boolean result = gameController.isEventBeingHandled();
+
+        assertTrue(result);
+
+    }
+
 }

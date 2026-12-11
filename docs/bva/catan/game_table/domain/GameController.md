@@ -80,10 +80,10 @@ Note: partial mocking must be used when writing unit tests in order to expect th
 
 ### Test: `public final boolean isEventBeingHandled()`
 
-|             | Inputs                    | Expected output | Implemented? |
-|-------------|---------------------------|-----------------|--------------|
-| Test Case 1 | `handledEvent` is present | True            | :x:          |
-| Test Case 2 | `handledEvent` is empty   | False           | :x:          |
+|             | Inputs                    | Expected output | Implemented?       |
+|-------------|---------------------------|-----------------|--------------------|
+| Test Case 1 | `handledEvent` is present | True            | :white_check_mark: |
+| Test Case 2 | `handledEvent` is empty   | False           | :x:                |
 
 ### Test: `protected void updateWithoutEvent()`
 

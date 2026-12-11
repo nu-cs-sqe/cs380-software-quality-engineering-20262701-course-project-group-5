@@ -27,7 +27,7 @@ public abstract class GameController implements Observer {
         }
     }
 
-    public boolean isEventBeingHandled() {
+    public final boolean isEventBeingHandled() {
         return handledEvent.isPresent();
     }
 
