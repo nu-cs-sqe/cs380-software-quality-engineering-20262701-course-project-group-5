@@ -28,21 +28,23 @@ public class BankResourceDistributor extends Observed {
     }
 
     public void finalizeProduction() {
-        for (Class<? extends ResourceStack> currentPayoutType : payoutQueue.keySet()){
+        for (var entry : payoutQueue.entrySet()) {
+            Class<? extends ResourceStack> currentPayoutType = entry.getKey();
+            Map<Color, ResourceStack> playerPayouts = entry.getValue();
             int bankSupplyOfCurrentType = bank.getResourceCount(currentPayoutType);
 
             if (bankSupplyOfCurrentType == 0){
-                payoutQueue.get(currentPayoutType).clear();
+                playerPayouts.clear();
                 continue;
             }
 
             int payoutSize = 0;
             Set<Color> payoutRecipients = new HashSet<Color>();
-            for (Color playerColor : payoutQueue.get(currentPayoutType).keySet()){
-                int currentPayoutSize = payoutQueue.get(currentPayoutType).get(playerColor).getSize();
+            for (var playerPayout : playerPayouts.entrySet()) {
+                int currentPayoutSize = playerPayout.getValue().getSize();
                 if (currentPayoutSize > 0){
                     payoutSize += currentPayoutSize;
-                    payoutRecipients.add(playerColor);
+                    payoutRecipients.add(playerPayout.getKey());
                 }
             }
             if (payoutRecipients.isEmpty()){
@@ -51,19 +53,19 @@ public class BankResourceDistributor extends Observed {
             if (payoutSize > bankSupplyOfCurrentType){
                 if(payoutRecipients.size() == 1){
                     Color recipientColor = payoutRecipients.iterator().next();
-                    ResourceStack currentStack = payoutQueue.get(currentPayoutType).get(recipientColor);
+                    ResourceStack currentStack = playerPayouts.get(recipientColor);
                     ResourceStack stackWithCorrectedAmount = currentStack.subtract(currentStack.getSize() - bankSupplyOfCurrentType);
-                    payoutQueue.get(currentPayoutType).put(recipientColor, stackWithCorrectedAmount);
+                    playerPayouts.put(recipientColor, stackWithCorrectedAmount);
                 }
                 else{
-                    payoutQueue.get(currentPayoutType).clear();
+                    playerPayouts.clear();
                     continue;
                 }
             }
 
-            PayoutResourcesOfTypeWithGuaranteedBankHasEnoughInventory(currentPayoutType, payoutRecipients);
+            PayoutResourcesOfTypeWithGuaranteedBankHasEnoughInventory(currentPayoutType, playerPayouts, payoutRecipients);
 
-            payoutQueue.get(currentPayoutType).clear();
+            playerPayouts.clear();
         }
     }
 
@@ -73,19 +75,21 @@ public class BankResourceDistributor extends Observed {
         }
     }
 
-    private void PayoutResourcesOfTypeWithGuaranteedBankHasEnoughInventory(Class<? extends ResourceStack> payoutType, Set<Color> payoutRecipients) {
+    private void PayoutResourcesOfTypeWithGuaranteedBankHasEnoughInventory(
+            Class<? extends ResourceStack> payoutType, Map<Color, ResourceStack> playerPayouts, Set<Color> payoutRecipients) {
         try{
-            PayoutResourcesOfType(payoutType, payoutRecipients);
+            PayoutResourcesOfType(playerPayouts, payoutRecipients);
         }
         catch (NotEnoughInventoryException e) {
             System.out.println("This should never happen, but the bank has run out of resources while paying out " + payoutType.getSimpleName());
         }
     }
 
-    private void PayoutResourcesOfType(Class<? extends ResourceStack> payoutType, Set<Color> payoutRecipients) throws NotEnoughInventoryException {
+    private void PayoutResourcesOfType(Map<Color, ResourceStack> playerPayouts, Set<Color> payoutRecipients) throws NotEnoughInventoryException {
         for (Color playerColor : payoutRecipients) {
-            bank.removeResources(payoutQueue.get(payoutType).get(playerColor));
-            playerInventories.get(playerColor).addResources(payoutQueue.get(payoutType).get(playerColor));
+            ResourceStack payout = playerPayouts.get(playerColor);
+            bank.removeResources(payout);
+            playerInventories.get(playerColor).addResources(payout);
         }
     }
 
