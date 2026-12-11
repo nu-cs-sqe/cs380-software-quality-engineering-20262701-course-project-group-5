@@ -70,8 +70,8 @@ public class BankResourceDistributor extends Observed {
     }
 
     public void abortProduction() {
-        for (Class<? extends ResourceStack> currentPayoutType : payoutQueue.keySet()){
-            payoutQueue.get(currentPayoutType).clear();
+        for (Map<Color, ResourceStack> playerPayouts : payoutQueue.values()) {
+            playerPayouts.clear();
         }
     }
 
