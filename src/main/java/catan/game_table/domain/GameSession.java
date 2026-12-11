@@ -11,6 +11,8 @@ public class GameSession implements GamePlayersHolder {
         return null;
     }
 
+    public void stopGame() {}
+
     public void insertFollowupEvents(List<Event> events) {
     }
 

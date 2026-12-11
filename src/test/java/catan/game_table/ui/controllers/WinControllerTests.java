@@ -1,13 +1,19 @@
 package catan.game_table.ui.controllers;
 
 import catan.game_table.domain.Color;
+import catan.game_table.domain.GamePhase;
 import catan.game_table.domain.GameSession;
 import catan.game_table.domain.events.Event;
 import catan.game_table.domain.events.FreePlayEvent;
 import catan.game_table.domain.events.WinCheckEvent;
+import catan.game_table.domain.player.GamePlayer;
+import catan.game_table.domain.player.PlayerData;
+import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.ui.views.WinView;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -36,6 +42,35 @@ public class WinControllerTests {
 
 
         assertFalse(controller.canHandleEventType(freePlayEvent));
+    }
+
+    @Test
+    public void startHandlingEvent_red_9_active_free_play_queued() {
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        WinView winView = EasyMock.createMock(WinView.class);
+
+        GamePlayer redPlayer = EasyMock.createMock(GamePlayer.class);
+
+        EasyMock.expect(gameSession.getCurrentPlayerColor()).andReturn(Color.RED);
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(GamePhase.REGULAR);
+        EasyMock.expect(gameSession.getPlayerWithColor(Color.RED)).andReturn(redPlayer);
+
+        gameSession.insertFollowupEvents(List.of(new FreePlayEvent(Color.RED)));
+        EasyMock.expectLastCall();
+
+        // called by finalize event
+        gameSession.completeCurrentEvent();
+        EasyMock.expectLastCall();
+
+        EasyMock.expect(redPlayer.getAmountOfVictoryPointCards()).andReturn(0);
+        EasyMock.expect(redPlayer.getVictoryPoints()).andReturn(9);
+
+        EasyMock.replay(gameSession, redPlayer);
+
+        WinController controller = new WinController(gameSession, winView);
+        controller.startHandlingEvent();
+
+        EasyMock.verify(gameSession, redPlayer);
     }
 
 }
