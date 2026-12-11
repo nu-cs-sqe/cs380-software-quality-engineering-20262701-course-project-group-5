@@ -166,7 +166,7 @@ public class PlayerInventory implements ResourceInventory {
     return this.pieces;
   }
 
-  List<ResourceStack> getResources() {
+  public List<ResourceStack> getResources() {
     return List.copyOf(this.resources);
   }
 

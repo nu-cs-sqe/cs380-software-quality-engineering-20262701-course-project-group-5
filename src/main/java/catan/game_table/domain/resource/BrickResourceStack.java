@@ -9,4 +9,9 @@ public class BrickResourceStack extends ResourceStack {
     protected ResourceStack makeNewStackOfSameType(int size) {
         return new BrickResourceStack(size);
     }
+
+    @Override
+    public String toString() {
+        return "Brick";
+    }
 }
