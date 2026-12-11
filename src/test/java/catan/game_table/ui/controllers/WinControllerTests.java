@@ -65,7 +65,6 @@ public class WinControllerTests {
 
         EasyMock.replay(gameSession, redPlayer, winView);
 
-        WinController controller = new WinController(gameSession, winView);
         controller.update();
 
         EasyMock.verify(gameSession, redPlayer, winView);
@@ -156,7 +155,6 @@ public class WinControllerTests {
 
         EasyMock.replay(gameSession, redPlayer, winView);
 
-        WinController controller = new WinController(gameSession, winView);
         controller.update();
 
         EasyMock.verify(gameSession, redPlayer, winView);

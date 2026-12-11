@@ -221,7 +221,7 @@ public class GameControllerTests {
                 .withArgs(gameSession)
                 .createMock();
         gameController.handledEvent = Optional.of(new PlacementEvent());
-        gameSession.completeCurrentEvent();
+        gameSession.completeCurrentEvent(gameController);
         EasyMock.replay(gameSession);
 
         gameController.finishHandlingEvent();

@@ -187,8 +187,6 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
         return Map.copyOf(this.players);
     }
 
-    public void beginCurrentEvent(Observer handler) {
-    }
     public GamePhase getGamePhase() {
         return this.gamePhase;
     }

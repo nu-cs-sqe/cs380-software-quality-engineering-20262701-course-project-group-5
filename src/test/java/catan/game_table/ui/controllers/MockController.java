@@ -21,9 +21,6 @@ public class MockController extends GameController  {
 
     @Override
     protected void startHandlingEvent() {
-        this.handledEvent = java.util.Optional.ofNullable(this.gameSession.peekCurrentEvent());
         this.gameSession.insertFollowupEvents(List.of(new MockEvent(), new MockEvent(), new MockEvent(), new MockEvent()));
-        this.gameSession.beginCurrentEvent(this);
-
     }
 }

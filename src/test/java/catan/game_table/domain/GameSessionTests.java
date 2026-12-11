@@ -319,7 +319,6 @@ public class GameSessionTests {
 
       @Override
       protected void startHandlingEvent() {
-        this.gameSession.beginCurrentEvent(this);
       }
     };
 
@@ -370,7 +369,6 @@ public class GameSessionTests {
 
       @Override
       protected void startHandlingEvent() {
-        this.gameSession.beginCurrentEvent(this);
       }
     };
 
@@ -398,7 +396,6 @@ public class GameSessionTests {
 
       @Override
       protected void startHandlingEvent() {
-        this.gameSession.beginCurrentEvent(this);
       }
     };
 
@@ -478,7 +475,6 @@ public class GameSessionTests {
     };
 
     gameSession.addEventHandler(handler);
-    gameSession.addObserver(handler);
     addMockEventHandlerToGameSession(gameSession);
 
     gameSession.startGame();

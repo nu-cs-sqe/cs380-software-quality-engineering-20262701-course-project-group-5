@@ -567,15 +567,12 @@ public class GameTableControllerTests {
         EasyMock.expectLastCall().times(2);
 
         EasyMock.replay(gameTableView);
-        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+        GameTableController gameTableController = new ControllerWithActiveEvent(
+                gameTableView, gameSession, gameTableHolder, new FreePlayEvent(playerColor));
         gameSession.completeCurrentEvent(gameTableController);
         EasyMock.expectLastCall();
 
         EasyMock.replay(gameSession, gameTableHolder, dice);
-
-
-        GameTableController gameTableController = new ControllerWithActiveEvent(
-                gameTableView, gameSession, gameTableHolder, new FreePlayEvent(playerColor));
 
         gameTableController.onActionSelect(playerInput);
 
@@ -600,15 +597,13 @@ public class GameTableControllerTests {
         EasyMock.expectLastCall().times(2);
 
         EasyMock.replay(gameTableView);
-        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+        GameTableController gameTableController = new ControllerWithActiveEvent(
+                gameTableView, gameSession, gameTableHolder, new FreePlayEvent(playerColor));
 
         gameSession.completeCurrentEvent(gameTableController);
         EasyMock.expectLastCall();
 
         EasyMock.replay(gameSession, gameTableHolder);
-
-        GameTableController gameTableController = new ControllerWithActiveEvent(
-                gameTableView, gameSession, gameTableHolder, new FreePlayEvent(playerColor));
 
         gameTableController.onActionSelect(playerInput);
 
@@ -641,6 +636,9 @@ public class GameTableControllerTests {
 
         GameTableController gameTableController = new ControllerWithActiveEvent(
                 gameTableView, gameSession, gameTableHolder, new FreePlayEvent(playerColor));
+        gameSession.completeCurrentEvent(gameTableController);
+        EasyMock.replay(gameSession, gameTableHolder);
+
         gameTableController.onActionSelect(playerInput);
 
         EasyMock.verify(gameTableView, gameSession, gameTableHolder);
