@@ -494,12 +494,13 @@ public class GameTableControllerTests {
 
     // onActionSelect()
     @Test
-    public void onActionSelect_Input1_GetPlayerCards_CallDisplayDevCardOptions() {
+    public void onActionSelect_Input1_Regular_GetPlayerCards_CallDisplayDevCardOptions() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
         expectConstructorCallbacks(gameTableView);
 
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(GamePhase.REGULAR);
         String playerInput = "1";
 
         Color playerColor = Color.BLUE;
@@ -525,12 +526,13 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void onActionSelect_Input2_CallHandleDiceRoll() {
+    public void onActionSelect_Input2_Regular_CallHandleDiceRoll() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
         expectConstructorCallbacks(gameTableView);
 
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(GamePhase.REGULAR);
         String playerInput = "2";
 
         Color playerColor = Color.BLUE;
@@ -558,12 +560,13 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void onActionSelect_Input3_CallHandlePurchaseSelect() {
+    public void onActionSelect_Input3_Regular_CallHandlePurchaseSelect() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
         expectConstructorCallbacks(gameTableView);
 
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(GamePhase.REGULAR);
         String playerInput = "3";
 
         Color playerColor = Color.BLUE;
@@ -586,12 +589,13 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void onActionSelect_Input4_CallHandleTradeSelect() {
+    public void onActionSelect_Input4_Regular_CallHandleTradeSelect() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
         expectConstructorCallbacks(gameTableView);
 
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(GamePhase.REGULAR);
         String playerInput = "4";
 
         Color playerColor = Color.BLUE;
@@ -621,12 +625,13 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void onActionSelect_Input5_CallOnViewSelect() {
+    public void onActionSelect_Input5_Regular_CallOnViewSelect() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
         expectConstructorCallbacks(gameTableView);
 
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(GamePhase.REGULAR);
         String playerInput = "5";
 
         GameBoard gameBoard = EasyMock.createMock(GameBoard.class);
@@ -645,12 +650,13 @@ public class GameTableControllerTests {
     }
 
     @Test
-    public void onActionSelect_InputNull_Error() {
+    public void onActionSelect_InputNull_Regular_Error() {
         GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
         expectConstructorCallbacks(gameTableView);
 
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(GamePhase.REGULAR);
         String playerInput = "";
 
         gameTableView.showError(INVALID_ACTION_CHOICE);
