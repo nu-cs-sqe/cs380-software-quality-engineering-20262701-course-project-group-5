@@ -8,6 +8,7 @@ import java.util.Optional;
 public abstract class GameController implements Observer {
     protected final GameSession gameSession;
     protected Optional<Event> handledEvent;
+    private Event lastHandledEvent;
 
     protected GameController(GameSession gameSession) {
         this.gameSession = gameSession;
@@ -15,12 +16,18 @@ public abstract class GameController implements Observer {
     }
 
     public final void update() {
+        updateWithoutEvent();
         Event currentEvent = gameSession.peekCurrentEvent();
-        handledEvent = Optional.of(currentEvent);
-        startHandlingEvent();
+        if (isEventBeingHandled() || alreadyHandledEvent(currentEvent)) {
+            return;
+        }
+        if (canHandleEventType(currentEvent)) {
+            declareHandlingEvent(currentEvent);
+            startHandlingEvent();
+        }
     }
 
-    public boolean isEventBeingHandled() {
+    public final boolean isEventBeingHandled() {
         return handledEvent.isPresent();
     }
 
@@ -32,7 +39,21 @@ public abstract class GameController implements Observer {
     protected abstract void startHandlingEvent();
 
     protected final void finishHandlingEvent() {
+        if (!isEventBeingHandled()) {
+            throw new IllegalStateException();
+        }
         gameSession.completeCurrentEvent(this);
         handledEvent = Optional.empty();
     }
+
+    private void declareHandlingEvent(Event event) {
+        handledEvent = Optional.of(event);
+        lastHandledEvent = event;
+        gameSession.beginCurrentEvent(this);
+    }
+
+    private boolean alreadyHandledEvent(Event event) {
+        return lastHandledEvent == event;
+    }
+
 }

@@ -71,29 +71,29 @@ Throws `IllegalStateException` if `handledEvent` is empty.
 
 Note: partial mocking must be used when writing unit tests in order to expect the internal method calls.
 
-|             | Inputs                                                                                                                                                        | Expected output                                                                                                                                                                                                                                                                   | Implemented? |
-|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| Test Case 1 | `handledEvent` is empty, `gameSession` has a current event that this controller CANNOT handle                                                                 | `updateWithoutEvent` is called, then `peekCurrentEvent` is called on `gameSession`, then `canHandleEventOfType` is called with the current event. `handledEvent` stays empty                                                                                                      | :x:          |
-| Test Case 2 | `handledEvent` is empty, `gameSession` has a current event that this controller CAN handle, and the current event has not yet been handled by this controller | `updateWithoutEvent` is called, then `peekCurrentEvent` is called on `gameSession`, then `canHandleEventOfType` is called with the current event. `beginCurrentEvent` is called on `gameSession`, `handledEvent` is set to the current event, then `startHandlingEvent` is called | :x:          |
-| Test Case 3 | `handledEvent` is NOT empty, `gameSession` has a current event that this controller CAN handle                                                                | `updateWithoutEvent` is called, and `handledEvent` stays the same                                                                                                                                                                                                                 | :x:          |
-| Test Case 4 | `handledEvent` is empty, `gameSession` has a current event that this controller CAN handle, but the current event has already been handled by this controller | `updateWithoutEvent` is called, then `peekCurrentEvent` is called on `gameSession`. `handledEvent` stays empty                                                                                                                                                                    | :x:          |
+|             | Inputs                                                                                                                                                        | Expected output                                                                                                                                                                                                                                                                   | Implemented?       |
+|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | `handledEvent` is empty, `gameSession` has a current event that this controller CANNOT handle                                                                 | `updateWithoutEvent` is called, then `peekCurrentEvent` is called on `gameSession`, then `canHandleEventOfType` is called with the current event. `handledEvent` stays empty                                                                                                      | :white_check_mark: |
+| Test Case 2 | `handledEvent` is empty, `gameSession` has a current event that this controller CAN handle, and the current event has not yet been handled by this controller | `updateWithoutEvent` is called, then `peekCurrentEvent` is called on `gameSession`, then `canHandleEventOfType` is called with the current event. `beginCurrentEvent` is called on `gameSession`, `handledEvent` is set to the current event, then `startHandlingEvent` is called | :white_check_mark: |
+| Test Case 3 | `handledEvent` is NOT empty, `gameSession` has a current event that this controller CAN handle                                                                | `updateWithoutEvent` is called, and `handledEvent` stays the same                                                                                                                                                                                                                 | :white_check_mark: |
+| Test Case 4 | `handledEvent` is empty, `gameSession` has a current event that this controller CAN handle, but the current event has already been handled by this controller | `updateWithoutEvent` is called, then `peekCurrentEvent` is called on `gameSession`. `handledEvent` stays empty                                                                                                                                                                    | :white_check_mark: |
 
 ### Test: `public final boolean isEventBeingHandled()`
 
-|             | Inputs                    | Expected output | Implemented? |
-|-------------|---------------------------|-----------------|--------------|
-| Test Case 1 | `handledEvent` is present | True            | :x:          |
-| Test Case 2 | `handledEvent` is empty   | False           | :x:          |
+|             | Inputs                    | Expected output | Implemented?       |
+|-------------|---------------------------|-----------------|--------------------|
+| Test Case 1 | `handledEvent` is present | True            | :white_check_mark: |
+| Test Case 2 | `handledEvent` is empty   | False           | :white_check_mark: |
 
 ### Test: `protected void updateWithoutEvent()`
 
-|             | Inputs                | Expected output        | Implemented? |
-|-------------|-----------------------|------------------------|--------------|
-| Test Case 1 | This method is called | Nothing happens at all | :x:          |
+|             | Inputs                | Expected output        | Implemented?       |
+|-------------|-----------------------|------------------------|--------------------|
+| Test Case 1 | This method is called | Nothing happens at all | :white_check_mark: |
 
 ### Test: `protected final void finishHandlingEvent()`
 
-|             | Inputs                      | Expected output                                                                      | Implemented? |
-|-------------|-----------------------------|--------------------------------------------------------------------------------------|--------------|
-| Test Case 1 | `handledEvent` is empty     | `IllegalStateException`                                                              | :x:          |
-| Test Case 2 | `handledEvent` is not empty | `completeCurrentEvent` is called on `gameSession` and `handledEvent` is set to empty | :x:          |
+|             | Inputs                      | Expected output                                                                      | Implemented?       |
+|-------------|-----------------------------|--------------------------------------------------------------------------------------|--------------------|
+| Test Case 1 | `handledEvent` is empty     | `IllegalStateException`                                                              | :white_check_mark: |
+| Test Case 2 | `handledEvent` is not empty | `completeCurrentEvent` is called on `gameSession` and `handledEvent` is set to empty | :white_check_mark: |
