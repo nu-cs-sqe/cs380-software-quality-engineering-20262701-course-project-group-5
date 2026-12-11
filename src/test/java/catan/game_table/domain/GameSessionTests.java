@@ -271,7 +271,7 @@ public class GameSessionTests {
     gameSession.insertFollowupEvents(List.of(new WinCheckEvent()));
 
     List<Event> actualEvents = gameSession.getEvents();
-    List<Event> expectedEvents = List.of(new StartGameEvent(), new WinCheckEvent(), new MockEvent());
+    List<Event> expectedEvents = List.of(new WinCheckEvent(), new MockEvent());
 
     int len = expectedEvents.size();
     int len2 = actualEvents.size();
@@ -460,6 +460,7 @@ public class GameSessionTests {
   private static MockController addMockEventHandlerToGameSession(GameSession gameSession) {
     MockController controller = new MockController(gameSession);
     gameSession.addEventHandler(controller);
+    gameSession.insertFollowupEvents(List.of(new MockEvent(), new MockEvent()));
     return controller;
   }
 

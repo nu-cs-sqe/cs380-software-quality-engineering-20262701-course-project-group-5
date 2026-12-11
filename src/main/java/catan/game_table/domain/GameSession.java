@@ -19,6 +19,7 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
 
     private boolean gameStarted;
     private GamePhase gamePhase;
+    private Optional<Event> currentEvent;
 
     public GameSession(Map<Color, GamePlayer> sessionPlayers, PlayerTurnQueue turnQueue) {
         this.players = sessionPlayers;
@@ -32,7 +33,8 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
         // we dont have any concurrency
         // and a liked list would have O(1) removal and stuff
         this.eventQueue = new LinkedList<>();
-        this.eventQueue.addFirst(new StartGameEvent());
+
+        this.currentEvent = Optional.of(new StartGameEvent());
 
     }
 
@@ -51,15 +53,16 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
         // beginCurrentEvent is called to indicate an event is being handled.
 
         while (this.currentEventHandlers.isEmpty()) {
+            // get rid of start event first
+            this.currentEvent = Optional.of(this.eventQueue.removeFirst());
             this.notifyObservers();
-            this.eventQueue.removeFirst();
         }
         // which means we check the `currentEventHandlers` for stuff
-        this.eventQueue.pollFirst(); // get rid of StartGameEvent
+//        this.eventQueue.pollFirst(); // get rid of StartGameEvent
 
         // if no follow-up events are queued, something went wrong
         // or no handlers are being put in, something also went wrong
-        if (this.eventQueue.isEmpty() || this.currentEventHandlers.isEmpty()) {
+        if (this.eventQueue.isEmpty()) {
             throw new NoSuchElementException();
         }
 
@@ -96,7 +99,7 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
 
     public Event peekCurrentEvent() {
         this.crashIfGameOver();
-        return this.eventQueue.getFirst();
+        return this.currentEvent.orElseThrow();
     }
 
     public void queueLaterEvent(Event event) {
@@ -111,21 +114,12 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
         // Inserts all the Events in events directly after the current event in the queue,
         // in the order that they appear indexed in the list. If events is empty, nothing happens.
 
-        // since a deque only lets you insert at the front and at the back
-        // this function will first pop, the head
-        // walk backwards through the list of eventsadding them at the front
-        // and then add the current event at the front again
-
-        Event currentEvent = this.eventQueue.pollFirst();
 
         // cant use addAll because that adds at the end of the list
         for (Event event : events.reversed()) {
             this.eventQueue.addFirst(event);
         }
 
-        if (currentEvent != null) {
-            this.eventQueue.addFirst(currentEvent);
-        }
 
     }
 
