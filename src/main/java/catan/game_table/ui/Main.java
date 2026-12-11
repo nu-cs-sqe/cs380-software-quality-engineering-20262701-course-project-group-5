@@ -1,27 +1,25 @@
 package catan.game_table.ui;
 
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
+import catan.game_table.domain.*;
+import catan.game_table.domain.development.DevelopmentType;
+import catan.game_table.domain.piece.*;
+import catan.game_table.domain.player.PlayerData;
+import catan.game_table.ui.controllers.LobbyController;
+import catan.game_table.ui.views.GameTableView;
+import catan.game_table.ui.views.LobbyView;
 
-public class Main extends Application {
-  @Override
-  public void start(Stage stage) {
-    String javaVersion = System.getProperty("java.version");
-    String javafxVersion = System.getProperty("javafx.version");
-    Label l = new Label("Hello, JavaFX " + javafxVersion + ", running on Java " + javaVersion + ".");
-    Scene scene = new Scene(new StackPane(l), 640, 480);
-    String stylePath = "/styles/setupstyle.css";
-    scene.getStylesheets().add(
-        getClass().getResource(stylePath).toExternalForm()
-    );
-    stage.setScene(scene);
-    stage.show();
-  }
+import java.util.List;
 
+public class Main  {
   public static void main(String[] args) {
-    launch();
+      Main game = new Main();
+      LobbyView lobbyView = new LobbyView();
+      LobbyController lobbyController = new LobbyController(lobbyView, game::startMatch);
+      lobbyController.start();
+    }
+
+    private void startMatch(List<PlayerData> players) {
+      GameTableView gameTableView = new GameTableView();
+      gameTableView.displayDevCardOptions(List.of(DevelopmentType.MONOPOLY, DevelopmentType.VICTORY_POINT, DevelopmentType.YEAR_OF_PLENTY));
   }
 }

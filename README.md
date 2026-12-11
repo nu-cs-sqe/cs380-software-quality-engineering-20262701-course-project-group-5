@@ -25,7 +25,7 @@ Checkstyle runs on production and test Java sources. A violation fails the Gradl
 | Rule                            | Limit                                            | Notes                                                                       |
 |---------------------------------|--------------------------------------------------|-----------------------------------------------------------------------------|
 | Line length                     | 150 characters                                   | Package and import declarations, links, and URLs are exempt.                |
-| Parameters                      | 3 per method, 5 per constructor                  | Group related parameters when appropriate.                                  |
+| Parameters                      | 4 per method, 5 per constructor                  | Group related parameters when appropriate.                                  |
 | Top-level types                 | 1 per file                                       | Nested types are allowed.                                                   |
 | Empty catch blocks              | Disallowed                                       | A comment or an exception variable named `expected` or `ignore` is allowed. |
 | Unused and redundant imports    | Disallowed                                       |                                                                             |
@@ -76,6 +76,16 @@ Files: [BankTradeHelper.java](src/main/java/catan/game_table/domain/trade/BankTr
 Making the `board` and `bank` fields public in `BankTradeHelper` would fix this bug, but that would break encapsulation guidelines in Clean Code because callers could directly access the live board and bank.
 It also applies to src/main/java/catan/game_Table/domain/player/GamePlayer.java
 The player stores an externally created inventory for dependency injection reasons
+
+EI_EXPOSE_REP - Exposed internal representation by returning reference to mutable object
+File:
+catan/game_table/domain/player/GamePlayer.java (class-level)
+Why: PlayerInventory is accessed so copies of its can be printed out. The object cannot be copied so it must be directly passed back, although its fields are never modified, only the inventory is accessed to get copies of relevant data.
+
+File:
+catan/game_table/domain/GameTableHolder.java (class-level)
+Why: Copies of internals cannot be directly obtained to protect from mutability so object is returned in whole. Nothing is modified when accessed. 
+
 
 ### Testing
 

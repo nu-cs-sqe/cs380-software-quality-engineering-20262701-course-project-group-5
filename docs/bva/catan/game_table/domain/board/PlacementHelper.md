@@ -7,7 +7,7 @@ Helper that decides where pieces may legally be placed and performs placement on
 ### `public PlacementHelper(GameBoard board, GamePhaseHolder gamePhaseHolder)`
 Initializes a PlacementHelper for `board` and with access to the `GamePhase` provided by `gamePhaseHolder`.
 
-### `public Set<? extends Location> getAndCacheValidSpots()`
+### `public Set<Location> getAndCacheValidSpots()`
 
 Saves the locations where the given `piece` can be placed using the `GameBoard` instance, and notifies observers.
 Returns the last saved set of valid locations for the piece that `cacheValidSpots(…)` was called with.

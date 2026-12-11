@@ -9,6 +9,7 @@ import catan.game_table.domain.resource.ResourceStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class PlayerInventory implements ResourceInventory {
 
@@ -165,12 +166,36 @@ public class PlayerInventory implements ResourceInventory {
     return this.pieces;
   }
 
-  List<ResourceStack> getResources() {
-    return this.resources;
+  public List<ResourceStack> getResources() {
+    return List.copyOf(this.resources);
   }
 
-  List<DevelopmentType> getDevelopments() {
-    return this.developments;
+  public List<DevelopmentType> getDevelopments() {
+    return List.copyOf(this.developments);
+  }
+
+  // only exists so I can test monopoly
+  @Override
+  public boolean equals(Object o) {
+    try {
+      PlayerInventory other = (PlayerInventory) o;
+
+      boolean res = true;
+
+      res &= other.getPieces().equals(this.pieces);
+      res &= other.getDevelopments().equals(this.developments);
+      res &= other.getResources().equals(this.resources);
+
+      return res;
+
+    } catch (Exception e) {
+      return false;
+    }
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(this.getClass(), this.pieces, this.developments, this.resources);
   }
 
 }

@@ -9,4 +9,9 @@ public class GrainResourceStack extends ResourceStack {
     protected ResourceStack makeNewStackOfSameType(int size) {
         return new GrainResourceStack(size);
     }
+
+    @Override
+    public String toString() {
+        return "Grain";
+    }
 }
