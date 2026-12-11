@@ -1,6 +1,5 @@
 package catan.game_table.domain.bank;
 
-import catan.game_table.domain.Color;
 import catan.game_table.domain.development.DevelopmentType;
 import catan.game_table.domain.resource.*;
 import catan.game_table.domain.exception.NotEnoughInventoryException;
