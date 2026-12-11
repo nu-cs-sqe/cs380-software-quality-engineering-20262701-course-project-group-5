@@ -103,4 +103,38 @@ public class GameControllerTests {
 
     }
 
+    @Test
+    public void Update_GivenAlreadyEvent_AndSessionHasSameEvent_ExpectUpdateWithoutStartEvent() {
+
+        Event event = EasyMock.createMock(PlacementEvent.class);
+        GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(event);
+
+        IMockBuilder<GameController> builder = EasyMock.partialMockBuilder(GameController.class);
+        builder.withConstructor(GameSession.class);
+        builder.withArgs(gameSession);
+        builder.addMockedMethod("updateWithoutEvent");
+        builder.addMockedMethod("canHandleEventType");
+        builder.addMockedMethod("startHandlingEvent");
+        GameController gameController = builder.createMock();
+
+        gameController.updateWithoutEvent();
+        EasyMock.expectLastCall().times(2);
+        EasyMock.expect(gameController.canHandleEventType(event)).andReturn(true);
+        gameController.startHandlingEvent();
+        EasyMock.expectLastCall();
+        gameSession.beginCurrentEvent(gameController);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameController, gameSession, event);
+
+        gameController.update();
+        gameController.update();
+
+        assertTrue(gameController.handledEvent.isPresent());
+        assertEquals(gameController.handledEvent.get(), event);
+        EasyMock.verify(gameController, gameSession);
+
+    }
+
 }
