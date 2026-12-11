@@ -8,8 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class GameControllerTests {
 
@@ -154,6 +153,26 @@ public class GameControllerTests {
         boolean result = gameController.isEventBeingHandled();
 
         assertTrue(result);
+
+    }
+
+    @Test
+    public void IsEventBeingHandled_GivenEventEmpty_ExpectFalse() {
+
+        Event event = EasyMock.createMock(PlacementEvent.class);
+        GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
+        EasyMock.expect(gameSession.peekCurrentEvent()).andReturn(event);
+
+        IMockBuilder<GameController> builder = EasyMock.partialMockBuilder(GameController.class);
+        builder.withConstructor(GameSession.class);
+        builder.withArgs(gameSession);
+        GameController gameController = builder.createMock();
+
+        gameController.handledEvent = Optional.empty();
+
+        boolean result = gameController.isEventBeingHandled();
+
+        assertFalse(result);
 
     }
 
