@@ -37,6 +37,11 @@ public class GameSession extends Observed implements GamePlayersHolder, CurrentP
     }
 
     public void startGame() {
+
+        if (this.gameStarted) {
+            throw new IllegalStateException();
+        }
+
         this.crashIfGameOver();
         this.gamePhase = GamePhase.REGULAR;
         this.gameStarted = true;

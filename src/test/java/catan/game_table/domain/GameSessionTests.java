@@ -330,6 +330,30 @@ public class GameSessionTests {
     assertThrows(IllegalStateException.class, () -> gameSession.beginCurrentEvent(controller));
   }
 
+
+  @Test
+  public void startGameTwice() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+    GameController controller = addMockEventHandlerToGameSession(gameSession);
+
+    gameSession.startGame();
+    assertThrows(IllegalStateException.class, gameSession::startGame);
+  }
+
+  @Test
+  public void startGameAfterStop() {
+    PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
+    Map<Color, GamePlayer> players = EasyMock.createMock(Map.class);
+    GameSession gameSession = new GameSession(players, queue);
+    GameController controller = addMockEventHandlerToGameSession(gameSession);
+
+    gameSession.startGame();
+    gameSession.stopGame();
+    assertThrows(IllegalStateException.class, gameSession::startGame);
+  }
+
   @Test
   public void startGame_one_free_play_but_no_handlers() {
     PlayerTurnQueue queue = EasyMock.createMock(PlayerTurnQueue.class);
@@ -356,6 +380,8 @@ public class GameSessionTests {
     assertThrows(NoSuchElementException.class, gameSession::startGame);
 
   }
+
+
 
 
   // for some reason startGame depends on every other function while also
