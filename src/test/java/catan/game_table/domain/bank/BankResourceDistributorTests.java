@@ -91,17 +91,24 @@ public class BankResourceDistributorTests {
         Bank mockBank = EasyMock.createMock(Bank.class);
         BankResourceDistributor testResourceDistributor = new BankResourceDistributor(playerInventories, mockBank);
 
-        WoolResourceStack redOrderWool = new WoolResourceStack(2);
+        WoolResourceStack redOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class)
+                .withConstructor(2)
+                .addMockedMethod("subtract", int.class)
+                .createMock();
         OreResourceStack redOrderOre = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(1).createMock();
 
         GrainResourceStack blueOrderGrain = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
-        WoolResourceStack blueOrderWool = new WoolResourceStack(0);
+        WoolResourceStack blueOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class)
+                .withConstructor(0)
+                .addMockedMethod("subtract", int.class)
+                .createMock();
 
         List<ResourceStack> redOrder = List.of(redOrderWool, redOrderOre);
 
         List<ResourceStack> blueOrder = List.of(blueOrderGrain, blueOrderWool);
 
-        WoolResourceStack producedRedWoolStack = new WoolResourceStack(1);
+        WoolResourceStack producedRedWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
+        EasyMock.expect(redOrderWool.subtract(1)).andReturn(producedRedWoolStack);
 
         testResourceDistributor.produceResources(Color.RED, redOrder);
         testResourceDistributor.produceResources(Color.BLUE, blueOrder);
@@ -122,11 +129,11 @@ public class BankResourceDistributorTests {
             System.out.println("Test resource removal from bank failed with exception " + e.getClass().getSimpleName());
         }
 
-        EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
+        EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank, redOrderWool, blueOrderWool);
 
         testResourceDistributor.finalizeProduction();
 
-        EasyMock.verify(mockRedInventory, mockBlueInventory, mockBank);
+        EasyMock.verify(mockRedInventory, mockBlueInventory, mockBank, redOrderWool, blueOrderWool);
     }
 
     @Test
