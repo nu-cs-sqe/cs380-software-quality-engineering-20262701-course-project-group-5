@@ -118,32 +118,36 @@ public class GameTableController extends GameController {
   public void onActionSelect(String playerInput) {
     GamePhase gamePhase = gameSession.getGamePhase();
     if(gamePhase == GamePhase.REGULAR) {
-      switch (playerInput) {
-        case "1":
-          GamePlayer activePlayer = gameSession.getPlayerWithColor(gameSession.getCurrentPlayerColor());
-          PlayerInventory playerInventory = activePlayer.getInventory();
-          List<DevelopmentType> devCards = playerInventory.getDevelopments();
-          gameTableView.displayDevCardOptions(devCards);
-          break;
-        case "2":
-          handleDiceRoll();
-          break;
-        case "3":
-          handlePurchaseSelect();
-          break;
-        case "4":
-          handleTradeSelect();
-          break;
-        case "5":
-          handleViewSelect();
-          break;
-        default:
-          gameTableView.showError("Please input one of the displayed numbers to take an action.");
-          gameTableView.displayActionOptions(gameSession.getGamePhase());
-      }
+      onActionSelectRegular(playerInput);
     }
     else {
       onActionSelectSetup(playerInput);
+    }
+  }
+
+  private void onActionSelectRegular(String playerInput) {
+    switch (playerInput) {
+      case "1":
+        GamePlayer activePlayer = gameSession.getPlayerWithColor(gameSession.getCurrentPlayerColor());
+        PlayerInventory playerInventory = activePlayer.getInventory();
+        List<DevelopmentType> devCards = playerInventory.getDevelopments();
+        gameTableView.displayDevCardOptions(devCards);
+        break;
+      case "2":
+        handleDiceRoll();
+        break;
+      case "3":
+        handlePurchaseSelect();
+        break;
+      case "4":
+        handleTradeSelect();
+        break;
+      case "5":
+        handleViewSelect();
+        break;
+      default:
+        gameTableView.showError("Please input one of the displayed numbers to take an action.");
+        gameTableView.displayActionOptions(gameSession.getGamePhase());
     }
   }
 
