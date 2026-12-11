@@ -733,6 +733,32 @@ public class GameTableControllerTests {
 
     }
 
+    @Test
+    public void onActionSelect_InputNull_Setup_Error() {
+        GameTableView gameTableView = EasyMock.createMock(GameTableView.class);
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        GameTableHolder gameTableHolder = EasyMock.createMock(GameTableHolder.class);
+        expectConstructorCallbacks(gameTableView);
+
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(GamePhase.SETUP);
+        String playerInput = "";
+
+        gameTableView.showError(INVALID_ACTION_CHOICE);
+        EasyMock.expectLastCall();
+        GamePhase gamePhase = GamePhase.SETUP;
+        EasyMock.expect(gameSession.getGamePhase()).andReturn(gamePhase);
+        gameTableView.displayActionOptions(gamePhase);
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameTableView, gameSession, gameTableHolder);
+
+        GameTableController gameTableController = new GameTableController(gameTableView, gameSession, gameTableHolder);
+
+        gameTableController.onActionSelect(playerInput);
+
+        EasyMock.verify(gameTableView, gameSession, gameTableHolder);
+    }
+
     // onDevTypeSelect(String selectedAction, List<DevelopmentType> devCards)
     @Test
     public void onDevTypeSelect_Select1_ListSize3_HandleCallWithIndex0() {
