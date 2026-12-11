@@ -142,6 +142,13 @@ public class GameTableController extends GameController {
           gameTableView.displayActionOptions(gameSession.getGamePhase());
       }
     }
+    else if(gamePhase == GamePhase.SETUP) {
+      switch (playerInput) {
+        case "1":
+          handleDiceRoll();
+          break;
+      }
+    }
   }
 
   private void queueFreePlay(Color playerColor) {
