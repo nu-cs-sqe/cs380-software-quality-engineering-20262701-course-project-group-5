@@ -87,9 +87,9 @@ Note: partial mocking must be used when writing unit tests in order to expect th
 
 ### Test: `protected void updateWithoutEvent()`
 
-|             | Inputs                | Expected output        | Implemented? |
-|-------------|-----------------------|------------------------|--------------|
-| Test Case 1 | This method is called | Nothing happens at all | :x:          |
+|             | Inputs                | Expected output        | Implemented?       |
+|-------------|-----------------------|------------------------|--------------------|
+| Test Case 1 | This method is called | Nothing happens at all | :white_check_mark: |
 
 ### Test: `protected final void finishHandlingEvent()`
 

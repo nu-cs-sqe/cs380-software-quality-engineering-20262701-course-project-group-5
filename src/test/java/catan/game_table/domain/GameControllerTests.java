@@ -177,6 +177,25 @@ public class GameControllerTests {
     }
 
     @Test
+    public void UpdateWithoutEvent_WhenCalled_LeavesHandledEventUnchanged() {
+        GameSession gameSession = EasyMock.createMock(GameSession.class);
+        Event event = EasyMock.createMock(PlacementEvent.class);
+        GameController gameController = EasyMock.partialMockBuilder(GameController.class)
+                .withConstructor(GameSession.class)
+                .withArgs(gameSession)
+                .addMockedMethod("canHandleEventType")
+                .addMockedMethod("startHandlingEvent")
+                .createMock();
+        gameController.handledEvent = Optional.of(event);
+        EasyMock.replay(gameController, gameSession, event);
+
+        gameController.updateWithoutEvent();
+
+        assertSame(event, gameController.handledEvent.orElseThrow());
+        EasyMock.verify(gameController, gameSession, event);
+    }
+
+    @Test
     public void FinishHandlingEvent_GivenEventEmpty_ExpectIllegalStateException() {
 
         Event event = EasyMock.createMock(PlacementEvent.class);
