@@ -10,6 +10,8 @@ public abstract class Observed {
         observers.add(observer);
     }
 
+    public void removeObserver(Observer observer) { observers.remove(observer); }
+
     protected void notifyObservers() {
         observers.forEach(Observer::update);
     }
