@@ -28,6 +28,13 @@ public class BankResourceDistributor extends Observed {
 
     public void finalizeProduction() {
         for (Class<? extends ResourceStack> currentPayoutType : payoutQueue.keySet()){
+            int bankSupplyOfCurrentType = bank.getResourceCount(currentPayoutType);
+
+            if (bankSupplyOfCurrentType == 0){
+                payoutQueue.get(currentPayoutType).clear();
+                continue;
+            }
+
             int payoutSize = 0;
             Set<Color> payoutRecipients = new HashSet<Color>();
             for (Color playerColor : payoutQueue.get(currentPayoutType).keySet()){
@@ -40,11 +47,11 @@ public class BankResourceDistributor extends Observed {
             if (payoutRecipients.isEmpty()){
                 continue;
             }
-            if (payoutSize > bank.getResourceCount(currentPayoutType)){
+            if (payoutSize > bankSupplyOfCurrentType){
                 if(payoutRecipients.size() == 1){
                     Color recipientColor = payoutRecipients.iterator().next();
                     ResourceStack currentStack = payoutQueue.get(currentPayoutType).get(recipientColor);
-                    ResourceStack stackWithCorrectedAmount = currentStack.subtract(currentStack.getSize() - bank.getResourceCount(currentPayoutType));
+                    ResourceStack stackWithCorrectedAmount = currentStack.subtract(currentStack.getSize() - bankSupplyOfCurrentType);
                     payoutQueue.get(currentPayoutType).put(recipientColor, stackWithCorrectedAmount);
                 }
                 else{
