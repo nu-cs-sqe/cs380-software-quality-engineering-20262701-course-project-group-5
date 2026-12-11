@@ -27,7 +27,7 @@ public class Main  {
 
     private void startMatch(List<PlayerData> players) {
       List<Color> playersColors = new java.util.ArrayList<>(List.of());
-      Map<Color, GamePlayer> playerMap = Map.of();
+      Map<Color, GamePlayer> playerMap = new java.util.HashMap<>(Map.of());
       for(PlayerData player: players) {
         Color playerColor = player.getColor();
         playersColors.add(playerColor);
@@ -35,7 +35,6 @@ public class Main  {
         playerMap.put(playerColor, gamePlayer);
       }
         GameTableController gameTableController = getGameTableController(playersColors, playerMap);
-        gameTableController.updateWithoutEvent();
     }
 
     private static GameTableController getGameTableController(List<Color> playersColors, Map<Color, GamePlayer> playerMap) {

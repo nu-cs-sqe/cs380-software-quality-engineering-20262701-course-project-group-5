@@ -36,7 +36,7 @@ public class GameTableController extends GameController {
   }
 
   @Override
-  public void updateWithoutEvent() {
+  protected void updateWithoutEvent() {
     Color playerColor =gameSession.getCurrentPlayerColor();
     GamePlayer gamePlayer = gameSession.getPlayerWithColor(playerColor);
     PlayerData playerData = gamePlayer.getPlayerData();
