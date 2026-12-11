@@ -19,6 +19,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -168,8 +169,8 @@ public class PurchaseHelperTests {
         EasyMock.expect(mockRedInventory.hasPiece(redRoad)).andReturn(true);
 
         try {
-            mockPlacementHelper.place(redRoad, mockLocation);
-            EasyMock.expectLastCall();
+            mockPlacementHelper.getAndCacheValidSpots(redRoad);
+            EasyMock.expectLastCall().andReturn(Set.of(mockLocation));
 
             mockRedInventory.removeResources(oneBrickStack);
             EasyMock.expectLastCall();
@@ -180,7 +181,7 @@ public class PurchaseHelperTests {
             mockBank.addResources(oneLumberStack);
             EasyMock.expectLastCall();
         }
-        catch (NotEnoughInventoryException | InvalidPlacementException e){
+        catch (NotEnoughInventoryException e){
             System.out.println(e.getMessage());
         }
 
@@ -225,8 +226,8 @@ public class PurchaseHelperTests {
         EasyMock.expect(mockRedInventory.hasPiece(redCity)).andReturn(true);
 
         try {
-            mockPlacementHelper.place(redCity, mockLocation);
-            EasyMock.expectLastCall();
+            mockPlacementHelper.getAndCacheValidSpots(redCity);
+            EasyMock.expectLastCall().andReturn(Set.of(mockLocation));
 
             mockRedInventory.removeResources(twoGrainStack);
             EasyMock.expectLastCall();
@@ -237,7 +238,7 @@ public class PurchaseHelperTests {
             mockBank.addResources(threeOreStack);
             EasyMock.expectLastCall();
         }
-        catch (NotEnoughInventoryException | InvalidPlacementException e){
+        catch (NotEnoughInventoryException e){
             System.out.println(e.getMessage());
         }
 
@@ -316,18 +317,12 @@ public class PurchaseHelperTests {
 
         EasyMock.expect(mockRedInventory.hasPiece(redRoad)).andReturn(true);
 
-        InvalidPlacementException testPlacementException = new InvalidPlacementException("Test");
-        try {
-            mockPlacementHelper.place(redRoad, mockLocation);
-            EasyMock.expectLastCall().andThrow(testPlacementException);
-        }
-        catch (InvalidPlacementException e){
-            System.out.println(e.getMessage());
-        }
+        mockPlacementHelper.getAndCacheValidSpots(redRoad);
+        EasyMock.expectLastCall().andReturn(Set.of());
 
         EasyMock.replay(mockRedInventory, mockPlacementHelper);
 
-        String expectedErrorMessage = "Test";
+        String expectedErrorMessage = Color.RED.name() + " tried to place a " + redRoad.getClass().getSimpleName() + " in an invalid location";
 
         InvalidPlacementException buildException = assertThrows(InvalidPlacementException.class, () -> testPurchaseHelper.build(Color.RED, redRoad, mockLocation));
 
