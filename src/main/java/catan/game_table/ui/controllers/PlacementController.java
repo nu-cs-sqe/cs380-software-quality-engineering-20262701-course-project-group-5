@@ -82,7 +82,7 @@ public class PlacementController extends GameController {
         Set<String> validSpotIDs = validSpots.stream().map(locationMap::getIDFromLocation).collect(Collectors.toSet());
 
         placementView.show();
-        placementView.showValidSpots(pieceType.name(), validSpotIDs);
+        placementView.showValidSpots(pieceType, validSpotIDs);
 
     }
 

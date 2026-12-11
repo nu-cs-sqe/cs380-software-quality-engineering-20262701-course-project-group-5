@@ -182,7 +182,7 @@ public class PlacementControllerTests {
         EasyMock.expectLastCall();
 
         Set<String> validSpotIDs = Set.of(idA, idB);
-        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType().name(), validSpotIDs);
+        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType(), validSpotIDs);
         EasyMock.expectLastCall();
 
         EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
@@ -250,7 +250,7 @@ public class PlacementControllerTests {
         EasyMock.expectLastCall();
 
         Set<String> validSpotIDs = Set.of(idA, idB);
-        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType().name(), validSpotIDs);
+        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType(), validSpotIDs);
         EasyMock.expectLastCall();
 
         EasyMock.expect(locationMap.getLocationFromID(idA)).andReturn(edgeA);
@@ -321,7 +321,7 @@ public class PlacementControllerTests {
         EasyMock.expectLastCall();
 
         Set<String> validSpotIDs = Set.of(idA, idB);
-        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType().name(), validSpotIDs);
+        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType(), validSpotIDs);
         EasyMock.expectLastCall();
 
         EasyMock.expect(locationMap.getLocationFromID(idA)).andReturn(edgeA);
@@ -404,7 +404,7 @@ public class PlacementControllerTests {
         EasyMock.expectLastCall();
 
         Set<String> validSpotIDs = Set.of(idA, idB);
-        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType().name(), validSpotIDs);
+        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType(), validSpotIDs);
         EasyMock.expectLastCall();
 
         EasyMock.expect(locationMap.getLocationFromID(idA)).andReturn(vertexA);
@@ -485,7 +485,7 @@ public class PlacementControllerTests {
         EasyMock.expectLastCall();
 
         Set<String> validSpotIDs = Set.of(idA, idB);
-        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType().name(), validSpotIDs);
+        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType(), validSpotIDs);
         EasyMock.expectLastCall();
 
         EasyMock.expect(locationMap.getLocationFromID(idA)).andReturn(vertexA);
@@ -566,7 +566,7 @@ public class PlacementControllerTests {
         EasyMock.expectLastCall();
 
         Set<String> validSpotIDs = Set.of(idA, idB);
-        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType().name(), validSpotIDs);
+        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType(), validSpotIDs);
         EasyMock.expectLastCall();
 
         EasyMock.expect(locationMap.getLocationFromID(idA)).andReturn(hexA);
@@ -635,7 +635,7 @@ public class PlacementControllerTests {
         EasyMock.expectLastCall();
 
         Set<String> validSpotIDs = Set.of(idA, idB);
-        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType().name(), validSpotIDs);
+        placementView.showValidSpots(pieceToPlace.getPieceData().getPieceType(), validSpotIDs);
         EasyMock.expectLastCall();
 
         String idC = "C";

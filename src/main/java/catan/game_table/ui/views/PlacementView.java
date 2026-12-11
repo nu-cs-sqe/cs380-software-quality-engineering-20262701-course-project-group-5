@@ -1,6 +1,7 @@
 package catan.game_table.ui.views;
 
 import catan.game_table.domain.Color;
+import catan.game_table.domain.piece.PieceType;
 import catan.game_table.ui.util.GameBoardPrinter;
 
 import java.nio.charset.StandardCharsets;
@@ -32,9 +33,11 @@ public class PlacementView implements View {
 
     }
 
-    public void showValidSpots(String pieceTypeName, Set<String> validSpotIDs) {
+    public void showValidSpots(PieceType pieceType, Set<String> validSpotIDs) {
 
         gameBoardPrinter.printBoard(validSpotIDs);
+
+        String pieceTypeName = messages.getString(pieceType.toString());
 
         String introFormatString = messages.getString("canPlacePieceAt");
         printMessage(MessageFormat.format(introFormatString, pieceTypeName));
