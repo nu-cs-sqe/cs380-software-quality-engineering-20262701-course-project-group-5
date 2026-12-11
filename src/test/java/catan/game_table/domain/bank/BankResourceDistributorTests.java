@@ -6,7 +6,6 @@ import catan.game_table.domain.resource.*;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -25,7 +24,10 @@ public class BankResourceDistributorTests {
         Bank mockBank = EasyMock.createMock(Bank.class);
         BankResourceDistributor testResourceDistributor = new BankResourceDistributor(playerInventories, mockBank);
 
-        WoolResourceStack firstRedOrderFirstWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).addMockedMethod("add", ResourceStack.class).createMock();
+        WoolResourceStack firstRedOrderFirstWool = EasyMock.createMockBuilder(WoolResourceStack.class)
+                .withConstructor(1)
+                .addMockedMethod("add", ResourceStack.class)
+                .createMock();
         GrainResourceStack firstRedOrderGrain = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
         WoolResourceStack firstRedOrderSecondWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
 
@@ -38,7 +40,10 @@ public class BankResourceDistributorTests {
 
         List<ResourceStack> blueOrder = List.of(firstBlueOrderWool);
 
-        WoolResourceStack firstRedWoolProduct = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(2).addMockedMethod("add", ResourceStack.class).createMock();
+        WoolResourceStack firstRedWoolProduct = EasyMock.createMockBuilder(WoolResourceStack.class)
+                .withConstructor(2)
+                .addMockedMethod("add", ResourceStack.class)
+                .createMock();
         EasyMock.expect(firstRedOrderFirstWool.add(firstRedOrderSecondWool)).andReturn(firstRedWoolProduct);
 
         WoolResourceStack finalRedWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(3).createMock();
@@ -87,7 +92,10 @@ public class BankResourceDistributorTests {
         Bank mockBank = EasyMock.createMock(Bank.class);
         BankResourceDistributor testResourceDistributor = new BankResourceDistributor(playerInventories, mockBank);
 
-        WoolResourceStack redOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(2).addMockedMethod("subtract", int.class).createMock();
+        WoolResourceStack redOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class)
+                .withConstructor(2)
+                .addMockedMethod("subtract", int.class)
+                .createMock();
         OreResourceStack redOrderOre = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(1).createMock();
 
         GrainResourceStack blueOrderGrain = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
@@ -139,7 +147,10 @@ public class BankResourceDistributorTests {
         Bank mockBank = EasyMock.createMock(Bank.class);
         BankResourceDistributor testResourceDistributor = new BankResourceDistributor(playerInventories, mockBank);
 
-        WoolResourceStack redOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).addMockedMethod("subtract", int.class).createMock();
+        WoolResourceStack redOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class)
+                .withConstructor(1)
+                .addMockedMethod("subtract", int.class)
+                .createMock();
         GrainResourceStack redOrderGrain = EasyMock.createMockBuilder(GrainResourceStack.class).withConstructor(1).createMock();
 
         WoolResourceStack blueOrderWool = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(1).createMock();
