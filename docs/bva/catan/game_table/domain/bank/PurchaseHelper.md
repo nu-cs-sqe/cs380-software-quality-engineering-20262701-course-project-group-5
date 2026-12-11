@@ -14,9 +14,9 @@ Uses the shared bank, player inventories, and placement helper.
 
 Checks that the buyer has 1 grain, 1 wool, and 1 ore and that the deck has a card. On success, transfers those resources to the bank and adds the card drawn from the deck to the buyer's inventory. An unaffordable purchase or an empty deck throws `NotEnoughInventoryException` before changing either inventory or the deck.
 
-### `public <T extends Piece & Buyable> void build(Color buyerColor, T piece, Location location) throws NotEnoughInventoryException, InvalidPlacementException`
+### `public <T extends Piece> void build(Color buyerColor, T piece, Location location) throws NotEnoughInventoryException, InvalidPlacementException`
 
-Checks that the piece has the buyer's color, is available in the buyer's piece inventory, and that the buyer can pay its cost. Uses `PlacementHelper` to validate and place the piece before collecting payment. On success, transfers the cost from the buyer to the bank. Insufficient resources or an unavailable piece throws `NotEnoughInventoryException`. A piece of another player's color or an illegal placement throws `InvalidPlacementException`. A rejected build leaves the board and inventories as they were.
+Checks that the buyer's inventory has a matching piece and can cover its cost. Asks `PlacementHelper` to find and cache valid spots for the piece. At least one valid spot is enough for the purchase. On success, transfers the cost from the buyer to the bank and removes the piece from the buyer's inventory. Insufficient resources or an unavailable piece throws `NotEnoughInventoryException`. An empty set of valid spots throws `InvalidPlacementException` before payment or piece removal.
 
 ### `private boolean canAfford(PlayerInventory inventory, List<ResourceStack> cost)`
 
@@ -66,29 +66,29 @@ Isolate the two rejection reasons by making the other requirement sufficient.
 
 | Inputs                                                                                             | Outputs                                                                                                                 |
 |----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| Buyer color, piece and its cost, buyer's piece inventory and resources, location, and board state. | The piece is placed and the cost moves to the bank, or the build is rejected without changing the board or inventories. |
+| Buyer color, piece and its cost, buyer's piece inventory and resources, and available placement spots. | The cost moves to the bank and the piece leaves the buyer's inventory, or the purchase is rejected before either transfer. |
 
 **Step 2: Data types**
 
 | Variable                                                | Type                          |
 |---------------------------------------------------------|-------------------------------|
-| piece type and its color relative to the buyer          | Cases                         |
+| piece type                                              | Cases                         |
 | whether the piece is available in the buyer's inventory | Boolean                       |
 | cost                                                    | Collection of resource stacks |
 | cards held compared with the cost for each type         | Counts                        |
-| whether the placement is legal                          | Boolean                       |
+| whether any valid spot exists                           | Boolean                       |
 | build result                                            | Cases                         |
 
 **Step 3: Concrete values**
 
 | Variable                                                | Values                                                                                                                                |
 |---------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| piece and cost                                          | Road costs 1 brick and 1 lumber. City costs 2 grain and 3 ore.                                                                        |
-| piece ownership                                         | Piece belongs to the buyer, piece belongs to another player                                                                           |
-| whether the piece is available in the buyer's inventory | Red has a road left, all of Red's roads are already on the board                                                                      |
-| resources held compared with cost                       | Exact city cost, road cost with 1 extra brick, city cost short by 1 ore                                                               |
-| whether the placement is legal                          | Legal road edge or city upgrade, occupied edge that rejects the road                                                                  |
-| build result                                            | Piece placed and payment collected, rejection for insufficient resources or an unavailable piece, rejection for ownership or location |
+| piece type                                              | Road or city |
+| cost                                                    | Road costs 1 brick and 1 lumber. City costs 2 grain and 3 ore. |
+| whether the piece is available in the buyer's inventory | A matching piece is available, or the inventory has no matching piece |
+| cards held compared with the cost for each type         | Exact city cost, road cost with 1 extra brick, city cost short by 1 ore |
+| whether any valid spot exists                           | At least one valid spot, or an empty set of valid spots |
+| build result                                            | Payment and piece removal, rejection for insufficient resources or an unavailable piece, or rejection because there are no valid spots |
 
 **Step 4: Each choice**
 
@@ -96,9 +96,9 @@ Use two different piece costs to verify that payment follows the supplied piece.
 
 |             | Inputs                                                                                                                                          | Expected output                                                                                                                                | Implemented?       |
 |-------------|-------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| Test Case 1 | Red has 2 brick and 1 lumber and an available Red road. Red builds it at a legal edge.                                                          | The road is placed and leaves Red's piece inventory. Red retains 1 brick and 0 lumber. The bank gains 1 brick and 1 lumber.                    | :white_check_mark: |
-| Test Case 2 | Red has exactly 2 grain and 3 ore and an available Red city. Red builds it on a vertex with Red's settlement.                                   | The city replaces the settlement, which returns to Red's piece inventory. Red's grain and ore drop to 0, and the bank gains 2 grain and 3 ore. | :white_check_mark: |
-| Test Case 3 | Red has 2 grain and 2 ore and an available Red city. Red tries to upgrade a legal vertex holding Red's settlement.                              | Throws `NotEnoughInventoryException`. The settlement stays on the board, and the piece and resource inventories stay as they were.             | :white_check_mark: |
-| Test Case 4 | Red has the road cost and an available Red road. Red tries to build it on an edge occupied by another road.                                     | Throws `InvalidPlacementException`. The board and inventories stay as they were.                                                               | :white_check_mark: |
-| Test Case 5 | Red and Blue can both afford a road. Red requests a build using an available Blue road at an edge where that Blue road could legally be placed. | Throws `InvalidPlacementException`. No piece moves and neither player nor the bank pays or receives any resources.                             | :white_check_mark: |
-| Test Case 6 | Red can afford a road and has a legal empty edge, but all of Red's roads are already on the board. Red requests a build using a Red road.       | Throws `NotEnoughInventoryException`. The edge stays empty and the board and inventories stay as they were.                                    | :white_check_mark: |
+| Test Case 1 | Red has 2 brick and 1 lumber and an available Red road. The placement helper returns a valid spot. | The road leaves Red's piece inventory. Red retains 1 brick and 0 lumber. The bank gains 1 brick and 1 lumber. | :white_check_mark: |
+| Test Case 2 | Red has exactly 2 grain and 3 ore and an available Red city. The placement helper returns a valid spot. | The city leaves Red's piece inventory. Red's grain and ore drop to 0, and the bank gains 2 grain and 3 ore. | :white_check_mark: |
+| Test Case 3 | Red has 2 grain and 2 ore and an available Red city. | Throws `NotEnoughInventoryException` before transferring resources or removing the piece. | :white_check_mark: |
+| Test Case 4 | Red has the road cost and an available Red road. The placement helper returns an empty set of valid spots. | Throws `InvalidPlacementException` before transferring resources or removing the piece. | :white_check_mark: |
+| Test Case 5 | Red requests a Blue road. Red's inventory reports no matching piece. | Throws `NotEnoughInventoryException` before transferring resources or removing the piece. | :white_check_mark: |
+| Test Case 6 | Red requests a Red road. Red's inventory reports no matching piece. | Throws `NotEnoughInventoryException` before transferring resources or removing the piece. | :white_check_mark: |
