@@ -334,7 +334,7 @@ Needs:
 | Test Case 6 | `GamePhase:Regular`, `selectedAction`: "" | `GameTableView::showError()` called and then `GameTableView::displayActionOptions()` recalled                                                 | :white_check_mark: |
 | Test Case 7 | `GamePhase:Regular`, `selectedAction`: 1  | `handleDiceRoll` called                                                                                                                       | :white_check_mark: |
 | Test Case 8 | `GamePhase:Setup`, `selectedAction`: 2  | `handleViewSelect`                                                                                                                            | :white_check_mark: |
-| Test Case 9 | `GamePhase:Setup`, `selectedAction`: "" | `GameTableView::showError()` called and then `GameTableView::displayActionOptions()` recalled                                                 | :x: |
+| Test Case 9 | `GamePhase:Setup`, `selectedAction`: "" | `GameTableView::showError()` called and then `GameTableView::displayActionOptions()` recalled                                                 | :white_check_mark: |
 
 ### Method under test: `onDevTypeSelect(Pair<String,List<DevelopmentType>>)`
 
