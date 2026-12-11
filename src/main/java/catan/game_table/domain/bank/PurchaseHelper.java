@@ -39,11 +39,7 @@ public class PurchaseHelper {
                     color.name() + " player attempted to buy a development card, but doesn't have the necessary resources");
         }
 
-        for (ResourceStack cost : PieceCosts.DEVELOPMENT.cost){
-            purchasingPlayerInventory.removeResources(cost);
-            bank.addResources(cost);
-        }
-
+        collectPayment(purchasingPlayerInventory, PieceCosts.DEVELOPMENT.cost);
         purchasingPlayerInventory.addDevelopment(bank.drawDevelopment());
     }
 
@@ -73,12 +69,15 @@ public class PurchaseHelper {
                     buyerColor.name() + " tried to place a " + piece.getClass().getSimpleName() + " in an invalid location");
         }
 
-        for (ResourceStack cost : pieceCost){
-            purchasingPlayerInventory.removeResources(cost);
-            bank.addResources(cost);
-        }
-
+        collectPayment(purchasingPlayerInventory, pieceCost);
         purchasingPlayerInventory.removePiece(piece);
+    }
+
+    private void collectPayment(PlayerInventory buyerInventory, List<ResourceStack> cost) throws NotEnoughInventoryException {
+        for (ResourceStack stack : cost) {
+            buyerInventory.removeResources(stack);
+            bank.addResources(stack);
+        }
     }
 
     private boolean canAfford(PlayerInventory purchasingPLayer, List<ResourceStack> cost) {
