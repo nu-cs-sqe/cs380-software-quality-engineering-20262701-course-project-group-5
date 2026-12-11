@@ -332,7 +332,7 @@ Needs:
 | Test Case 4 | `GamePhase:Regular`, `selectedAction`: 4  | `handleTradeSelect`                                                                                                                           | :white_check_mark: |
 | Test Case 5 | `GamePhase:Regular`, `selectedAction`: 5  | `handleViewSelect`                                                                                                                            | :white_check_mark: |
 | Test Case 6 | `GamePhase:Regular`, `selectedAction`: "" | `GameTableView::showError()` called and then `GameTableView::displayActionOptions()` recalled                                                 | :white_check_mark: |
-| Test Case 2 | `GamePhase:Regular`, `selectedAction`: 1  | `handleDiceRoll` called                                                                                                                       | :x: |
+| Test Case 2 | `GamePhase:Regular`, `selectedAction`: 1  | `handleDiceRoll` called                                                                                                                       | :white_check_mark: |
 | Test Case 7 | `GamePhase:Setup`, `selectedAction`: 2  | `handleViewSelect`                                                                                                                            | :x: |
 | Test Case 8 | `GamePhase:Setup`, `selectedAction`: "" | `GameTableView::showError()` called and then `GameTableView::displayActionOptions()` recalled                                                 | :x: |
 
