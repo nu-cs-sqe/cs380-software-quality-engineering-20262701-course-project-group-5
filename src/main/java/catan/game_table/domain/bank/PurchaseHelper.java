@@ -28,13 +28,15 @@ public class PurchaseHelper {
 
     public void buyDevelopment(Color color) throws NotEnoughInventoryException {
         if (! bank.hasDevelopmentsRemaining()){
-            throw new NotEnoughInventoryException(color.name() + " player attempted to buy a development card, but bank has no developments remaining");
+            throw new NotEnoughInventoryException(
+                    color.name() + " player attempted to buy a development card, but bank has no developments remaining");
         }
 
         PlayerInventory purchasingPlayerInventory = playerInventories.get(color);
 
         if (! canAfford(purchasingPlayerInventory, PieceCosts.DEVELOPMENT.cost)){
-            throw new NotEnoughInventoryException(color.name() + " player attempted to buy a development card, but doesn't have the necessary resources");
+            throw new NotEnoughInventoryException(
+                    color.name() + " player attempted to buy a development card, but doesn't have the necessary resources");
         }
 
         for (ResourceStack cost : PieceCosts.DEVELOPMENT.cost){
@@ -49,7 +51,8 @@ public class PurchaseHelper {
         PlayerInventory purchasingPlayerInventory = playerInventories.get(buyerColor);
 
         if (! purchasingPlayerInventory.hasPiece(piece)){
-            throw new NotEnoughInventoryException(buyerColor.name() + " tried to buy a " + piece.getClass().getSimpleName() + ", but doesn't have a matching piece");
+            throw new NotEnoughInventoryException(
+                    buyerColor.name() + " tried to buy a " + piece.getClass().getSimpleName() + ", but doesn't have a matching piece");
         }
 
         List<ResourceStack> pieceCost;
@@ -61,11 +64,13 @@ public class PurchaseHelper {
         }
 
         if (! canAfford(purchasingPlayerInventory, pieceCost)){
-            throw new NotEnoughInventoryException(buyerColor.name() + " tried to buy a " + piece.getClass().getSimpleName() + ", but didn't have the required resources");
+            throw new NotEnoughInventoryException(
+                    buyerColor.name() + " tried to buy a " + piece.getClass().getSimpleName() + ", but didn't have the required resources");
         }
 
         if (placementHelper.getAndCacheValidSpots(piece).isEmpty()){
-            throw new InvalidPlacementException(buyerColor.name() + " tried to place a " + piece.getClass().getSimpleName() + " in an invalid location");
+            throw new InvalidPlacementException(
+                    buyerColor.name() + " tried to place a " + piece.getClass().getSimpleName() + " in an invalid location");
         }
 
         for (ResourceStack cost : pieceCost){
