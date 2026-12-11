@@ -5,14 +5,12 @@ import catan.game_table.domain.exception.NotEnoughInventoryException;
 import catan.game_table.domain.resource.ResourceStack;
 import catan.game_table.domain.resource.BrickResourceStack;
 import catan.game_table.domain.resource.GrainResourceStack;
-import catan.game_table.domain.resource.LumberResourceStack;
 import catan.game_table.domain.resource.OreResourceStack;
 import catan.game_table.domain.resource.WoolResourceStack;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -24,7 +22,10 @@ public class BankTests {
 
     @Test
     public void AddResources_AddOneOre_StartsWithFourWool_HasOneOre() {
-        OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(1).addMockedMethod("add", ResourceStack.class).createMock();
+        OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class)
+                .withConstructor(1)
+                .addMockedMethod("add", ResourceStack.class)
+                .createMock();
         WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
 
         Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
@@ -50,7 +51,10 @@ public class BankTests {
     @Test
     public void AddResources_AddTwoWool_StartsWithSeventeenWool_StartsWithFourOre_HasNinteenWool() {
         OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(4).createMock();
-        WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(17).addMockedMethod("add", ResourceStack.class).createMock();
+        WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class)
+                .withConstructor(17)
+                .addMockedMethod("add", ResourceStack.class)
+                .createMock();
 
         Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
 
@@ -125,7 +129,10 @@ public class BankTests {
 
     @Test
     public void RemoveResources_RemoveTwoOre_StartsWithTwoOre_StartsWithFourWool_HasNoOre() {
-        OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).addMockedMethod("subtract", ResourceStack.class).createMock();
+        OreResourceStack mockStartingOreStack = EasyMock.createMockBuilder(OreResourceStack.class)
+                .withConstructor(2)
+                .addMockedMethod("subtract", ResourceStack.class)
+                .createMock();
         WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
 
         Bank testBank = new Bank(List.of(mockStartingOreStack, mockStartingWoolStack), emptyDevelopmentList);
@@ -149,7 +156,10 @@ public class BankTests {
 
     @Test
     public void RemoveResources_RemoveTwoBrick_StartsWithThreeBrick_StartsWithFourWool_HasOneBrick() {
-        BrickResourceStack mockStartingBrickStack = EasyMock.createMockBuilder(BrickResourceStack.class).withConstructor(3).addMockedMethod("subtract", ResourceStack.class).createMock();
+        BrickResourceStack mockStartingBrickStack = EasyMock.createMockBuilder(BrickResourceStack.class)
+                .withConstructor(3)
+                .addMockedMethod("subtract", ResourceStack.class)
+                .createMock();
         WoolResourceStack mockStartingWoolStack = EasyMock.createMockBuilder(WoolResourceStack.class).withConstructor(4).createMock();
 
         Bank testBank = new Bank(List.of(mockStartingBrickStack, mockStartingWoolStack), emptyDevelopmentList);
@@ -180,9 +190,11 @@ public class BankTests {
 
         OreResourceStack mockSubtrahendStack = EasyMock.createMockBuilder(OreResourceStack.class).withConstructor(2).createMock();
 
-        String expectedErrorMessage = "Attempted to remove " + mockSubtrahendStack.getSize() + " of type " + mockSubtrahendStack.getClass().getSimpleName();
+        String expectedErrorMessage = "Attempted to remove " + mockSubtrahendStack.getSize()
+                + " of type " + mockSubtrahendStack.getClass().getSimpleName();
 
-        NotEnoughInventoryException bankException = assertThrows(NotEnoughInventoryException.class, () -> testBank.removeResources(mockSubtrahendStack));
+        NotEnoughInventoryException bankException = assertThrows(
+                NotEnoughInventoryException.class, () -> testBank.removeResources(mockSubtrahendStack));
 
         assertEquals(expectedErrorMessage, bankException.getMessage());
     }
@@ -195,9 +207,11 @@ public class BankTests {
 
         Bank testBank = new Bank(List.of(mockStartingWoolStack), emptyDevelopmentList);
 
-        String expectedErrorMessage = "Attempted to remove " + mockSubtrahendStack.getSize() + " of type " + mockSubtrahendStack.getClass().getSimpleName();
+        String expectedErrorMessage = "Attempted to remove " + mockSubtrahendStack.getSize()
+                + " of type " + mockSubtrahendStack.getClass().getSimpleName();
 
-        NotEnoughInventoryException bankException = assertThrows(NotEnoughInventoryException.class, () -> testBank.removeResources(mockSubtrahendStack));
+        NotEnoughInventoryException bankException = assertThrows(
+                NotEnoughInventoryException.class, () -> testBank.removeResources(mockSubtrahendStack));
 
         assertEquals(expectedErrorMessage, bankException.getMessage());
     }
