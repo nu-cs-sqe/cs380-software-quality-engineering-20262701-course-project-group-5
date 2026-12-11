@@ -1,5 +1,7 @@
 package catan.game_table.ui.views;
 
+import catan.game_table.domain.Color;
+
 import java.util.Set;
 import java.util.function.Consumer;
 
@@ -24,4 +26,8 @@ public class PlacementView implements View {
     public void showInvalidPlacementMessage() {
 
     }
+
+    public void showLongestRoadMessage(Color playerColor) {
+    }
+
 }

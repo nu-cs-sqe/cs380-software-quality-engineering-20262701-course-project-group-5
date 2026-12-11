@@ -17,12 +17,18 @@ public class LongestRoadHelper {
     private final GameBoard gameBoard;
     private final GamePlayersHolder gamePlayersHolder;
     private final Map<Color, Integer> currentLongestRoad;
+
+    private Color currentLongestRoadHolder;
+    private Color previousLongestRoadHolder;
+
     private int tempLongestRoad;
 
     public LongestRoadHelper(GameBoard gameBoard, GamePlayersHolder gamePlayersHolder) {
         this.gameBoard = gameBoard;
         this.gamePlayersHolder = gamePlayersHolder;
         this.currentLongestRoad = new HashMap<>();
+        this.currentLongestRoadHolder = Color.NONE;
+        this.previousLongestRoadHolder = Color.NONE;
         gamePlayersHolder.getPlayers().forEach((color, player) -> currentLongestRoad.put(color, 0));
     }
 
@@ -37,6 +43,10 @@ public class LongestRoadHelper {
             transferLongestRoadToPlayer(longestRoadColors.getFirst());
         }
 
+    }
+
+    public boolean longestRoadChanged() {
+        return currentLongestRoadHolder != previousLongestRoadHolder;
     }
 
     private void calculateLongestRoadForPlayers() {
@@ -68,6 +78,7 @@ public class LongestRoadHelper {
     }
 
     private void transferLongestRoadToPlayer(Color playerColor) {
+
         gamePlayersHolder.getPlayers().forEach((color, player) -> {
             if (color == playerColor) {
                 player.addAward(new LongestRoadAward());
@@ -75,6 +86,10 @@ public class LongestRoadHelper {
                 player.removeAward(new LongestRoadAward());
             }
         });
+
+        previousLongestRoadHolder = currentLongestRoadHolder;
+        currentLongestRoadHolder = playerColor;
+
     }
 
     private void calculateLongestRoadForPlayer(Color playerColor) {

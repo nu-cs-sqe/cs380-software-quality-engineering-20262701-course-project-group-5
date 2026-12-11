@@ -215,7 +215,7 @@ public class PlacementControllerTests {
     }
 
     @Test
-    public void OnPlace_GivenPlacementEventWithRoad_AndValidID_ExpectPiecePlaced_AndAwardUpdated_AndWinCheckEventInserted_AndCurrentEventFinished() {
+    public void OnPlace_GivenPlacementEventWithRoad_AndValidID_AndSameLongestRoad_ExpectPiecePlaced_AndCurrentEventFinished() {
 
         GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
         EasyMock.checkOrder(gameSession, true);
@@ -265,6 +265,86 @@ public class PlacementControllerTests {
         EasyMock.expectLastCall();
 
         longestRoadHelper.updateLongestRoad();
+        EasyMock.expectLastCall();
+
+        EasyMock.expect(longestRoadHelper.longestRoadChanged()).andReturn(false);
+
+        placementView.hide();
+        EasyMock.expectLastCall();
+
+        gameSession.completeCurrentEvent();
+        EasyMock.expectLastCall();
+
+        EasyMock.replay(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
+
+        PlacementController placementController = new PlacementController(
+                gameSession, placementView, placementHelper, locationMap, longestRoadHelper
+        );
+
+        placementController.update();
+        placementController.onPlace(idA);
+
+        EasyMock.verify(gameSession, placementView, placementHelper, locationMap, longestRoadHelper);
+        assertFalse(placementController.isEventBeingHandled());
+
+    }
+
+    @Test
+    public void OnPlace_GivenPlacementEventWithRoad_AndValidID_AndNewLongestRoad_ExpectPiecePlaced_AndAwardLogic_AndCurrentEventFinished() {
+
+        GameSession gameSession = EasyMock.createNiceMock(GameSession.class);
+        EasyMock.checkOrder(gameSession, true);
+        PlacementView placementView = EasyMock.createNiceMock(PlacementView.class);
+        PlacementHelper placementHelper = EasyMock.createMock(PlacementHelper.class);
+        LocationMap locationMap = EasyMock.createMock(LocationMap.class);
+        LongestRoadHelper longestRoadHelper = EasyMock.createMock(LongestRoadHelper.class);
+
+        PlacementEvent placementEvent = EasyMock.createMock(PlacementEvent.class);
+        Piece pieceToPlace = EasyMock.createMock(Road.class);
+        EasyMock.expect(placementEvent.getPiece()).andStubReturn(pieceToPlace);
+        Color playerColor = Color.RED;
+        EasyMock.expect(placementEvent.getPlayerColor()).andStubReturn(playerColor);
+
+        PieceData pieceData = EasyMock.createMock(PieceData.class);
+        EasyMock.expect(pieceToPlace.getPieceData()).andStubReturn(pieceData);
+        EasyMock.expect(pieceData.getPieceType()).andStubReturn(PieceType.ROAD);
+
+        EasyMock.replay(placementEvent, pieceToPlace, pieceData);
+
+        EasyMock.expect(gameSession.peekCurrentEvent()).andStubReturn(placementEvent);
+
+        Location edgeA = EasyMock.createMock(Edge.class);
+        Location edgeB = EasyMock.createMock(Edge.class);
+        Set<Location> validSpots = Set.of(edgeA, edgeB);
+        EasyMock.expect(placementHelper.getAndCacheValidSpots(pieceToPlace)).andStubReturn(validSpots);
+
+        String idA = "A";
+        String idB = "B";
+        EasyMock.expect(locationMap.getIDFromLocation(edgeA)).andStubReturn(idA);
+        EasyMock.expect(locationMap.getIDFromLocation(edgeB)).andStubReturn(idB);
+
+        placementView.show();
+        EasyMock.expectLastCall();
+
+        Set<String> validSpotIDs = Set.of(idA, idB);
+        placementView.showValidSpots(validSpotIDs);
+        EasyMock.expectLastCall();
+
+        EasyMock.expect(locationMap.getLocationFromID(idA)).andReturn(edgeA);
+
+        try {
+            placementHelper.place(pieceToPlace, edgeA);
+        } catch (InvalidPlacementException e) {
+            throw new RuntimeException(e);
+        }
+        EasyMock.expectLastCall();
+
+        longestRoadHelper.updateLongestRoad();
+        EasyMock.expectLastCall();
+
+        EasyMock.expect(longestRoadHelper.longestRoadChanged()).andReturn(true);
+
+        placementView.showLongestRoadMessage(playerColor);
         EasyMock.expectLastCall();
 
         List<Event> followupEvents = new ArrayList<>();
