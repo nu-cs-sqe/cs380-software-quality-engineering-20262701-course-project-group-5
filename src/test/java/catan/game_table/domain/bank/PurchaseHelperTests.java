@@ -14,10 +14,8 @@ import catan.game_table.domain.piece.Road;
 import catan.game_table.domain.player.PlayerInventory;
 import catan.game_table.domain.resource.*;
 import org.easymock.EasyMock;
-import org.easymock.internal.matchers.Not;
 import org.junit.jupiter.api.Test;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
@@ -108,9 +106,11 @@ public class PurchaseHelperTests {
 
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
-        String expectedPurchaseHelperErrorMessage = Color.RED.name() + " player attempted to buy a development card, but doesn't have the necessary resources";
+        String expectedPurchaseHelperErrorMessage = Color.RED.name()
+                + " player attempted to buy a development card, but doesn't have the necessary resources";
 
-        NotEnoughInventoryException buyDevelopmentException = assertThrows(NotEnoughInventoryException.class, () -> testPurchaseHelper.buyDevelopment(Color.RED));
+        NotEnoughInventoryException buyDevelopmentException = assertThrows(
+                NotEnoughInventoryException.class, () -> testPurchaseHelper.buyDevelopment(Color.RED));
 
         assertEquals(expectedPurchaseHelperErrorMessage, buyDevelopmentException.getMessage());
 
@@ -133,9 +133,11 @@ public class PurchaseHelperTests {
 
         EasyMock.replay(mockRedInventory, mockBlueInventory, mockBank);
 
-        String expectedPurchaseHelperErrorMessage = Color.RED.name() + " player attempted to buy a development card, but bank has no developments remaining";
+        String expectedPurchaseHelperErrorMessage = Color.RED.name()
+                + " player attempted to buy a development card, but bank has no developments remaining";
 
-        NotEnoughInventoryException buyDevelopmentException = assertThrows(NotEnoughInventoryException.class, () -> testPurchaseHelper.buyDevelopment(Color.RED));
+        NotEnoughInventoryException buyDevelopmentException = assertThrows(
+                NotEnoughInventoryException.class, () -> testPurchaseHelper.buyDevelopment(Color.RED));
 
         assertEquals(expectedPurchaseHelperErrorMessage, buyDevelopmentException.getMessage());
 
@@ -145,7 +147,7 @@ public class PurchaseHelperTests {
     // Build tests
 
     @Test
-    public void Build_RedBuildsARoad_RedHasTwoBrick_AndOneLumber_RedHasAvailableRoad_BuildsAtLegalEdge_RoadsIsPlaced_RoadLeavesRedInventory_RedEndsWithOneBrick_BankGainsOneBrickOneLumber() {
+    public void Build_RoadHasValidSpot_PaysRoadCostAndRemovesRoadFromInventory() {
         PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
         Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory);
 
@@ -201,7 +203,7 @@ public class PurchaseHelperTests {
     }
 
     @Test
-    public void Build_RedBuildsACity_RedHasThreeOre_AndTwoGrain_RedHasAvailableCity_BuildsAtLegalLocation_RoadsIsPlaced_CityLeavesRedInventory_RedEndsWithNoResources_BankGainsToGrainThreeOre() {
+    public void Build_CityHasValidSpot_PaysCityCostAndRemovesCityFromInventory() {
         PlayerInventory mockRedInventory = EasyMock.createMock(PlayerInventory.class);
         Map<Color, PlayerInventory> mockPlayerInventories = Map.of(Color.RED, mockRedInventory);
 
@@ -284,9 +286,11 @@ public class PurchaseHelperTests {
 
         EasyMock.replay(mockRedInventory);
 
-        String expectedErrorMessage = Color.RED.name() + " tried to buy a " + redCity.getClass().getSimpleName() + ", but didn't have the required resources";
+        String expectedErrorMessage = Color.RED.name() + " tried to buy a " + redCity.getClass().getSimpleName()
+                + ", but didn't have the required resources";
 
-        NotEnoughInventoryException buildException = assertThrows(NotEnoughInventoryException.class, () -> testPurchaseHelper.build(Color.RED, redCity, mockLocation));
+        NotEnoughInventoryException buildException = assertThrows(
+                NotEnoughInventoryException.class, () -> testPurchaseHelper.build(Color.RED, redCity, mockLocation));
 
         assertEquals(expectedErrorMessage, buildException.getMessage());
 
@@ -324,7 +328,8 @@ public class PurchaseHelperTests {
 
         String expectedErrorMessage = Color.RED.name() + " tried to place a " + redRoad.getClass().getSimpleName() + " in an invalid location";
 
-        InvalidPlacementException buildException = assertThrows(InvalidPlacementException.class, () -> testPurchaseHelper.build(Color.RED, redRoad, mockLocation));
+        InvalidPlacementException buildException = assertThrows(
+                InvalidPlacementException.class, () -> testPurchaseHelper.build(Color.RED, redRoad, mockLocation));
 
         assertEquals(expectedErrorMessage, buildException.getMessage());
 
@@ -351,9 +356,11 @@ public class PurchaseHelperTests {
 
         EasyMock.replay(mockRedInventory, mockPlacementHelper);
 
-        String expectedErrorMessage = Color.RED.name() + " tried to buy a " + blueRoad.getClass().getSimpleName() + ", but doesn't have a matching piece";
+        String expectedErrorMessage = Color.RED.name() + " tried to buy a " + blueRoad.getClass().getSimpleName()
+                + ", but doesn't have a matching piece";
 
-        NotEnoughInventoryException buildException = assertThrows(NotEnoughInventoryException.class, () -> testPurchaseHelper.build(Color.RED, blueRoad, mockLocation));
+        NotEnoughInventoryException buildException = assertThrows(
+                NotEnoughInventoryException.class, () -> testPurchaseHelper.build(Color.RED, blueRoad, mockLocation));
 
         assertEquals(expectedErrorMessage, buildException.getMessage());
 
@@ -380,9 +387,11 @@ public class PurchaseHelperTests {
 
         EasyMock.replay(mockRedInventory, mockPlacementHelper);
 
-        String expectedErrorMessage = Color.RED.name() + " tried to buy a " + redRoad.getClass().getSimpleName() + ", but doesn't have a matching piece";
+        String expectedErrorMessage = Color.RED.name() + " tried to buy a " + redRoad.getClass().getSimpleName()
+                + ", but doesn't have a matching piece";
 
-        NotEnoughInventoryException buildException = assertThrows(NotEnoughInventoryException.class, () -> testPurchaseHelper.build(Color.RED, redRoad, mockLocation));
+        NotEnoughInventoryException buildException = assertThrows(
+                NotEnoughInventoryException.class, () -> testPurchaseHelper.build(Color.RED, redRoad, mockLocation));
 
         assertEquals(expectedErrorMessage, buildException.getMessage());
 
