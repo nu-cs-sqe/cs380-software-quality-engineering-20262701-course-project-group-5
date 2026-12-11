@@ -134,8 +134,8 @@ public in `Observed`, a check for the call to `Observer#update` is the next best
 
 |             | State of the System                                                | Expected output                        | Implemented? |
 |-------------|--------------------------------------------------------------------|----------------------------------------|--------------|
-| Test Case 1 | `GameSession` initialized with a `RED` player, called with `RED`   | Corresponding `GamePlayer` is returned | :x:          |
-| Test Case 2 | `GameSession` initialized with a `RED` player, called with `WHITE` | `IllegalArgumentException`             | :x:          |
+| Test Case 1 | `GameSession` initialized with a `RED` player, called with `RED`   | Corresponding `GamePlayer` is returned | :white_check_mark:          |
+| Test Case 2 | `GameSession` initialized with a `RED` player, called with `WHITE` | `IllegalArgumentException`             | :white_check_mark:          |
 
 ### Test: `public Color getCurrentPlayerColor()`
 
@@ -143,9 +143,9 @@ Note: Partial implementation of `startGame` and `stopGame` is necessary.
 
 |             | State of the System                                               | Expected output                                                                                     | Implemented? |
 |-------------|-------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|--------------|
-| Test Case 1 | `GameSession` just initialized                                    | `PlayerTurnQueue#getCurrentPlayerColor` called on the injected object, and result returned directly | :x:          |
-| Test Case 2 | `GameSession` initialized and `startGame` called                  | `PlayerTurnQueue#getCurrentPlayerColor` called on the injected object, and result returned directly | :x:          |
-| Test Case 3 | `GameSession` initialized, `startGame` and then `stopGame` called | `IllegalStateException`                                                                             | :x:          |
+| Test Case 1 | `GameSession` just initialized                                    | `PlayerTurnQueue#getCurrentPlayerColor` called on the injected object, and result returned directly | :white_check_mark:          |
+| Test Case 2 | `GameSession` initialized and `startGame` called                  | `PlayerTurnQueue#getCurrentPlayerColor` called on the injected object, and result returned directly | :white_check_mark:          |
+| Test Case 3 | `GameSession` initialized, `startGame` and then `stopGame` called | `IllegalStateException`                                                                             | :white_check_mark:          |
 
 ### Test: `public Color advanceToNextPlayer()`
 
@@ -153,9 +153,9 @@ Note: Partial implementation of `startGame` and `stopGame` is necessary.
 
 |             | State of the System                                               | Expected output                                                      | Implemented? |
 |-------------|-------------------------------------------------------------------|----------------------------------------------------------------------|--------------|
-| Test Case 1 | `GameSession` just initialized                                    | `IllegalStateException`                                              | :x:          |
-| Test Case 2 | `GameSession` initialized, `startGame` called                     | `PlayerTurnQueue#advanceCurrentPlayer` called on the injected object | :x:          |
-| Test Case 3 | `GameSession` initialized, `startGame` and then `stopGame` called | `IllegalStateException`                                              | :x:          |
+| Test Case 1 | `GameSession` just initialized                                    | `IllegalStateException`                                              | :white_check_mark:          |
+| Test Case 2 | `GameSession` initialized, `startGame` called                     | `PlayerTurnQueue#advanceCurrentPlayer` called on the injected object | :white_check_mark:          |
+| Test Case 3 | `GameSession` initialized, `startGame` and then `stopGame` called | `IllegalStateException`                                              | :white_check_mark:          |
 
 ### Test: `public void addEventHandler(Observer handler)`
 
@@ -164,8 +164,8 @@ this method is enforced by other tests.
 
 |             | State of the System                  | Expected output                         | Implemented? |
 |-------------|--------------------------------------|-----------------------------------------|--------------|
-| Test Case 1 | Just called with `handler`           | Nothing fails. `addObserver` not called | :x:          |
-| Test Case 2 | Called with `handler` twice in a row | Nothing fails                           | :x:          |
+| Test Case 1 | Just called with `handler`           | Nothing fails. `addObserver` not called | :white_check_mark:          |
+| Test Case 2 | Called with `handler` twice in a row | Nothing fails                           | :white_check_mark:          |
 
 ### Test: `public void removeEventHandler(Observer handler)`
 
@@ -174,8 +174,8 @@ of this method is enforced by other tests.
 
 |             | State of the System                  | Expected output                            | Implemented? |
 |-------------|--------------------------------------|--------------------------------------------|--------------|
-| Test Case 1 | Just called with `handler`           | Nothing fails. `removeObserver` not called | :x:          |
-| Test Case 2 | Called with `handler` twice in a row | Nothing fails                              | :x:          |
+| Test Case 1 | Just called with `handler`           | Nothing fails. `removeObserver` not called | :white_check_mark:          |
+| Test Case 2 | Called with `handler` twice in a row | Nothing fails                              | :white_check_mark:          |
 
 ### Test: `public void startGame()`
 
@@ -185,20 +185,20 @@ implementation of `beginCurrentEvent`.
 
 |             | State of the System                                                                                                                                             | Expected output                                                  | Implemented? |
 |-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|--------------|
-| Test Case 1 | This `GameSession` is initialized, but no more events are queued                                                                                                | `NoSuchElementException`                                         | :x:          |
-| Test Case 2 | This `GameSession` is initialized, and a `FreePlayEvent` is added to the queue via `queueLaterEvent`, but no registered handlers will handle `FreePlayEvent`    | `notifyObservers` is called once, then `NoSuchElementException`  | :x:          |
-| Test Case 3 | This `GameSession` is initialized, and two `FreePlayEvent` are added to the queue via `queueLaterEvent`, but no registered handlers will handle `FreePlayEvent` | `notifyObservers` is called twice, then `NoSuchElementException` | :x:          |
-| Test Case 4 | This `GameSession` is initialized, a `FreePlayEvent` is added to the queue via `queueLaterEvent`, and a handler is registered that will handle `FreePlayEvent`  | `notifyObservers` is called once, and nothing fails              | :x:          |
-| Test Case 5 | Called TWICE in an otherwise safe situation (see Test Case 3)                                                                                                   | `IllegalStateException`                                          | :x:          |
-| Test Case 6 | Called after `stopGame` in an otherwise safe situation (see Test Case 3)                                                                                        | `IllegalStateException`                                          | :x:          |
+| Test Case 1 | This `GameSession` is initialized, but no more events are queued                                                                                                | `NoSuchElementException`                                         | :white_check_mark:          |
+| Test Case 2 | This `GameSession` is initialized, and a `FreePlayEvent` is added to the queue via `queueLaterEvent`, but no registered handlers will handle `FreePlayEvent`    | `notifyObservers` is called once, then `NoSuchElementException`  | :white_check_mark:          |
+| Test Case 3 | This `GameSession` is initialized, and two `FreePlayEvent` are added to the queue via `queueLaterEvent`, but no registered handlers will handle `FreePlayEvent` | `notifyObservers` is called twice, then `NoSuchElementException` | :white_check_mark:          |
+| Test Case 4 | This `GameSession` is initialized, a `FreePlayEvent` is added to the queue via `queueLaterEvent`, and a handler is registered that will handle `FreePlayEvent`  | `notifyObservers` is called once, and nothing fails              | :white_check_mark:          |
+| Test Case 5 | Called TWICE in an otherwise safe situation (see Test Case 3)                                                                                                   | `IllegalStateException`                                          | :white_check_mark:          |
+| Test Case 6 | Called after `stopGame` in an otherwise safe situation (see Test Case 3)                                                                                        | `IllegalStateException`                                          | :white_check_mark:          |
 
 ### Test: `public void stopGame()`
 
 |             | State of the System                            | Expected output         | Implemented? |
 |-------------|------------------------------------------------|-------------------------|--------------|
-| Test Case 1 | Called just after `GameSession` is initialized | `IllegalStateException` | :x:          |
-| Test Case 2 | Called after `startGame` is called             | Nothing fails           | :x:          |
-| Test Case 3 | Called twice after `startGame` is called       | `IllegalStateException` | :x:          |
+| Test Case 1 | Called just after `GameSession` is initialized | `IllegalStateException` | :white_check_mark:          |
+| Test Case 2 | Called after `startGame` is called             | Nothing fails           | :white_check_mark:          |
+| Test Case 3 | Called twice after `startGame` is called       | `IllegalStateException` | :white_check_mark:          |
 
 ### Test: `public GamePhase getGamePhase()`
 
@@ -217,7 +217,7 @@ implementations of `startGame` and `stopGame`.
 
 |             | State of the System                                                                                                                                                                                                                           | Expected output                                                                                                                                                                  | Implemented? |
 |-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| Test Case 1 | Called with a `FreePlayEvent` before game is started                                                                                                                                                                                          | A subsequent call to `peekCurrentEvent` still returns the initial `StartGameEvent`                                                                                               | :x:          |
+| Test Case 1 | Called with a `FreePlayEvent` before game is started                                                                                                                                                                                          | A subsequent call to `peekCurrentEvent` still returns the initial `StartGameEvent`                                                                                               | :white_check_mark:          |
 | Test Case 2 | Called with a `FreePlayEvent` before game is started. A handler that will handle `FreePlayEvent` is registered, and `startGame` is called                                                                                                     | A subsequent call to `peekCurrentEvent` returns the `FreePlayEvent`                                                                                                              | :x:          |
 | Test Case 3 | Called with a `FreePlayEvent` before game is started. A handler that will handle `FreePlayEvent` is registered, and `startGame` is called. Called again with a new `FreePlayEvent`, and then `completeCurrentEvent` is called                 | A subsequent call to `peekCurrentEvent` returns the second `FreePlayEvent`                                                                                                       | :x:          |
 | Test Case 4 | Called with a `FreePlayEvent` before game is started. A handler that will handle `FreePlayEvent` is registered, and `startGame` is called. Called twice more, each time with a new `FreePlayEvent`, and then `completeCurrentEvent` is called | A subsequent call to `peekCurrentEvent` returns the second `FreePlayEvent`. Then after another `completeCurrentEvent` call, `peekCurrentEvent` returns the third `FreePlayEvent` | :x:          |
@@ -246,8 +246,8 @@ Note: Case 2 requires partial implementations of `startGame` and `stopGame`.
 
 |             | State of the System                     | Expected output                          | Implemented? |
 |-------------|-----------------------------------------|------------------------------------------|--------------|
-| Test Case 1 | Called before game is started           | The initial `StartGameEvent` is returned | :x:          |
-| Test Case 2 | Called after `startGame` and `stopGame` | `IllegalStateException`                  | :x:          |
+| Test Case 1 | Called before game is started           | The initial `StartGameEvent` is returned | :white_check_mark:          |
+| Test Case 2 | Called after `startGame` and `stopGame` | `IllegalStateException`                  | :white_check_mark:          |
 
 ### Test: `public void beginCurrentEvent(Observer handler)`
 
@@ -258,8 +258,8 @@ of
 
 |             | State of the System                                                                                                                                                                                                                                                                                                      | Expected output            | Implemented? |
 |-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------|--------------|
-| Test Case 1 | Called before game is started                                                                                                                                                                                                                                                                                            | `IllegalStateException`    | :x:          |
-| Test Case 2 | Called after `startGame` and `stopGame`                                                                                                                                                                                                                                                                                  | `IllegalStateException`    | :x:          |
+| Test Case 1 | Called before game is started                                                                                                                                                                                                                                                                                            | `IllegalStateException`    | :white_check_mark:          |
+| Test Case 2 | Called after `startGame` and `stopGame`                                                                                                                                                                                                                                                                                  | `IllegalStateException`    | :white_check_mark:          |
 | Test Case 3 | `handler` is an object that will try to handle `FreePlayEvent` and will never finish. `FreePlayEvent` is queued, `handler` is added as an observer with `addObserver`, and `startGame` is called. Called with `handler`, which is not registered with `addEventHandler`                                                  | `IllegalArgumentException` | :x:          |
 | Test Case 4 | `handler` is an object that will try to handle `FreePlayEvent` and will never finish. `FreePlayEvent` is queued, `handler` is added as a proper handler with `addObserver` and `addEventHandler`, and `startGame` is called. Called with `handler`                                                                       | Nothing fails              | :x:          |
 | Test Case 4 | `handler` is an object that will try to handle `FreePlayEvent` and will never finish. `FreePlayEvent` is queued, both `handler` and a second observer that will handle `FreePlayEvent` are added with `addObserver` and `addEventHandler`, and `startGame` is called. Called with both `handler` and the second observer | Nothing fails              | :x:          |
@@ -273,10 +273,10 @@ of
 
 |             | State of the System                                                                                                                                                                                                                                                                                                                                                                                                                  | Expected output                                                                                                         | Implemented? |
 |-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|--------------|
-| Test Case 1 | Called before game is started                                                                                                                                                                                                                                                                                                                                                                                                        | `IllegalStateException`                                                                                                 | :x:          |
-| Test Case 2 | Called after `startGame` and `stopGame`                                                                                                                                                                                                                                                                                                                                                                                              | `IllegalStateException`                                                                                                 | :x:          |
+| Test Case 1 | Called before game is started                                                                                                                                                                                                                                                                                                                                                                                                        | `IllegalStateException`                                                                                                 | :white_check_mark:          |
+| Test Case 2 | Called after `startGame` and `stopGame`                                                                                                                                                                                                                                                                                                                                                                                              | `IllegalStateException`                                                                                                 | :white_check_mark:          |
 | Test Case 3 | `handler` is an object that will try to handle `FreePlayEvent`, and will finish immediately the first time and do nothing any later times. `FreePlayEvent` is queued, `handler` is added as a proper handler with `addObserver` and `addEventHandler`, `startGame` is called, and `beginCurrentEvent` is safely called with `handler`. Called with `handler`                                                                         | `notifyObservers` is called once, then `NoSuchElementException`                                                         | :x:          |
-| Test Case 4 | `FreePlayEvent` is queued, a different observer that will handle `FreePlayEvent` is added with `addObserver` and `addEventHandler`, `startGame` is called, and `beginCurrentEvent` is safely called with the second observer. Called with `handler`, which is not properly registered                                                                                                                                                | `IllegalArgumentException`                                                                                              | :x:          |
+| Test Case 4 | `FreePlayEvent` is queued, a different observer that will handle `FreePlayEvent` is added with `addObserver` and `addEventHandler`, `startGame` is called, and `beginCurrentEvent` is safely called with the second observer. Called with `handler`, which is not properly registered                                                                                                                                                | `IllegalArgumentException`                                                                                              | :white_check_marlk:          |
 | Test Case 5 | `FreePlayEvent` is queued, both `handler` and a second observer that will handle `FreePlayEvent` are added with `addObserver` and `addEventHandler`, `startGame` is called, and `beginCurrentEvent` is safely called with the second observer. Called with `handler`, which is not handling this event                                                                                                                               | `IllegalArgumentException`                                                                                              | :x:          |
-| Test Case 6 | `handler` is an object that will try to handle `FreePlayEvent`, and will finish immediately the first time and do nothing any later times. Two `FreePlayEvent` objects are queued, `handler` is added with `addObserver` and `addEventHandler`, `startGame` is called, and `beginCurrentEvent` is called with `handler`. Called with `handler`.                                                                                      | `notifyObservers` is called once, and nothing fails                                                                     | :x:          |
+| Test Case 6 | `handler` is an object that will try to handle `FreePlayEvent`, and will finish immediately the first time and do nothing any later times. Two `FreePlayEvent` objects are queued, `handler` is added with `addObserver` and `addEventHandler`, `startGame` is called, and `beginCurrentEvent` is called with `handler`. Called with `handler`.                                                                                      | `notifyObservers` is called once, and nothing fails                                                                     | :white_check_mark:          |
 | Test Case 7 | `handler` is an object that will try to handle `FreePlayEvent`, and will finish immediately the first time and do nothing any later times. `FreePlayEvent` is queued, both `handler` and a second observer that will handle `FreePlayEvent` are added with `addObserver` and `addEventHandler`, `startGame` is called, and `beginCurrentEvent` is safely called with both `handler` and second observer. Called with `handler` TWICE | Nothing fails after the first call. `IllegalArgumentException` on the second call (and `notifyObservers` is NOT called) | :x:          |

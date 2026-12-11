@@ -46,6 +46,7 @@ public class WinControllerTests {
     public void startHandlingEvent_red_9_active_free_play_queued() {
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         WinView winView = EasyMock.createMock(WinView.class);
+        WinController controller = new WinController(gameSession, winView);
 
         GamePlayer redPlayer = EasyMock.createMock(GamePlayer.class);
 
@@ -56,7 +57,7 @@ public class WinControllerTests {
         EasyMock.expect(gameSession.getPlayerWithColor(Color.RED)).andReturn(redPlayer);
 
         // called by finalize event
-        gameSession.completeCurrentEvent();
+        gameSession.completeCurrentEvent(controller);
         EasyMock.expectLastCall();
 
         EasyMock.expect(redPlayer.getAmountOfVictoryPointCards()).andReturn(0);
@@ -133,6 +134,7 @@ public class WinControllerTests {
     public void startHandlingEvent_duringGameSetup() {
         GameSession gameSession = EasyMock.createMock(GameSession.class);
         WinView winView = EasyMock.createMock(WinView.class);
+        WinController controller = new WinController(gameSession, winView);
 
         GamePlayer redPlayer = EasyMock.createMock(GamePlayer.class);
 
@@ -143,7 +145,7 @@ public class WinControllerTests {
         EasyMock.expect(gameSession.getPlayerWithColor(Color.RED)).andReturn(redPlayer);
 
         // called by finalize event
-        gameSession.completeCurrentEvent();
+        gameSession.completeCurrentEvent(controller);
         EasyMock.expectLastCall();
 
         // I suppose these dont matter
